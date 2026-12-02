@@ -1,0 +1,34 @@
+name: Bug report
+description: Report a reproducible ANVILYN problem using synthetic data.
+title: "[Bug]: "
+body:
+  - type: markdown
+    attributes:
+      value: "Do not include secrets or private project files. For suspected vulnerabilities, follow SECURITY.md and obtain a private reporting channel."
+  - type: input
+    id: version
+    attributes:
+      label: Source revision and version
+      placeholder: "anvilyn --version and source commit"
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Operating system, filesystem and MCP client/version
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Minimal reproduction with synthetic files
+      description: Include commands, safe configuration and expected behavior.
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual result and safe error codes
+      description: Remove credentials, personal paths and project content before sharing logs.
+    validations:
+      required: true

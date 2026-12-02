@@ -1,0 +1,318 @@
+//! Owner CLI. MCP never exposes installation or permission-changing commands.
+use anvilyn_core::{Config, Error};
+use anvilyn_mcp::{AnvilynServer, Runtime};
+use clap::{Parser, Subcommand};
+use serde_json::{Value, json};
+use std::{
+    io::Write,
+    path::{Path, PathBuf},
+    sync::Arc,
+    time::Duration,
+};
+
+#[derive(Parser)]
+#[command(
+    name = "anvilyn",
+    version,
+    about = "Local AI Agent Infrastructure: controlled, read-only project capabilities"
+)]
+struct Cli {
+    /// Owner-selected TOML file. Defaults to ./anvilyn.toml when present.
+    #[arg(long, global = true)]
+    config: Option<PathBuf>,
+    /// Emit compact JSON; all non-MCP command results are structured JSON.
+    #[arg(long, global = true)]
+    json: bool,
+    /// Additional diagnostics on stderr; never logs request bodies or environment values.
+    #[arg(long, short, global = true)]
+    verbose: bool,
+    #[command(subcommand)]
+    command: Commands,
+}
+#[derive(Subcommand)]
+enum Commands {
+    /// Create a read-only project configuration; refuse to overwrite.
+    Init,
+    /// Run the MCP STDIO runtime until EOF or a termination signal.
+    Start,
+    /// Run the MCP STDIO server (alias of start).
+    Mcp,
+    /// Check local runtime initialization and required components.
+    Doctor,
+    /// Report the health of a newly initialized local runtime; no daemon is queried.
+    Status,
+    /// Inspect recognized manifests and technologies.
+    Inspect,
+    /// Summarize bounded local project context.
+    Context,
+    #[command(subcommand)]
+    Skills(Skills),
+    /// Query recent local metadata-only audit records.
+    Audit {
+        #[arg(long, default_value_t = 20)]
+        limit: usize,
+    },
+    #[command(subcommand)]
+    Config(ConfigCommand),
+}
+#[derive(Subcommand)]
+enum ConfigCommand {
+    Show,
+}
+#[derive(Subcommand)]
+enum Skills {
+    List,
+    Validate,
+    Inspect {
+        name: String,
+    },
+    /// Detect installed changes or compare an owner-selected local source; no network access.
+    Updates {
+        /// Local skill source to compare against its installed receipt, without installing it.
+        #[arg(long)]
+        source: Option<PathBuf>,
+    },
+    /// Install an untrusted skill without running scripts. Owner flags required.
+    Install {
+        source: String,
+        #[arg(long)]
+        allow_write: bool,
+        #[arg(long)]
+        git: bool,
+        #[arg(long, requires = "git")]
+        revision: Option<String>,
+        #[arg(long, requires = "git")]
+        allow_network: bool,
+    },
+}
+fn main() {
+    let cli = Cli::parse();
+    let filter = if cli.verbose {
+        "anvilyn_cli=debug,anvilyn_mcp=debug"
+    } else {
+        "anvilyn_cli=info,anvilyn_mcp=info"
+    };
+    tracing_subscriber::fmt()
+        .with_env_filter(filter)
+        .with_writer(std::io::stderr)
+        .with_ansi(false)
+        .with_target(false)
+        .init();
+    let json_output = cli.json;
+    let result = match tokio::runtime::Builder::new_multi_thread()
+        .enable_all()
+        .build()
+    {
+        Ok(rt) => {
+            let result = rt.block_on(run(cli));
+            // Tokio's platform STDIN fallback can retain a blocking read after cancellation.
+            // A bounded teardown allows the owner process to exit even with stdin still open.
+            rt.shutdown_timeout(Duration::from_secs(1));
+            result
+        }
+        Err(_) => Err(anyhow::anyhow!("runtime initialization failed")),
+    };
+    if let Err(error) = result {
+        let (code, message) = if let Some(e) = error.downcast_ref::<Error>() {
+            (e.code(), e.safe_message())
+        } else {
+            ("runtime_error", "Runtime operation failed")
+        };
+        if json_output {
+            eprintln!("{}", json!({"error":{"code":code,"message":message}}));
+        } else {
+            eprintln!(
+                "anvilyn: {message} ({code}). Check --config, project permissions, configured limits and command --help."
+            );
+        }
+        std::process::exit(1);
+    }
+}
+async fn run(cli: Cli) -> anyhow::Result<()> {
+    if matches!(cli.command, Commands::Init) {
+        let target = cli.config.unwrap_or_else(|| PathBuf::from("anvilyn.toml"));
+        initialize(&target)?;
+        return print(
+            json!({"initialized":true,"config":target,"read_only":true}),
+            cli.json,
+        );
+    }
+    let config = load(cli.config.as_deref())?;
+    if matches!(cli.command, Commands::Config(ConfigCommand::Show)) {
+        return print(serde_json::to_value(config)?, cli.json);
+    }
+    let runtime = Arc::new(Runtime::new(config)?);
+    if matches!(cli.command, Commands::Start | Commands::Mcp) {
+        return serve(runtime).await;
+    }
+    let result: anvilyn_core::Result<Value> = match cli.command {
+        Commands::Doctor => Ok(
+            json!({"health":runtime.health(),"configuration":"valid","policy":"read_only","audit":"ready","mcp_tools":anvilyn_core::TOOLS.iter().filter(|name|runtime.policy.authorize(name).is_ok()).count(),"git_inspection":"available when git is installed and metadata is supported"}),
+        ),
+        Commands::Status => Ok(
+            json!({"health":runtime.health(),"scope":"this local runtime initialization","daemon":false}),
+        ),
+        Commands::Inspect => runtime.invoke("project_inspect", json!({})),
+        Commands::Context => runtime.invoke("project_context", json!({})),
+        Commands::Audit { limit } => runtime.invoke("audit_recent", json!({"limit":limit})),
+        Commands::Skills(Skills::List) => runtime.invoke("skills_list", json!({})),
+        Commands::Skills(Skills::Validate) => runtime.invoke("skills_validate", json!({})),
+        Commands::Skills(Skills::Inspect { name }) => {
+            owner_operation(&runtime, "skills_inspect", || {
+                anvilyn_skills::inspect(&runtime.policy, &name)
+            })
+        }
+        Commands::Skills(Skills::Updates { source }) => {
+            owner_operation(&runtime, "skills_updates", || match source {
+                Some(source) => anvilyn_skills::updates_from_local(&runtime.policy, &source),
+                None => anvilyn_skills::updates(&runtime.policy),
+            })
+        }
+        Commands::Skills(Skills::Install {
+            source,
+            allow_write,
+            git,
+            revision,
+            allow_network,
+        }) => owner_operation(&runtime, "skills_install", || {
+            if git {
+                let revision = revision.ok_or_else(|| {
+                    Error::InvalidInput(
+                        "Git install requires --revision with an immutable 40-character pin".into(),
+                    )
+                })?;
+                anvilyn_skills::install_git(
+                    &runtime.policy,
+                    &source,
+                    &revision,
+                    allow_write,
+                    allow_network,
+                )
+            } else {
+                anvilyn_skills::install_local(&runtime.policy, Path::new(&source), allow_write)
+            }
+        }),
+        _ => Err(Error::InvalidInput("unsupported command".into())),
+    };
+    let shutdown = runtime.shutdown();
+    let value = result?;
+    shutdown?;
+    print(value, cli.json)
+}
+fn owner_operation(
+    runtime: &Runtime,
+    name: &str,
+    operation: impl FnOnce() -> anvilyn_core::Result<Value>,
+) -> anvilyn_core::Result<Value> {
+    use anvilyn_audit::Outcome;
+    runtime.audit.record(name, Outcome::Started, 0)?;
+    let result = operation();
+    let outcome = match &result {
+        Ok(_) => Outcome::Success,
+        Err(Error::Denied(_)) => Outcome::Denied,
+        Err(Error::InvalidInput(_)) => Outcome::Invalid,
+        Err(_) => Outcome::Error,
+    };
+    runtime.audit.record(name, outcome, 0)?;
+    result
+}
+fn initialize(path: &Path) -> anvilyn_core::Result<()> {
+    let config = Config::default();
+    let text = toml::to_string_pretty(&config)
+        .map_err(|_| Error::Config("cannot serialize defaults".into()))?;
+    let mut options = std::fs::OpenOptions::new();
+    options.write(true).create_new(true);
+    #[cfg(unix)]
+    {
+        use std::os::unix::fs::OpenOptionsExt;
+        options.mode(0o600);
+    }
+    let mut file = options
+        .open(path)
+        .map_err(|_| Error::Config("init refuses to overwrite an existing configuration".into()))?;
+    file.write_all(text.as_bytes())?;
+    file.sync_all()?;
+    Ok(())
+}
+fn load(path: Option<&Path>) -> anvilyn_core::Result<Config> {
+    match path {
+        Some(path) => Config::load(path),
+        None => match std::fs::symlink_metadata("anvilyn.toml") {
+            Ok(_) => Config::load(Path::new("anvilyn.toml")),
+            Err(e) if e.kind() == std::io::ErrorKind::NotFound => {
+                Config::default_at(&std::env::current_dir()?)
+            }
+            Err(e) => Err(e.into()),
+        },
+    }
+}
+fn print(value: Value, compact: bool) -> anyhow::Result<()> {
+    let stdout = std::io::stdout();
+    let mut output = stdout.lock();
+    if compact {
+        serde_json::to_writer(&mut output, &value)?;
+    } else {
+        serde_json::to_writer_pretty(&mut output, &value)?;
+    }
+    writeln!(output)?;
+    Ok(())
+}
+async fn serve(runtime: Arc<Runtime>) -> anyhow::Result<()> {
+    use rmcp::{
+        ServiceExt,
+        service::ServerInitializeError,
+        transport::{async_rw::AsyncRwTransport, stdio_pipes},
+    };
+    let server = AnvilynServer::new(runtime.clone());
+    let (reader, writer) = stdio_pipes();
+    let transport = AsyncRwTransport::new_server(reader, writer).with_max_line_length(64 * 1024);
+    let signal = shutdown_signal();
+    tokio::pin!(signal);
+    tracing::info!(target:"anvilyn_cli","MCP runtime ready");
+    let initialized = tokio::select! {
+        result=tokio::time::timeout(Duration::from_secs(30),server.serve(transport))=>Some(result),
+        _=&mut signal=>None,
+    };
+    let result = match initialized {
+        None => Ok(()),
+        Some(Ok(Err(ServerInitializeError::ConnectionClosed(_)))) => Ok(()),
+        Some(Ok(Err(_))) => Err(anyhow::anyhow!("MCP initialization failed")),
+        Some(Err(_)) => Err(anyhow::anyhow!("MCP initialization timed out")),
+        Some(Ok(Ok(service))) => {
+            let cancel = service.cancellation_token();
+            let waiting = service.waiting();
+            tokio::pin!(waiting);
+            tokio::select! {
+                result=&mut waiting=>result.map(|_|()).map_err(|_|anyhow::anyhow!("MCP worker failed")),
+                _=&mut signal=>{
+                    cancel.cancel();
+                    tokio::time::timeout(Duration::from_secs(5),&mut waiting).await
+                        .map_err(|_|anyhow::anyhow!("MCP shutdown timed out"))?
+                        .map(|_|()).map_err(|_|anyhow::anyhow!("MCP worker failed"))
+                }
+            }
+        }
+    };
+    let shutdown = runtime.shutdown();
+    result?;
+    shutdown?;
+    Ok(())
+}
+fn shutdown_signal() -> impl std::future::Future<Output = ()> {
+    #[cfg(unix)]
+    let terminate = tokio::signal::unix::signal(tokio::signal::unix::SignalKind::terminate());
+    async move {
+        #[cfg(unix)]
+        {
+            if let Ok(mut terminate) = terminate {
+                tokio::select! {_=tokio::signal::ctrl_c()=>{},_=terminate.recv()=>{}};
+            } else {
+                let _ = tokio::signal::ctrl_c().await;
+            }
+        }
+        #[cfg(not(unix))]
+        {
+            let _ = tokio::signal::ctrl_c().await;
+        }
+    }
+}

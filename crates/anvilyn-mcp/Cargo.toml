@@ -1,0 +1,28 @@
+[package]
+name = "anvilyn-mcp"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+description.workspace = true
+publish = false
+
+[lints]
+workspace = true
+
+[dependencies]
+anvilyn-core.workspace = true
+anvilyn-policy.workspace = true
+anvilyn-context.workspace = true
+anvilyn-skills.workspace = true
+anvilyn-audit.workspace = true
+rmcp.workspace = true
+schemars.workspace = true
+tokio.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+tracing.workspace = true
+
+[dev-dependencies]
+tempfile.workspace = true

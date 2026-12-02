@@ -1,0 +1,13 @@
+{
+  "mcpServers": {
+    "anvilyn": {
+      "command": "/absolute/path/to/anvilyn",
+      "args": [
+        "--config",
+        "/absolute/project/anvilyn.toml",
+        "mcp"
+      ],
+      "trust": false
+    }
+  }
+}

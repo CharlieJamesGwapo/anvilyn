@@ -1,0 +1,7 @@
+[project]
+name = "basic-project"
+profile = "development"
+
+[filesystem]
+root = "."
+read_only = true

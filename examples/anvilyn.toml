@@ -1,0 +1,30 @@
+[project]
+name = "basic-project"
+profile = "development"
+
+[filesystem]
+root = "basic-project"
+read_only = true
+excluded = ["dist", "coverage"]
+
+[permissions]
+file_read = true
+file_write = false
+git_inspect = true
+git_commit = false
+shell_execution = false
+network_access = false
+capabilities = ["project_inspect", "project_tree", "project_search", "project_context", "capabilities_list", "capabilities_inspect", "skills_list", "skills_validate", "git_inspect", "audit_recent"]
+
+[approval]
+require_before_write = true
+require_before_execute = true
+
+[limits]
+max_depth = 6
+max_entries = 1000
+max_file_bytes = 262144
+max_results = 100
+
+[skills]
+paths = ["skills", ".agents/skills", ".claude/skills"]

@@ -1,0 +1,3 @@
+[mcp_servers.anvilyn]
+command = "/absolute/path/to/anvilyn"
+args = ["--config", "/absolute/project/anvilyn.toml", "mcp"]

@@ -1,0 +1,47 @@
+# Threat model and security boundaries
+
+ANVILYN limits what an MCP-connected agent can request through this runtime. It assumes the owner deliberately selects the binary, client launch command and project configuration. Project files and installed skill instructions remain untrusted data.
+
+## Enforced application controls
+
+- The fixed ceiling contains ten read-only MCP tools. Unknown capabilities are denied. Configuration can narrow the allowlist, disable file reads or disable Git inspection; it cannot add capabilities.
+- Configuration rejects unknown fields, malformed TOML, unsupported types, mutation/network flags and disabled approval requirements. Its project root must stay inside the configuration directory. A configuration file is not permission to escape that authority.
+- Project content is opened relative to an approved directory handle. Portable relative paths, sensitive-name exclusions, no-follow directory/file opens and regular-file checks prevent ordinary traversal and symbolic-link escapes. Symbolic links inside the root are also denied.
+- Exclusions are case-insensitive. Hard exclusions include `.env*`, private credential/config directories, key/certificate/database suffixes, `.git`, `.anvilyn`, dependency/build directories and nonportable device names. Owner exclusions add restrictions; they cannot remove hard exclusions.
+- File size, traversal depth/entries, query size and result counts are bounded. Search is literal and never executes a pattern or command. Manifest inspection returns selected metadata, not raw manifest bodies.
+- No tool exposes environment-variable values as project content. Selected OS launch variables may be used internally when starting Git. Diagnostics and structured client errors omit raw project content, argument values and underlying sensitive paths.
+- Skills are parsed and copied as data. `allowed-tools` metadata grants no permission. Risky instruction patterns produce warnings, not a claim that other content is safe. There is no automatic script execution.
+- CLI `skills updates --source PATH` reads a specifically owner-selected source as data, compares hashes against a validated receipt and never installs an update or runs scripts. It is not exposed through MCP and never queries remote sources.
+- CLI installation is a separate owner action requiring `--allow-write`; pinned HTTPS Git import also requires `--allow-network`. These flags are never available to MCP callers and do not change the running read-only policy.
+
+## Git boundary
+
+Project reads cannot browse `.git`. `git_inspect` is a separate explicitly authorized operation that inspects policy-visible status through a fixed Git subprocess. Helper-capable local Git configuration is rejected; environment, fsmonitor, hooks, submodule processing, pager and diff-helper behavior are restricted. Git output is capped at 64 KiB and command time at three seconds.
+
+Linked worktrees, metadata symlinks, config includes, custom filter sections and alternate object directories are unsupported. Git metadata enumeration also has entry/depth preflight limits; a repository can be rejected before status when its metadata exceeds those budgets. The runtime pins Git/worktree paths so a project `core.worktree` setting cannot redirect status. A missing Git executable or rejected repository returns a safe error rather than raw Git stderr. Git is resolved to an absolute executable from absolute owner PATH entries, excluding the project and any untrusted source/cache roots relevant to the operation. Relative PATH entries, project-local executable targets and Windows command-script extensions are not accepted. The selected external Git executable and its installation remain part of the owner's trusted computing base.
+
+## Audit writes and redaction
+
+The runtime writes `.anvilyn/audit.jsonl` even when project capabilities are read-only. On Unix, the directory must be private (`0700`) and the file private (`0600`); symbolic audit paths are rejected, and hard-linked audit files are rejected on Unix. Windows relies on the launching account's inherited filesystem ACLs; equivalent private ACL provisioning is not claimed.
+
+Audit accepts a fixed schema: timestamp, known operation name, outcome and elapsed milliseconds. Raw arguments, search queries, file/skill contents, environment values, Git URLs and arbitrary error text are not accepted. Unknown operation strings become `unknown`. This avoids storing secrets by construction rather than by attempting to recognize every secret afterward.
+
+The append-only log uses OS file locks, bounded records and durable writes. Contended OS lock acquisition has a one-second deadline and fails closed instead of waiting indefinitely. Capacity is 16 MiB; it does not rotate or silently discard old records. Storage failure/capacity exhaustion fails operations closed. Stop the runtime and arrange an owner-approved archival/recovery procedure before reuse. Do not remove audit history as an automatic cleanup step.
+
+The final audit record is checked before append and storage is validated when reopened. A truncated or malformed final record refuses further appends and runtime restart rather than merging new data into the damaged tail. This is tail validation, not a claim that every historical record is revalidated on each write.
+
+A start record without a terminal result can indicate interrupted execution. The log is not signed, tamper-evident or a separate trust domain: an account that can modify it can alter history. Corrupt records fail queries rather than being echoed as arbitrary fields.
+
+## Limits and owner responsibilities
+
+This is not a complete filesystem sandbox, malware sandbox or multi-user security boundary. The process still has the launching account's OS permissions. Other code in the same process, a compromised binary/Git executable, and another same-user process are outside MCP policy enforcement. Use OS sandboxing or a dedicated account/container when that stronger boundary is required.
+
+Hard links do not provide independent content isolation: an allowed regular file may alias data whose name is outside the project. Sensitive data copied into otherwise permitted source files can also be returned. Name exclusions and heuristic sensitive-line omission do not constitute complete secret detection or data loss prevention.
+
+Keep the project, configuration and launch command owner-controlled. Shared writable roots and malicious same-user filesystem races require OS-level controls, particularly around subprocess-based Git metadata. Configuration cannot defend against an attacker who can replace the binary or modify the owner's configuration before launch.
+
+The client decides whether to send returned context to its model provider. ANVILYN itself sends no project content to an AI service; choosing a remote-model client changes the overall data flow. Prompt-injection defenses in this runtime label content as untrusted but cannot control how another agent follows instructions.
+
+## Release security checks
+
+Run the policy, context, skills, audit, runtime and STDIO tests on each supported native platform. Review the crate lockfile, Git helper defenses, import receipts and artifact hashes before release. Independent review, actual native CI results and a real private vulnerability-reporting channel remain release gates. See `RELEASE_CHECKLIST.md` and the root `SECURITY.md`.

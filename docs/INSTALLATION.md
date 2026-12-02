@@ -1,0 +1,73 @@
+# Installation and operation
+
+## Requirements
+
+- Rust via [rustup](https://rust-lang.org/tools/install/) and the platform's normal Rust linker/build prerequisites.
+- The source checkout, including `Cargo.lock`. The pinned build toolchain is in `rust-toolchain.toml`.
+- Git when using Git inspection or Git skill import. ANVILYN does not require an AI provider key.
+
+The workspace declares Rust 1.88 as its language/dependency floor and pins a newer tested stable toolchain for this checkout. A declared floor is not a claim that the complete workspace was tested on that older compiler; consult the verification log.
+
+## Build from the source checkout
+
+```sh
+cargo build --release --locked -p anvilyn-cli
+cargo install --path crates/anvilyn-cli --locked
+```
+
+The first command creates `target/release/anvilyn` on Unix-like platforms or `target/release/anvilyn.exe` on Windows. `cargo install` places the binary in Cargo's bin directory. Add that directory to PATH using rustup's platform instructions, or give the executable's absolute path to your MCP client.
+
+No public repository URL, package-registry publication or signed binary distribution is implied here. If you receive a future binary archive, verify its source revision and SHA-256 digest through the actual maintainer's distribution channel. Build-artifact checksums alone do not establish publisher authenticity.
+
+## Initialize an owner-controlled project
+
+In the project directory:
+
+```sh
+anvilyn init
+anvilyn --config ./anvilyn.toml doctor
+anvilyn --config ./anvilyn.toml --json inspect
+anvilyn --config ./anvilyn.toml --json context
+```
+
+Initialization must not overwrite an existing configuration. Inspect the generated file before connecting a client. Keep the configuration above or at the intended root because it cannot broaden authority outside its own directory.
+
+Runtime commands create/open private local audit state under `<project>/.anvilyn/`. On Unix, insecure existing audit permissions are refused; use an owner-approved permission correction or choose a correctly protected root. On Windows, provision a project directory with appropriate account ACLs.
+
+## Run
+
+```sh
+anvilyn --config /absolute/project/anvilyn.toml start
+anvilyn --config /absolute/project/anvilyn.toml mcp
+```
+
+Both `start` and `mcp` launch the same STDIO runtime. MCP stdout is reserved for protocol traffic; diagnostics use stderr. The client normally owns and stops its server process. SIGINT/Ctrl-C and platform termination handling belong to the CLI host; see the actual process-level test evidence before claiming behavior on a platform.
+
+`doctor` checks configuration, policy and audit initialization; it does not probe the Git executable or validate another AI client's settings. `status` starts a fresh runtime and reports its health, then exits. Neither command queries a persistent daemon.
+
+## Skills
+
+```sh
+anvilyn skills list
+anvilyn skills validate
+anvilyn skills inspect example-skill
+anvilyn skills updates
+anvilyn skills updates --source /absolute/source/example-skill
+anvilyn skills install /absolute/source/example-skill --allow-write
+```
+
+A source directory must contain a valid root `SKILL.md`; for local installation its directory name must match the frontmatter name. Existing destinations are refused. Review untrusted content before asking an agent to use it. The write flag authorizes copying, not script execution.
+
+`updates --source` reads only the explicitly selected local source through the same bounded snapshot checks as installation. It compares changed, added and removed files against the installation receipt, reports whether an update is available, and leaves the installation untouched. Without `--source`, the command reports drift in the installed files. Neither mode performs a network request.
+
+Pinned Git imports require both owner opt-ins:
+
+```sh
+anvilyn skills install https://example.org/owner/repository.git --git --revision FULL_40_HEX_COMMIT --allow-write --allow-network
+```
+
+Replace the URL and revision with a source you reviewed; the shown values are placeholders. Git sources must provide a skill at their selected repository root. ANVILYN does not automatically advance pins or execute imported scripts. Temporary Git repositories may be retained; do not assume an automatic deletion policy. Inspect and remove generated temporary data only through an explicit owner-approved cleanup process.
+
+## Troubleshooting
+
+Use `--help`, subcommand `--help`, `--verbose` and `--json` for diagnostics. Malformed configuration, denied paths and unavailable/full audit storage are errors, not reasons to relax the policy. Git worktrees, configuration includes and custom helper/filter setups may be rejected. Read the structured error code and check `docs/SECURITY.md` before changing configuration.

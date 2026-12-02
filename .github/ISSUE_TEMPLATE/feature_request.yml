@@ -1,0 +1,23 @@
+name: Feature request
+description: Propose an improvement that preserves local operation and controlled capabilities.
+title: "[Feature]: "
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Concrete workflow problem
+      description: Who encounters the problem and what are they trying to do?
+    validations:
+      required: true
+  - type: textarea
+    id: behavior
+    attributes:
+      label: Proposed behavior
+      description: Describe observable behavior and reasonable alternatives.
+    validations:
+      required: true
+  - type: textarea
+    id: boundary
+    attributes:
+      label: Permission and data boundaries
+      description: Would this read new data, write files, execute code or access the network? How should owner approval be enforced?

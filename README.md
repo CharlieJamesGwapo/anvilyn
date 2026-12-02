@@ -1,0 +1,101 @@
+# ANVILYN
+
+**One Local Runtime. Every Agent. Controlled Capabilities.**
+
+ANVILYN is local AI agent infrastructure written in Rust. It exposes bounded project inspection, reusable skill metadata, effective permission decisions and an invocation audit over Model Context Protocol (MCP).
+
+Core functionality is free under the [MIT license](LICENSE). ANVILYN needs no AI API key, cloud account, subscription, hosted backend or external database. Your MCP client may have its own provider requirements.
+
+This checkout is a v0.1.0 release candidate for community development. A prepared release workflow is not evidence of a published release or completed native client validation. See the [release checklist](docs/RELEASE_CHECKLIST.md).
+
+## Build and try it
+
+Install Rust through [rustup](https://rust-lang.org/tools/install/), then run from this source checkout:
+
+```sh
+cargo build --release --locked -p anvilyn-cli
+cargo install --path crates/anvilyn-cli --locked
+```
+
+The build creates `target/release/anvilyn` (`anvilyn.exe` on Windows). Git is required for Git inspection and Git-based skill installation; other project tools work without Git when the root is not a Git repository.
+
+In a project directory you own:
+
+```sh
+anvilyn init
+anvilyn doctor
+anvilyn --json inspect
+anvilyn --json context
+anvilyn skills list
+anvilyn audit --limit 20
+```
+
+Connect a client by launching:
+
+```sh
+anvilyn --config /absolute/path/to/project/anvilyn.toml mcp
+```
+
+STDIO stdout carries protocol messages only. Diagnostics go to stderr. `start` and `mcp` both run the STDIO server until client EOF or a termination signal. There is no background daemon or network listener. See [installation](docs/INSTALLATION.md) and [client examples](docs/AGENT_INTEGRATION.md).
+
+## Capabilities
+
+| Area | Read-only MCP tools |
+| --- | --- |
+| Project | `project_inspect`, `project_tree`, `project_search`, `project_context` |
+| Permissions | `capabilities_list`, `capabilities_inspect` |
+| Skills | `skills_list`, `skills_validate` |
+| Git | `git_inspect` |
+| Audit | `audit_recent` |
+
+Tools use typed schemas, centralized authorization, bounded inputs and structured errors. Project inspection recognizes Rust, Node.js, Python, Go, Java and Swift manifests, with additional common formats. Search is literal text, not a regular expression or command. The server also exposes a project context resource and a review prompt.
+
+Skills support `SKILL.md` discovery, metadata validation, duplicate detection and metadata inspection. Owner-invoked CLI installation supports local directories and explicitly authorized, pinned HTTPS Git sources. Instructions and scripts remain untrusted and are never automatically executed. `skills updates` checks recorded installed files for local changes. `skills updates --source /absolute/source/skill-name` compares an owner-selected local source against the installed receipt and reports available changes without installing them. Neither mode fetches newer remote versions.
+
+## Security model
+
+The runtime has a fixed read-only capability ceiling. Project configuration can restrict it but cannot enable file writes, commits, shell execution or runtime network access. The owner-only skill installation command requires separate write consent, plus network consent for Git sources.
+
+Project reads use directory capabilities, reject symbolic paths and traversal, enforce sensitive-name exclusions and limit traversal, file sizes and results. Audit metadata is written privately under `.anvilyn/`; read-only project tools therefore still require writable audit storage. Failed audit writes fail the operation closed.
+
+ANVILYN is an application boundary, not a complete operating-system sandbox. The process retains the launching account's OS permissions. Hard links, secrets copied into ordinary source files, malicious same-user processes and client-side instruction following require additional controls. Exclusions and heuristic secret-line omission are not complete data loss prevention. Use an owner-controlled project root and client configuration. Read the [threat model and limits](docs/SECURITY.md) before connecting an agent to sensitive work.
+
+## Commands
+
+```text
+anvilyn init
+anvilyn start
+anvilyn mcp
+anvilyn doctor
+anvilyn status
+anvilyn inspect
+anvilyn context
+anvilyn skills list
+anvilyn skills validate
+anvilyn skills inspect NAME
+anvilyn skills updates
+anvilyn skills updates --source /absolute/source/skill-name
+anvilyn skills install SOURCE --allow-write
+anvilyn skills install HTTPS_URL --git --revision COMMIT --allow-write --allow-network
+anvilyn audit --limit 20
+anvilyn config show
+```
+
+Global options: `--config`, `--verbose`, `--json`, `--help`, `--version`. `status` initializes and reports the current command's runtime; it does not query another process. Configuration is strict TOML. See [the reference](docs/CONFIGURATION.md).
+
+## Development
+
+The eight-crate workspace separates configuration/lifecycle, policy, context, skills, storage, audit, MCP and CLI hosting. See [architecture](docs/ARCHITECTURE.md), [contributing](CONTRIBUTING.md), the [implementation plan](IMPLEMENTATION_PLAN.md) and [task evidence](TASKS.md).
+
+```sh
+cargo fmt --all -- --check
+cargo check --workspace --locked
+cargo clippy --workspace --all-targets --all-features --locked -- -D warnings
+cargo test --workspace --locked
+```
+
+CI is configured for native Linux, macOS and Windows. Its existence does not establish that those remote jobs have run. No performance numbers or universal client compatibility are claimed.
+
+## Community and funding
+
+See the [code of conduct](CODE_OF_CONDUCT.md), [security reporting policy](SECURITY.md), [roadmap](ROADMAP.md) and [changelog](CHANGELOG.md). Sponsorship is voluntary; all essential functionality remains free. Funding configuration stays inactive until a maintainer supplies a real account.

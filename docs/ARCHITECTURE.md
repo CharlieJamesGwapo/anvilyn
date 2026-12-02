@@ -1,0 +1,37 @@
+# Architecture
+
+ANVILYN is a local process, independent of any AI model provider. One MCP client starts one STDIO server process for an owner-selected project configuration. Multiple clients may start separate processes; the local audit file uses process-level locks.
+
+## Crate responsibilities
+
+| Crate | Responsibility | Depends on project crates |
+| --- | --- | --- |
+| `anvilyn-core` | Strict configuration, shared errors, fixed capability ceiling, lifecycle types | none |
+| `anvilyn-policy` | Authorization, exclusions, capability-relative file reads/listing | core |
+| `anvilyn-context` | Manifests, bounded tree/search, restricted Git inspection | core, policy |
+| `anvilyn-skills` | Untrusted skill metadata, validation, owner installation, receipts | core, policy |
+| `anvilyn-storage` | Private bounded JSONL append/query and file locks | none |
+| `anvilyn-audit` | Fixed metadata schema and known-operation filtering | core, storage |
+| `anvilyn-mcp` | Runtime assembly, central invocation dispatch, rmcp handler | core, policy, context, skills, audit |
+| `anvilyn-cli` | Command parsing, owner flags, signal/STDIO hosting, diagnostics | application modules |
+
+The graph is acyclic. Context and skills cannot grant permissions; the runtime owns authorization and audit dispatch. There is no external database service. JSONL avoids a database dependency for the small, bounded audit workload.
+
+## Invocation flow
+
+1. The CLI loads and validates owner-selected configuration.
+2. Runtime initialization opens the root capability and private audit storage, records startup and marks health ready.
+3. rmcp handles transport and either the legacy initialization handshake or current per-request metadata. Tool discovery reflects effective authorization.
+4. Each dispatched invocation records a start marker, checks authorization and validates typed arguments, then calls the module.
+5. A terminal outcome is appended before returning the result. An audit failure fails closed.
+6. Shutdown marks lifecycle stopped and records the runtime stop. The hosting layer closes the transport and handles termination.
+
+Resources and prompts reuse `project_context` dispatch. They do not create another file-access route. Audit storage is an internal write capability; there are no MCP file-write, shell, network or skill-install tools.
+
+## Resource bounds
+
+Configuration bounds depth, examined entries, per-file bytes and result counts. Tree results mark truncation. Search uses literal matching over permitted UTF-8 files, omits sensitive-looking lines and caps each excerpt. This heuristic is deliberately conservative and incomplete.
+
+Git inspection uses a fixed internal Git invocation with bounded output and time. It does not expose a command runner. Repositories needing unsupported metadata layouts fail with a structured error. See the security guide for the trust boundary and current restrictions.
+
+Health describes this process's initialization state. `status` is not a discovery mechanism for another daemon. No socket, server port, background task scheduler or hosted service is introduced in v0.1.

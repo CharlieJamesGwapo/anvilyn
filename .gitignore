@@ -1,0 +1,9 @@
+target/
+/work/
+/outputs/
+.anvilyn/
+.env
+.env.*
+.DS_Store
+
+/dist/

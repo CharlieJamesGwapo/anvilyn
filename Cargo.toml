@@ -1,0 +1,41 @@
+[workspace]
+resolver = "3"
+members = ["crates/*"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.88"
+license = "MIT"
+authors = ["ANVILYN contributors"]
+description = "Local-first, policy-controlled capability infrastructure for AI agents"
+
+[workspace.lints.rust]
+unsafe_code = "forbid"
+
+[workspace.dependencies]
+tokio = { version = "1.54.1", features = ["macros", "rt-multi-thread", "signal", "io-std", "io-util", "process", "time", "sync"] }
+clap = { version = "4.6.10", features = ["derive"] }
+serde = { version = "1.0.229", features = ["derive"] }
+serde_json = "1.0.154"
+toml = "1.2.3"
+tracing = "0.1.44"
+tracing-subscriber = { version = "0.3.23", features = ["env-filter", "fmt"] }
+thiserror = "2.0.21"
+anyhow = "1.0.105"
+tempfile = "3.27.0"
+cap-std = "4.0.3"
+globset = "0.4.22"
+serde_yaml_ng = "0.10.0"
+sha2 = "0.11.3"
+fs2 = "0.4.3"
+cap-fs-ext = "4.0.3"
+schemars = "1.2.3"
+rmcp = { version = "3.12.1", default-features = false, features = ["server", "macros", "schemars", "transport-io"] }
+anvilyn-core = { path = "crates/anvilyn-core" }
+anvilyn-policy = { path = "crates/anvilyn-policy" }
+anvilyn-context = { path = "crates/anvilyn-context" }
+anvilyn-skills = { path = "crates/anvilyn-skills" }
+anvilyn-storage = { path = "crates/anvilyn-storage" }
+anvilyn-audit = { path = "crates/anvilyn-audit" }
+anvilyn-mcp = { path = "crates/anvilyn-mcp" }
