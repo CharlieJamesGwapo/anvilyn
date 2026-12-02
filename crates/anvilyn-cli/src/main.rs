@@ -298,21 +298,18 @@ async fn serve(runtime: Arc<Runtime>) -> anyhow::Result<()> {
     shutdown?;
     Ok(())
 }
+#[cfg(unix)]
 fn shutdown_signal() -> impl std::future::Future<Output = ()> {
-    #[cfg(unix)]
     let terminate = tokio::signal::unix::signal(tokio::signal::unix::SignalKind::terminate());
     async move {
-        #[cfg(unix)]
-        {
-            if let Ok(mut terminate) = terminate {
-                tokio::select! {_=tokio::signal::ctrl_c()=>{},_=terminate.recv()=>{}};
-            } else {
-                let _ = tokio::signal::ctrl_c().await;
-            }
-        }
-        #[cfg(not(unix))]
-        {
+        if let Ok(mut terminate) = terminate {
+            tokio::select! {_=tokio::signal::ctrl_c()=>{},_=terminate.recv()=>{}};
+        } else {
             let _ = tokio::signal::ctrl_c().await;
         }
     }
+}
+#[cfg(not(unix))]
+async fn shutdown_signal() {
+    let _ = tokio::signal::ctrl_c().await;
 }

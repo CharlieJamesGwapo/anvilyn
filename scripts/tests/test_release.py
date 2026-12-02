@@ -1,4 +1,5 @@
 import hashlib
+import gzip
 import importlib.util
 import io
 import json
@@ -96,9 +97,16 @@ class ReleaseTests(unittest.TestCase):
     def malicious_tar(self, members):
         self.output.mkdir()
         archive=self.output/"malicious.tar.gz"
-        with tarfile.open(archive,"w:gz") as output:
+        # Write adversarial headers directly: Python 3.13+ refuses a nonempty
+        # regular entry without fileobj, but this fixture deliberately omits it.
+        with gzip.open(archive,"wb") as output:
             for entry, data in members:
-                output.addfile(entry,io.BytesIO(data) if data is not None else None)
+                output.write(entry.tobuf(format=tarfile.USTAR_FORMAT))
+                if data is not None:
+                    self.assertEqual(len(data),entry.size)
+                    output.write(data)
+                    output.write(b"\0"*((-len(data))%512))
+            output.write(b"\0"*1024)
         checksum=self.output/"malicious.tar.gz.sha256"
         checksum.write_text(hashlib.sha256(archive.read_bytes()).hexdigest()+"  "+archive.name+"\n")
         return archive,checksum
@@ -122,6 +130,7 @@ class ReleaseTests(unittest.TestCase):
     def test_declared_oversized_member_is_rejected_before_payload_read(self):
         entry=tarfile.TarInfo("prefix/huge");entry.size=release.MAX_PAYLOAD_BYTES+1
         a,c=self.malicious_tar([(entry,None)])
+        self.assertEqual(len(gzip.decompress(a.read_bytes())),1536)
         self.assert_error("invalid_archive",lambda:release.verify(a,c))
 
     def test_payload_tampering_with_recomputed_outer_checksum_is_rejected(self):

@@ -80,9 +80,13 @@ Run the reviewed changes on native Linux and Windows (and hosted macOS CI when a
 - [x] Fix interrupted native evidence preservation; retain explicit local-vs-hosted labels and Windows ACL/symlink limitations.
 - [x] Replace unmaintained unsafe-libyaml backend with deserialize-only serde-saphyr 2.2.0; declared Rust minimum 1.89, tested pinned toolchain 1.100.1. Fresh strict audit exited 0 without ignores (database revision retained in evidence).
 - [x] Fresh local source checks: 86 Rust tests and 40 script tests, formatting, check, strict Clippy and optimized build passed.
-- [ ] Commit/push all reviewed source changes to main (no release artifacts or generated caches).
+- [x] Commit/push all reviewed source changes to main (no release artifacts or generated caches): initial source revision 50c6da1362b6aec250b3dc1df2eedd0f63972e58.
 - [ ] Execute and monitor actual ubuntu-latest/windows-latest workflow jobs, including artifact download/extracted execution.
 - [ ] Fix observed hosted failures without weakening policy and rerun relevant checks.
 - [ ] Record actual run/job/image/source/test evidence in ANVILYN_NATIVE_PLATFORM_VALIDATION_REPORT.md and commit/push reports.
 
 No public software release, package publication, deployment or signing is authorized.
+
+### First hosted execution findings
+
+Initial CI/native runs exposed a Python 3.13+ adversarial tar-fixture construction incompatibility and Windows-only strict Clippy manual_async_fn failure. The fixture now writes bounded raw headers; platform-specific shutdown functions preserve early Unix signal registration. Local 40-script-test suite, CLI lifecycle tests and Windows-target strict Clippy validate the fixes; hosted reruns remain required. Initial run IDs: CI 46964931627, native 46964929629.
