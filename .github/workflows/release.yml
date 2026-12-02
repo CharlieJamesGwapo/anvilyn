@@ -6,9 +6,23 @@ on:
 
 permissions:
   contents: read
+  actions: read
 
 jobs:
+  gates:
+    name: Exact-revision release prerequisites
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Require successful CI, security and native execution
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python scripts/release_gate.py --repository "${{ github.repository }}" --sha "${{ github.sha }}"
   artifacts:
+    needs: gates
     name: Candidate artifact (${{ matrix.os }})
     strategy:
       fail-fast: false
@@ -23,57 +37,22 @@ jobs:
           persist-credentials: false
       - name: Install pinned toolchain components
         run: rustup show
-      - name: Verify formatting
-        run: cargo fmt --all -- --check
-      - name: Verify Clippy
-        run: cargo clippy --workspace --all-targets --all-features --locked -- -D warnings
-      - name: Verify tests
-        run: cargo test --workspace --locked
-      - name: Build executable
-        run: cargo build --release --locked -p anvilyn-cli
-      - name: Package executable and checksums
+      - name: Run shared native source and executable checks
+        run: python scripts/ci_checks.py --profile native --evidence work/release-checks/checks.json
+      - name: Package executable, notices and complete runtime guides
+        run: python scripts/release.py package --output dist
+      - name: Verify packaged candidate on its native runner
         shell: bash
         run: |
-          python - <<'PY'
-          import hashlib
-          import io
-          import json
-          import os
+          python - <<'PY_VERIFY'
           from pathlib import Path
           import subprocess
-          import tarfile
-          import zipfile
-
-          metadata = json.loads(subprocess.check_output(["cargo", "metadata", "--format-version", "1", "--no-deps", "--locked"]))
-          version = next(package["version"] for package in metadata["packages"] if package["name"] == "anvilyn-cli")
-          name = f"anvilyn-{version}-{os.environ['RUNNER_OS']}-{os.environ['RUNNER_ARCH']}"
-          binary = Path("target/release/anvilyn.exe" if os.name == "nt" else "target/release/anvilyn")
-          files = [(binary, binary.name), (Path("LICENSE"), "LICENSE"), (Path("README.md"), "README.md"), (Path("docs/SECURITY.md"), "docs/SECURITY.md"), (Path("docs/INSTALLATION.md"), "docs/INSTALLATION.md")]
-          for source, _ in files:
-              if not source.is_file() or source.is_symlink():
-                  raise SystemExit(f"Expected regular artifact input: {source}")
-          info = json.dumps({"version": version, "source_revision": subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip(), "os": os.environ["RUNNER_OS"], "architecture": os.environ["RUNNER_ARCH"], "rustc": subprocess.check_output(["rustc", "--version"], text=True).strip()}, indent=2).encode() + b"\n"
-          dist = Path("dist")
-          dist.mkdir(exist_ok=True)
-          if os.name == "nt":
-              archive = dist / f"{name}.zip"
-              with zipfile.ZipFile(archive, "w", compression=zipfile.ZIP_DEFLATED) as output:
-                  for source, relative in files:
-                      output.write(source, f"{name}/{relative}")
-                  output.writestr(f"{name}/BUILD-INFO.json", info)
-          else:
-              archive = dist / f"{name}.tar.gz"
-              with tarfile.open(archive, "w:gz") as output:
-                  for source, relative in files:
-                      output.add(source, arcname=f"{name}/{relative}", recursive=False)
-                  entry = tarfile.TarInfo(f"{name}/BUILD-INFO.json")
-                  entry.size = len(info)
-                  entry.mode = 0o644
-                  output.addfile(entry, io.BytesIO(info))
-          digest = hashlib.sha256(archive.read_bytes()).hexdigest()
-          (dist / f"{archive.name}.sha256").write_text(f"{digest}  {archive.name}\n", encoding="utf-8")
-          print(f"Prepared {archive.name} ({digest})")
-          PY
+          import sys
+          archives = [p for p in Path("dist").iterdir() if p.name.endswith((".zip", ".tar.gz"))]
+          if len(archives) != 1:
+              raise SystemExit("Expected exactly one candidate archive")
+          subprocess.run([sys.executable, "scripts/release.py", "verify", str(archives[0]), "--smoke"], check=True)
+          PY_VERIFY
       - name: Upload candidate files
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:

@@ -41,3 +41,48 @@ Milestone8 means release preparation is implemented; it does not mean public rel
 - Workflow semantic lint: `work/release-tools/actionlint -color` — passed locally.
 - Local documentation links, example JSON, example configuration inspection/context and example skill validation — passed.
 - Final source-update addition: `skills updates --source PATH` reports newer local source content without applying it; included in the final 85-test suite.
+
+
+## Milestone 8A — Local release acceptance (complete, 2026-12-03)
+
+- [x] Inspect repository/Git history and rerun the existing85-test baseline (passed).
+- [x] Implement reusable candidate packaging with complete notices/guides and secure no-overwrite behavior.
+- [x] Implement bounded archive verification and opt-in native smoke validation.
+- [x] Add unit/integration adversarial packaging tests and wire them into CI/workflows.
+- [x] Record isolated installed-client connection/discovery observations without model requests.
+- [x] Run full Cargo checks, script tests, workflow lint and real candidate validation; document remaining gates.
+
+
+### Milestone 8A evidence
+
+- Initial state: clean `codex/initial-build` at `1215f27db5f770bd94c593624d60eb2e687c82c8`; previous 85-test evidence inspected and the baseline rerun successfully.
+- Runtime components, Cargo manifests/lockfile and policy ceiling were preserved. New functionality is maintainer packaging/verification, CI integration and scoped client validation.
+- Final `cargo fmt --all -- --check`, workspace check, strict all-target/all-feature Clippy and all 85 Rust tests passed. Linux/Windows all-target cross-checks and optimized native build passed.
+- `python3 -m unittest discover -s scripts/tests -v` passed 23 tests with zero failures/skips on this Mac, including both archive formats, malicious metadata/path/link cases, no-overwrite, compiler proxies, source-state accuracy and extracted-runtime STDIO acceptance.
+- The real candidate passed checksum/inventory/payload verification, extracted version/doctor, all ten read-only tool definitions, inspection, path denial, synthetic credential exclusion and clean EOF.
+- The actual project-local Rustup Cargo symlink was also used successfully for packaging; alias dispatch is preserved while default project-local tool candidates are excluded.
+- Both workflows passed Actionlint. Documentation links and all six client JSON examples parsed; client evidence matched the current release binary digest.
+- Codex CLI 0.144.6, Claude Code 2.1.293 and OpenCode 1.18.27 completed real local connection/discovery with networking denied. Codex additionally performed a resource read, direct inspection and traversal-denial call. No model turn/login/provider request was made. Scope and retained metadata-only evidence: docs/CLIENT_VALIDATION.md.
+- Independent review findings in the new developer tooling were reproduced before fixes: hidden tar metadata expansion, ZIP directory allocation, lazy-fetch helpers, project-local tool lookup, staged/mode source state and Cargo proxy invocation. Their regression tests passed after fixes.
+- Verification logs are retained under ignored work/release-acceptance/. The candidate records a dirty working tree and base revision; this continuation intentionally creates no commits, pushes, releases or deployments.
+
+### Next recommended task
+
+Run the reviewed changes on native Linux and Windows (and hosted macOS CI when an approved remote is available), then validate Cursor/Gemini and broader interactive client flows. Those environments, maintainer contacts, external assurance, license/notice review and artifact signing/publication remain open release gates; local acceptance does not mark them complete.
+
+
+## Milestone 8B — Native execution and workflow architecture (in progress)
+
+- [x] Public repository created and origin/main configured: https://github.com/CharlieJamesGwapo/anvilyn.
+- [x] Owner authorized source commits/pushes to main, native CI execution and follow-up fixes.
+- [x] Create authoritative docs/WORKFLOW_STRUCTURE.md before corresponding workflow implementation.
+- [x] Implement shared CI commands, native downloaded-artifact verification, strict dependency auditing and exact-revision preparation gates.
+- [x] Fix interrupted native evidence preservation; retain explicit local-vs-hosted labels and Windows ACL/symlink limitations.
+- [x] Replace unmaintained unsafe-libyaml backend with deserialize-only serde-saphyr 2.2.0; declared Rust minimum 1.89, tested pinned toolchain 1.100.1. Fresh strict audit exited 0 without ignores (database revision retained in evidence).
+- [x] Fresh local source checks: 86 Rust tests and 40 script tests, formatting, check, strict Clippy and optimized build passed.
+- [ ] Commit/push all reviewed source changes to main (no release artifacts or generated caches).
+- [ ] Execute and monitor actual ubuntu-latest/windows-latest workflow jobs, including artifact download/extracted execution.
+- [ ] Fix observed hosted failures without weakening policy and rerun relevant checks.
+- [ ] Record actual run/job/image/source/test evidence in ANVILYN_NATIVE_PLATFORM_VALIDATION_REPORT.md and commit/push reports.
+
+No public software release, package publication, deployment or signing is authorized.

@@ -13,5 +13,10 @@ Initial local-runtime release candidate:
 - Local installation receipts, installed-file integrity checks and owner-selected source update comparisons; remote latest-version discovery is not provided.
 - Private, bounded JSONL audit metadata with operation outcomes and structured error handling.
 - Contributor/security guides, client configuration examples, native CI matrix and manual build-artifact workflow.
+- Shared candidate packager/verifier with complete notices/guides, bounded archive validation, no-overwrite outputs and opt-in extracted-runtime acceptance.
+- Actual version-scoped Codex/Claude/OpenCode local connection/discovery observations and tested OpenCode V1 configuration.
 
-No GitHub push, public release, remote deployment or actual client-compatibility claim is implied by this entry. Verification evidence belongs in `TASKS.md` and `docs/DEVELOPMENT_LOG.md`.
+- Native GitHub Actions acceptance, source/security/release workflow architecture and exact-revision preparation gates.
+- Deserialize-only maintained safe-Rust YAML parser, removing the unmaintained unsafe-libyaml dependency; Rust minimum 1.89.
+
+Source commits/pushes to main and verification CI are authorized. No public software release or remote deployment is implied by this entry. Verification evidence belongs in `TASKS.md` and `docs/DEVELOPMENT_LOG.md`.

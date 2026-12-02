@@ -380,3 +380,29 @@ fn local_source_updates_reject_corrupt_receipts_and_policy_denial() {
         Err(anvilyn_core::Error::Denied(_))
     ));
 }
+
+#[test]
+fn yaml_frontmatter_preserves_folded_descriptions_and_rejects_ambiguous_metadata() {
+    let project = TempDir::new().unwrap();
+    fs::create_dir_all(project.path().join("skills/review")).unwrap();
+    let path = project.path().join("skills/review/SKILL.md");
+    fs::write(&path, "---\nname: 'review'\ndescription: >-\n  Review project\n  documentation safely.\ncompatibility: Rust projects\nmetadata:\n  author: Example maintainer\nallowed-tools: read\n---\nINSTRUCTION_BODY_NOT_RETURNED\n").unwrap();
+    let p = policy(project.path());
+    let valid = validate(&p).unwrap();
+    assert_eq!(valid["valid"], true);
+    assert_eq!(
+        valid["skills"][0]["description"],
+        "Review project documentation safely."
+    );
+    assert!(!valid.to_string().contains("INSTRUCTION_BODY_NOT_RETURNED"));
+    for header in [
+        "name: review\nname: review\ndescription: Review docs\n",
+        "name: review\ndescription: [unexpected, sequence]\n",
+        "name: review\ndescription: Review docs\nsecret-key: SENSITIVE_FIXTURE_VALUE\n",
+    ] {
+        fs::write(&path, format!("---\n{header}---\nbody\n")).unwrap();
+        let invalid = validate(&p).unwrap();
+        assert_eq!(invalid["valid"], false);
+        assert!(!invalid.to_string().contains("SENSITIVE_FIXTURE_VALUE"));
+    }
+}

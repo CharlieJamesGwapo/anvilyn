@@ -5,7 +5,7 @@ members = ["crates/*"]
 [workspace.package]
 version = "0.1.0"
 edition = "2024"
-rust-version = "1.88"
+rust-version = "1.89"
 license = "MIT"
 authors = ["ANVILYN contributors"]
 description = "Local-first, policy-controlled capability infrastructure for AI agents"
@@ -26,7 +26,7 @@ anyhow = "1.0.105"
 tempfile = "3.27.0"
 cap-std = "4.0.3"
 globset = "0.4.22"
-serde_yaml_ng = "0.10.0"
+serde-saphyr = { version = "2.2.0", default-features = false, features = ["deserialize"] }
 sha2 = "0.11.3"
 fs2 = "0.4.3"
 cap-fs-ext = "4.0.3"

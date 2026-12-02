@@ -2,7 +2,7 @@
 
 All integrations use the same local MCP server. ANVILYN requires no model-provider credential. Each client controls its own model connection, tool approvals, workspace trust and handling of returned project content.
 
-These are configuration examples checked against official documentation during development on 2026-12-03. They have **not** been validated by launching every named client. Protocol integration tests exercise the server, not each client's product behavior. Confirm syntax against your installed client version.
+These are configuration examples checked against official documentation during development on 2026-12-03. Selected installed clients have now completed actual connection/discovery checks; [CLIENT_VALIDATION.md](CLIENT_VALIDATION.md) records exact versions and limits. Cursor, Gemini CLI and the OpenCode V2 example remain unverified. Confirm syntax against your installed client version.
 
 Replace `/absolute/path/to/anvilyn` and `/absolute/project/anvilyn.toml` with real absolute paths. On Windows use `C:/absolute/path/anvilyn.exe` or correctly escaped backslashes. Merge only the relevant entry into existing client settings; do not overwrite unrelated settings. Do not add secrets to these examples.
 
@@ -66,6 +66,10 @@ Merge the server under `mcpServers` in the Gemini CLI `settings.json` selected b
 ```
 
 The client-side `trust: false` retains its tool confirmation behavior; ANVILYN policy still applies regardless. Source: [official Gemini CLI MCP documentation](https://geminicli.com/docs/tools/mcp-server/). An editable copy is in `examples/clients/gemini-cli.json`.
+
+## OpenCode V1 (installed and tested)
+
+OpenCode 1.18.27 uses the V1 `mcp.NAME` layout. Use `examples/clients/opencode-v1.json` for that major version. Its local MCP connection and ten-tool discovery were verified with network access denied; see [the observations](CLIENT_VALIDATION.md). The V1 and V2 schemas are distinct.
 
 ## OpenCode V2
 

@@ -33,3 +33,34 @@
 8. Release preparation → guides, CI matrix, release workflow/checklist and source archive. Run fmt/check/clippy/tests; compile available alternate targets; clearly mark native/client checks still unverified.
 
 Each stage adds tests before implementation, records actual checks in TASKS.md, and ends with a milestone entry in docs/DEVELOPMENT_LOG.md. Final review rechecks security boundaries and resolves findings before delivery. No publish/push is authorized.
+
+
+## Continuation — Milestone 8A: Local release acceptance
+
+The owner selected continued release validation on 2026-12-03 after inspection confirmed M1–M8 were locally implemented. This continuation leaves the runtime and capability ceiling intact.
+
+1. Reconfirm the clean baseline and existing test evidence. **Check:** all existing85 Cargo tests pass before edits.
+2. Extract the artifact packaging implementation from the workflow into a version-controlled Python3.9+ standard-library tool. Package the built executable plus complete runtime guides and third-party notices; record revision, dirty-tree state and per-payload SHA-256. Reject missing/symbolic/nonregular inputs and preexisting output targets. **Check:** unit and CLI integration tests exercise valid archives, missing files, links, tampering and no-overwrite errors.
+3. Add archive verification with strict allowed paths, bounded reads, duplicate/link rejection and manifest/checksum validation. Execution is owner-opt-in through --smoke; validate archive before extraction/execution. Retain generated verification directories rather than deleting audit/history. **Check:** malicious synthetic archives are rejected; the real optimized native artifact extracts and passes version/doctor/STDIO checks.
+4. Make CI and the manual candidate-artifact workflow use the same tested tooling. **Check:** packaging tests and Actionlint pass; Linux/Windows source checks remain separate from native execution.
+5. Test installed client connections in isolated fixture configurations without credentials or model/provider requests. Record exact client versions and achieved levels (configuration/connection/discovery/tool-call) separately. **Check:** actual process responses or packet metadata establish each claim; unavailable clients remain explicitly unverified.
+6. Update TASKS.md, release checklist and guides with fresh evidence and outstanding external gates. Do not commit, push, publish, deploy or alter personal client configuration in this continuation.
+
+**Architecture choice:** extend the existing workflow's standard-library Python packaging rather than add a runtime command/dependency or rewrite working Rust components. Both workflow and maintainers consume one script; Rust runtime Cargo checks continue unchanged. Native hosted CI on Linux/Windows and missing clients cannot be completed on this Mac without additional environments.
+
+
+## Milestone 8B — Native Linux/Windows execution verification
+
+1. Inspect source/task/evidence state and authorized environments. No Git remote exists; authenticated GitHub lookup found no ANVILYN-named owned repository. Ask for an existing repository/workflow while continuing local preparation. No push/upload of uncommitted source is authorized.
+2. Add a dedicated ubuntu-latest/windows-latest workflow: full native Cargo/script checks and native build, upload the candidate, then a separate clean job downloads that exact artifact ID and verifies checksum, source SHA and executable behavior. Pin official actions and emit actual runner/image/job/run evidence.
+3. Extend executable acceptance through an owner-invoked native harness: help/init/config, runtime lifecycle, MCP inspection/discovery/denial/confinement, audit, portable and Windows path cases, symlinks where permitted, Unix modes or Windows ACL observation. Missing/unsupported checks are explicit and cannot silently pass as executed.
+4. Add meaningful unit/integration tests and run the harness on available macOS only as a local calibration, never as Linux/Windows evidence. Require GitHub-hosted runner metadata for native-attestation mode.
+5. Review locked dependencies and maintainer readiness/signing/disclosure/license/funding; record facts and outstanding owner review rather than asserting approval.
+6. Run Cargo formatting/check/lint/tests, Python tests, cross-target compilation and workflow lint as warranted by edits. Create ANVILYN_NATIVE_PLATFORM_VALIDATION_REPORT.md with actual results and blockers; update TASKS.md/CHANGELOG.md. Keep all changes local/uncommitted and leave native execution gates open until real runner evidence exists.
+
+
+## Authorized source publication and hosted verification (2026-12-03)
+
+The owner explicitly approved committing and pushing all project changes to `main` at CharlieJamesGwapo/anvilyn, dispatching native Linux/Windows verification, monitoring results and fixing failures. This supersedes the earlier local-only restrictions for source commits/pushes and internal CI verification artifacts. Public releases, package publication, signing and deployment remain unauthorized.
+
+Create/review docs/WORKFLOW_STRUCTURE.md first; implement source/native/security/gated-preparation workflows; finish interrupted native-harness checks; resolve the actual YAML maintenance warning without ignores; run fresh local checks; commit all project source (excluding ignored tools, audit histories, environment files and output artifacts); push main; dispatch native CI; follow through to actual runner results and verified reports. Follow-up fixes/reports must also be committed/pushed to main.

@@ -1,0 +1,82 @@
+name: Native downloaded-artifact verification
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: native-platforms-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  native:
+    name: Native execution (${{ matrix.runner }})
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - runner: ubuntu-latest
+            platform: linux
+          - runner: windows-latest
+            platform: windows
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 40
+    env:
+      CARGO_TERM_COLOR: never
+      RUST_BACKTRACE: "1"
+      PYTHONUTF8: "1"
+      ANVILYN_RELEASE_TEST_BINARY: ${{ github.workspace }}/target/release/anvilyn${{ matrix.platform == 'windows' && '.exe' || '' }}
+    steps:
+      - name: Check out the exact workflow source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install the pinned Rust toolchain
+        run: rustup show
+      - name: Run shared native checks with retained command/test results
+        run: python scripts/ci_checks.py --profile native --evidence work/native-validation/checks.json
+      - name: Package the native binary and capture its source-bound digest
+        id: package
+        shell: bash
+        run: |
+          python - <<'PY_PACKAGE'
+          import json
+          import os
+          from pathlib import Path
+          import subprocess
+          result = subprocess.run(["python", "scripts/release.py", "package", "--output", "dist"], check=True, capture_output=True, text=True)
+          info = json.loads(result.stdout)
+          if info["source_revision"] != os.environ["GITHUB_SHA"]:
+              raise SystemExit("Candidate does not match workflow source revision")
+          Path("work/native-validation/package.json").write_text(json.dumps(info, indent=2) + "\n", encoding="utf-8")
+          with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as output:
+              output.write("archive_sha256=" + info["sha256"] + "\n")
+          print(result.stdout)
+          PY_PACKAGE
+      - name: Upload this job's immutable candidate pair
+        id: candidate
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: anvilyn-native-${{ matrix.platform }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: dist/*
+          if-no-files-found: error
+          overwrite: false
+          retention-days: 14
+      - name: Download that exact artifact ID to a fresh location
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          artifact-ids: ${{ steps.candidate.outputs.artifact-id }}
+          path: ${{ runner.temp }}/anvilyn-downloaded-candidate
+          merge-multiple: true
+      - name: Verify the downloaded archive and execute only its extracted binary
+        run: python scripts/native_validation.py --candidate-directory "${{ runner.temp }}/anvilyn-downloaded-candidate" --expected-os "${{ matrix.platform }}" --expected-sha256 "${{ steps.package.outputs.archive_sha256 }}" --expected-source-sha "${{ github.sha }}" --artifact-id "${{ steps.candidate.outputs.artifact-id }}" --evidence work/native-validation/execution.json
+      - name: Retain command logs, test counts and actual runner observations
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: anvilyn-native-evidence-${{ matrix.platform }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: work/native-validation/
+          if-no-files-found: warn
+          retention-days: 14

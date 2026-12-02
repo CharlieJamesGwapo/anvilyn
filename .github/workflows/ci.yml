@@ -2,6 +2,7 @@ name: CI
 
 on:
   push:
+    branches: [main]
   pull_request:
   workflow_dispatch:
 
@@ -31,11 +32,5 @@ jobs:
           persist-credentials: false
       - name: Install pinned toolchain components
         run: rustup show
-      - name: Check formatting
-        run: cargo fmt --all -- --check
-      - name: Check workspace
-        run: cargo check --workspace --locked
-      - name: Run Clippy
-        run: cargo clippy --workspace --all-targets --all-features --locked -- -D warnings
-      - name: Run tests
-        run: cargo test --workspace --locked
+      - name: Run shared source and executable checks
+        run: python scripts/ci_checks.py --profile ci --evidence work/ci/checks.json

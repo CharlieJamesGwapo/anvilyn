@@ -1,0 +1,65 @@
+# GitHub Actions architecture
+
+This is the authoritative workflow map for ANVILYN. It separates source checks, native artifact execution, dependency security and candidate release preparation. A passing compile check is never described as native execution. CI artifacts are test evidence/candidates, not a published release.
+
+## Workflow organization
+
+| File | Purpose | Triggers |
+| --- | --- | --- |
+| `.github/workflows/ci.yml` | Rust formatting, workspace check, strict Clippy, unit/integration/doc tests and release-tool tests | Push to `main`, pull requests, manual |
+| `.github/workflows/native-platforms.yml` | Real Ubuntu/Windows Cargo checks, release build, artifact upload/download, extracted executable and MCP validation | Manual; required release acceptance |
+| `.github/workflows/security.yml` | Strict RustSec lockfile audit, notice-inventory consistency and PR dependency vulnerability review | Push to `main`, pull requests, scheduled, manual |
+| `.github/workflows/release.yml` | Build and validate candidate archives after source/native/security checks on the same revision | Manual; no publication or tag trigger |
+
+`scripts/ci_checks.py` is the shared command runner for standard, native and candidate checks. `scripts/release.py` packages/verifies candidates, and `scripts/native_validation.py` exercises only the binary extracted from the downloaded archive. Shared command lists avoid drifting copies of validation logic across workflows. Workflow changes are linted locally with Actionlint before pushing.
+
+This architecture is being implemented and verified in the current continuation. Completion claims and actual run links belong in `TASKS.md` and the native validation report; the existence of a workflow is not proof that it ran.
+
+## Execution order and checks
+
+1. **CI:** pinned Rust toolchain; `cargo fmt --all -- --check`; `cargo check --workspace --locked`; strict all-target/all-feature Clippy; `cargo test --workspace --locked` (unit, integration and doctests); a native CLI build; Python release/native-harness tests. Doctest counts may be zero and are reported as such.
+2. **Security:** use a pinned `cargo-audit` release with a locked tool build. Fetch the public RustSec database into the job's temporary workspace, record its actual revision, and run `--deny warnings`. The job fails on advisories or denied maintenance warnings; no finding is ignored to obtain green results. Notice inventory checks establish package/version coverage, not license approval. PR dependency review evaluates changes against the base revision and is separately scoped to PR events.
+3. **Native acceptance:** run on actual `ubuntu-latest` and `windows-latest` virtual machines. Build the release executable and archive; upload the pair; download that exact immutable artifact ID into a fresh directory. Compare the builder digest, checksum sidecar, payload hashes and source SHA before extraction/execution. Capture actual runner OS/architecture/image, run/attempt/job IDs, commands, exit codes and test counts.
+4. **Candidate preparation:** require successful CI, security and native acceptance for the requested source revision before preparing candidate artifacts. Validate the version/changelog, build/package and run extracted-binary checks. Candidates remain workflow artifacts for review. Human publication approval, signing decisions and maintainer readiness are separate gates.
+
+A failed step returns nonzero; dependent preparation does not silently continue. Evidence collection can use `if: always()` to retain diagnostics, but it cannot turn a failing job into a passing one. No workflow uses `continue-on-error` for required security or execution checks.
+
+## Linux and Windows execution
+
+The native harness requires matching OS and GitHub-hosted run metadata. `--allow-local` is calibration only and always records `native_github_execution=false`, even when CI-like variables are present. Unit tests of metadata parsing do not constitute runner execution.
+
+Both platforms exercise version/help, no-overwrite configuration initialization, absolute configuration paths containing spaces/Unicode, doctor/status, read-only inspection, MCP STDIO initialization/discovery/invocation, configured read denial, existing outside-root denial, portable path rejection, audit query/redaction and EOF shutdown. The ten expected tools must advertise read-only behavior; count alone is insufficient.
+
+Windows cases include drive-relative/absolute, UNC, extended device, reserved device, alternate-data-stream and trailing-name forms. Symlink escape is tested when creation is permitted; unsupported creation is an explicit skipped observation with an OS error code. Windows ACLs are observed from the fixture audit files with PowerShell; the runtime currently relies on owner-provisioned inherited ACLs, so this is not equivalent to enforcing Unix private modes. Linux verifies actual audit directory/file modes `0700`/`0600`. Windows-specific checks remain unverified until a real Windows run completes.
+
+MCP protocol and server behavior checks are distinct from named client integration. Existing macOS Codex/Claude/OpenCode results remain version-scoped; they do not prove those clients on Linux/Windows, Cursor/Gemini, approval UIs or model-driven conversations.
+
+## Triggers, branches and required checks
+
+Standard validation and security run for `main` pushes and pull requests. Native acceptance is manually dispatched on a selected revision; it must complete successfully for release preparation. No release/tag creation or publication is triggered by a push or tag.
+
+Before merging, maintainers should require successful CI and security audit; PR dependency review applies on PRs. Before release, also require native Ubuntu/Windows execution for the exact source SHA, version/changelog and notice review, and candidate verification. These are documented requirements. Repository branch protection/rulesets are not asserted to be configured unless separately verified and authorized.
+
+The source revision checked out is the event revision; artifact metadata and execution evidence are bound to that SHA. A dirty working tree is reported explicitly. Checksums establish integrity rather than publisher identity. Image labels such as `ubuntu-latest` can move; actual image versions are recorded instead of inventing a fixed image.
+
+## Permissions and untrusted contributions
+
+- Default workflow permission is `contents: read`; no repository write, release write, deployment or signing permission is needed for source/native/security checks.
+- Official actions are pinned to immutable full commit SHAs with version comments. Updates require reviewing upstream changes, compatibility and pins together.
+- Checkout uses `persist-credentials: false`. No provider keys, personal tokens or repository secrets are forwarded to tested binaries. Runtime subprocess environments are explicit allowlists; fixtures contain only synthetic data.
+- Pull requests run through `pull_request`, never privileged `pull_request_target` executing untrusted code. No signing keys or publication credentials are used by PR jobs.
+- Compiled targets and executables are not shared in a writable cross-trust cache. Initial workflows intentionally trade build time for a small trust surface. A future cache must be keyed by OS/toolchain/lockfile and must not let untrusted PR state poison trusted main/release builds.
+- Candidate and evidence artifact names include platform/run/attempt; existing artifact IDs are not overwritten. Downloads use the exact uploaded ID rather than an ambiguous “latest” artifact.
+- Archive validation rejects traversal, links/reparse inputs, duplicate/case-colliding names, unsupported metadata/compression and size-budget violations before executable invocation. Generated fixtures/partial results are retained for explicit owner handling.
+
+## Dependency review and updates
+
+The lockfile is committed; application builds use `--locked`. Dependencies must remain compatible with the declared Rust floor and the pinned build toolchain. The YAML parser's unmaintained native backend was replaced with deserialize-only `serde-saphyr 2.2.0`; filesystem include/evaluation features are disabled. This requires a Rust 1.89 minimum, while the pinned tested toolchain remains 1.100.1. The fresh strict audit has no advisories or warnings at its recorded database revision.
+
+Updates should be focused changes with lockfile, notices, parser/security tests and target checks reviewed together. PR vulnerability review and RustSec auditing complement each other; neither establishes absence of unknown vulnerabilities or legal approval. Advisory-database/tool versions are captured so a result can be interpreted at its actual scan time. New advisories must be resolved or explicitly reviewed as remaining blockers, never hidden through a blanket ignore.
+
+## Release authorization boundary
+
+Intended sequence: CI passes → native platform checks pass → security checks pass → version/changelog verified → candidate artifacts built → checksums/payloads/execution verified → maintainer review/approval → separately authorized signing/publication.
+
+The current instruction authorizes source commits/pushes to `main` and CI execution, including internal verification artifacts. It does not authorize public releases, package publication, production deployment or signing with credentials. No workflow implements those actions. See `MAINTAINER_SETUP.md`, `RELEASE_SIGNING.md`, `LICENSE_REVIEW.md` and `RELEASE_CHECKLIST.md` for remaining human decisions.

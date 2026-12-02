@@ -1,0 +1,110 @@
+import hashlib
+import importlib.util
+import json
+import os
+from pathlib import Path
+import platform
+import subprocess
+import sys
+import tempfile
+import unittest
+
+SCRIPTS=Path(__file__).resolve().parents[1]
+if str(SCRIPTS) not in sys.path:sys.path.insert(0,str(SCRIPTS))
+import native_validation as native
+import release
+
+class NativeValidationTests(unittest.TestCase):
+    def test_local_cannot_claim_github_execution(self):
+        with self.assertRaises(release.ReleaseError) as e:
+            native.runner_context("linux",environment={},host_platform="linux")
+        self.assertEqual(e.exception.code,"runner_required")
+
+    def test_wrong_host_cannot_claim_linux(self):
+        env={"GITHUB_ACTIONS":"true","RUNNER_ENVIRONMENT":"github-hosted","RUNNER_OS":"Linux","GITHUB_RUN_ID":"123","GITHUB_RUN_ATTEMPT":"1","GITHUB_JOB":"native","GITHUB_REPOSITORY":"example/repo","GITHUB_SHA":"1"*40}
+        with self.assertRaises(release.ReleaseError) as e:
+            native.runner_context("linux",environment=env,host_platform="darwin")
+        self.assertEqual(e.exception.code,"platform_mismatch")
+
+    def test_metadata_parser_requires_run_identity_and_hosted_runner(self):
+        env={"GITHUB_ACTIONS":"true","RUNNER_ENVIRONMENT":"self-hosted","RUNNER_OS":"Windows"}
+        with self.assertRaises(release.ReleaseError):native.runner_context("windows",environment=env,host_platform="win32")
+
+    def test_local_mode_is_labelled_local_even_with_ci_variables(self):
+        context=native.runner_context("macos",True,{"GITHUB_ACTIONS":"true"},"darwin")
+        self.assertEqual(context["execution_kind"],"local_calibration")
+        self.assertFalse(context["native_github_execution"])
+
+    def test_hosted_metadata_retains_actual_image_and_run_fields(self):
+        env={"GITHUB_ACTIONS":"true","RUNNER_ENVIRONMENT":"github-hosted","RUNNER_OS":"Linux","RUNNER_ARCH":"X64","GITHUB_RUN_ID":"123","GITHUB_RUN_ATTEMPT":"2","GITHUB_JOB":"native","GITHUB_REPOSITORY":"example/repo","GITHUB_SHA":"1"*40,"ImageOS":"ubuntu24","ImageVersion":"fixture-image"}
+        context=native.runner_context("linux",environment=env,host_platform="linux")
+        self.assertEqual(context["run_id"],"123")
+        self.assertEqual(context["image_version"],"fixture-image")
+        self.assertEqual(context["execution_kind"],"github_hosted")
+
+    def test_candidate_directory_must_contain_exactly_one_archive_pair(self):
+        with tempfile.TemporaryDirectory() as d:
+            with self.assertRaises(release.ReleaseError) as e:native.validate_candidate(Path(d).resolve(),"a"*64,"1"*40)
+        self.assertEqual(e.exception.code,"candidate_missing")
+
+    def test_downloaded_pair_is_bound_to_external_hash_and_source_revision(self):
+        with tempfile.TemporaryDirectory() as d:
+            base=Path(d).resolve();source=base/"source";source.mkdir()
+            for name in release.PAYLOAD_FILES:
+                p=source/name;p.parent.mkdir(parents=True,exist_ok=True);p.write_text("fixture")
+            binary=source/"binary";binary.write_bytes(b"not executed")
+            identity={"version":"0.1.0","source_revision":"1"*40,"source_dirty":False,"os":"linux","architecture":"x86_64","cargo":"fixture"}
+            result=release.package(source,binary,base/"download",identity)
+            directory=base/"download"
+            with self.assertRaises(release.ReleaseError) as e:native.validate_candidate(directory,"b"*64,"1"*40)
+            self.assertEqual(e.exception.code,"artifact_mismatch")
+            with self.assertRaises(release.ReleaseError) as e:native.validate_candidate(directory,result["sha256"],"2"*40)
+            self.assertEqual(e.exception.code,"source_mismatch")
+            verified=native.validate_candidate(directory,result["sha256"],"1"*40)
+            self.assertEqual(verified["manifest"]["source_revision"],"1"*40)
+
+    def test_missing_hosted_context_writes_failed_evidence_without_execution(self):
+        with tempfile.TemporaryDirectory() as d:
+            base=Path(d).resolve();evidence=base/"evidence.json"
+            from unittest.mock import patch
+            with patch.dict(os.environ,{},clear=True):
+                with self.assertRaises(release.ReleaseError):
+                    native.run_validation(base,"linux","a"*64,"1"*40,evidence)
+            value=json.loads(evidence.read_text())
+            self.assertEqual(value["status"],"failed")
+            self.assertFalse(value["native_github_execution"])
+
+    def test_existing_evidence_is_preserved_before_any_validation(self):
+        from unittest.mock import patch
+        with tempfile.TemporaryDirectory() as d:
+            base=Path(d).resolve();evidence=base/"existing.json";evidence.write_text("existing evidence")
+            current={"darwin":"macos","linux":"linux","win32":"windows"}[sys.platform]
+            with patch.object(native,"validate_candidate",side_effect=AssertionError("Existing report must block validation")) as validate:
+                with self.assertRaises(release.ReleaseError) as error:
+                    native.run_validation(base,current,"a"*64,"1"*40,evidence,True)
+            validate.assert_not_called()
+            self.assertEqual(error.exception.code,"output_exists")
+            self.assertEqual(evidence.read_text(),"existing evidence")
+
+    def test_available_host_runs_downloaded_artifact_without_native_claim(self):
+        os_name={"darwin":"macos","linux":"linux","win32":"windows"}[sys.platform]
+        binary=Path(os.environ.get("ANVILYN_RELEASE_TEST_BINARY",SCRIPTS.parent/"target/debug"/("anvilyn.exe" if os.name=="nt" else "anvilyn")))
+        if not binary.is_file():
+            if os.environ.get("CI"):self.fail("Native CLI missing in CI")
+            self.skipTest("Build anvilyn-cli for integration validation")
+        with tempfile.TemporaryDirectory() as d:
+            base=Path(d).resolve();source=base/"source";source.mkdir()
+            for name in release.PAYLOAD_FILES:
+                p=source/name;p.parent.mkdir(parents=True,exist_ok=True);p.write_text("fixture")
+            identity={"version":"0.1.0","source_revision":"1"*40,"source_dirty":True,"os":os_name,"architecture":{"AMD64":"x86_64","aarch64":"arm64"}.get(platform.machine(),platform.machine().lower()),"cargo":"fixture"}
+            result=release.package(source,binary,base/"download",identity)
+            evidence=base/"evidence.json"
+            completed=subprocess.run([sys.executable,str(SCRIPTS/"native_validation.py"),"--candidate-directory",str(base/"download"),"--expected-os",os_name,"--expected-sha256",result["sha256"],"--expected-source-sha","1"*40,"--evidence",str(evidence),"--allow-local"],capture_output=True,text=True,timeout=60)
+            self.assertEqual(completed.returncode,0,completed.stderr)
+            value=json.loads(evidence.read_text());self.assertEqual(value["status"],"passed")
+            self.assertEqual(value["execution_kind"],"local_calibration")
+            self.assertFalse(value["native_github_execution"])
+            for name in ["cli_help","configuration_init","runtime_lifecycle","mcp_discovery","read_only_inspection","permission_denial","filesystem_confinement","portable_path_denials","audit"]:
+                self.assertEqual(value["checks"][name]["status"],"passed",name)
+
+if __name__=="__main__":unittest.main()

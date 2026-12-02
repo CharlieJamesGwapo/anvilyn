@@ -36,7 +36,7 @@ Connect a client by launching:
 anvilyn --config /absolute/path/to/project/anvilyn.toml mcp
 ```
 
-STDIO stdout carries protocol messages only. Diagnostics go to stderr. `start` and `mcp` both run the STDIO server until client EOF or a termination signal. There is no background daemon or network listener. See [installation](docs/INSTALLATION.md) and [client examples](docs/AGENT_INTEGRATION.md).
+STDIO stdout carries protocol messages only. Diagnostics go to stderr. `start` and `mcp` both run the STDIO server until client EOF or a termination signal. There is no background daemon or network listener. See [installation](docs/INSTALLATION.md), [client examples](docs/AGENT_INTEGRATION.md), and [version-scoped client validation](docs/CLIENT_VALIDATION.md).
 
 ## Capabilities
 
@@ -94,7 +94,7 @@ cargo clippy --workspace --all-targets --all-features --locked -- -D warnings
 cargo test --workspace --locked
 ```
 
-CI is configured for native Linux, macOS and Windows. Its existence does not establish that those remote jobs have run. No performance numbers or universal client compatibility are claimed.
+[Workflow architecture](docs/WORKFLOW_STRUCTURE.md) separates source validation, strict dependency security, native downloaded-artifact execution and gated candidate preparation. CI is configured for native Linux, macOS and Windows. Its existence does not establish that those remote jobs have run. [Local release validation](docs/RELEASE_VALIDATION.md) provides shared candidate packaging and opt-in extracted-binary acceptance checks. Installed Codex, Claude Code and OpenCode connections have version-scoped evidence; no universal client compatibility or performance claim is made.
 
 ## Community and funding
 

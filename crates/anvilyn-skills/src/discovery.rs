@@ -73,7 +73,7 @@ pub(crate) fn parse(text: &str, directory_name: &str, path: &str) -> Skill {
         skill.errors.push("unterminated YAML frontmatter");
         return skill;
     }
-    let metadata = match serde_yaml_ng::from_str::<Metadata>(&header) {
+    let metadata = match serde_saphyr::from_str::<Metadata>(&header) {
         Ok(m) => m,
         Err(_) => {
             skill

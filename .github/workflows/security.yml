@@ -1,0 +1,85 @@
+name: Security
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+  schedule:
+    - cron: '17 5 * * 1'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: security-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  audit:
+    name: Strict dependency audit and notice inventory
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      CARGO_TERM_COLOR: never
+      GIT_TERMINAL_PROMPT: '0'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install pinned toolchain and audit tool
+        shell: bash
+        run: |
+          rustup show
+          cargo install cargo-audit --version 0.23.0 --locked --root "$RUNNER_TEMP/anvilyn-audit-tools"
+      - name: Fetch locked metadata and verify notice coverage
+        shell: bash
+        run: |
+          mkdir -p work/security
+          cargo fetch --locked
+          cargo metadata --format-version 1 --locked --offline > work/security/dependencies.json
+          python scripts/check_notices.py --metadata work/security/dependencies.json > work/security/notice-inventory.json
+      - name: Audit current RustSec database without ignored findings
+        shell: bash
+        run: |
+          python - <<'PY_AUDIT'
+          import json
+          import os
+          from pathlib import Path
+          import subprocess
+          root = Path("work/security")
+          root.mkdir(parents=True, exist_ok=True)
+          database = Path(os.environ["RUNNER_TEMP"]) / "anvilyn-rustsec-db"
+          subprocess.run(["git", "clone", "--depth", "1", "https://github.com/RustSec/advisory-db", str(database)], check=True)
+          revision = subprocess.check_output(["git", "-C", str(database), "rev-parse", "HEAD"], text=True).strip()
+          tool = Path(os.environ["RUNNER_TEMP"]) / "anvilyn-audit-tools/bin/cargo-audit"
+          version = subprocess.check_output([str(tool), "--version"], text=True).strip()
+          command = [str(tool), "audit", "--db", str(database), "--file", "Cargo.lock", "--no-fetch", "--json", "--deny", "warnings"]
+          with (root / "audit.json").open("w") as stdout, (root / "audit.stderr.log").open("w") as stderr:
+              result = subprocess.run(command, stdout=stdout, stderr=stderr)
+          (root / "audit-command.json").write_text(json.dumps({"tool": version, "database_revision": revision, "exit_code": result.returncode, "ignored_advisories": [], "command": command}, indent=2) + "\n", encoding="utf-8")
+          print((root / "audit-command.json").read_text())
+          print((root / "audit.json").read_text())
+          raise SystemExit(result.returncode)
+          PY_AUDIT
+      - name: Retain actual audit evidence
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: anvilyn-security-${{ github.run_id }}-${{ github.run_attempt }}
+          path: work/security/
+          if-no-files-found: warn
+          retention-days: 14
+  dependency-review:
+    name: PR dependency vulnerability review
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/dependency-review-action@bbc44d14a204704ccc493733616cd1e93a0321ec # v5.0.1
+        with:
+          fail-on-severity: low
+          license-check: false

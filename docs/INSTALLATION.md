@@ -6,7 +6,7 @@
 - The source checkout, including `Cargo.lock`. The pinned build toolchain is in `rust-toolchain.toml`.
 - Git when using Git inspection or Git skill import. ANVILYN does not require an AI provider key.
 
-The workspace declares Rust 1.88 as its language/dependency floor and pins a newer tested stable toolchain for this checkout. A declared floor is not a claim that the complete workspace was tested on that older compiler; consult the verification log.
+The workspace declares Rust 1.89 as its language/dependency floor and pins a newer tested stable toolchain for this checkout. A declared floor is not a claim that the complete workspace was tested on that older compiler; consult the verification log.
 
 ## Build from the source checkout
 
