@@ -266,10 +266,12 @@ class MetadataTests(unittest.TestCase):
 
     def command(self,*args):
         import subprocess,os
-        return subprocess.check_output([self.git,"-c","core.hooksPath="+os.devnull,"-c","init.templateDir=",*args],cwd=self.root,env=self.env,stderr=subprocess.DEVNULL,timeout=15)
+        try:
+            return subprocess.check_output([self.git,"-c","core.hooksPath="+os.devnull,"-c","init.templateDir=",*args],cwd=self.root,env=self.env,stderr=subprocess.PIPE,timeout=15)
+        except subprocess.CalledProcessError as error:
+            self.fail("Synthetic fixture Git failed: "+error.stderr.decode("utf-8",errors="replace")[:4096])
 
     def test_repository_checkout_policy_preserves_blob_bytes_with_autocrlf(self):
-        import os
         attributes=MODULE.parents[1]/".gitattributes"
         self.command("config","core.autocrlf","false")
         (self.root/".gitattributes").write_bytes(attributes.read_bytes())
@@ -279,7 +281,7 @@ class MetadataTests(unittest.TestCase):
         self.command("-c","user.name=Fixture","-c","user.email=fixture@example.invalid","commit","--quiet","-m","synthetic byte-preserving checkout")
         self.command("config","core.autocrlf","true")
         exported=self.base/"checkout"
-        self.command("checkout-index","--all","--prefix="+str(exported)+os.sep)
+        self.command("-c","core.autocrlf=true","clone","--local","--no-hardlinks","--quiet",str(self.root),str(exported))
         self.assertEqual((exported/"src/lib.rs").read_bytes(),expected)
         self.assertFalse(release.build_identity(self.root,self.cargo)["source_dirty"])
 
