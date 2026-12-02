@@ -99,8 +99,8 @@ class NativeValidationTests(unittest.TestCase):
             identity={"version":"0.1.0","source_revision":"1"*40,"source_dirty":True,"os":os_name,"architecture":{"AMD64":"x86_64","aarch64":"arm64"}.get(platform.machine(),platform.machine().lower()),"cargo":"fixture"}
             result=release.package(source,binary,base/"download",identity)
             evidence=base/"evidence.json"
-            completed=subprocess.run([sys.executable,str(SCRIPTS/"native_validation.py"),"--candidate-directory",str(base/"download"),"--expected-os",os_name,"--expected-sha256",result["sha256"],"--expected-source-sha","1"*40,"--evidence",str(evidence),"--allow-local"],capture_output=True,text=True,timeout=60)
-            self.assertEqual(completed.returncode,0,completed.stderr)
+            completed=subprocess.run([sys.executable,str(SCRIPTS/"native_validation.py"),"--candidate-directory",str(base/"download"),"--expected-os",os_name,"--expected-sha256",result["sha256"],"--expected-source-sha","1"*40,"--evidence",str(evidence),"--allow-local"],capture_output=True,text=True,timeout=180)
+            self.assertEqual(completed.returncode,0,completed.stderr + (evidence.read_text() if evidence.exists() else "no retained evidence"))
             value=json.loads(evidence.read_text());self.assertEqual(value["status"],"passed")
             self.assertEqual(value["execution_kind"],"local_calibration")
             self.assertFalse(value["native_github_execution"])

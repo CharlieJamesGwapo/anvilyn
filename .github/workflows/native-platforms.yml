@@ -5,6 +5,7 @@ on:
 
 permissions:
   contents: read
+  actions: read
 
 concurrency:
   group: native-platforms-${{ github.ref }}
@@ -64,9 +65,18 @@ jobs:
           if-no-files-found: error
           overwrite: false
           retention-days: 14
+      - name: Wait for that exact artifact ID to become available
+        timeout-minutes: 2
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ANVILYN_CANDIDATE_ARTIFACT_ID: ${{ steps.candidate.outputs.artifact-id }}
+        run: python scripts/wait_for_artifact.py
       - name: Download that exact artifact ID to a fresh location
         uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
+          github-token: ${{ github.token }}
+          repository: ${{ github.repository }}
+          run-id: ${{ github.run_id }}
           artifact-ids: ${{ steps.candidate.outputs.artifact-id }}
           path: ${{ runner.temp }}/anvilyn-downloaded-candidate
           merge-multiple: true

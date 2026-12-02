@@ -416,7 +416,7 @@ def _protocol_smoke(binary, project, env, logs):
             "protocol": "2025-11-25", "eof_exit": "clean"}
 
 
-def _run_metadata(command, root, env=None):
+def _run_metadata(command, root, env=None, timeout=15):
     # Limit collection while the command is running, rather than after an
     # unbounded communicate()/capture_output allocation.
     try:
@@ -425,7 +425,7 @@ def _run_metadata(command, root, env=None):
                                   stdin=subprocess.DEVNULL) as child:
                 started = time.monotonic()
                 while child.poll() is None:
-                    if time.monotonic() - started > 15 or stdout.tell() > MAX_DOCUMENT_BYTES:
+                    if time.monotonic() - started > timeout or stdout.tell() > MAX_DOCUMENT_BYTES:
                         child.kill(); child.wait()
                         _fail("input_unavailable", "Build metadata command exceeded limits")
                     time.sleep(0.01)

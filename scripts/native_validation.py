@@ -134,7 +134,12 @@ def _permissions(project,env):
     ps="[Console]::OutputEncoding=[System.Text.UTF8Encoding]::new($false);$a=Get-Acl -LiteralPath $env:ANVILYN_ACL_TARGET; [pscustomobject]@{owner=$a.Owner;protected=$a.AreAccessRulesProtected;rules=@($a.Access | ForEach-Object {[pscustomobject]@{identity=$_.IdentityReference.Value;rights=$_.FileSystemRights.ToString();type=$_.AccessControlType.ToString();inherited=$_.IsInherited}})} | ConvertTo-Json -Depth 5 -Compress"
     observations={}
     for label,path in [("directory",directory),("file",file)]:
-        raw=release._run_metadata([str(shell),"-NoLogo","-NoProfile","-NonInteractive","-Command",ps],project,dict(env,ANVILYN_ACL_TARGET=str(path)))
+        # Cold Windows PowerShell/module startup can exceed the short metadata
+        # budget. Keep observation mandatory, bounded and independently labelled.
+        try:
+            raw=release._run_metadata([str(shell),"-NoLogo","-NoProfile","-NonInteractive","-Command",ps],project,dict(env,ANVILYN_ACL_TARGET=str(path)),timeout=60)
+        except release.ReleaseError:
+            raise release.ReleaseError("execution_failed","Windows ACL observation failed within its 60-second bound") from None
         value=json.loads(raw.decode("utf-8-sig"))
         if not value.get("owner") or not isinstance(value.get("rules"),list) or not value["rules"]:
             raise release.ReleaseError("execution_failed","Windows audit ACL could not be observed")

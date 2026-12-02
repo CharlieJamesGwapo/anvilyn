@@ -186,6 +186,12 @@ class BoundaryTests(unittest.TestCase):
         checksum=Path(result["checksum"]);checksum.write_bytes((hashlib.sha256(archive.read_bytes()).hexdigest()+"  "+archive.name+"\n").encode("ascii"))
         self.assert_error("invalid_archive",lambda:release.verify(archive,checksum))
 
+    def test_metadata_timeout_kills_child_and_returns_failure(self):
+        import sys,time
+        started=time.monotonic()
+        self.assert_error("input_unavailable",lambda:release._run_metadata([sys.executable,"-c","import time;time.sleep(10)"],self.root,timeout=0.1))
+        self.assertLess(time.monotonic()-started,3)
+
     def test_output_symlink_ancestor_cannot_redirect_writes(self):
         import os
         base=Path(self.temp.name).resolve();outside=base/"outside";outside.mkdir();link=base/"link"
