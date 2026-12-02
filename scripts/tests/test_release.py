@@ -94,6 +94,15 @@ class ReleaseTests(unittest.TestCase):
         archive.write_bytes(archive.read_bytes()+b"tamper")
         self.assert_error("checksum_mismatch", lambda: release.verify(archive, Path(result["checksum"])))
 
+    def test_checksum_sidecar_requires_exact_lf_bytes(self):
+        result=self.build()
+        checksum=Path(result["checksum"])
+        original=checksum.read_bytes()
+        self.assertTrue(original.endswith(b"\n"))
+        self.assertNotIn(b"\r",original)
+        checksum.write_bytes(original.replace(b"\n",b"\r\n"))
+        self.assert_error("checksum_mismatch",lambda:release.verify(Path(result["archive"]),checksum))
+
     def malicious_tar(self, members):
         self.output.mkdir()
         archive=self.output/"malicious.tar.gz"
@@ -108,7 +117,7 @@ class ReleaseTests(unittest.TestCase):
                     output.write(b"\0"*((-len(data))%512))
             output.write(b"\0"*1024)
         checksum=self.output/"malicious.tar.gz.sha256"
-        checksum.write_text(hashlib.sha256(archive.read_bytes()).hexdigest()+"  "+archive.name+"\n")
+        checksum.write_bytes((hashlib.sha256(archive.read_bytes()).hexdigest()+"  "+archive.name+"\n").encode("ascii"))
         return archive,checksum
 
     def test_traversal_symlink_and_duplicate_members_are_denied(self):
@@ -143,7 +152,7 @@ class ReleaseTests(unittest.TestCase):
         with zipfile.ZipFile(archive,"w") as output:
             for entry in entries:output.writestr(entry,data[entry.filename])
         checksum=Path(result["checksum"])
-        checksum.write_text(hashlib.sha256(archive.read_bytes()).hexdigest()+"  "+archive.name+"\n")
+        checksum.write_bytes((hashlib.sha256(archive.read_bytes()).hexdigest()+"  "+archive.name+"\n").encode("ascii"))
         self.assert_error("invalid_archive",lambda:release.verify(archive,checksum))
 
 
@@ -174,7 +183,7 @@ class BoundaryTests(unittest.TestCase):
         data[info_name]=json.dumps(manifest).encode()
         with zipfile.ZipFile(archive,"w") as output:
             for entry in entries:output.writestr(entry,data[entry.filename])
-        checksum=Path(result["checksum"]);checksum.write_text(hashlib.sha256(archive.read_bytes()).hexdigest()+"  "+archive.name+"\n")
+        checksum=Path(result["checksum"]);checksum.write_bytes((hashlib.sha256(archive.read_bytes()).hexdigest()+"  "+archive.name+"\n").encode("ascii"))
         self.assert_error("invalid_archive",lambda:release.verify(archive,checksum))
 
     def test_output_symlink_ancestor_cannot_redirect_writes(self):
@@ -203,7 +212,7 @@ class BoundaryTests(unittest.TestCase):
         self.output.mkdir();archive=self.output/"many.zip"
         with zipfile.ZipFile(archive,"w") as output:
             for i in range(release.MAX_MEMBERS+1):output.writestr("prefix/"+str(i),b"")
-        checksum=Path(str(archive)+".sha256");checksum.write_text(hashlib.sha256(archive.read_bytes()).hexdigest()+"  "+archive.name+"\n")
+        checksum=Path(str(archive)+".sha256");checksum.write_bytes((hashlib.sha256(archive.read_bytes()).hexdigest()+"  "+archive.name+"\n").encode("ascii"))
         with patch.object(zipfile.ZipFile,"__init__",side_effect=AssertionError("Reject directory budget before allocating ZipInfo records")):
             self.assert_error("invalid_archive",lambda:release.verify(archive,checksum))
 

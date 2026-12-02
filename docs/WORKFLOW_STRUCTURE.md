@@ -13,7 +13,7 @@ This is the authoritative workflow map for ANVILYN. It separates source checks, 
 
 `scripts/ci_checks.py` is the shared command runner for standard, native and candidate checks. `scripts/release.py` packages/verifies candidates, and `scripts/native_validation.py` exercises only the binary extracted from the downloaded archive. Shared command lists avoid drifting copies of validation logic across workflows. Workflow changes are linted locally with Actionlint before pushing.
 
-This architecture is being implemented and verified in the current continuation. Completion claims and actual run links belong in `TASKS.md` and the native validation report; the existence of a workflow is not proof that it ran.
+This architecture is implemented. Completion claims and actual run links belong in `TASKS.md` and the native validation report; the existence of a workflow is not proof that it ran.
 
 ## Execution order and checks
 
@@ -30,7 +30,7 @@ The native harness requires matching OS and GitHub-hosted run metadata. `--allow
 
 Both platforms exercise version/help, no-overwrite configuration initialization, absolute configuration paths containing spaces/Unicode, doctor/status, read-only inspection, MCP STDIO initialization/discovery/invocation, configured read denial, existing outside-root denial, portable path rejection, audit query/redaction and EOF shutdown. The ten expected tools must advertise read-only behavior; count alone is insufficient.
 
-Windows cases include drive-relative/absolute, UNC, extended device, reserved device, alternate-data-stream and trailing-name forms. Symlink escape is tested when creation is permitted; unsupported creation is an explicit skipped observation with an OS error code. Windows ACLs are observed from the fixture audit files with PowerShell; the runtime currently relies on owner-provisioned inherited ACLs, so this is not equivalent to enforcing Unix private modes. Linux verifies actual audit directory/file modes `0700`/`0600`. Windows-specific checks remain unverified until a real Windows run completes.
+Windows cases include drive-relative/absolute, UNC, extended device, reserved device, alternate-data-stream and trailing-name forms. Symlink escape is tested when creation is permitted; unsupported creation is an explicit skipped observation with an OS error code. Windows ACLs are observed from the fixture audit files with PowerShell; the runtime currently relies on owner-provisioned inherited ACLs, so this is not equivalent to enforcing Unix private modes. Linux verifies actual audit directory/file modes `0700`/`0600`. Actual run outcomes and runner-specific limitations are recorded in the native validation report. Windows Git subprocesses use fixed `.git` and `.` paths relative to the pinned working directory, because Git rejects Rust canonical verbatim prefixes in `GIT_DIR`; the canonical policy root and metadata validation remain unchanged.
 
 MCP protocol and server behavior checks are distinct from named client integration. Existing macOS Codex/Claude/OpenCode results remain version-scoped; they do not prove those clients on Linux/Windows, Cursor/Gemini, approval UIs or model-driven conversations.
 

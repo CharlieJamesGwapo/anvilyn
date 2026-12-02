@@ -18,7 +18,7 @@ Sigstore documents identity-based and key-based blob signing, with verification 
 
 ## Evidence to freeze before signing
 
-Record the reviewed source revision and dirty status, `Cargo.lock` digest, workflow revision, native build/verification run and job URLs, target/architecture, toolchain, package filenames and SHA-256 digests. Include the source archive and required notices in the review. The selected package must be the one extracted and executed by the separate verification job.
+Record the reviewed source revision and dirty status, `Cargo.lock` digest, workflow revision, native build/verification run and job URLs, target/architecture, toolchain, package filenames and SHA-256 digests. Include the source archive and required notices in the review. The selected package must be the exact immutable artifact ID downloaded to a fresh directory and then extracted/executed by the native verification step.
 
 Review the actual archive contents and executable behavior, then choose the exact final bytes to sign or attest. Signing, repacking, notarization or other transformations may change bytes: calculate final hashes afterward and reverify the final distributed package. Keep the associated signature/bundle/provenance linked to those final digests. Do not reuse evidence for an earlier or differently packaged candidate.
 

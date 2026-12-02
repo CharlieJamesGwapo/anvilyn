@@ -20,6 +20,7 @@ class WorkflowChecks(unittest.TestCase):
             self.assertEqual(result[0]["exit_code"],0)
         self.assertEqual(ci_checks.test_counts("rust-tests","test result: ok. 4 passed; 0 failed; 1 ignored;\ntest result: ok. 2 passed; 0 failed; 0 ignored;")["passed"],6)
         self.assertEqual(ci_checks.test_counts("release-tests","Ran 12 tests in 1s\nOK (skipped=2)")["skipped"],2)
+        self.assertEqual(ci_checks.test_counts("release-tests","Ran 40 tests in 1s\nFAILED (failures=7, skipped=5)")["skipped"],5)
     def runs(self):
         return [{"path":path,"id":i+1,"run_number":i+1,"run_attempt":1,"head_sha":"1"*40,"head_repository":{"full_name":"example/repo"},"event":"push" if i<2 else "workflow_dispatch","status":"completed","conclusion":"success","html_url":"https://github.com/example/repo/actions/runs/"+str(i+1)} for i,path in enumerate(release_gate.REQUIRED)]
     def test_exact_revision_successful_gates(self):

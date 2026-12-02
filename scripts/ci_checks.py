@@ -19,7 +19,7 @@ def test_counts(label, text):
         result["doctests_included"]=True
     if label=="release-tests":
         count=re.search(r"Ran (\d+) tests",text);result["tests_run"]=int(count.group(1)) if count else None
-        skipped=re.search(r"OK \(skipped=(\d+)\)",text);result["skipped"]=int(skipped.group(1)) if skipped else 0
+        skipped=re.search(r"(?:OK|FAILED) \([^)]*\bskipped=(\d+)",text);result["skipped"]=int(skipped.group(1)) if skipped else 0
     return result
 
 

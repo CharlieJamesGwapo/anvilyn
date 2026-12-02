@@ -158,12 +158,12 @@ def _native_cases(binary,root,context,checks,commands):
     checks["configuration_init"]={"status":"passed","no_overwrite":True}
     (project/"Cargo.toml").write_text('[package]\nname="native-fixture"\nversion="0.1.0"\n')
     shown=json.loads(execute(["--json","--config",str(config),"config","show"],"config-show"))
-    if Path(shown["filesystem"]["root"]).resolve()!=project.resolve():raise release.ReleaseError("execution_failed","Configuration root did not resolve correctly")
+    if not Path(shown["filesystem"]["root"]).samefile(project):raise release.ReleaseError("execution_failed","Configuration root did not resolve correctly")
     for name in ["doctor","status","inspect","context"]:
         result=json.loads(execute(["--json","--config",str(config),name],name))
         if not isinstance(result,dict):raise release.ReleaseError("execution_failed","Native CLI did not return structured output")
         if name in {"doctor","status"} and result.get("health",{}).get("ready") is not True:raise release.ReleaseError("execution_failed","Native runtime health is not ready")
-        if name=="inspect" and (result.get("read_only") is not True or "Rust" not in result.get("technologies",[]) or Path(result["root"]).resolve()!=project.resolve()):raise release.ReleaseError("execution_failed","Inspection did not match the read-only synthetic project")
+        if name=="inspect" and (result.get("read_only") is not True or "Rust" not in result.get("technologies",[]) or not Path(result["root"]).samefile(project)):raise release.ReleaseError("execution_failed","Inspection did not match the read-only synthetic project")
     checks["configuration_path_handling"]={"status":"passed","spaces_and_unicode":True,"absolute_native_config_path":True}
     checks["read_only_inspection"]={"status":"passed"}
     checks["runtime_lifecycle"]={"status":"passed","health_commands":True,"eof_shutdown":False}

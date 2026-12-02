@@ -6,7 +6,7 @@ The initial preparation check found no remote. The owner has since created [Char
 
 ## Repository and hosted evidence
 
-Select the actual repository owner and URL, confirm who administers it, and decide which reviewed source revision may be uploaded. Permission to prepare local workflows does not authorize a push, tag or public release. Preserve the existing local work until those actions are explicitly approved.
+The source repository is `CharlieJamesGwapo/anvilyn`, its default branch is `main`, and the owner explicitly authorized source commits/pushes and verification CI on 2026-12-03. That approval does not authorize public releases, tags, signing or deployment. Use the recorded source revision and actual run evidence when reviewing a candidate.
 
 For the native-validation workflow, retain a run URL and the exact commit, workflow revision, runner OS/architecture, toolchain and conclusion. The Linux and Windows build jobs must complete their native checks, upload the candidate packages, and download the exact uploaded immutable artifact ID into a fresh directory and execute only its extracted binary. Review each result separately. A configured workflow, uploaded archive, cross-target `cargo check`, or successful macOS run is not a native Linux/Windows execution result.
 
@@ -14,7 +14,9 @@ Inspect the downloaded artifacts and their recorded hashes against the build out
 
 ## Private vulnerability reporting
 
-Once the owner has selected an eligible public repository, an administrator can enable GitHub private vulnerability reporting under the repository's security settings. GitHub currently documents **Settings → Advanced Security → Private vulnerability reporting**. After enablement, confirm that **Report a vulnerability** is available on the repository's Security/Advisories page. Source: [GitHub's repository-level setup guide](https://docs.github.com/en/code-security/how-tos/report-and-fix-vulnerabilities/configure-vulnerability-reporting/configure-for-a-repository).
+Repository inspection on 2026-12-03 returned `enabled: false` for private vulnerability reporting. An administrator still needs to enable GitHub private vulnerability reporting under the repository's security settings. GitHub currently documents **Settings → Advanced Security → Private vulnerability reporting**. After enablement, confirm that **Report a vulnerability** is available on the repository's Security/Advisories page. Source: [GitHub's repository-level setup guide](https://docs.github.com/en/code-security/how-tos/report-and-fix-vulnerabilities/configure-vulnerability-reporting/configure-for-a-repository).
+
+No repository rulesets or legacy `main` branch protection were configured at inspection. Maintainers should review and establish the documented required checks before accepting outside contributions. Secret scanning and push protection were enabled; Dependabot security updates were disabled. No settings were changed during verification.
 
 Name the people who will receive and triage reports, configure notifications, and choose a response policy that they can sustain. Verify the channel with a benign coordinated test rather than a real exploit or credentials. Update the root `SECURITY.md` with the actual reporting route only after it works. If private GitHub reporting is unavailable for the selected repository, establish another real private channel before public distribution; do not invent an email address or ask reporters to disclose vulnerabilities publicly.
 
