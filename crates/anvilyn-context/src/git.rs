@@ -218,6 +218,16 @@ fn run_git(root: &Path, args: &[&str]) -> Result<Vec<u8>> {
 async fn run_git_async(root: &Path, args: &[String]) -> Result<Vec<u8>> {
     let null = if cfg!(windows) { "NUL" } else { "/dev/null" };
     let executable = anvilyn_core::resolve_git_executable(&[root])?;
+    let metadata = root.join(".git");
+    // Git for Windows rejects canonical \\?\ paths in GIT_DIR. Resolve
+    // these fixed paths from the pinned working directory instead; discovery,
+    // configuration worktree redirection and inherited GIT_* remain disabled.
+    // The policy root and metadata preflight still use canonical paths.
+    let (git_dir, work_tree) = if cfg!(windows) {
+        (Path::new(".git"), Path::new("."))
+    } else {
+        (metadata.as_path(), root)
+    };
     let mut command = tokio::process::Command::new(executable);
     command
         .arg("--no-pager")
@@ -251,9 +261,9 @@ async fn run_git_async(root: &Path, args: &[String]) -> Result<Vec<u8>> {
         .env("GIT_CONFIG_SYSTEM", null)
         .env("GIT_TERMINAL_PROMPT", "0")
         .env("GIT_NO_LAZY_FETCH", "1")
-        .env("GIT_DIR", root.join(".git"))
-        .env("GIT_COMMON_DIR", root.join(".git"))
-        .env("GIT_WORK_TREE", root)
+        .env("GIT_DIR", git_dir)
+        .env("GIT_COMMON_DIR", git_dir)
+        .env("GIT_WORK_TREE", work_tree)
         .env("LC_ALL", "C")
         .stdin(Stdio::null())
         .stdout(Stdio::piped())

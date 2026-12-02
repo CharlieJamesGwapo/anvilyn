@@ -90,3 +90,5 @@ No public software release, package publication, deployment or signing is author
 ### First hosted execution findings
 
 Initial CI/native runs exposed a Python 3.13+ adversarial tar-fixture construction incompatibility and Windows-only strict Clippy manual_async_fn failure. The fixture now writes bounded raw headers; platform-specific shutdown functions preserve early Unix signal registration. Local 40-script-test suite, CLI lifecycle tests and Windows-target strict Clippy validate the fixes; hosted reruns remain required. Initial run IDs: CI 46964931627, native 46964929629.
+
+Second hosted findings: Ubuntu native downloaded-artifact execution passed in run46965508190, job143765211587. Windows Git status failed because Git rejects Rust canonical verbatim prefixes in GIT_DIR. Synthetic runner probes (CI46966373580) showed ordinary/relative paths succeed and canonical paths exit128. Fixed only Windows subprocess repository/worktree arguments to `.git`/`.` relative to the pinned root; canonical policy root and metadata validation remain unchanged. Added a spaces/Unicode project-root regression; hosted Windows rerun is required.
