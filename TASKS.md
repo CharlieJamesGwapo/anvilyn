@@ -40,4 +40,4 @@ Milestone8 means release preparation is implemented; it does not mean public rel
 - Native optimized binary smoke: version/doctor/inspect/context and both MCP protocol flows with denial, synthetic-secret exclusion and EOF — passed.
 - Workflow semantic lint: `work/release-tools/actionlint -color` — passed locally.
 - Local documentation links, example JSON, example configuration inspection/context and example skill validation — passed.
-- Final source-update addition: `skills updates --source PATH` reports newer local source content without applying it; included in the final85-test suite.
+- Final source-update addition: `skills updates --source PATH` reports newer local source content without applying it; included in the final 85-test suite.

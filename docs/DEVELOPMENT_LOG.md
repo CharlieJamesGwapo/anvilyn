@@ -36,7 +36,7 @@ The user-authorized master specification is preserved in MASTER_BUILD_INSTRUCTIO
 - Implemented: central allowlist and fixed permission ceiling; strict portable relative paths; capability-relative no-follow component opens; bounded regular-file reads; hard and owner exclusions; safe public errors.
 - Files: crates/anvilyn-policy/{src,tests}; core config/executables; context Git hardening and tests.
 - Decisions: reject internal symlinks too; project configuration never enables writes or shell/network. Git is resolved to an absolute executable outside project/source/cache. All Git metadata is preflighted within entry/depth budgets; linked layouts, includes and filters fail closed.
-- Executed: policy13, core9, context18 tests; independent helper-execution probe reproduced a clean-filter flaw, then regression RED→GREEN blocked it. Project-local executable lookup and metadata symlink regressions also passed.
+- Executed: policy 13, core 9, context 18 tests; independent helper-execution probe reproduced a clean-filter flaw, then regression RED→GREEN blocked it. Project-local executable lookup and metadata symlink regressions also passed.
 - Result: passed; independent reviews found concrete issues and fixes were verified. No claim of external security certification.
 - Known issues/security: this is not an OS sandbox; same-user concurrent filesystem mutation and hardlink provenance remain outside the guarantee. Secret-looking names and lines are protected, but arbitrary secrets in ordinary source cannot all be identified. Next: context.
 
@@ -44,7 +44,7 @@ The user-authorized master specification is preserved in MASTER_BUILD_INSTRUCTIO
 - Implemented: Rust/Node/Python/Go/Java/Swift and additional manifest detection; selected metadata, bounded tree/literal search, configured exclusions and restricted policy-visible Git status.
 - Files: crates/anvilyn-context/src/{lib,manifests,traversal,git}.rs and tests/context.rs.
 - Decisions: no external indexing/provider. Literal search omits sensitive-looking lines; results carry truncation. Git output/time is bounded; optional Git-dependent errors remain safe.
-- Executed: context18 tests for manifests, clean/dirty Git, overrides, exclusions, helpers, metadata layouts, tree/search limits and symlinks.
+- Executed: context 18 tests for manifests, clean/dirty Git, overrides, exclusions, helpers, metadata layouts, tree/search limits and symlinks.
 - Result: passed. Both example configuration roots inspected through the CLI.
 - Known issues/security: linked worktrees, custom filter/includes and over-budget metadata intentionally fail closed; no automatic whole-filesystem indexing. Next: skills.
 
@@ -52,7 +52,7 @@ The user-authorized master specification is preserved in MASTER_BUILD_INSTRUCTIO
 - Implemented: bounded SKILL.md discovery, Agent Skills frontmatter validation, duplicate reporting, metadata inspection, dangerous-instruction warnings, local and pinned HTTPS Git installation, receipts and local change detection.
 - Files: crates/anvilyn-skills/{src,tests}; CLI skills commands; skills/example-skill.
 - Decisions: CLI-only explicit --allow-write, plus --allow-network and full 40-character commit pin for Git. Bare object extraction avoids checkout/filter/hook/script execution. Refuse overwrite; write receipt last. Fetch cache retained, partial failures leave incomplete destination without destructive cleanup. Update detection covers installed-file drift plus an explicit owner-selected local source comparison against the installed receipt. The comparison reports changed/new/removed files without applying updates or fetching remote branches.
-- Executed: skills23 tests plus CLI local-install opt-in/no-overwrite inspection/update test. Tests include malformed/duplicate metadata, symlinks, FIFO, exclusions, binary assets, new-file drift, pinned objects and executable lookup.
+- Executed: skills 23 tests plus CLI local-install opt-in/no-overwrite inspection/update test. Tests include malformed/duplicate metadata, symlinks, FIFO, exclusions, binary assets, new-file drift, pinned objects and executable lookup.
 - Result: passed; Windows-target skills compilation also passed. No real remote repository was installed or contacted by verification tests.
 - Known issues/security: installed instructions remain untrusted; warnings are heuristic. Remote latest-version tracking is deliberately absent; inspect a new immutable revision explicitly. Next: audit.
 
@@ -60,15 +60,15 @@ The user-authorized master specification is preserved in MASTER_BUILD_INSTRUCTIO
 - Implemented: private bounded JSONL, process/thread locking, durable append, newest-first queries, fixed metadata redaction, started/success/deny/invalid/error records and fail-closed behavior.
 - Files: crates/anvilyn-storage/{src,tests}; crates/anvilyn-audit/{src,tests}; central runtime and owner-operation dispatch.
 - Decisions: 16 MiB capacity, 4096-byte record limit, 1 MiB query tail, 1-second lock wait. No raw arguments, content, environment, URLs or error strings accepted. Unknown operation names normalize to unknown. Corrupt/truncated tail refuses further appends/restart; startup validates bounded recent records. No automatic rotation/deletion.
-- Executed: storage6 + audit2 + runtime4 tests; independent100-call busy-load probe produced100 responses and audited87 busy denials. Truncated-tail and lock-contention regressions were observed failing before fixes, then passed.
+- Executed: storage 6 + audit 2 + runtime 4 tests; independent 100-call busy-load probe produced 100 responses and audited 87 busy denials. Truncated-tail and lock-contention regressions were observed failing before fixes, then passed.
 - Result: passed.
-- Known issues/security: not signed/tamper-evident. Unix0600/0700 enforced, Windows inherits owner ACLs. Capacity/recovery needs an explicit owner-managed archive procedure. Next: release preparation.
+- Known issues/security: not signed/tamper-evident. Unix 0600/0700 enforced, Windows inherits owner ACLs. Capacity/recovery needs an explicit owner-managed archive procedure. Next: release preparation.
 
 ## Milestone 8 — Release preparation
 - Implemented: MIT/community files; full architecture/config/security/install/MCP/client guides; sample project/skill; native Linux/macOS/Windows CI; manual artifact-only release workflow; inactive funding configuration and release checklist.
 - Files: root community documents, THIRD_PARTY_NOTICES.txt, docs/, .github/, examples/, skills/example-skill/.
 - Decisions: no invented remote repository, maintainer contact or sponsor account. No release publishing/tagging/deployment automation. Protocol and client compatibility claims remain separate.
-- Executed final source checks: fmt, workspace check, strict Clippy, all85 tests and Linux/Windows all-targets cargo check passed. Workflow lint, example parsing/CLI use and packaging-mechanics checks passed. Optimized release build and native artifact smoke test are recorded below when finished.
+- Executed final source checks: fmt, workspace check, strict Clippy, all 85 tests and Linux/Windows all-targets cargo check passed. Workflow lint, example parsing/CLI use and packaging-mechanics checks passed. Optimized release build and native artifact smoke test are recorded below when finished.
 - Known issues/security: hosted native CI has not run; cross-checks are compilation only. Native client integration, maintainer contact/private reporting setup, third-party obligation review, signing and publication approval remain release gates. Next: maintainer review and native/client validation, then explicit approval for any remote action.
 
 ### Final requirement review and release build
