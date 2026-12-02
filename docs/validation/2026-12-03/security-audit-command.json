@@ -1,0 +1,18 @@
+{
+  "tool": "cargo-audit 0.23.0",
+  "database_revision": "9f3c50ad6a9b0dd1c74c5a15e16df52c7e29604c",
+  "exit_code": 0,
+  "ignored_advisories": [],
+  "command": [
+    "/home/runner/work/_temp/anvilyn-audit-tools/bin/cargo-audit",
+    "audit",
+    "--db",
+    "/home/runner/work/_temp/anvilyn-rustsec-db",
+    "--file",
+    "Cargo.lock",
+    "--no-fetch",
+    "--json",
+    "--deny",
+    "warnings"
+  ]
+}

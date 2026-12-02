@@ -26,7 +26,7 @@
 - Real binary STDIO tests cover legacy and current MCP flows, discovery/invocation/validation/denial, resources/prompts, malformed/oversized frames, EOF and both termination signals.
 - Full milestone reports, source paths, architecture decisions, failures fixed and limitations: docs/DEVELOPMENT_LOG.md.
 
-## Remaining public-release gates
+## Initial public-release gates (historical; current status below)
 
 - Run hosted native Linux/macOS/Windows CI on the selected revision.
 - Test actual agent clients and record their versions; supplied examples remain unverified.
@@ -66,12 +66,12 @@ Milestone8 means release preparation is implemented; it does not mean public rel
 - Independent review findings in the new developer tooling were reproduced before fixes: hidden tar metadata expansion, ZIP directory allocation, lazy-fetch helpers, project-local tool lookup, staged/mode source state and Cargo proxy invocation. Their regression tests passed after fixes.
 - Verification logs are retained under ignored work/release-acceptance/. The candidate records a dirty working tree and base revision; this continuation intentionally creates no commits, pushes, releases or deployments.
 
-### Next recommended task
+### Milestone 8A recommendation (historical)
 
 Run the reviewed changes on native Linux and Windows (and hosted macOS CI when an approved remote is available), then validate Cursor/Gemini and broader interactive client flows. Those environments, maintainer contacts, external assurance, license/notice review and artifact signing/publication remain open release gates; local acceptance does not mark them complete.
 
 
-## Milestone 8B — Native execution and workflow architecture (in progress)
+## Milestone 8B — Native execution and workflow architecture (complete, 2026-12-03)
 
 - [x] Public repository created and origin/main configured: https://github.com/CharlieJamesGwapo/anvilyn.
 - [x] Owner authorized source commits/pushes to main, native CI execution and follow-up fixes.
@@ -81,9 +81,9 @@ Run the reviewed changes on native Linux and Windows (and hosted macOS CI when a
 - [x] Replace unmaintained unsafe-libyaml backend with deserialize-only serde-saphyr 2.2.0; declared Rust minimum 1.89, tested pinned toolchain 1.100.1. Fresh strict audit exited 0 without ignores (database revision retained in evidence).
 - [x] Fresh local source checks: 86 Rust tests and 40 script tests, formatting, check, strict Clippy and optimized build passed.
 - [x] Commit/push all reviewed source changes to main (no release artifacts or generated caches): initial source revision 50c6da1362b6aec250b3dc1df2eedd0f63972e58.
-- [ ] Execute and monitor actual ubuntu-latest/windows-latest workflow jobs, including artifact download/extracted execution.
-- [ ] Fix observed hosted failures without weakening policy and rerun relevant checks.
-- [ ] Record actual run/job/image/source/test evidence in ANVILYN_NATIVE_PLATFORM_VALIDATION_REPORT.md and commit/push reports.
+- [x] Execute and monitor actual ubuntu-latest/windows-latest workflow jobs, including artifact download/extracted execution.
+- [x] Fix observed hosted failures without weakening policy and rerun relevant checks.
+- [x] Record actual run/job/image/source/test evidence in ANVILYN_NATIVE_PLATFORM_VALIDATION_REPORT.md and commit/push reports.
 
 No public software release, package publication, deployment or signing is authorized.
 
@@ -102,3 +102,15 @@ Functional acceptance succeeded on both platforms in run46968523083 at2f94fc8; C
 The clean-source Linux candidate atfae0cf5 had source_dirty:false but the direct-ID API became visible before the per-run listing used by download-artifact. Availability now polls that exact bounded listing for the uploaded ID, with regressions for unrelated/absent/duplicate IDs and finite retries. No checksum/execution errors are retried.
 
 The Windows checkout regression itself exposed a checkout-index prefix portability failure. It now exercises a real local/no-hardlinks clone of its synthetic fixture with autocrlf enabled, retaining bounded fixture stderr on failure. No network or unrelated repository is involved. Native clean-source enforcement is unchanged.
+
+### Milestone 8B final acceptance
+
+- Source `0a8edc056da440176b6ca9ec64971ffa237020b7`: native run46971551807 passed on actual ubuntu-latest and windows-latest; both candidates reported source_dirty:false. Downloaded artifact identity, exact hashes, extraction/startup, MCP/denial/confinement/symlink/audit/EOF checks passed.
+- CI46971327139 passed on Linux/macOS/Windows. Rust:87 passed on Linux/macOS,67 Windows-applicable tests, zero ignored. Tool suite:51 run; zero skipped on Linux/macOS, five explicit POSIX-only skips on Windows. Formatting, check, strict Clippy, doctests (zero cases), release builds and Actionlint passed.
+- Security46971327014 passed: zero vulnerability advisories/warnings/ignores. Exact-revision release_gate.py exited0 after all three workflows passed.
+- Actual runner/job/image/hash/exit/count data and remaining limits: ANVILYN_NATIVE_PLATFORM_VALIDATION_REPORT.md and docs/validation/2026-12-03/. Independent read-only review found no Critical/Important defects; it is not an external security audit.
+- Windows audit ACLs were observed, not hardened. Private reporting, conduct contacts, four notice gaps/legal review, signing identity, broader clients and independent security assurance remain release gates. No signing, public release, tag, package publication or deployment occurred.
+
+### Next recommended task
+
+Milestone8C: Windows audit DACL enforcement and maintainer release readiness, followed by broader version-scoped client acceptance. Audit recovery remains later roadmap work.

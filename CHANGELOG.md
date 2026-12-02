@@ -4,6 +4,8 @@
 
 Initial local-runtime release candidate:
 
+- Verified native Linux/Windows downloaded-artifact execution, clean committed source, MCP/security/audit checks and hosted three-platform CI; source-bound evidence is in ANVILYN_NATIVE_PLATFORM_VALIDATION_REPORT.md.
+
 - Eight-crate Rust workspace with a strict TOML configuration and CLI.
 - Runtime lifecycle, current-process health and graceful hosting shutdown.
 - Official `rmcp` STDIO server with ten typed read-only tools, one project context resource and one review prompt.

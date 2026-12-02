@@ -60,3 +60,7 @@ The native integration test requires `target/debug/anvilyn` (or `.exe`), or `ANV
 See [installed-client validation](CLIENT_VALIDATION.md) for exact versions and scope. Codex CLI, Claude Code and OpenCode completed actual local connection/discovery with networking denied and isolated configuration. Codex additionally completed direct resource/inspection/denial requests without a model turn. Cursor, Gemini CLI, full interactive/model-driven behavior and native Linux/Windows client runs remain unverified.
 
 The local macOS results do not complete hosted Linux/macOS/Windows CI or maintainer setup, notice/license review, independent external security assurance, signing or publication approval. Keep those separate in [the release checklist](RELEASE_CHECKLIST.md).
+
+## Native hosted acceptance
+
+Milestone8B ran real Linux/Windows downloaded-artifact execution and source/security gates. See the [source-bound native report](https://github.com/CharlieJamesGwapo/anvilyn/blob/main/ANVILYN_NATIVE_PLATFORM_VALIDATION_REPORT.md) and durable JSON records under docs/validation/2026-12-03/ in the source repository. Native hosted candidates must match the workflow SHA and have source_dirty:false; `.gitattributes` preserves raw committed bytes across platforms. Local calibration remains explicitly labelled. Runtime-client and Windows DACL limitations remain separate acceptance gates.

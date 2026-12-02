@@ -64,3 +64,9 @@ The owner selected continued release validation on 2026-12-03 after inspection c
 The owner explicitly approved committing and pushing all project changes to `main` at CharlieJamesGwapo/anvilyn, dispatching native Linux/Windows verification, monitoring results and fixing failures. This supersedes the earlier local-only restrictions for source commits/pushes and internal CI verification artifacts. Public releases, package publication, signing and deployment remain unauthorized.
 
 Create/review docs/WORKFLOW_STRUCTURE.md first; implement source/native/security/gated-preparation workflows; finish interrupted native-harness checks; resolve the actual YAML maintenance warning without ignores; run fresh local checks; commit all project source (excluding ignored tools, audit histories, environment files and output artifacts); push main; dispatch native CI; follow through to actual runner results and verified reports. Follow-up fixes/reports must also be committed/pushed to main.
+
+## Milestone 8B acceptance (2026-12-03)
+
+Actual clean-source Linux/Windows downloaded-artifact execution passed at `0a8edc056da440176b6ca9ec64971ffa237020b7` (native46971551807); source CI46971327139 and strict security46971327014 passed at that same revision. Implementation/runtime fixes, retained evidence, test counts and explicit remaining release blockers are recorded in ANVILYN_NATIVE_PLATFORM_VALIDATION_REPORT.md and TASKS.md. A report-only follow-up preserves that source-bound evidence; subsequent exact-revision runs retain their own candidate hashes.
+
+Next: Milestone8C Windows audit DACL enforcement and maintainer readiness, then broader client acceptance. No public release/signing/deployment is implied.

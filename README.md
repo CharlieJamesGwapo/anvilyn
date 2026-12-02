@@ -94,7 +94,7 @@ cargo clippy --workspace --all-targets --all-features --locked -- -D warnings
 cargo test --workspace --locked
 ```
 
-[Workflow architecture](docs/WORKFLOW_STRUCTURE.md) separates source validation, strict dependency security, native downloaded-artifact execution and gated candidate preparation. CI is configured for native Linux, macOS and Windows. Its existence does not establish that those remote jobs have run. [Local release validation](docs/RELEASE_VALIDATION.md) provides shared candidate packaging and opt-in extracted-binary acceptance checks. Installed Codex, Claude Code and OpenCode connections have version-scoped evidence; no universal client compatibility or performance claim is made.
+[Workflow architecture](docs/WORKFLOW_STRUCTURE.md) separates source validation, strict dependency security, native downloaded-artifact execution and gated candidate preparation. Hosted CI passed on Linux, macOS and Windows, and actual downloaded Linux/Windows candidates passed native execution on the recorded source revision. The [native validation report](https://github.com/CharlieJamesGwapo/anvilyn/blob/main/ANVILYN_NATIVE_PLATFORM_VALIDATION_REPORT.md) records exact runs, hashes and limitations. [Local release validation](docs/RELEASE_VALIDATION.md) provides shared candidate packaging and opt-in extracted-binary acceptance checks. Installed Codex, Claude Code and OpenCode connections have version-scoped evidence; no universal client compatibility or performance claim is made.
 
 ## Community and funding
 
