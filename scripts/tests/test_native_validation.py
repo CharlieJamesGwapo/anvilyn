@@ -74,6 +74,17 @@ class NativeValidationTests(unittest.TestCase):
             self.assertEqual(value["status"],"failed")
             self.assertFalse(value["native_github_execution"])
 
+    def test_hosted_dirty_candidate_is_rejected_before_execution(self):
+        from unittest.mock import patch
+        with tempfile.TemporaryDirectory() as d:
+            base=Path(d).resolve();evidence=base/"evidence.json"
+            with patch.dict(os.environ,{"GITHUB_SHA":"1"*40}), patch.object(native,"runner_context",return_value={"execution_kind":"github_hosted"}), patch.object(native,"validate_candidate",return_value={"manifest":{"source_dirty":True}}), patch.object(release,"smoke") as smoke:
+                with self.assertRaises(release.ReleaseError) as error:
+                    native.run_validation(base,"windows","a"*64,"1"*40,evidence,artifact_id="123")
+            self.assertEqual(error.exception.code,"source_mismatch")
+            smoke.assert_not_called()
+            self.assertFalse(json.loads(evidence.read_text())["native_github_execution"])
+
     def test_existing_evidence_is_preserved_before_any_validation(self):
         from unittest.mock import patch
         with tempfile.TemporaryDirectory() as d:

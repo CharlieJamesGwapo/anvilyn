@@ -268,6 +268,21 @@ class MetadataTests(unittest.TestCase):
         import subprocess,os
         return subprocess.check_output([self.git,"-c","core.hooksPath="+os.devnull,"-c","init.templateDir=",*args],cwd=self.root,env=self.env,stderr=subprocess.DEVNULL,timeout=15)
 
+    def test_repository_checkout_policy_preserves_blob_bytes_with_autocrlf(self):
+        import os
+        attributes=MODULE.parents[1]/".gitattributes"
+        self.command("config","core.autocrlf","false")
+        (self.root/".gitattributes").write_bytes(attributes.read_bytes())
+        expected=self.original.encode("utf-8")
+        (self.root/"src/lib.rs").write_bytes(expected)
+        self.command("add",".gitattributes","src/lib.rs")
+        self.command("-c","user.name=Fixture","-c","user.email=fixture@example.invalid","commit","--quiet","-m","synthetic byte-preserving checkout")
+        self.command("config","core.autocrlf","true")
+        exported=self.base/"checkout"
+        self.command("checkout-index","--all","--prefix="+str(exported)+os.sep)
+        self.assertEqual((exported/"src/lib.rs").read_bytes(),expected)
+        self.assertFalse(release.build_identity(self.root,self.cargo)["source_dirty"])
+
     def test_clean_source_and_staged_only_changes_are_distinguished(self):
         self.assertFalse(release.build_identity(self.root,self.cargo)["source_dirty"])
         file=self.root/"src/lib.rs";file.write_text(self.original+"pub const ADDED:u8=1;\n")

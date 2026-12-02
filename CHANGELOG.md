@@ -16,6 +16,8 @@ Initial local-runtime release candidate:
 - Shared candidate packager/verifier with complete notices/guides, bounded archive validation, no-overwrite outputs and opt-in extracted-runtime acceptance.
 - Actual version-scoped Codex/Claude/OpenCode local connection/discovery observations and tested OpenCode V1 configuration.
 
+- Byte-preserving cross-platform checkouts and mandatory clean-source identity for hosted candidate acceptance.
+- Bounded exact-ID artifact availability checks and mandatory Windows ACL observations with an explicit cold-start budget.
 - Windows validation compares actual directory identity across verbatim path forms and preserves exact checksum fixture bytes.
 - Windows Git subprocess paths are pinned relative to the canonical working directory; policy and metadata confinement remain enforced.
 - Correct malformed-archive fixture construction for newer Python and Windows-only strict Clippy in shutdown handling.

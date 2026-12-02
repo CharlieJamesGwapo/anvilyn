@@ -31,6 +31,8 @@ jobs:
         with:
           persist-credentials: false
       - name: Install pinned toolchain components
-        run: rustup show
+        run: |
+          rustup toolchain install --no-self-update --profile minimal --component rustfmt,clippy
+          rustup show
       - name: Run shared source and executable checks
         run: python scripts/ci_checks.py --profile ci --evidence work/ci/checks.json

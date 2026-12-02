@@ -1,0 +1,4 @@
+# Check out every tracked file byte-for-byte on every platform. Release source
+# identity compares raw working bytes to Git blobs without executing filters.
+# Source text uses LF; bundled third-party notices preserve upstream bytes.
+* -text

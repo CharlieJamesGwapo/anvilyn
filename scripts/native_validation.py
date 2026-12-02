@@ -223,6 +223,8 @@ def run_validation(directory,expected_os,expected_sha256,expected_source_sha,evi
         if not allow_local and (not artifact_id or not re.fullmatch(r"[0-9]+",str(artifact_id))):raise release.ReleaseError("artifact_mismatch","Actual downloaded GitHub artifact ID is required")
         if not allow_local and expected_source_sha!=os.environ["GITHUB_SHA"]:raise release.ReleaseError("source_mismatch","Expected source is not the executing workflow revision")
         pair=validate_candidate(directory,expected_sha256,expected_source_sha)
+        if not allow_local and pair["manifest"]["source_dirty"] is not False:
+            raise release.ReleaseError("source_mismatch","Hosted candidate source is not byte-identical to its committed revision")
         report.update(artifact_id=artifact_id,archive=pair["archive"].name,archive_sha256=pair["sha256"],source_revision=expected_source_sha,source_dirty=pair["manifest"]["source_dirty"])
         report["checks"]["archive_integrity"]={"status":"passed","builder_hash_and_sidecar":True,"payload_inventory":True}
         smoke=release.smoke(pair["archive"],pair["checksum"],evidence.parent/"retained")

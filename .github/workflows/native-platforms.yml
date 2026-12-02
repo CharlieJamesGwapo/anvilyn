@@ -35,7 +35,9 @@ jobs:
         with:
           persist-credentials: false
       - name: Install the pinned Rust toolchain
-        run: rustup show
+        run: |
+          rustup toolchain install --no-self-update --profile minimal --component rustfmt,clippy
+          rustup show
       - name: Run shared native checks with retained command/test results
         run: python scripts/ci_checks.py --profile native --evidence work/native-validation/checks.json
       - name: Package the native binary and capture its source-bound digest
@@ -51,6 +53,8 @@ jobs:
           info = json.loads(result.stdout)
           if info["source_revision"] != os.environ["GITHUB_SHA"]:
               raise SystemExit("Candidate does not match workflow source revision")
+          if info["source_dirty"] is not False:
+              raise SystemExit("Hosted candidate source is not byte-identical to its committed revision")
           Path("work/native-validation/package.json").write_text(json.dumps(info, indent=2) + "\n", encoding="utf-8")
           with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as output:
               output.write("archive_sha256=" + info["sha256"] + "\n")
