@@ -114,3 +114,14 @@ The Windows checkout regression itself exposed a checkout-index prefix portabili
 ### Next recommended task
 
 Milestone8C: Windows audit DACL enforcement and maintainer release readiness, followed by broader version-scoped client acceptance. Audit recovery remains later roadmap work.
+
+## Milestone 8C — Windows audit ACL enforcement and maintainer readiness (in progress)
+
+- [x] Inspect clean baseline8e2d345, storage/audit code and native8B evidence.
+- [x] Record implementation/security policy and failure-focused plan.
+- [ ] Implement/test atomic protected current-user DACLs, owner/ACL/type/link validation and post-open revalidation.
+- [ ] Integrate storage without changing working Unix behavior; reject insecure existing audit data without mutation.
+- [ ] Require actual Windows enforcement/negative cases in downloaded-binary acceptance.
+- [ ] Add tested maintainer readiness checks and refresh disclosure/license/signing/funding documentation with actual facts.
+- [ ] Run local/full/native checks, strict audit and independent review; fix observed failures.
+- [ ] Push all project changes to main and retain final source-bound validation evidence/report.

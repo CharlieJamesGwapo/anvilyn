@@ -70,3 +70,7 @@ Create/review docs/WORKFLOW_STRUCTURE.md first; implement source/native/security
 Actual clean-source Linux/Windows downloaded-artifact execution passed at `0a8edc056da440176b6ca9ec64971ffa237020b7` (native46971551807); source CI46971327139 and strict security46971327014 passed at that same revision. Implementation/runtime fixes, retained evidence, test counts and explicit remaining release blockers are recorded in ANVILYN_NATIVE_PLATFORM_VALIDATION_REPORT.md and TASKS.md. A report-only follow-up preserves that source-bound evidence; subsequent exact-revision runs retain their own candidate hashes.
 
 Next: Milestone8C Windows audit DACL enforcement and maintainer readiness, then broader client acceptance. No public release/signing/deployment is implied.
+
+## Milestone 8C — Windows audit enforcement and maintainer readiness (authorized)
+
+Execute docs/superpowers/plans/2026-12-03-milestone-8c.md. Add atomic current-user-only Windows DACLs with handle-based revalidation and fail-closed legacy handling; preserve Unix behavior and the MCP capability ceiling. Prepare/test maintainer readiness with real settings and explicit human gates. User authorizes commits/pushes to main and native CI/fixes; publication, signing and deployment remain prohibited.
