@@ -358,3 +358,100 @@ fn git_rejects_symlinked_reference_leaves() {
     git(dir.path(), &["symbolic-ref", "HEAD", "refs/heads/linked"]);
     assert!(git_inspect(&policy(dir.path())).is_err());
 }
+
+#[test]
+fn git_inspection_supports_spaces_and_unicode_in_project_root() {
+    let base = tempfile::tempdir().unwrap();
+    let root = base.path().join("project with spaces Ω");
+    fs::create_dir(&root).unwrap();
+    git(&root, &["init", "--quiet"]);
+    fs::write(root.join("visible.txt"), "fixture\n").unwrap();
+    let result = git_inspect(&policy(&root));
+    #[cfg(windows)]
+    if result.is_err() {
+        // These diagnostics inspect this synthetic repository only. Production
+        // errors continue to suppress Git stderr and private project contents.
+        let canonical = root.canonicalize().unwrap();
+        let executable = anvilyn_core::resolve_git_executable(&[&root]).unwrap();
+        for (label, directory, relative, null) in [
+            ("ordinary", &root, false, "NUL"),
+            ("canonical", &canonical, false, "NUL"),
+            ("relative", &canonical, true, "NUL"),
+            ("posix-null", &canonical, false, "/dev/null"),
+        ] {
+            let mut command = Command::new(&executable);
+            command
+                .args(["--no-pager", "--no-optional-locks", "--literal-pathspecs"])
+                .args([
+                    "-c",
+                    "core.fsmonitor=false",
+                    "-c",
+                    "core.untrackedCache=false",
+                ])
+                .args([
+                    "-c",
+                    "core.quotePath=true",
+                    "-c",
+                    "status.submoduleSummary=false",
+                ])
+                .args([
+                    "-c",
+                    "core.sparseCheckout=false",
+                    "-c",
+                    "index.sparse=false",
+                ])
+                .args(["-c", &format!("core.hooksPath={null}")])
+                .args(["-c", &format!("core.excludesFile={null}")])
+                .args(["-c", &format!("core.attributesFile={null}")])
+                .args([
+                    "status",
+                    "--porcelain=v1",
+                    "-z",
+                    "--untracked-files=all",
+                    "--ignore-submodules=all",
+                ])
+                .current_dir(directory)
+                .env_clear()
+                .env("GIT_CONFIG_NOSYSTEM", "1")
+                .env("GIT_CONFIG_GLOBAL", null)
+                .env("GIT_CONFIG_SYSTEM", null)
+                .env("GIT_TERMINAL_PROMPT", "0")
+                .env("GIT_NO_LAZY_FETCH", "1")
+                .env(
+                    "GIT_DIR",
+                    if relative {
+                        Path::new(".git").to_owned()
+                    } else {
+                        directory.join(".git")
+                    },
+                )
+                .env(
+                    "GIT_COMMON_DIR",
+                    if relative {
+                        Path::new(".git").to_owned()
+                    } else {
+                        directory.join(".git")
+                    },
+                )
+                .env(
+                    "GIT_WORK_TREE",
+                    if relative { Path::new(".") } else { directory },
+                )
+                .env("LC_ALL", "C");
+            for name in ["SystemRoot", "WINDIR"] {
+                if let Some(value) = std::env::var_os(name) {
+                    command.env(name, value);
+                }
+            }
+            let output = command.output().unwrap();
+            eprintln!(
+                "synthetic Windows Git probe {label}: status={} stderr={:?}",
+                output.status,
+                String::from_utf8_lossy(&output.stderr)
+            );
+        }
+    }
+    let inspected = result.unwrap();
+    assert_eq!(inspected["available"], true);
+    assert_eq!(inspected["changes"][0]["path"], "visible.txt");
+}
