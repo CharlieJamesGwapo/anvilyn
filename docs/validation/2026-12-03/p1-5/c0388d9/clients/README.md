@@ -1,0 +1,5 @@
+# Actual installed-client evidence
+
+All six clean sessions identify the corrected source revision and actual macOS binary. Raw allowlisted per-transport metadata and actual audit-only records are retained, including missing relay closing records. One Codex full-session snapshot remains FAIL; functional cases passed but relay completion is incomplete. Claude remains PARTIAL; OpenCode passes discovery/shutdown only. No invocation, model UI, automatic reconnect or universal client acceptance is inferred.
+
+The exact owner-run probe sources/profile are evidence for this machine, originally executed from work/p1-5 under the recorded workspace/client paths. Reproduction requires restoring that layout or reviewing/adapting task paths/client locations/sandbox exceptions in a fresh synthetic environment. They are not a general installer and must not target personal client configuration. Versioned client_protocol.py is the portable observer; CLIENT_TESTING.md defines independent acceptance criteria. Historical initial attempts are retained in ../initial-2fe6843 (relative to the parent evidence tree).

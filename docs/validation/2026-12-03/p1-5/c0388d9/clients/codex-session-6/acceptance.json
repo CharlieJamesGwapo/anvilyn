@@ -1,0 +1,110 @@
+{
+  "client": "Codex CLI",
+  "session": 6,
+  "command": [
+    "/opt/homebrew/bin/codex",
+    "app-server",
+    "--stdio"
+  ],
+  "status": "PASS",
+  "source_revision": "c0388d9e627abf8d7287a9c9bbca5bc0b1fd61e0",
+  "source_dirty": false,
+  "transport_count": 3,
+  "cases": [
+    {
+      "case": "discovery_exact_inventory",
+      "passed": true
+    },
+    {
+      "case": "resource_read",
+      "passed": true
+    },
+    {
+      "case": "project_inspect_invocation",
+      "passed": true
+    },
+    {
+      "case": "traversal_denial_redacted",
+      "passed": true
+    },
+    {
+      "case": "sensitive_file_denial",
+      "passed": true
+    },
+    {
+      "case": "secret_line_redaction",
+      "passed": true
+    },
+    {
+      "case": "audit_success_denial_and_redaction",
+      "passed": true
+    }
+  ],
+  "events": [
+    {
+      "method": "initialize",
+      "has_result": true,
+      "has_error": false
+    },
+    {
+      "method": "mcpServerStatus/list",
+      "has_result": true,
+      "has_error": false
+    },
+    {
+      "method": "mcpServer/resource/read",
+      "has_result": true,
+      "has_error": false
+    },
+    {
+      "method": "thread/start",
+      "has_result": true,
+      "has_error": false
+    },
+    {
+      "method": "mcpServer/tool/call",
+      "has_result": true,
+      "has_error": false
+    },
+    {
+      "method": "mcpServer/tool/call",
+      "has_result": true,
+      "has_error": false
+    },
+    {
+      "method": "mcpServer/tool/call",
+      "has_result": true,
+      "has_error": false
+    },
+    {
+      "method": "mcpServer/tool/call",
+      "has_result": true,
+      "has_error": false
+    },
+    {
+      "method": "mcpServer/tool/call",
+      "has_result": true,
+      "has_error": false
+    }
+  ],
+  "client_exit_code": 0,
+  "client_stop": "stdin_eof",
+  "initialization_observed": true,
+  "exact_read_only_discovery_observed": true,
+  "server_exit0_observed": true,
+  "observation_complete": true,
+  "synthetic_secret_absent_from_protocol_and_audit": true,
+  "error": null,
+  "counts": {
+    "stderr_lines": 2,
+    "notifications": 5
+  },
+  "model_requests": false,
+  "provider_credentials_forwarded": false,
+  "network": "OS denied",
+  "profile_sha256": "b469346750a485cf5547029628d1552bed6754bc7ba541b65a1f711d13217fe6",
+  "version": "codex-cli 0.144.6",
+  "version_exit_code": 0,
+  "client_entrypoint_sha256": "80a3933d11a9d13ef806aa24f7bb8afc9169cfe4e9b09d6da6a92922cbde9cff",
+  "client_entrypoint_resolved": "/opt/homebrew/Caskroom/codex/0.144.6/codex-aarch64-apple-darwin"
+}

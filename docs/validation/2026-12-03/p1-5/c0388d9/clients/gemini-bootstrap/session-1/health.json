@@ -1,0 +1,12 @@
+{
+  "command": [
+    "/usr/local/bin/node",
+    "/Users/a1234/Documents/Codex/2026-12-03/first-execution-sequence-1-initialize-repository/work/p1-5/gemini-tools/installation/node_modules/@google/gemini-cli/bundle/gemini.js",
+    "mcp",
+    "list"
+  ],
+  "exit_code": 0,
+  "timed_out": false,
+  "stdout": "",
+  "stderr": "Warning: MCP servers are configured but disabled because this folder is untrusted.\nUser-level servers are also suppressed in untrusted folders to prevent accidental side-effects.\n\nConfigured MCP servers:\n\n\u25cb anvilyn: /usr/bin/python3 /Users/a1234/Documents/Codex/2026-12-03/first-execution-sequence-1-initialize-repository/scripts/client_protocol.py --log-directory /Users/a1234/Documents/Codex/2026-12-03/first-execution-sequence-1-initialize-repository/work/p1-5/clients/gemini-session-1/transports --binary /Users/a1234/Documents/Codex/2026-12-03/first-execution-sequence-1-initialize-repository/target/release/anvilyn --config /Users/a1234/Documents/Codex/2026-12-03/first-execution-sequence-1-initialize-repository/work/p1-5/clients/gemini-session-1/project/anvilyn.toml (stdio) - Disabled\n"
+}

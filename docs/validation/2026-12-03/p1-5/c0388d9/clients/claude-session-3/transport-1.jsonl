@@ -1,0 +1,5 @@
+{"event":"server_started"}
+{"direction":"request","method":"server/discover","protocol_version":"2026-07-28"}
+{"direction":"response","has_error":false,"has_result":true,"method":"server/discover"}
+{"direction":"request","method":"tools/list","protocol_version":"2026-07-28"}
+{"all_read_only":true,"direction":"response","expected_inventory":true,"has_error":false,"has_result":true,"method":"tools/list","tool_count":10,"tools":["audit_recent","capabilities_inspect","capabilities_list","git_inspect","project_context","project_inspect","project_search","project_tree","skills_list","skills_validate"]}

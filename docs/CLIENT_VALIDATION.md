@@ -1,3 +1,25 @@
+# Current P1.5 installed-client observations
+
+Clean source `c0388d9e627abf8d7287a9c9bbca5bc0b1fd61e0`, macOS ARM64,2026-12-03 (Asia/Manila). Actual server executable SHA256 `d8694de0ef7fa113b0c0692bcf37c4bce15f830579530d3283bd1cf7144abe92`. [Full P1.5 report](../ANVILYN_P1_5_CLIENT_MAINTAINER_ACCEPTANCE_REPORT.md) and [scoped source/client evidence](validation/2026-12-03/p1-5/c0388d9/clients/client-acceptance-summary.json) retain commands/versions/entrypoint hashes, original failures and per-transport metadata.
+
+| Client | Observed current scope | Limits |
+| --- | --- | --- |
+| Codex CLI0.144.6 app-server | Two clean sessions passed discovery, resource read, tool invocation, traversal/sensitive-file denial, secret-line redaction and audit metadata; client EOF/exit0, three runtime-stop records both | Relay exit0 records complete only in one session (3/3 vs2/3); second full-session snapshot remains incomplete. No model turn/UI/approval flow |
+| Claude Code2.1.293 --bare | Two clean discovery sessions with exact ten read-only tools, health exit0 and runtime-stop audit | Invocation untested; relay closing record absent, termination unverified |
+| OpenCode1.18.27 V1 --pure | Two clean discovery/runtime-stop/relay-exit0 sessions | Invocation, V2 and model/UI flows untested |
+| Cursor | BLOCKED: not found in PATH or inspected standard app folders | No actual execution; example only |
+| Gemini CLI0.72.0 | Workspace-only version/help and two health commands executed; default untrusted-folder policy suppressed STDIO, so no MCP initialization | Connection/invocation BLOCKED; no trust/security override or auth performed |
+
+Actual metadata versions: Codex2025-06-18, Claude2026-07-28, OpenCode2025-11-25. OS-enforced network/personal read/write denial was calibrated before probes; configuration and provider-free child environments were isolated. No login/model/provider request or personal setting mutation. Per-transport UUID exclusive observation files support Codex's three actual transport pools; the original shared-file failures remain retained. A missing relay closing record is not converted to an exit0/EOF claim. Native Linux/Windows server/proxy CI remains distinct from installed-client testing. Human client acceptance remains unreviewed. [Procedure](CLIENT_TESTING.md).
+
+The additional Gemini attempt used a documentation-dirty checkpoint with identical accepted binary/observer hashes; it is not a successful clean-source integration. Its test-only npm tree audit reported0 vulnerabilities, while optional keytar deprecation remains unresolved. No package was added to production dependencies or distributed. Exact [Gemini evidence](validation/2026-12-03/p1-5/c0388d9/clients/gemini-bootstrap/summary.json).
+
+## Historical pre-P1.5 observations
+
+The original document below is preserved as historical source/binary/version-scoped evidence; its hash and results are not substituted for the fresh P1.5 sessions above.
+
+---
+
 # Installed-client validation
 
 These checks ran on macOS ARM64 on **2026-12-03 (Asia/Manila)** against the local release executable. They establish the specific connection, discovery and direct local operations below. They do not establish complete product compatibility or model-driven behavior.

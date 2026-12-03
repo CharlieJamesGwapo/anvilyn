@@ -1,0 +1,29 @@
+{
+  "client": "claude",
+  "session": 4,
+  "source_revision": "c0388d9e627abf8d7287a9c9bbca5bc0b1fd61e0",
+  "source_dirty": false,
+  "version": "2.1.293 (Claude Code)",
+  "version_exit_code": 0,
+  "client_entrypoint_sha256": "4e21122a227857da1178aca3299700c1fd7f2b77c93f12e73c2c76db796a105e",
+  "client_entrypoint_resolved": "/Users/a1234/.npm-global/lib/node_modules/@anthropic-ai/claude-code/bin/claude.exe",
+  "command": [
+    "/Users/a1234/.npm-global/bin/claude",
+    "--bare",
+    "mcp",
+    "list"
+  ],
+  "client_exit_code": 0,
+  "transport_count": 1,
+  "connection_discovery_scope": "PASS",
+  "exact_read_only_discovery_observed": true,
+  "observation_complete": true,
+  "runtime_audit_shutdown_scope": "PASS",
+  "relay_exit0_scope": "UNVERIFIED",
+  "invocation_scope": "UNTESTED",
+  "status": "PARTIAL",
+  "model_requests": false,
+  "provider_credentials_forwarded": false,
+  "network": "OS denied",
+  "profile_sha256": "b469346750a485cf5547029628d1552bed6754bc7ba541b65a1f711d13217fe6"
+}

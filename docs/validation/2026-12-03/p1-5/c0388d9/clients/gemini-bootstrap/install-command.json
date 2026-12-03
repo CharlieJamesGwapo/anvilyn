@@ -1,0 +1,20 @@
+{
+  "command": [
+    "/usr/local/bin/npm",
+    "--userconfig=/dev/null",
+    "--globalconfig=/dev/null",
+    "--cache=/Users/a1234/Documents/Codex/2026-12-03/first-execution-sequence-1-initialize-repository/work/p1-5/gemini-tools/cache",
+    "--prefix=/Users/a1234/Documents/Codex/2026-12-03/first-execution-sequence-1-initialize-repository/work/p1-5/gemini-tools/installation",
+    "--registry=https://registry.npmjs.org",
+    "install",
+    "--ignore-scripts",
+    "--no-audit",
+    "--no-fund",
+    "--save-exact",
+    "@google/gemini-cli@0.72.0"
+  ],
+  "exit_code": 1,
+  "registry_metadata_version": "0.72.0",
+  "scripts_enabled": false,
+  "credentials_forwarded": false
+}

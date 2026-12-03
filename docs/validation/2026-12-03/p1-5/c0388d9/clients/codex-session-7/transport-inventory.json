@@ -1,0 +1,23 @@
+[
+  {
+    "source_filename": "session-a01b29e478ea416591b76c6b35b77583.jsonl",
+    "retained_filename": "transport-1.jsonl",
+    "sha256": "3d36930dc5252613546bd2ea0da381d2af08aea44f93743858e1313154c9c3c1",
+    "closing_record": true,
+    "server_returncode": 0
+  },
+  {
+    "source_filename": "session-e2448f33a70344fc9d17f0021f93d0dd.jsonl",
+    "retained_filename": "transport-2.jsonl",
+    "sha256": "65e9f2c157009365e750cca028a539bef46e52d022217a9a0ac433050844bc49",
+    "closing_record": false,
+    "server_returncode": null
+  },
+  {
+    "source_filename": "session-fe264a7532f74e59900271bf5cbe4e3f.jsonl",
+    "retained_filename": "transport-3.jsonl",
+    "sha256": "d0627994f35084b284c85ee79a83bd11bafcc90d90dc8d9138dec899504890b0",
+    "closing_record": true,
+    "server_returncode": 0
+  }
+]

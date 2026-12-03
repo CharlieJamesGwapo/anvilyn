@@ -1,0 +1,17 @@
+{"event":"server_started"}
+{"direction":"request","method":"initialize","protocol_version":"2025-06-18"}
+{"direction":"response","has_error":false,"has_result":true,"method":"initialize","protocol_version":"2025-06-18"}
+{"direction":"request","method":"notifications/initialized"}
+{"direction":"request","method":"tools/list"}
+{"all_read_only":true,"direction":"response","expected_inventory":true,"has_error":false,"has_result":true,"method":"tools/list","tool_count":10,"tools":["audit_recent","capabilities_inspect","capabilities_list","git_inspect","project_context","project_inspect","project_search","project_tree","skills_list","skills_validate"]}
+{"direction":"request","method":"tools/call","tool":"project_inspect"}
+{"direction":"response","has_error":false,"has_result":true,"method":"tools/call","tool":"project_inspect","tool_error":false}
+{"direction":"request","method":"tools/call","tool":"project_tree"}
+{"direction":"response","error_code":"permission_denied","has_error":false,"has_result":true,"method":"tools/call","tool":"project_tree","tool_error":true}
+{"direction":"request","method":"tools/call","tool":"project_search"}
+{"direction":"response","error_code":"permission_denied","has_error":false,"has_result":true,"method":"tools/call","tool":"project_search","tool_error":true}
+{"direction":"request","method":"tools/call","tool":"project_search"}
+{"direction":"response","has_error":false,"has_result":true,"method":"tools/call","tool":"project_search","tool_error":false}
+{"direction":"request","method":"tools/call","tool":"audit_recent"}
+{"direction":"response","has_error":false,"has_result":true,"method":"tools/call","tool":"audit_recent","tool_error":false}
+{"event":"server_exited","returncode":0}

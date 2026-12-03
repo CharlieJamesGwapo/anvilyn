@@ -1,0 +1,30 @@
+{
+  "client": "Gemini CLI",
+  "session": 2,
+  "version": "0.72.0",
+  "version_exit_code": 0,
+  "source_revision": "c0388d9e627abf8d7287a9c9bbca5bc0b1fd61e0",
+  "source_dirty": true,
+  "server_binary_sha256": "d8694de0ef7fa113b0c0692bcf37c4bce15f830579530d3283bd1cf7144abe92",
+  "observer_sha256": "7c774cac538b4747be51b587ad46e6a2b77201dcbc74bf93d1434300d3b8c0dc",
+  "client_entrypoint_sha256": "9ec85c9d9965363fdd4f71fcb07679770234babd4035bd85c0864f2b1e68e4ad",
+  "profile_sha256": "b469346750a485cf5547029628d1552bed6754bc7ba541b65a1f711d13217fe6",
+  "command": [
+    "/usr/local/bin/node",
+    "/Users/a1234/Documents/Codex/2026-12-03/first-execution-sequence-1-initialize-repository/work/p1-5/gemini-tools/installation/node_modules/@google/gemini-cli/bundle/gemini.js",
+    "mcp",
+    "list"
+  ],
+  "client_exit_code": 0,
+  "timed_out": false,
+  "connection_discovery_scope": "BLOCKED",
+  "initialization_observed": false,
+  "exact_read_only_discovery_observed": false,
+  "relay_exit0_scope": "UNVERIFIED",
+  "runtime_audit_shutdown_scope": "UNVERIFIED",
+  "invocation_scope": "UNTESTED",
+  "model_requests": false,
+  "credentials_forwarded": false,
+  "trust_or_security_controls_changed": false,
+  "network": "OS denied"
+}

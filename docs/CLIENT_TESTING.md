@@ -39,3 +39,7 @@ For Codex app-server, use the installed binary's generated schema to verify requ
 ## Reproduction checks
 
 Run `python3 -m unittest discover -s scripts/tests -p test_client_protocol.py -v` after building the native CLI. The suite includes real server forwarding/log-failure cleanup and synthetic adversarial metadata tests. Those tests verify the observer and actual server, not an installed named client. Shared CI/native profiles execute them with the built binary explicitly selected.
+
+## Gemini policy gate
+
+A client health command can exit0 while deliberately suppressing every configured server. P1.5 workspace-only Gemini0.72.0 did this for a fresh untrusted folder; no actual MCP exchange occurred. GEMINI_CLI_HOME isolates task state without repurposing real HOME. Leave trust/approval/security controls at their defaults under the current prohibition on security-setting changes; do not use a trust override merely to make verification green. Record this as BLOCKED until an owner explicitly authorizes the intended fixture trust decision. Package bootstrap integrity/audit and any deprecation warnings are separate validation-tool evidence, not production Cargo dependencies or full bundled-client assurance.

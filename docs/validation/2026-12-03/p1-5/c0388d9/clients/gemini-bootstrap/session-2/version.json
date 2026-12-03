@@ -1,0 +1,11 @@
+{
+  "command": [
+    "/usr/local/bin/node",
+    "/Users/a1234/Documents/Codex/2026-12-03/first-execution-sequence-1-initialize-repository/work/p1-5/gemini-tools/installation/node_modules/@google/gemini-cli/bundle/gemini.js",
+    "--version"
+  ],
+  "exit_code": 0,
+  "timed_out": false,
+  "stdout": "0.72.0\n",
+  "stderr": ""
+}

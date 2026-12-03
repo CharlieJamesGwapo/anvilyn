@@ -2,6 +2,8 @@
 
 ## 0.1.0 — unreleased
 
+P1.5 corrected-source native engineering accepted atc0388d9: Linux123/Windows115/macOS124 Rust,104 tooling (Windows5 POSIX skips), Windows ACL and downloaded-binary checks, strict advisory/notice gates passed. Scoped named-client evidence is partial; original failures/missing teardown records and blocked Cursor/Gemini are explicit. Maintainer/public-release human/admin/legal gates remain open.
+
 P1.5: add a verification-only bounded allowlisted MCP metadata relay, real-server forwarding/cleanup and adversarial privacy regressions, current-client acceptance procedure and concrete maintainer handoff/tabletop. Candidate payloads include the two new guides. No runtime/permission/dependency change; human/admin/legal/publisher decisions remain pending. Current source/client/native results are recorded in ANVILYN_P1_5_CLIENT_MAINTAINER_ACCEPTANCE_REPORT.md.
 
 P1.4 native acceptance passed at644f157 (CI47039767291, Security47039767263, native47039768850): Linux123/Windows115/macOS124 Rust,91 tooling with five explicit Windows POSIX skips; strict audit clean, notice gaps0. Human release gates remain open.
@@ -93,3 +95,5 @@ The owner now authorizes source commits/pushes to main, native Linux/Windows CI 
 P1.4 native Windows fixture correction: replace unnecessary synthetic offline lock generation after its20-second setup timeout with a fixed dependency-free LF lockfile; retain real locked/offline metadata and every source-security assertion. Add a failing-then-passing fixture regression. Original Windows failure remains recorded; corrected-source native acceptance is recorded above.
 
 P1.5 client calibration: retain actual Codex resource handshake failures from a shared exclusive observation file; add per-transport exclusive log directories and real-server/history regressions. Claude discovery/runtime-stop audit is observed, but its relay exit remains unverified; no claim is promoted from health exit0 alone.
+
+P1.5 additional client availability: Gemini CLI0.72.0 workspace bootstrap/version/help verified, but actual health probes were blocked by default folder trust; no security settings/auth/grants changed. Test-tool npm audit clean for declared tree; optional keytar deprecation remains an explicit unresolved tooling maintenance note. Production dependencies unchanged.

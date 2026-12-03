@@ -1,0 +1,14 @@
+[
+  {
+    "duration_ms": 0,
+    "operation": "runtime_start",
+    "outcome": "success",
+    "timestamp_ms": 1796279607155
+  },
+  {
+    "duration_ms": 0,
+    "operation": "runtime_stop",
+    "outcome": "success",
+    "timestamp_ms": 1796279607172
+  }
+]

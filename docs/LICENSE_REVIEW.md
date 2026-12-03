@@ -110,3 +110,7 @@ Remaining human review:
 2. Review all supplemental provenance, source-equivalence limitations and applicable text in the final distribution. Do not infer legal approval from zero collection gaps.
 3. Record treatment of alternatives/combined declarations, Unicode/BSD/LLVM-exception obligations, ANVILYN attribution and contribution permissions in [MAINTAINER_DECISIONS.md](MAINTAINER_DECISIONS.md).
 4. Review extracted target archives and retain exact input/payload hashes with the human decision. Root MIT remains unchanged; `legal_approval` remainsfalse.
+
+## P1.5 validation tools
+
+The production Cargo graph/notices remain unchanged. Installed Codex/Claude/OpenCode and the workspace-only Gemini CLI0.72.0 bootstrap are external validation tools, not binaries redistributed in ANVILYN candidates. Their entrypoint/package fingerprints and scoped checks are distinct from this158-package Cargo inventory. The declared Gemini test-tool npm tree audit reported no vulnerabilities, but optional keytar deprecation remains an unresolved tooling maintenance concern and bundled-client dependencies are not completely assessed. No client supply-chain, distribution or legal approval is inferred.

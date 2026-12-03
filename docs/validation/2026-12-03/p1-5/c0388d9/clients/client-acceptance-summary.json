@@ -1,0 +1,493 @@
+{
+  "schema_version": 1,
+  "source_revision": "c0388d9e627abf8d7287a9c9bbca5bc0b1fd61e0",
+  "source_dirty": false,
+  "server_binary": {
+    "source_revision": "c0388d9e627abf8d7287a9c9bbca5bc0b1fd61e0",
+    "source_dirty": false,
+    "binary_sha256": "d8694de0ef7fa113b0c0692bcf37c4bce15f830579530d3283bd1cf7144abe92",
+    "os": "macos",
+    "architecture": "arm64"
+  },
+  "observer_sources": {
+    "client_protocol.py": "7c774cac538b4747be51b587ad46e6a2b77201dcbc74bf93d1434300d3b8c0dc",
+    "release.py": "2dd2578e73585b225fed6e5f95018710a81cba65559fadde7cf71ee3ac0e7ce8"
+  },
+  "profile_sha256": "b469346750a485cf5547029628d1552bed6754bc7ba541b65a1f711d13217fe6",
+  "isolation": {
+    "network": {
+      "exit_code": 0,
+      "observation": {
+        "denied_errno": 1
+      }
+    },
+    "file": {
+      "exit_code": 0,
+      "observation": {
+        "denied_errno": 1
+      }
+    },
+    "write": {
+      "exit_code": 0,
+      "observation": {
+        "denied_errno": 1
+      }
+    }
+  },
+  "clients": [
+    {
+      "client": "Codex CLI",
+      "session": 6,
+      "command": [
+        "/opt/homebrew/bin/codex",
+        "app-server",
+        "--stdio"
+      ],
+      "status": "PASS",
+      "source_revision": "c0388d9e627abf8d7287a9c9bbca5bc0b1fd61e0",
+      "source_dirty": false,
+      "transport_count": 3,
+      "cases": [
+        {
+          "case": "discovery_exact_inventory",
+          "passed": true
+        },
+        {
+          "case": "resource_read",
+          "passed": true
+        },
+        {
+          "case": "project_inspect_invocation",
+          "passed": true
+        },
+        {
+          "case": "traversal_denial_redacted",
+          "passed": true
+        },
+        {
+          "case": "sensitive_file_denial",
+          "passed": true
+        },
+        {
+          "case": "secret_line_redaction",
+          "passed": true
+        },
+        {
+          "case": "audit_success_denial_and_redaction",
+          "passed": true
+        }
+      ],
+      "events": [
+        {
+          "method": "initialize",
+          "has_result": true,
+          "has_error": false
+        },
+        {
+          "method": "mcpServerStatus/list",
+          "has_result": true,
+          "has_error": false
+        },
+        {
+          "method": "mcpServer/resource/read",
+          "has_result": true,
+          "has_error": false
+        },
+        {
+          "method": "thread/start",
+          "has_result": true,
+          "has_error": false
+        },
+        {
+          "method": "mcpServer/tool/call",
+          "has_result": true,
+          "has_error": false
+        },
+        {
+          "method": "mcpServer/tool/call",
+          "has_result": true,
+          "has_error": false
+        },
+        {
+          "method": "mcpServer/tool/call",
+          "has_result": true,
+          "has_error": false
+        },
+        {
+          "method": "mcpServer/tool/call",
+          "has_result": true,
+          "has_error": false
+        },
+        {
+          "method": "mcpServer/tool/call",
+          "has_result": true,
+          "has_error": false
+        }
+      ],
+      "client_exit_code": 0,
+      "client_stop": "stdin_eof",
+      "initialization_observed": true,
+      "exact_read_only_discovery_observed": true,
+      "server_exit0_observed": true,
+      "observation_complete": true,
+      "synthetic_secret_absent_from_protocol_and_audit": true,
+      "error": null,
+      "counts": {
+        "stderr_lines": 2,
+        "notifications": 5
+      },
+      "model_requests": false,
+      "provider_credentials_forwarded": false,
+      "network": "OS denied",
+      "profile_sha256": "b469346750a485cf5547029628d1552bed6754bc7ba541b65a1f711d13217fe6",
+      "version": "codex-cli 0.144.6",
+      "version_exit_code": 0,
+      "client_entrypoint_sha256": "80a3933d11a9d13ef806aa24f7bb8afc9169cfe4e9b09d6da6a92922cbde9cff",
+      "client_entrypoint_resolved": "/opt/homebrew/Caskroom/codex/0.144.6/codex-aarch64-apple-darwin",
+      "audit_runtime_start_count": 3,
+      "audit_runtime_stop_count": 3,
+      "transport_closing_records": 3
+    },
+    {
+      "client": "Codex CLI",
+      "session": 7,
+      "command": [
+        "/opt/homebrew/bin/codex",
+        "app-server",
+        "--stdio"
+      ],
+      "status": "FAIL",
+      "source_revision": "c0388d9e627abf8d7287a9c9bbca5bc0b1fd61e0",
+      "source_dirty": false,
+      "transport_count": 3,
+      "cases": [
+        {
+          "case": "discovery_exact_inventory",
+          "passed": true
+        },
+        {
+          "case": "resource_read",
+          "passed": true
+        },
+        {
+          "case": "project_inspect_invocation",
+          "passed": true
+        },
+        {
+          "case": "traversal_denial_redacted",
+          "passed": true
+        },
+        {
+          "case": "sensitive_file_denial",
+          "passed": true
+        },
+        {
+          "case": "secret_line_redaction",
+          "passed": true
+        },
+        {
+          "case": "audit_success_denial_and_redaction",
+          "passed": true
+        }
+      ],
+      "events": [
+        {
+          "method": "initialize",
+          "has_result": true,
+          "has_error": false
+        },
+        {
+          "method": "mcpServerStatus/list",
+          "has_result": true,
+          "has_error": false
+        },
+        {
+          "method": "mcpServer/resource/read",
+          "has_result": true,
+          "has_error": false
+        },
+        {
+          "method": "thread/start",
+          "has_result": true,
+          "has_error": false
+        },
+        {
+          "method": "mcpServer/tool/call",
+          "has_result": true,
+          "has_error": false
+        },
+        {
+          "method": "mcpServer/tool/call",
+          "has_result": true,
+          "has_error": false
+        },
+        {
+          "method": "mcpServer/tool/call",
+          "has_result": true,
+          "has_error": false
+        },
+        {
+          "method": "mcpServer/tool/call",
+          "has_result": true,
+          "has_error": false
+        },
+        {
+          "method": "mcpServer/tool/call",
+          "has_result": true,
+          "has_error": false
+        }
+      ],
+      "client_exit_code": 0,
+      "client_stop": "stdin_eof",
+      "initialization_observed": true,
+      "exact_read_only_discovery_observed": true,
+      "server_exit0_observed": false,
+      "observation_complete": true,
+      "synthetic_secret_absent_from_protocol_and_audit": true,
+      "error": {
+        "stage": "protocol_evidence",
+        "category": "IncompleteEvidence"
+      },
+      "counts": {
+        "stderr_lines": 2,
+        "notifications": 5
+      },
+      "model_requests": false,
+      "provider_credentials_forwarded": false,
+      "network": "OS denied",
+      "profile_sha256": "b469346750a485cf5547029628d1552bed6754bc7ba541b65a1f711d13217fe6",
+      "version": "codex-cli 0.144.6",
+      "version_exit_code": 0,
+      "client_entrypoint_sha256": "80a3933d11a9d13ef806aa24f7bb8afc9169cfe4e9b09d6da6a92922cbde9cff",
+      "client_entrypoint_resolved": "/opt/homebrew/Caskroom/codex/0.144.6/codex-aarch64-apple-darwin",
+      "audit_runtime_start_count": 3,
+      "audit_runtime_stop_count": 3,
+      "transport_closing_records": 2
+    },
+    {
+      "client": "claude",
+      "session": 3,
+      "source_revision": "c0388d9e627abf8d7287a9c9bbca5bc0b1fd61e0",
+      "source_dirty": false,
+      "version": "2.1.293 (Claude Code)",
+      "version_exit_code": 0,
+      "client_entrypoint_sha256": "4e21122a227857da1178aca3299700c1fd7f2b77c93f12e73c2c76db796a105e",
+      "client_entrypoint_resolved": "/Users/a1234/.npm-global/lib/node_modules/@anthropic-ai/claude-code/bin/claude.exe",
+      "command": [
+        "/Users/a1234/.npm-global/bin/claude",
+        "--bare",
+        "mcp",
+        "list"
+      ],
+      "client_exit_code": 0,
+      "transport_count": 1,
+      "connection_discovery_scope": "PASS",
+      "exact_read_only_discovery_observed": true,
+      "observation_complete": true,
+      "runtime_audit_shutdown_scope": "PASS",
+      "relay_exit0_scope": "UNVERIFIED",
+      "invocation_scope": "UNTESTED",
+      "status": "PARTIAL",
+      "model_requests": false,
+      "provider_credentials_forwarded": false,
+      "network": "OS denied",
+      "profile_sha256": "b469346750a485cf5547029628d1552bed6754bc7ba541b65a1f711d13217fe6",
+      "audit_runtime_start_count": 1,
+      "audit_runtime_stop_count": 1,
+      "transport_closing_records": 0
+    },
+    {
+      "client": "claude",
+      "session": 4,
+      "source_revision": "c0388d9e627abf8d7287a9c9bbca5bc0b1fd61e0",
+      "source_dirty": false,
+      "version": "2.1.293 (Claude Code)",
+      "version_exit_code": 0,
+      "client_entrypoint_sha256": "4e21122a227857da1178aca3299700c1fd7f2b77c93f12e73c2c76db796a105e",
+      "client_entrypoint_resolved": "/Users/a1234/.npm-global/lib/node_modules/@anthropic-ai/claude-code/bin/claude.exe",
+      "command": [
+        "/Users/a1234/.npm-global/bin/claude",
+        "--bare",
+        "mcp",
+        "list"
+      ],
+      "client_exit_code": 0,
+      "transport_count": 1,
+      "connection_discovery_scope": "PASS",
+      "exact_read_only_discovery_observed": true,
+      "observation_complete": true,
+      "runtime_audit_shutdown_scope": "PASS",
+      "relay_exit0_scope": "UNVERIFIED",
+      "invocation_scope": "UNTESTED",
+      "status": "PARTIAL",
+      "model_requests": false,
+      "provider_credentials_forwarded": false,
+      "network": "OS denied",
+      "profile_sha256": "b469346750a485cf5547029628d1552bed6754bc7ba541b65a1f711d13217fe6",
+      "audit_runtime_start_count": 1,
+      "audit_runtime_stop_count": 1,
+      "transport_closing_records": 0
+    },
+    {
+      "client": "opencode",
+      "session": 3,
+      "source_revision": "c0388d9e627abf8d7287a9c9bbca5bc0b1fd61e0",
+      "source_dirty": false,
+      "version": "1.18.27",
+      "version_exit_code": 0,
+      "client_entrypoint_sha256": "f35111b79296714194653fc8e74f28f6732589bacf0fbf59504c592ef6a727b6",
+      "client_entrypoint_resolved": "/Users/a1234/.npm-global/lib/node_modules/opencode-ai/bin/opencode.exe",
+      "command": [
+        "/Users/a1234/.npm-global/bin/opencode",
+        "--pure",
+        "mcp",
+        "list"
+      ],
+      "client_exit_code": 0,
+      "transport_count": 1,
+      "connection_discovery_scope": "PASS",
+      "exact_read_only_discovery_observed": true,
+      "observation_complete": true,
+      "runtime_audit_shutdown_scope": "PASS",
+      "relay_exit0_scope": "PASS",
+      "invocation_scope": "UNTESTED",
+      "status": "PASS",
+      "model_requests": false,
+      "provider_credentials_forwarded": false,
+      "network": "OS denied",
+      "profile_sha256": "b469346750a485cf5547029628d1552bed6754bc7ba541b65a1f711d13217fe6",
+      "audit_runtime_start_count": 1,
+      "audit_runtime_stop_count": 1,
+      "transport_closing_records": 1
+    },
+    {
+      "client": "opencode",
+      "session": 4,
+      "source_revision": "c0388d9e627abf8d7287a9c9bbca5bc0b1fd61e0",
+      "source_dirty": false,
+      "version": "1.18.27",
+      "version_exit_code": 0,
+      "client_entrypoint_sha256": "f35111b79296714194653fc8e74f28f6732589bacf0fbf59504c592ef6a727b6",
+      "client_entrypoint_resolved": "/Users/a1234/.npm-global/lib/node_modules/opencode-ai/bin/opencode.exe",
+      "command": [
+        "/Users/a1234/.npm-global/bin/opencode",
+        "--pure",
+        "mcp",
+        "list"
+      ],
+      "client_exit_code": 0,
+      "transport_count": 1,
+      "connection_discovery_scope": "PASS",
+      "exact_read_only_discovery_observed": true,
+      "observation_complete": true,
+      "runtime_audit_shutdown_scope": "PASS",
+      "relay_exit0_scope": "PASS",
+      "invocation_scope": "UNTESTED",
+      "status": "PASS",
+      "model_requests": false,
+      "provider_credentials_forwarded": false,
+      "network": "OS denied",
+      "profile_sha256": "b469346750a485cf5547029628d1552bed6754bc7ba541b65a1f711d13217fe6",
+      "audit_runtime_start_count": 1,
+      "audit_runtime_stop_count": 1,
+      "transport_closing_records": 1
+    }
+  ],
+  "missing_clients": {
+    "cursor": {
+      "path_executable": null,
+      "status": "BLOCKED"
+    },
+    "gemini": {
+      "path_executable": null,
+      "workspace_client": "Gemini CLI0.72.0",
+      "status": "BLOCKED",
+      "reason": "Default untrusted-folder policy suppresses configured STDIO servers; no trust override/security setting change authorized or performed."
+    }
+  },
+  "human_client_acceptance": "unreviewed",
+  "universal_compatibility": false,
+  "inspected_application_matches": {
+    "/Applications": [],
+    "/System/Applications": [],
+    "/Users/a1234/Applications": []
+  },
+  "additional_workspace_client_probe": {
+    "client": "Gemini CLI",
+    "version": "0.72.0",
+    "status": "BLOCKED",
+    "reason": "Default untrusted-folder policy suppresses configured STDIO servers; no trust override/security setting change authorized or performed.",
+    "probes": [
+      {
+        "client": "Gemini CLI",
+        "session": 1,
+        "version": "0.72.0",
+        "version_exit_code": 0,
+        "source_revision": "c0388d9e627abf8d7287a9c9bbca5bc0b1fd61e0",
+        "source_dirty": true,
+        "server_binary_sha256": "d8694de0ef7fa113b0c0692bcf37c4bce15f830579530d3283bd1cf7144abe92",
+        "observer_sha256": "7c774cac538b4747be51b587ad46e6a2b77201dcbc74bf93d1434300d3b8c0dc",
+        "client_entrypoint_sha256": "9ec85c9d9965363fdd4f71fcb07679770234babd4035bd85c0864f2b1e68e4ad",
+        "profile_sha256": "b469346750a485cf5547029628d1552bed6754bc7ba541b65a1f711d13217fe6",
+        "command": [
+          "/usr/local/bin/node",
+          "/Users/a1234/Documents/Codex/2026-12-03/first-execution-sequence-1-initialize-repository/work/p1-5/gemini-tools/installation/node_modules/@google/gemini-cli/bundle/gemini.js",
+          "mcp",
+          "list"
+        ],
+        "client_exit_code": 0,
+        "timed_out": false,
+        "connection_discovery_scope": "BLOCKED",
+        "initialization_observed": false,
+        "exact_read_only_discovery_observed": false,
+        "relay_exit0_scope": "UNVERIFIED",
+        "runtime_audit_shutdown_scope": "UNVERIFIED",
+        "invocation_scope": "UNTESTED",
+        "model_requests": false,
+        "credentials_forwarded": false,
+        "trust_or_security_controls_changed": false,
+        "network": "OS denied"
+      },
+      {
+        "client": "Gemini CLI",
+        "session": 2,
+        "version": "0.72.0",
+        "version_exit_code": 0,
+        "source_revision": "c0388d9e627abf8d7287a9c9bbca5bc0b1fd61e0",
+        "source_dirty": true,
+        "server_binary_sha256": "d8694de0ef7fa113b0c0692bcf37c4bce15f830579530d3283bd1cf7144abe92",
+        "observer_sha256": "7c774cac538b4747be51b587ad46e6a2b77201dcbc74bf93d1434300d3b8c0dc",
+        "client_entrypoint_sha256": "9ec85c9d9965363fdd4f71fcb07679770234babd4035bd85c0864f2b1e68e4ad",
+        "profile_sha256": "b469346750a485cf5547029628d1552bed6754bc7ba541b65a1f711d13217fe6",
+        "command": [
+          "/usr/local/bin/node",
+          "/Users/a1234/Documents/Codex/2026-12-03/first-execution-sequence-1-initialize-repository/work/p1-5/gemini-tools/installation/node_modules/@google/gemini-cli/bundle/gemini.js",
+          "mcp",
+          "list"
+        ],
+        "client_exit_code": 0,
+        "timed_out": false,
+        "connection_discovery_scope": "BLOCKED",
+        "initialization_observed": false,
+        "exact_read_only_discovery_observed": false,
+        "relay_exit0_scope": "UNVERIFIED",
+        "runtime_audit_shutdown_scope": "UNVERIFIED",
+        "invocation_scope": "UNTESTED",
+        "model_requests": false,
+        "credentials_forwarded": false,
+        "trust_or_security_controls_changed": false,
+        "network": "OS denied"
+      }
+    ],
+    "workspace_install_only": true,
+    "install_scripts_enabled": false,
+    "runtime_dependencies_changed": false,
+    "node_version": "v24.14.1",
+    "source_revision": "c0388d9e627abf8d7287a9c9bbca5bc0b1fd61e0",
+    "source_dirty_documentation_checkpoint": true,
+    "code_components_match_accepted_source": true,
+    "declared_tool_tree_audit_exit": 0,
+    "declared_tool_tree_reported_vulnerabilities": 0,
+    "maintenance_warning": "@github/keytar@7.10.6 is deprecated/no longer supported; unresolved optional validation-tool maintenance concern. No complete bundled-client dependency/security approval is claimed."
+  }
+}

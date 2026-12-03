@@ -1,0 +1,45 @@
+[
+  {
+    "check": "fetch-database",
+    "command": [
+      "git",
+      "clone",
+      "--depth",
+      "1",
+      "https://github.com/RustSec/advisory-db",
+      "/Users/a1234/Documents/Codex/2026-12-03/first-execution-sequence-1-initialize-repository/work/p1-5/validation/transport-security/advisory-db"
+    ],
+    "exit_code": 0,
+    "seconds": 1.69
+  },
+  {
+    "check": "metadata",
+    "command": [
+      "/Users/a1234/Documents/Codex/2026-12-03/first-execution-sequence-1-initialize-repository/work/cargo",
+      "metadata",
+      "--format-version",
+      "1",
+      "--locked",
+      "--offline"
+    ],
+    "exit_code": 0,
+    "seconds": 0.2
+  },
+  {
+    "check": "advisory-audit",
+    "command": [
+      "work/native-validation/security-tools/bin/cargo-audit",
+      "audit",
+      "--db",
+      "/Users/a1234/Documents/Codex/2026-12-03/first-execution-sequence-1-initialize-repository/work/p1-5/validation/transport-security/advisory-db",
+      "--file",
+      "Cargo.lock",
+      "--no-fetch",
+      "--json",
+      "--deny",
+      "warnings"
+    ],
+    "exit_code": 0,
+    "seconds": 0.15
+  }
+]

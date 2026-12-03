@@ -135,8 +135,12 @@ P1.4 accepted implementation `644f157b0b82d84efd4a54393bc77c88c9f1ffef`: CI47039
 - [x] Add verification-only bounded metadata observer/proxy with RED/GREEN adversarial/redaction/correlation/limits/history/real-server cleanup tests; no Rust/runtime/dependency changes.
 - [x] Prepare fresh credential-free synthetic client sessions and calibrate OS network/protected read/write denial.
 - [x] Add concrete maintainer handoff/tabletop and client acceptance procedures without inventing people/approval or changing settings.
-- [ ] Execute current-source named-client probes, preserve actual scopes/failures and bind evidence to source/client/binary hashes.
-- [ ] Complete full local and exact-source CI/Security/native Ubuntu/Windows validation, update report and push final source/evidence to main.
+- [x] Execute clean corrected-source named-client probes and retain functional passes, full-session incomplete records and unavailable scopes with source/binary/client hashes.
+- [x] Complete local124 Rust/104 tooling and corrected-source CI/Security/native Ubuntu/Windows, Windows helper13/storage3 and downloaded payload acceptance; report/evidence follow-up main verified separately.
 - [ ] Human/admin/legal/publisher/intended-client approval gates remain separately pending.
 
 Current report: ANVILYN_P1_5_CLIENT_MAINTAINER_ACCEPTANCE_REPORT.md. No publication/signing/tags/deployment/security-setting change.
+
+P1.5 accepted engineering source `c0388d9e627abf8d7287a9c9bbca5bc0b1fd61e0`: CI47050670433, Security47050670709, native47050706003, allsuccess. Actual Rust123Linux/115Windows/124macOS,104 tooling per platform with five explicit Windows POSIX skips. Named-client acceptance remains PARTIAL: Codex functional cases2/2, relay closing incomplete in one; Claude discovery/runtime audit passed but invocation/relay exit unverified; OpenCode discovery/shutdown passed, invocation untested; Cursor absent/Gemini default trust blocked. Maintainer/public-release readiness remains FAIL, all human reviews unreviewed, no settings/prohibited release action. See P1.5 report.
+
+Additional P1.5 availability check: workspace-only pinned Gemini0.72.0 installation (scripts disabled), version/help0, two health commands0 but STDIO suppressed by default untrusted-folder policy, no MCP initialization. No trust override/settings change/auth/model call. Documentation checkpoint dirty; observer/binary hashes match accepted components. Test-tool npm audit0, declared vulnerabilities0; optional keytar deprecation remains documented/unresolved. Gemini remains BLOCKED; production dependency graph unchanged.

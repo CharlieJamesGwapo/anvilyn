@@ -1,0 +1,116 @@
+[
+  {
+    "check": "full-local",
+    "command": [
+      "/Library/Developer/CommandLineTools/usr/bin/python3",
+      "scripts/ci_checks.py",
+      "--profile",
+      "native",
+      "--cargo",
+      "/Users/a1234/Documents/Codex/2026-12-03/first-execution-sequence-1-initialize-repository/work/cargo",
+      "--evidence",
+      "work/p1-5/validation/transport-local/checks.json"
+    ],
+    "exit_code": 0,
+    "seconds": 13.47
+  },
+  {
+    "check": "msrv-check",
+    "command": [
+      "/Users/a1234/Documents/Codex/2026-12-03/first-execution-sequence-1-initialize-repository/work/cargo",
+      "+1.89.0",
+      "check",
+      "--workspace",
+      "--all-targets",
+      "--all-features",
+      "--locked"
+    ],
+    "exit_code": 0,
+    "seconds": 0.45
+  },
+  {
+    "check": "msrv-tests",
+    "command": [
+      "/Users/a1234/Documents/Codex/2026-12-03/first-execution-sequence-1-initialize-repository/work/cargo",
+      "+1.89.0",
+      "test",
+      "--workspace",
+      "--locked"
+    ],
+    "exit_code": 0,
+    "seconds": 5.21
+  },
+  {
+    "check": "linux-cross-check",
+    "command": [
+      "/Users/a1234/Documents/Codex/2026-12-03/first-execution-sequence-1-initialize-repository/work/cargo",
+      "check",
+      "--workspace",
+      "--all-targets",
+      "--all-features",
+      "--locked",
+      "--target",
+      "x86_64-unknown-linux-gnu"
+    ],
+    "exit_code": 0,
+    "seconds": 0.37
+  },
+  {
+    "check": "windows-msvc-clippy",
+    "command": [
+      "/Users/a1234/Documents/Codex/2026-12-03/first-execution-sequence-1-initialize-repository/work/cargo",
+      "clippy",
+      "--workspace",
+      "--all-targets",
+      "--all-features",
+      "--locked",
+      "--target",
+      "x86_64-pc-windows-msvc",
+      "--",
+      "-D",
+      "warnings"
+    ],
+    "exit_code": 0,
+    "seconds": 0.37
+  },
+  {
+    "check": "windows-gnu-check",
+    "command": [
+      "/Users/a1234/Documents/Codex/2026-12-03/first-execution-sequence-1-initialize-repository/work/cargo",
+      "check",
+      "--workspace",
+      "--all-targets",
+      "--all-features",
+      "--locked",
+      "--target",
+      "x86_64-pc-windows-gnu"
+    ],
+    "exit_code": 0,
+    "seconds": 0.31
+  },
+  {
+    "check": "msrv-windows-check",
+    "command": [
+      "/Users/a1234/Documents/Codex/2026-12-03/first-execution-sequence-1-initialize-repository/work/cargo",
+      "+1.89.0",
+      "check",
+      "--workspace",
+      "--all-targets",
+      "--all-features",
+      "--locked",
+      "--target",
+      "x86_64-pc-windows-msvc"
+    ],
+    "exit_code": 0,
+    "seconds": 0.32
+  },
+  {
+    "check": "workflow-lint",
+    "command": [
+      "work/release-tools/actionlint",
+      "-color"
+    ],
+    "exit_code": 0,
+    "seconds": 0.02
+  }
+]
