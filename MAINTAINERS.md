@@ -21,3 +21,5 @@ The repository is hosted under the owner-provided account [CharlieJamesGwapo](ht
 6. Review final [license inputs](docs/LICENSE_REVIEW.md), [signing decisions](docs/RELEASE_SIGNING.md) and [release checklist](docs/RELEASE_CHECKLIST.md). Keep funding inactive until an approved recipient exists.
 
 Only the owner/authorized human process can fill pending identities, grant administrative access or approve a release. This milestone changes no repository settings and sends no invitations or messages on behalf of maintainers.
+
+P1.5 adds the [handoff packet/tabletop](docs/MAINTAINER_HANDOFF.md) and [scoped client procedure](docs/CLIENT_TESTING.md). Every named role/contact/approval remains pending; this preparation does not send external reports or change access/security settings.

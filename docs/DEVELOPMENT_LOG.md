@@ -182,3 +182,15 @@ Current source/evidence and next task: ANVILYN_P1_4_MAINTAINER_READINESS_REPORT.
 P1.4 initial exact-source CI47037895895/Security47037895856/Linux native47037899949 passed; Windows native failed on an unrelated dependency-free metadata fixture lock-generation20sec timeout, after115 Rust/helper13 passed. Failure retained. Fixed fixture lock input and pinned its compiler, retaining real locked/offline metadata and all source-security assertions; regression RED→GREEN and corrected local124 Rust/91 tooling/full checks passed. At that checkpoint native acceptance was pending; corrected-source acceptance is recorded below, with no gate waived.
 
 P1.4 accepted implementation `644f157b0b82d84efd4a54393bc77c88c9f1ffef`: CI47039767291, Security47039767263, native47039768850. Actual Linux123/Windows115/macOS124 Rust, zero ignored;91 tooling per platform, zero Unix/five explicit POSIX-only Windows skips. Windows helper13/storage3 passed, downloaded candidates match new provenance payloads, strict audit clean and notice inventory158 packages/96 blocks/0 gaps. The initial native fixture failure was fixed; corrected-source round passed. Report/evidence/provenance clarification follow-up will receive independent final-main verification. Remaining readiness is FAIL for unchanged private reporting/branch controls; all human/legal/contact/publisher/client decisions remain pending. No prohibited remote/security/release action occurred.
+
+## P1.5 — maintainer and intended-client acceptance
+
+- [x] Preserve clean e2fad7a baseline and inspect current reports, installed clients/local schemas and prior version-scoped evidence.
+- [x] Add verification-only bounded metadata observer/proxy with RED/GREEN adversarial/redaction/correlation/limits/history/real-server cleanup tests; no Rust/runtime/dependency changes.
+- [x] Prepare fresh credential-free synthetic client sessions and calibrate OS network/protected read/write denial.
+- [x] Add concrete maintainer handoff/tabletop and client acceptance procedures without inventing people/approval or changing settings.
+- [ ] Execute current-source named-client probes, preserve actual scopes/failures and bind evidence to source/client/binary hashes.
+- [ ] Complete full local and exact-source CI/Security/native Ubuntu/Windows validation, update report and push final source/evidence to main.
+- [ ] Human/admin/legal/publisher/intended-client approval gates remain separately pending.
+
+Current report: ANVILYN_P1_5_CLIENT_MAINTAINER_ACCEPTANCE_REPORT.md. No publication/signing/tags/deployment/security-setting change.

@@ -92,3 +92,9 @@ Native acceptance passed at `efc69c2233057a1e60cdd304412550ce9bb8d33d`: CI470068
 - [ ] Close reporting/branch governance, human legal/contact/publisher/independent assurance/intended-client gates through separately authorized human decisions.
 
 Follow MAINTAINER_DECISIONS.md; current source-specific results belong in the P1.4 report. Zero technical notice gaps do not authorize release.
+
+## P1.5 maintainer/client review
+
+- [ ] Human acceptance of reporting/conduct/branch/legal/publisher/independent-assurance/intended-client decisions remains pending; use MAINTAINER_HANDOFF.md.
+- [ ] Review current version/OS-scoped named-client results and missing flows; never substitute native server tests or health/discovery for actual client invocation.
+- [ ] Obtain separate authorization for settings, real private notification tests, signing/tags/publication/deployment. None is granted by this checklist.

@@ -38,3 +38,5 @@ See [Windows audit security](docs/WINDOWS_AUDIT_SECURITY.md), [threat model](THR
 ## Notice and maintainer evidence
 
 Dependency updates require fresh locked metadata and `python3 scripts/check_notices.py --metadata metadata.json`. The gate requires exact package coverage, actual referenced raw text/digests and zero explicit gaps; preserve upstream bytes, including CRLF. Never replace a missing notice with a generic template or claim legal approval from green CI. Review supplemental provenance and target-distribution obligations in [LICENSE_REVIEW.md](docs/LICENSE_REVIEW.md). Maintainer onboarding, accountable people and approval evidence belong in [MAINTAINER_DECISIONS.md](docs/MAINTAINER_DECISIONS.md); pending roles are not assigned by contributing a patch.
+
+For client verification changes, use [CLIENT_TESTING.md](docs/CLIENT_TESTING.md). The optional metadata relay must never retain arbitrary protocol arguments/content/IDs/errors or overwrite evidence. Run its tests against a real built ANVILYN binary. Installed clients, model-selected flows and native server protocol tests are separate acceptance scopes.

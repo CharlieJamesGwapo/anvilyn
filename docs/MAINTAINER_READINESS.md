@@ -66,3 +66,7 @@ python3 -m unittest discover -s scripts/tests -v
 ```
 
 Tests exercise disabled/unknown remote controls, repository mismatch, effective-branch scope, exact absent-protection semantics, unavailable/malformed API evidence, notice gaps and mismatch, missing files, optional funding, CLI exit behavior and the distinction between automated checks and manual approval. API transport is replaced only at the subprocess boundary; evaluation and inventory reconciliation use real temporary local files. Tests do not require network access or mutate repository settings.
+
+## P1.5 handoff evidence
+
+The [maintainer handoff](MAINTAINER_HANDOFF.md) and [client procedure](CLIENT_TESTING.md) make pending reviews actionable without inferring completion. An isolated client pass cannot enable private reporting, configure branch policy, assign responders, establish legal clearance or select a publisher. All seven human reviews remain unreviewed; public_release_ready staysfalse. Native protocol tests and actual named-client results remain separately scoped.

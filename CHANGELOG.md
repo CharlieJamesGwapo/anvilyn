@@ -2,6 +2,8 @@
 
 ## 0.1.0 — unreleased
 
+P1.5: add a verification-only bounded allowlisted MCP metadata relay, real-server forwarding/cleanup and adversarial privacy regressions, current-client acceptance procedure and concrete maintainer handoff/tabletop. Candidate payloads include the two new guides. No runtime/permission/dependency change; human/admin/legal/publisher decisions remain pending. Current source/client/native results are recorded in ANVILYN_P1_5_CLIENT_MAINTAINER_ACCEPTANCE_REPORT.md.
+
 P1.4 native acceptance passed at644f157 (CI47039767291, Security47039767263, native47039768850): Linux123/Windows115/macOS124 Rust,91 tooling with five explicit Windows POSIX skips; strict audit clean, notice gaps0. Human release gates remain open.
 
 P1.4: close two winapi GNU0.4.0 technical notice-text gaps with checksum-matched published archives, complete original-member source equivalence and verbatim pinned upstream licenses. Preserve all95 prior raw blocks; strict notice validation rejects forged/dangling/corrupt text, preserves CRLF and fails on any remaining gap. Add an offline provenance verifier, adversarial tests, concrete pending maintainer decision worksheet and candidate payload provenance. Root MIT, runtime behavior and lockfile unchanged; human legal/reporting/branch/publisher/client gates remain open. Exact checks/native evidence: ANVILYN_P1_4_MAINTAINER_READINESS_REPORT.md.

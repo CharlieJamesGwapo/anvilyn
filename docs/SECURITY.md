@@ -67,3 +67,7 @@ Implementationc38cb76 passed native Linux/Windows workspace/Doctor/simulation/CL
 ## P1.4 distribution notice integrity
 
 The shared notice gate rejects missing and corrupt referenced text and preserves raw CRLF bytes. This is technical inventory integrity, not legal approval or publisher authentication. The two winapi GNU0.4.0 supplements use pinned source-equivalent upstream files; no unique publishing checkout is asserted. No runtime policy, Windows ACL enforcement, STDIO handling or dependency changed. Maintainer reporting/branch controls and accountable human/legal/publisher decisions remain separate release blockers; see MAINTAINER_DECISIONS.md.
+
+## P1.5 verification instrumentation
+
+The optional source-checkout client_protocol relay retains bounded allowlisted protocol metadata only and fails observation on malformed/incomplete sessions; it is not a runtime capability or an OS sandbox. Actual named-client probes use synthetic roots, a credential-free child environment and calibrated macOS network/personal read/write denial. Evidence-log handling is distinct from the audit store protected-DACL policy. Human reporting/branch/legal/publisher gates remain unresolved; no settings change or external report is made. See CLIENT_TESTING.md and MAINTAINER_HANDOFF.md.

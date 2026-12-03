@@ -24,3 +24,7 @@ Run the shared CI checks and strict notice inventory before proposing source cha
 ## Release decision record
 
 Record exact commit, source inventory/hash, clean status, CI/security/native run URLs and command evidence, advisory database revision, artifact IDs/hashes, payload/notice review and outstanding limitations. P1.4 closes two notice **collection** gaps; it cannot close any of the human decisions above. Record separate human approval for release scope and separately authorized signing/tag/publication operations. See RELEASE_CHECKLIST.md and RELEASE_SIGNING.md. This worksheet intentionally cannot turn `public_release_ready` true.
+
+## P1.5 review packet
+
+Use [MAINTAINER_HANDOFF.md](MAINTAINER_HANDOFF.md) for read-only onboarding and a fictional security/conduct tabletop, and [CLIENT_TESTING.md](CLIENT_TESTING.md) for scoped client evidence. These procedures assign no people or approval; every pending decision above remains pending. Real private notification tests/settings changes require separate owner authorization.

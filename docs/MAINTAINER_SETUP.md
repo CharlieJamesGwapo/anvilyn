@@ -55,3 +55,7 @@ Actual hosted Ubuntu/Windows MSRV checks/tests and new Windows ACL enforcement s
 ## P1.4 handoff
 
 Use [MAINTAINER_DECISIONS.md](MAINTAINER_DECISIONS.md) for accountable people, review evidence and separate approval records. P1.4 ships verified notice supplements and a stricter fail-closed notice gate. Private reporting and branch governance remain separately authorized administrative work; source push permission does not authorize changing settings. No contact, legal conclusion or publisher identity is inferred. Current P1.4 checks and exact source/native results are in ../ANVILYN_P1_4_MAINTAINER_READINESS_REPORT.md.
+
+## P1.5 onboarding and client evidence
+
+The [handoff procedure](MAINTAINER_HANDOFF.md) provides a concrete review packet and offline tabletop without sending reports or changing controls. [Client acceptance](CLIENT_TESTING.md) separates real installed-client discovery/invocation/denial/audit from server-only native tests. No missing contact, legal decision or publisher identity is invented; use the current P1.5 report and read-only snapshot.
