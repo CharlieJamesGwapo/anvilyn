@@ -8,7 +8,7 @@
 
 - Add owner `audit verify` with explicit bounded active/recovery selections, real audit grant, existing private read-only handles and one shared lock; no discovery, runtime bootstrap or mutation.
 - Separate strict selected-record validity from local raw snapshot/intent integrity. Reports contain ordinal counts and fixed findings, without labels, paths, digests or record contents; unavailable evidence never yields partial success.
-- Add CLI/storage/schema/privacy/budget/ACL and native downloaded-binary independent verification, plus operating guidance and exact-source acceptance evidence. Native acceptance remains pending until recorded; human/client/release gates remain separate.
+- Add CLI/storage/schema/privacy/budget/ACL and native downloaded-binary independent verification, plus operating guidance and exact-source acceptance evidence. Native engineering acceptance passed at fa5a8c6; human/client/release gates remain separate.
 
 ### P1.8 audit health and owner recovery
 

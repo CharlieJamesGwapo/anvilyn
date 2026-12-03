@@ -1,0 +1,85 @@
+{
+  "total_count": 4,
+  "artifacts": [
+    {
+      "id": 15721096873,
+      "node_id": "MDg6QXJ0aWZhY3QxNTcyMTA5Njg3Mw==",
+      "name": "anvilyn-native-linux-47106527844-1",
+      "size_in_bytes": 4059896,
+      "url": "https://api.github.com/repos/CharlieJamesGwapo/anvilyn/actions/artifacts/15721096873",
+      "archive_download_url": "https://api.github.com/repos/CharlieJamesGwapo/anvilyn/actions/artifacts/15721096873/zip",
+      "expired": false,
+      "digest": "sha256:73464634955dc4b0050ed7193724ed5fcc1bccf93bb7dd9ad4fc8023bf318aaa",
+      "created_at": "2026-12-03T12:35:49Z",
+      "updated_at": "2026-12-03T12:35:49Z",
+      "expires_at": "2026-12-17T12:35:47Z",
+      "workflow_run": {
+        "id": 47106527844,
+        "repository_id": 1481259592,
+        "head_repository_id": 1481259592,
+        "head_branch": "main",
+        "head_sha": "fa5a8c66dfec6c6177567a30a52b8a672b873511"
+      }
+    },
+    {
+      "id": 15720266600,
+      "node_id": "MDg6QXJ0aWZhY3QxNTcyMDI2NjYwMA==",
+      "name": "anvilyn-native-evidence-linux-47106527844-1",
+      "size_in_bytes": 4331405,
+      "url": "https://api.github.com/repos/CharlieJamesGwapo/anvilyn/actions/artifacts/15720266600",
+      "archive_download_url": "https://api.github.com/repos/CharlieJamesGwapo/anvilyn/actions/artifacts/15720266600/zip",
+      "expired": false,
+      "digest": "sha256:370ce55c5d3f3de288e5383838fc08bb7a603ad4d193af67cb75129933333c72",
+      "created_at": "2026-12-03T12:36:00Z",
+      "updated_at": "2026-12-03T12:36:00Z",
+      "expires_at": "2026-12-17T12:35:57Z",
+      "workflow_run": {
+        "id": 47106527844,
+        "repository_id": 1481259592,
+        "head_repository_id": 1481259592,
+        "head_branch": "main",
+        "head_sha": "fa5a8c66dfec6c6177567a30a52b8a672b873511"
+      }
+    },
+    {
+      "id": 15720219083,
+      "node_id": "MDg6QXJ0aWZhY3QxNTcyMDIxOTA4Mw==",
+      "name": "anvilyn-native-evidence-windows-47106527844-1",
+      "size_in_bytes": 3826278,
+      "url": "https://api.github.com/repos/CharlieJamesGwapo/anvilyn/actions/artifacts/15720219083",
+      "archive_download_url": "https://api.github.com/repos/CharlieJamesGwapo/anvilyn/actions/artifacts/15720219083/zip",
+      "expired": false,
+      "digest": "sha256:554bd0ffe8190fb10dfab970d54b9bb289d7daaa386f0006bf2e23490774189c",
+      "created_at": "2026-12-03T12:43:59Z",
+      "updated_at": "2026-12-03T12:43:59Z",
+      "expires_at": "2026-12-17T12:43:57Z",
+      "workflow_run": {
+        "id": 47106527844,
+        "repository_id": 1481259592,
+        "head_repository_id": 1481259592,
+        "head_branch": "main",
+        "head_sha": "fa5a8c66dfec6c6177567a30a52b8a672b873511"
+      }
+    },
+    {
+      "id": 15720172476,
+      "node_id": "MDg6QXJ0aWZhY3QxNTcyMDE3MjQ3Ng==",
+      "name": "anvilyn-native-windows-47106527844-1",
+      "size_in_bytes": 3582194,
+      "url": "https://api.github.com/repos/CharlieJamesGwapo/anvilyn/actions/artifacts/15720172476",
+      "archive_download_url": "https://api.github.com/repos/CharlieJamesGwapo/anvilyn/actions/artifacts/15720172476/zip",
+      "expired": false,
+      "digest": "sha256:b4697e9af3deef88d89c1e54d03da910e6429279e72d211379f9e77efa3514b9",
+      "created_at": "2026-12-03T12:41:15Z",
+      "updated_at": "2026-12-03T12:41:15Z",
+      "expires_at": "2026-12-17T12:41:14Z",
+      "workflow_run": {
+        "id": 47106527844,
+        "repository_id": 1481259592,
+        "head_repository_id": 1481259592,
+        "head_branch": "main",
+        "head_sha": "fa5a8c66dfec6c6177567a30a52b8a672b873511"
+      }
+    }
+  ]
+}

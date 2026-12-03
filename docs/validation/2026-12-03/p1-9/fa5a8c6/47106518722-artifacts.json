@@ -1,0 +1,25 @@
+{
+  "total_count": 1,
+  "artifacts": [
+    {
+      "id": 15720226327,
+      "node_id": "MDg6QXJ0aWZhY3QxNTcyMDIyNjMyNw==",
+      "name": "anvilyn-security-47106518722-1",
+      "size_in_bytes": 80788,
+      "url": "https://api.github.com/repos/CharlieJamesGwapo/anvilyn/actions/artifacts/15720226327",
+      "archive_download_url": "https://api.github.com/repos/CharlieJamesGwapo/anvilyn/actions/artifacts/15720226327/zip",
+      "expired": false,
+      "digest": "sha256:4d88021409459ded79a11584b5af5c706ed378dc25e19ccc9a7f75b0c6881a83",
+      "created_at": "2026-12-03T12:34:56Z",
+      "updated_at": "2026-12-03T12:34:56Z",
+      "expires_at": "2026-12-17T12:34:56Z",
+      "workflow_run": {
+        "id": 47106518722,
+        "repository_id": 1481259592,
+        "head_repository_id": 1481259592,
+        "head_branch": "main",
+        "head_sha": "fa5a8c66dfec6c6177567a30a52b8a672b873511"
+      }
+    }
+  ]
+}

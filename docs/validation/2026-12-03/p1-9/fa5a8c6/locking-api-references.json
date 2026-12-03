@@ -1,0 +1,14 @@
+{
+  "checked": "2026-12-03",
+  "sources": [
+    {
+      "url": "https://docs.python.org/3/library/msvcrt.html#msvcrt.locking",
+      "supports": "locking region begins at current descriptor position; LK_NBLCK raises on conflict, LK_UNLCK releases the specified previously locked region"
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows/win32/api/fileapi/nf-fileapi-lockfileex",
+      "supports": "exclusive byte ranges deny overlapping read/write; lock flags/offset documented; same-user/admin/mapped-view and filesystem limits retained"
+    }
+  ],
+  "native_test": "Synthetic retained r+b descriptor locks first byte, releases in finally after resetting offset0. POSIX uses flock. Actual Windows candidate must report exact busy/exit1/no partial summaries/empty stderr within bound; documentation is not native proof."
+}

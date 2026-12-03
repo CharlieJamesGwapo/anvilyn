@@ -1,0 +1,97 @@
+[
+  {
+    "check": "format",
+    "command": [
+      "C:\\Users\\runneradmin\\.cargo\\bin\\cargo.exe",
+      "fmt",
+      "--all",
+      "--",
+      "--check"
+    ],
+    "exit_code": 0,
+    "seconds": 0.73
+  },
+  {
+    "check": "check",
+    "command": [
+      "C:\\Users\\runneradmin\\.cargo\\bin\\cargo.exe",
+      "check",
+      "--workspace",
+      "--locked"
+    ],
+    "exit_code": 0,
+    "seconds": 30.17
+  },
+  {
+    "check": "all-target-check",
+    "command": [
+      "C:\\Users\\runneradmin\\.cargo\\bin\\cargo.exe",
+      "check",
+      "--workspace",
+      "--all-targets",
+      "--all-features",
+      "--locked"
+    ],
+    "exit_code": 0,
+    "seconds": 10.34
+  },
+  {
+    "check": "clippy",
+    "command": [
+      "C:\\Users\\runneradmin\\.cargo\\bin\\cargo.exe",
+      "clippy",
+      "--workspace",
+      "--all-targets",
+      "--all-features",
+      "--locked",
+      "--",
+      "-D",
+      "warnings"
+    ],
+    "exit_code": 0,
+    "seconds": 2.72
+  },
+  {
+    "check": "rust-tests",
+    "command": [
+      "C:\\Users\\runneradmin\\.cargo\\bin\\cargo.exe",
+      "test",
+      "--workspace",
+      "--locked"
+    ],
+    "exit_code": 0,
+    "seconds": 140.89,
+    "passed": 192,
+    "ignored": 0,
+    "doctests_included": true
+  },
+  {
+    "check": "release-build",
+    "command": [
+      "C:\\Users\\runneradmin\\.cargo\\bin\\cargo.exe",
+      "build",
+      "--release",
+      "--locked",
+      "-p",
+      "anvilyn-cli"
+    ],
+    "exit_code": 0,
+    "seconds": 80.58
+  },
+  {
+    "check": "release-tests",
+    "command": [
+      "C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\python.exe",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "scripts/tests",
+      "-v"
+    ],
+    "exit_code": 0,
+    "seconds": 162.53,
+    "tests_run": 122,
+    "skipped": 5
+  }
+]

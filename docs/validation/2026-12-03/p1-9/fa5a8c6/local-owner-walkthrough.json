@@ -1,0 +1,181 @@
+{
+  "source_revision": "22382aeacf034675222d3dbbed0eedf97023b230",
+  "host": "local macOS, not native GitHub runner",
+  "binary_sha256": "47fd3f2d6d26d3322d184b7da1f41de382d40ae75690d05a8d0b01de13db0832",
+  "synthetic_only": true,
+  "commands": [
+    {
+      "case": "01-missing",
+      "command": [
+        "/Users/a1234/Documents/Codex/2026-12-03/first-execution-sequence-1-initialize-repository/target/release/anvilyn",
+        "--json",
+        "--config",
+        "/Users/a1234/Documents/Codex/2026-12-03/first-execution-sequence-1-initialize-repository/work/p1-9/demo/synthetic project \u03a9/anvilyn.toml",
+        "audit",
+        "verify",
+        "--active"
+      ],
+      "exit_code": 1,
+      "report_scope": "owner_audit_verification",
+      "status": "missing",
+      "verified": false,
+      "evidence_unchanged": true,
+      "stdout_sha256": "38151f28975eeb27e698932129ca5cd56b1fdcaefdbd9f13f97de9b7b3f540c5"
+    },
+    {
+      "case": "02-owner-initialization",
+      "command": [
+        "/Users/a1234/Documents/Codex/2026-12-03/first-execution-sequence-1-initialize-repository/target/release/anvilyn",
+        "--json",
+        "--config",
+        "/Users/a1234/Documents/Codex/2026-12-03/first-execution-sequence-1-initialize-repository/work/p1-9/demo/synthetic project \u03a9/anvilyn.toml",
+        "doctor"
+      ],
+      "exit_code": 0,
+      "report_scope": "local_runtime_initialization",
+      "status": null,
+      "verified": null,
+      "evidence_unchanged": false,
+      "stdout_sha256": "2f14925da701200ed02330e923d5230bedc0a129213dc417e48ec521a3b2d6dc"
+    },
+    {
+      "case": "03-active",
+      "command": [
+        "/Users/a1234/Documents/Codex/2026-12-03/first-execution-sequence-1-initialize-repository/target/release/anvilyn",
+        "--json",
+        "--config",
+        "/Users/a1234/Documents/Codex/2026-12-03/first-execution-sequence-1-initialize-repository/work/p1-9/demo/synthetic project \u03a9/anvilyn.toml",
+        "audit",
+        "verify",
+        "--active"
+      ],
+      "exit_code": 0,
+      "report_scope": "owner_audit_verification",
+      "status": "verified",
+      "verified": true,
+      "evidence_unchanged": true,
+      "stdout_sha256": "8ed382e35fc115f148b747a308d95bef78ef489c50a71b02635b9f91a81e2ed1"
+    },
+    {
+      "case": "04-owner-health",
+      "command": [
+        "/Users/a1234/Documents/Codex/2026-12-03/first-execution-sequence-1-initialize-repository/target/release/anvilyn",
+        "--json",
+        "--config",
+        "/Users/a1234/Documents/Codex/2026-12-03/first-execution-sequence-1-initialize-repository/work/p1-9/demo/synthetic project \u03a9/anvilyn.toml",
+        "audit",
+        "health"
+      ],
+      "exit_code": 0,
+      "report_scope": "owner_audit_health",
+      "status": "healthy",
+      "verified": null,
+      "evidence_unchanged": true,
+      "stdout_sha256": "cf4ee91f532ed9aae25ca8df3b01cb978c49a6353ac1a04a1204a2a9efcf2b78"
+    },
+    {
+      "case": "05-explicit-owner-snapshot",
+      "command": [
+        "/Users/a1234/Documents/Codex/2026-12-03/first-execution-sequence-1-initialize-repository/target/release/anvilyn",
+        "--json",
+        "--config",
+        "/Users/a1234/Documents/Codex/2026-12-03/first-execution-sequence-1-initialize-repository/work/p1-9/demo/synthetic project \u03a9/anvilyn.toml",
+        "audit",
+        "recover",
+        "--archive",
+        "demo-first",
+        "--expect-sha256",
+        "ccf776a86466710195aad29fe3c035127aea85a4201f6587a9161c9dbbacd4a3",
+        "--allow-write"
+      ],
+      "exit_code": 0,
+      "report_scope": "owner_audit_recovery",
+      "status": null,
+      "verified": null,
+      "evidence_unchanged": false,
+      "stdout_sha256": "c39d58ed0fd492c6d5a708cb9901074a9f555cfb85f564c1e97617b84487dedf"
+    },
+    {
+      "case": "06-selected",
+      "command": [
+        "/Users/a1234/Documents/Codex/2026-12-03/first-execution-sequence-1-initialize-repository/target/release/anvilyn",
+        "--json",
+        "--config",
+        "/Users/a1234/Documents/Codex/2026-12-03/first-execution-sequence-1-initialize-repository/work/p1-9/demo/synthetic project \u03a9/anvilyn.toml",
+        "audit",
+        "verify",
+        "--active",
+        "--archive",
+        "demo-first"
+      ],
+      "exit_code": 0,
+      "report_scope": "owner_audit_verification",
+      "status": "verified",
+      "verified": true,
+      "evidence_unchanged": true,
+      "stdout_sha256": "5c07ab247feefa7a19d7a550def7f03e74ac695979242ca575903899d0577fb7"
+    },
+    {
+      "case": "07-archive-only",
+      "command": [
+        "/Users/a1234/Documents/Codex/2026-12-03/first-execution-sequence-1-initialize-repository/target/release/anvilyn",
+        "--json",
+        "--config",
+        "/Users/a1234/Documents/Codex/2026-12-03/first-execution-sequence-1-initialize-repository/work/p1-9/demo/synthetic project \u03a9/anvilyn.toml",
+        "audit",
+        "verify",
+        "--archive",
+        "demo-first"
+      ],
+      "exit_code": 0,
+      "report_scope": "owner_audit_verification",
+      "status": "verified",
+      "verified": true,
+      "evidence_unchanged": true,
+      "stdout_sha256": "a10621c8ad359dd8400e11086a0cae0fdfac91034c147dd4c91183f5022c3040"
+    },
+    {
+      "case": "08-duplicates",
+      "command": [
+        "/Users/a1234/Documents/Codex/2026-12-03/first-execution-sequence-1-initialize-repository/target/release/anvilyn",
+        "--json",
+        "--config",
+        "/Users/a1234/Documents/Codex/2026-12-03/first-execution-sequence-1-initialize-repository/work/p1-9/demo/synthetic project \u03a9/anvilyn.toml",
+        "audit",
+        "verify",
+        "--archive",
+        "demo-first",
+        "--archive",
+        "demo-first"
+      ],
+      "exit_code": 1,
+      "report_scope": "owner_audit_verification",
+      "status": "invalid_request",
+      "verified": false,
+      "evidence_unchanged": true,
+      "stdout_sha256": "4a7d97b3a0743077a2e4ac28cbea23df933d7af4a1278b061cb7c05a41a77870"
+    },
+    {
+      "case": "09-unsafe",
+      "command": [
+        "/Users/a1234/Documents/Codex/2026-12-03/first-execution-sequence-1-initialize-repository/target/release/anvilyn",
+        "--json",
+        "--config",
+        "/Users/a1234/Documents/Codex/2026-12-03/first-execution-sequence-1-initialize-repository/work/p1-9/demo/synthetic project \u03a9/anvilyn.toml",
+        "audit",
+        "verify",
+        "--archive",
+        "../PRIVATE_SYNTHETIC_ARG"
+      ],
+      "exit_code": 1,
+      "report_scope": "owner_audit_verification",
+      "status": "invalid_request",
+      "verified": false,
+      "evidence_unchanged": true,
+      "stdout_sha256": "a519b20da19e936044a1e625cbeef75b9d4dfba8a1a220c68b27af7c9d13b50b"
+    }
+  ],
+  "all_expected_exits": true,
+  "verification_no_mutation": true,
+  "private_identifiers_absent_from_verification_output": true
+}

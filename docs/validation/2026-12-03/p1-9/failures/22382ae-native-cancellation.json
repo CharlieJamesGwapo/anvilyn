@@ -1,0 +1,18 @@
+{
+  "reason": "Superseded source has retained failed CI Linux startup-contention test; corrected fa5a8c6 requires its own complete native execution. Cancel remaining superseded native run to unblock corrected-source concurrency group, never infer success.",
+  "run_id": 47105624955,
+  "source_sha": "22382aeacf034675222d3dbbed0eedf97023b230",
+  "before_status": "in_progress",
+  "before_conclusion": null,
+  "command": [
+    "gh",
+    "run",
+    "cancel",
+    "47105624955",
+    "--repo",
+    "CharlieJamesGwapo/anvilyn"
+  ],
+  "exit_code": 0,
+  "stdout": "\u2713 Request to cancel workflow 47105624955 submitted.\n",
+  "stderr": ""
+}
