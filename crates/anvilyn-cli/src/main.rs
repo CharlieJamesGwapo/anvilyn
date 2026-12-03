@@ -1,4 +1,6 @@
 //! Owner CLI. MCP never exposes installation or permission-changing commands.
+mod doctor;
+mod simulation;
 use anvilyn_core::{Config, Error};
 use anvilyn_mcp::{AnvilynServer, Runtime};
 use clap::{Parser, Subcommand};
@@ -37,7 +39,7 @@ enum Commands {
     Start,
     /// Run the MCP STDIO server (alias of start).
     Mcp,
-    /// Check local runtime initialization and required components.
+    /// Diagnose local readiness with PASS/WARN/FAIL findings; initializes private audit state.
     Doctor,
     /// Report the health of a newly initialized local runtime; no daemon is queried.
     Status,
@@ -55,6 +57,9 @@ enum Commands {
     /// Inspect configured capability policy without starting a runtime or writing audit state.
     #[command(subcommand)]
     Security(SecurityCommand),
+    /// Evaluate bounded capability requests without runtime startup or execution.
+    #[command(subcommand)]
+    Policy(PolicyCommand),
     #[command(subcommand)]
     Config(ConfigCommand),
 }
@@ -64,6 +69,11 @@ enum SecurityCommand {
     Inspect,
     /// Explain the capability gate; does not execute the operation or validate a resource.
     Explain { operation: String },
+}
+#[derive(Subcommand)]
+enum PolicyCommand {
+    /// Simulate a confined relative JSON file, or bounded stdin with '-'; requires configuration.
+    Simulate { workflow: String },
 }
 #[derive(Subcommand)]
 enum ConfigCommand {
@@ -147,6 +157,24 @@ async fn run(cli: Cli) -> anyhow::Result<()> {
             cli.json,
         );
     }
+    if matches!(cli.command, Commands::Doctor) {
+        let diagnosis = doctor::diagnose(load(cli.config.as_deref()));
+        print(diagnosis.report, cli.json)?;
+        return match diagnosis.failure {
+            Some(error) => Err(error.into()),
+            None => Ok(()),
+        };
+    }
+    if let Commands::Policy(PolicyCommand::Simulate { workflow }) = &cli.command {
+        let report = simulation::run(cli.config.as_deref(), workflow)?;
+        let denied = report.summary.denied > 0;
+        print(serde_json::to_value(report)?, cli.json)?;
+        return if denied {
+            Err(Error::Denied("simulated capability requests were denied".into()).into())
+        } else {
+            Ok(())
+        };
+    }
     let config = load(cli.config.as_deref())?;
     if matches!(cli.command, Commands::Config(ConfigCommand::Show)) {
         return print(serde_json::to_value(config)?, cli.json);
@@ -179,9 +207,6 @@ async fn run(cli: Cli) -> anyhow::Result<()> {
         return serve(runtime).await;
     }
     let result: anvilyn_core::Result<Value> = match cli.command {
-        Commands::Doctor => Ok(
-            json!({"health":runtime.health(),"configuration":"valid","policy":"read_only","audit":"ready","mcp_tools":anvilyn_core::TOOLS.iter().filter(|name|runtime.policy.authorize(name).is_ok()).count(),"git_inspection":"available when git is installed and metadata is supported"}),
-        ),
         Commands::Status => Ok(
             json!({"health":runtime.health(),"scope":"this local runtime initialization","daemon":false}),
         ),

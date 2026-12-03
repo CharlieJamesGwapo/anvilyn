@@ -46,3 +46,15 @@ See [Windows audit security](WINDOWS_AUDIT_SECURITY.md) for the exact owner-only
 ## Explainable capability policy
 
 `Policy::explain_capability` is the pure fixed-text capability evaluator consumed by `authorize`. Owner CLI security commands load validated policy without constructing Runtime or audit storage. They do not execute tools, validate a target resource, change grants or probe another process. All real invocation checks/audit remain unchanged. The compile-tested `anvilyn-policy/examples/explain.rs` demonstrates the current pre1.0 API. See CLI_REFERENCE.md and the next-generation plan.
+
+## Structured Doctor diagnostics (local continuation)
+
+A private CLI doctor module loads the existing strict configuration, constructs Policy for precise boundary/exclusion diagnostics, resolves an optional external Git candidate without executing it and exercises actual Runtime initialization/shutdown. Runtime retains its own validation and all existing fail-closed audit checks. Findings contain fixed text and safe error categories; no policy/ACL/history repair exists. The successful health object is an initialization snapshot, not daemon/client discovery; shutdown audit failure forces ready=false. No new crate, dependency, unsafe code or MCP capability was added.
+
+## Bounded policy simulation
+
+The policy crate's typed SimulationRequest/SimulationReport API evaluates1–128 named capability requests through the existing explain_capability/authorize decision function. The CLI performs bounded strict JSON deserialization and owner-confined file/stdin reads before calling the pure method. Dispatch returns before Runtime creation, preserving the audit/MCP/storage separation. No workflow/approval engine is added; unsupported requests are denied and resource/runtime conditions remain explicitly unassessed. See [policy simulation](POLICY_SIMULATION.md).
+
+## P1.3 acceptance evidence
+
+No architecture, dependency, public API, product implementation or workflow change is introduced by this validation continuation. A deterministic inventory records current file bytes/types/Git-style modes/link text, with separate code/examples and full-checkout hashes. All preexisting P1.1/P1.2 code/tests/examples remain unchanged. Local tests and foreign compilation retain separate evidence labels; current-source native Linux/Windows gates remain BLOCKED. See ../ANVILYN_P1_3_NATIVE_SECURITY_ACCEPTANCE_REPORT.md.

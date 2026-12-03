@@ -1,0 +1,7 @@
+{
+  "schema_version": 1,
+  "steps": [
+    { "capability": "project_inspect" },
+    { "capability": "capabilities_list" }
+  ]
+}

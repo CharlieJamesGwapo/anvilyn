@@ -157,7 +157,8 @@ Added a bounded exact-artifact downloader with404-only retries, upload-ZIP/build
 - [x] Add a bounded local latency benchmark and real measurements; memory/workflow/concurrency/provider metrics remain explicitly unmeasured.
 - [x] Produce ANVILYN_NEXT_GENERATION_RELEASE_PLAN.md covering feature inventory, DX, CLI/install/examples/SDK/MCP/accessibility/performance/governance/migration and P0–P4 research.
 - [x] Finish source-bound native acceptance for this increment and record actual final counts in the 8C report.
-- [ ] Structured doctor findings, completion, richer configuration/schema and advanced workflow/extension/provider/approval capabilities remain planned; no placeholder commands.
+- [x] Structured Doctor findings implemented locally in the later P1 continuation below; new native acceptance is blocked.
+- [ ] Completion, richer configuration/schema and advanced workflow/extension/provider/approval capabilities remain planned; no placeholder commands.
 
 
 Windows follow-up atdcbb3e8: anonymous identity and retained-control-handle regressions passed. One fixture still assumed an inherited ACE marker would survive protected-DACL normalization. Microsoft documents that protecting the input descriptor clears inherited markers. The test now separately rejects the real SDK inherited-ACE descriptor, observes the kernel normalization and rejects a persistent propagation-flag filesystem fixture. Production continues to require flags0; no ACL entry is ignored or permitted. Original CI47003528390/job143902346944 failure retained.
@@ -175,3 +176,49 @@ Native acceptance passed at `efc69c2233057a1e60cdd304412550ce9bb8d33d`: CI470068
 - [ ] Public release: private reporting/responders/conduct contact, branch policy, two notice gaps/legal review, signer/provenance and independent assurance remain open.
 
 Next recommended task: close human release gates, then structured doctor findings and fresh intended-client acceptance. No advanced workflow/network/plugin/approval system was added.
+
+## Structured Doctor — local P1 continuation (2026-12-03)
+
+- [x] Inspect clean main9450d4f, accepted reports, architecture/CLI/policy/audit/config and actual prior CI status.
+- [x] Write the scoped plan and ledger before implementation; use existing components and no new dependency.
+- [x] Observe four initial failing process tests, then implement structured safe findings with compatible success fields/errors.
+- [x] Cover configuration escalation/bounds, policy failure, no premature audit creation, corrupt/insecure history, shutdown capacity failure, no Git execution/secret echo and a runnable example.
+- [x] Complete local full/MSRV/target checks, audits, documentation and fresh read-only review; record exact evidence in ANVILYN_PLATFORM_ENGINEERING_REPORT.md.
+- [ ] Native current-source Linux/Windows execution: BLOCKED by unavailable local environments and explicit no-push/no-distribution restriction.
+- [ ] Future stages: policy simulation, permission graph, security diff, replay, gateway and execution/provider budgets remain deferred until their prerequisites exist.
+
+Latest restrictions supersede earlier push authority. All current changes stay local/uncommitted; no remote settings or security controls are changed.
+
+Local macOS results:104 Rust tests, zero ignored;77 tooling tests, zero skipped; formatting, workspace/all-target checks, strict Clippy, optimized build and Rust1.89 checks/tests passed. Linux GNU and Windows GNU/MSVC checks are compile-only; Windows MSVC strict Clippy passed. Actionlint and strict cargo-audit0.23.0 passed with zero vulnerabilities/warnings/ignored advisories. Notice inventory covers158 registry packages but retains two winapi GNU text gaps; readiness exits1 for private reporting, branch controls and those gaps. Historical hosted runs at9450d4f do not validate this uncommitted Doctor implementation. Next: authorized native validation of this exact source, then bounded nonexecuting policy simulation design.
+
+## P1.2 — bounded simulation implemented; native acceptance BLOCKED
+
+- [x] Preserve exact starting dirty tree/HEAD/index, review Doctor/report/examples/workflows and rerun available Mac baseline before feature edits (104 Rust/77 tooling passed).
+- [x] Inspect legitimate native routes: no listed native/VM tool or matching installed application found; GitHub self-hosted runners0. Read-only historical base runs succeeded; source upload remains prohibited.
+- [x] Add strict bounded capability-request/report types and pure Policy::simulate using the actual shared evaluator; no new rules engine, dependency or unsafe code.
+- [x] Add owner-only policy simulate file/stdin CLI with real config, unchanged confinement/limits, fixed safe reports and denial exits; never construct Runtime or invoke tools/MCP/Git/network/write/grant APIs.
+- [x] Add API/process bounds, malformed/conflicting policy, unknown/unsupported approval, read-only/no-execution/no-network, actual example, redaction, exit/serialization, FIFO/link/confinement tests.
+- [x] Fresh review found positional arrays accepted by derived structs; independent root/step regression tests failed before object-only parsing fixed both. No duplicate-field or security restriction was weakened.
+- [x] Finish source-bound post-review validation/report:124 Rust/zero ignored,77 tooling/zero skipped, full checks/MSRV/release/target compilation/Actionlint/strict audit passed locally; native-only cases explicitly unverified.
+- [ ] Native Linux/Windows execution of current source: BLOCKED. No external source upload/CI dispatch is authorized, and no local route was identified.
+- [ ] Public-release readiness remains blocked on actual reporting/branch/notice and human review decisions; no administrative change is authorized.
+
+## P1.3 — local checks complete; native security acceptance BLOCKED
+
+- [x] Inspect current main/HEAD/diff and preserve all33 starting modified/untracked paths; capture exact source inventory/modes/link identities and prior-report comparisons.
+- [x] Confirm all180 P1.2 inventory files still match; audit Doctor/simulation/shared policy, STDIO/error/audit/redaction behavior without rewriting components.
+- [x] Run fresh required Cargo format/check/strict Clippy/workspace tests/optimized build, Rust1.89 checks/tests, tooling, Linux/Windows target checks and Actionlint; retain actual results.
+- [x] Run fresh advisory database audit, metadata/notice inventory and read-only maintainer snapshot; report actual findings without waivers.
+- [x] Run additional optimized-binary finding/severity/remediation/unassessed-check and simulation JSON/exit/redaction/no-write contract cases, separate from Rust test counts.
+- [x] Correct stale authorization in workflow documentation and update policy/CLI/security/architecture/onboarding acceptance limits; preserve existing workflow implementations.
+- [ ] Native Linux execution of exact P1.1/P1.2 source: BLOCKED. No usable local route/self-hosted runner was found, and external source uploads are prohibited.
+- [ ] Native Windows Doctor/simulation/CLI/tooling/ACL/storage and downloaded-binary execution: BLOCKED for the same reason. Cross-compilation is not acceptance.
+- [ ] Resolve existing reporting/branch/notice and human release gates under separate appropriate authorization; no settings or approval state changed.
+
+Local counts:124 Rust tests/zero ignored per toolchain,77 tooling tests/zero skipped, nine additional optimized-binary contract cases. Strict audit has zero advisories/warnings/ignores; readiness exits1 for unchanged reporting/branch/notice blockers. No product code or dependency changed.
+
+P1.3 is incomplete. Exact source hashes, real counts/commands/exits and PASS/FAIL/BLOCKED matrices are in ANVILYN_P1_3_NATIVE_SECURITY_ACCEPTANCE_REPORT.md. Recommended next work is authorized native acceptance of this frozen implementation before adding another feature; proposed P1.4 should close native and maintainer evidence gates, not imply P1.3 already passed.
+
+## P1.3 native execution authorization resumed
+
+The owner now authorizes source commits/pushes to main, native Linux/Windows CI and failure fixes. This supersedes earlier local-only restrictions. Existing source is preserved. Publication, signing, tags, deployment and security-setting changes remain prohibited. Native acceptance is pending actual exact-source CI/security/downloaded-binary results in ANVILYN_P1_3_NATIVE_SECURITY_ACCEPTANCE_REPORT.md. No earlier blocked status is silently presented as a pass.

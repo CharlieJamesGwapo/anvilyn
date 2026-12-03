@@ -49,3 +49,17 @@ Run the policy, context, skills, audit, runtime and STDIO tests on each supporte
 ## Capability explanations
 
 Owner `security inspect`/`security explain` reports derive from the same evaluator as real authorization. They are read-only policy diagnostics, not an approval or a claim that a resource can be accessed. No arbitrary unknown operation, root path, secret or caller value is included in explanation text. These commands deliberately do not initialize audit storage, so their success says nothing about audit readiness; actual invocations still fail closed on storage errors. Configuration/policy construction remains validated and can fail.
+
+## Doctor diagnostic boundary
+
+Doctor now emits fixed-text PASS/WARN/FAIL findings, including configuration, policy and audit failures, without exposing paths, configuration bodies, environment values or SDK diagnostics. It performs no external program execution or explicit network request; owner-selected filesystem/PATH locations may involve network mounts. Git discovery uses the existing root-excluding trusted-path resolver and reports presence only. Named-client connectivity, advisory health, provider integrations and tool execution are explicitly not assessed.
+
+Audit initialization/shutdown side effects remain intentional and documented. Corrupt/insecure stores are refused unchanged; capacity exhaustion at shutdown produces FAIL/ready=false and preserves existing history plus any successful startup record. A diagnostic command never grants missing capabilities or repairs permissions. Current local tests do not substitute for new native Linux/Windows acceptance.
+
+## P1.2 bounded simulation boundary
+
+Owner CLI `policy simulate` accepts a strict bounded capability list, not an executable workflow. Policy::simulate reuses the actual capability evaluator and performs no I/O; CLI only reads validated config/root/request input, then prints safe fixed-text results. It does not create Runtime, invoke tools/MCP/Git, issue network requests, create audit state, change files or grant permissions. Arbitrary unknown names and config/project/path/environment values are excluded from reports. Simulated allow is not resource validation or a later execution grant. There is no approval engine: unsupported actions remain denied, no simulated human approval exists. A Mac test runs under OS-denied network/writes/other-program execution; this harness does not add a product sandbox. Owner-selected mounted/network filesystems can still cause OS network traffic during reads. See [full limits](POLICY_SIMULATION.md) and [troubleshooting](TROUBLESHOOTING.md).
+
+## P1.3 local audit and unclosed native gates
+
+Review of actual Doctor/simulation/shared authorization, STDIO/error, audit/redaction and storage boundaries found no new product defect requiring a code change in this continuation. Fresh local regressions, strict advisory checking and optimized-binary contracts passed within their recorded scope; this is maintainer self-review and testing, not independent security assurance. Corrected stale workflow authorization text; no workflow or security policy was relaxed. Native Linux/Windows current-source execution, unsupported-host behavior and genuine approval transitions are not established by Mac results. Disabled private reporting, absent observed branch controls, two notice-text gaps and human release decisions remain open; no settings changed. See ../ANVILYN_P1_3_NATIVE_SECURITY_ACCEPTANCE_REPORT.md.

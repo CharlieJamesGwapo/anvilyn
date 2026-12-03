@@ -1,0 +1,16 @@
+# P1.2 execution ledger
+
+- Starting main9450d4feb68bae99f17836f4b5fdf40ac89729ec with20 modified/new files preserved, empty index. Exact starting status/per-file hashes: work/p1-2-validation/starting-state.json.
+- Before feature edits, real Mac Doctor/full baseline passed104 Rust/zero ignored and77 tooling/zero skipped plus fmt/check/strict Clippy/release. Evidence doctor-baseline/checks.json and original logs.
+- Native tools/VM applications not found by recorded bounded checks; GitHub self-hosted runners0. Old CI/native/Security runs at9450d4f are success, not current dirty-source proof. No external source upload is authorized; native current-source execution remains BLOCKED.
+- Decision: bounded capability requests are supported by the actual pure evaluator; full workflows/approval transitions are not. Strict schema, fixed output,0 simulated grants and explicit not_assessed preserve this boundary.
+- Decision: use existing confined Policy reader for relative files, with stdin for file_read=false. Require explicit existing valid config; simulation alone does not synthesize defaults or initialize audit/runtime.
+
+- Initial CLI tests failed exit101 with missing policy command, then six initial API/process cases passed; subsequent fourteen process/four API cases passed, including OS-denied network/write/other-exec, FIFO, redaction, unchanged corrupt audit and actual example.
+- Fresh internal review found one Important strict-schema defect: derived Serde structs accepted positional arrays. Independent root-array and step-array process regressions both failed (exit0 instead of1) before the fix. The object-only visitor now delegates actual maps to strict derived fields, retaining unknown/duplicate rejection. Serde primary documentation confirms map/sequence struct representation. Original red output preserved; full post-fix validation follows.
+- Reviewer declined native Linux/Windows judgment for lack of current-source native execution; recorded as BLOCKED rather than accepted. No Critical/Minor findings. Review is internal, not external assurance.
+
+- Final: fixed Important object-versus-sequence schema acceptance — positional_array_cannot_replace_the_request_object and positional_array_cannot_replace_a_step_object RED→GREEN; full post-review suite124 Rust/zero ignored and77 tooling/zero skipped. Original red logs retained. No Critical/Minor findings; no deferred minor fixes.
+- Final: Ruling: reviewer declined native Linux/Windows behavior — remain BLOCKED/NOT VERIFIED, foreign-target checks are compilation only; the cost of assuming parity would be an unsupported cross-platform security claim. No upload is permitted.
+- Final validation: format/check/all-target/strict Clippy/release/MSRV1.89/Windows MSVC strict Clippy/GNU target checks/Actionlint all exit0. Optimized example all-allow0, denied1, positional-array1, files unchanged. Strict audit0.23.0/database95ffa3a6 exit0; readiness exit1 for private reporting/branch controls/two notice gaps. No gate was waived.
+- Preserved prior Doctor source/tests/example/guide/report and Cargo manifest/lockfile hashes exactly match starting-state.json. Current implementation remains local/uncommitted/unpushed; no settings, tags, signing, publishing or deployment.

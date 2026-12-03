@@ -1,0 +1,6 @@
+[filesystem]
+root = "."
+
+[permissions]
+git_inspect = false
+capabilities = ["project_inspect", "capabilities_list"]

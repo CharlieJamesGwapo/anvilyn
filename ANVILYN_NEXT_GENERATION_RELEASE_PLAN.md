@@ -24,7 +24,7 @@ Current friction: source-only installation and Rust build prerequisites; `doctor
 | Policy | Implemented | Fixed ten-tool ceiling, explicit configured allowlist, read/Git flags and default deny for unknown/ungranted tools; not per-agent/time-bound/resource-grant delegation |
 | Security Inspector | Implemented in this increment | `security inspect` reports actual configured tool decisions and fixed MCP write/network/shell absence; no audit creation or daemon/client probing |
 | Policy Explainer | Implemented in this increment | `security explain OPERATION` uses the same evaluator as `authorize`; static reason code/text, no unknown-input echo; capability gate only, no resource simulation or approval |
-| Doctor | Partially implemented | Configuration/policy/audit/runtime initialization; does not audit RustSec live, test model providers or establish an MCP client connection |
+| Doctor | Local structured implementation; native acceptance pending | PASS/WARN/FAIL findings with remedies, real initialization/shutdown and trusted Git candidate presence; no live advisory/provider/client probe |
 | Filesystem/audit | Implemented; native acceptance separately tracked | Handle-relative confinement, exclusions and bounds; Unix modes, new Windows protected owner-only ACL helper; fixed metadata audit with locks/capacity, not tamper evidence/recovery |
 | MCP | Implemented server; partial client acceptance | STDIO, tools/resource/prompt and legacy/current protocol regressions; no generic outbound multi-server gateway/HTTP transport |
 | CLI/configuration | Partially implemented | Init/config show/status/inspection/context/skills/audit/start/MCP plus security; strict project TOML, no-overwrite init; no user-global/env override merge, schema migration or shell completion |
@@ -143,7 +143,7 @@ These ideas are opportunities, not claims of market uniqueness; several overlap 
 | Security Inspector/Policy Explainer P1 implemented | Understand actual authority before execution; fits existing evaluator | Overclaiming resource approval; scope explicitly limited | Small bounded ceiling; low ongoing cost; value is accurate local integration, not novel algorithm |
 | Agent Permission Graph P3 planned | Text/visual authority map after agent identity exists | Leaking identities/resources or implying unimplemented isolation | Bounded graph cost; medium ownership; reuse policy envelope rather than separate truth |
 | Workflow Replay P4 deferred | Debug deterministic pipelines after engine exists | Replaying secrets or side effects under stale authority | Storage/input capture cost high; safe reauthorization is essential |
-| Policy Simulation P2 planned | Preview policy changes without granting access | Confusing simulation with execution/approval | Small decision-matrix cost; medium maintenance; extend current capability-only explanations |
+| Policy Simulation P1.2 implemented locally; native acceptance blocked | Preview bounded capability requests against existing policy without execution or grants | Confusing simulation with execution/approval; schema rejects arguments and claimed approval | Reuses the actual evaluator; resource/workflow/configuration-change simulation remains deferred |
 | Security Diff P2 planned | Review config/grant changes before adoption | Leaking secret config or hiding expanded authority | Linear bounded compare; medium schema/migration maintenance |
 | Local Agent Registry P3 deferred | Discover explicit local identities/launches | Ambient discovery, trust or authority inheritance | Index/cache lifecycle medium; requires real identity model |
 | Capability Marketplace Format P3 deferred | Share data-only templates | Untrusted template self-grants, publisher spoofing | Schema/version cost medium; no auto-install/execute authority |
@@ -165,9 +165,9 @@ P0 means security/correctness; P1 core UX; P2 developer productivity; P3 ecosyst
 | --- | --- | --- | --- |
 | N0 P0 native engineering accepted | Trust Windows audit privacy and exact artifact execution | Finish8C helper/native evidence, report original failures and remaining human gates | All native ACL/storage/extracted cases pass on same source; strict audit; no weakened findings |
 | N1 P1 implemented and native-tested | Understand current decisions without execution | Shared pure evaluator, security CLI, tested tutorial/Rust example, baseline; no new runtime authority | Matrix/process/no-write/secret-safe tests and native/MCP regressions; this plan and CLI guide |
-| N2 P1 planned | Diagnose setup problems and bootstrap safely | Structured doctor findings and documented source/offline install; no silent repair/network probes | Synthetic broken states, stable severity/codes, no config/audit history changes outside approved initialization |
+| N2 P1 locally implemented; native acceptance blocked | Diagnose setup problems and bootstrap safely | Structured doctor findings and documented source/offline install; no silent repair or explicit network probes | Real malformed/insecure/full-store regressions and tested walkthrough;104 local Rust/77 tooling tests; Linux/Windows compilation only |
 | N3 P0/P1 planned | Safely introduce stronger operations | Versioned identity/resource/grant/budget/approval envelope and explicit state machine before writes/process/network | Abuse-case/expiry/revocation/replay tests; threat/design review and migration notes |
-| N4 P2 planned | Productive reproducible contribution | Completion/help/schema docs, source examples, policy diff/simulation and supported-platform matrix | Compile and execute every claimed example; no fake workflow/plugin tutorial |
+| N4 P2 planned | Productive reproducible contribution | Completion/help/schema docs, source examples, policy diff/richer resource simulation and supported-platform matrix | Compile and execute every claimed example; no fake workflow/plugin tutorial |
 | N5 P3 deferred | Optional automation/ecosystem | Typed deterministic workflow core, permission-bound adapters, mock providers; depends N3 | End-to-end cancellation/budgets/approval/rollback limits, no implicit trust between servers |
 | N6 P4 research | Stronger isolation/replay/attestation | Native sandbox feasibility, independently anchored audit tamper evidence, reproducible builds/provenance | Independent platform evidence, measured overhead and documented non-goals; separately authorized signing/publication |
 
@@ -186,7 +186,7 @@ Rust floor1.89 and primary1.100.1 have distinct evidence. Native latest runners 
 - [ ] Secret scanning/least-privilege workflow review, exact archive/hash/extraction checks and real source provenance; checksums are not authenticity.
 - [ ] Supported client/platform/config/output/API claims and known limitations are documented at their actual scope.
 - [ ] Actual private reporting/contacts, branch review policy, release responsibility and publisher identity decisions are verified by humans.
-- [ ] Separate explicit authorization exists before any signing, tag, public release artifact, publication or deployment. Current authorization covers source pushes and validation only.
+- [ ] Separate explicit authorization exists before any signing, tag, public release artifact, publication or deployment. The current platform-engineering brief permits local work only; earlier source-push authorization is historical.
 
 Checklist items are gates, not assertions that they passed. Actual results, failure resolutions and remaining blockers belong in the validation report/TASKS, with retained raw evidence.
 
@@ -194,3 +194,14 @@ Checklist items are gates, not assertions that they passed. Actual results, fail
 ## Accepted increment evidence
 
 Native acceptance passed at `efc69c2233057a1e60cdd304412550ce9bb8d33d`: CI47006819728 (Linux/macOS/Windows plus Ubuntu/Windows Rust1.89), native47006836058 (downloaded Linux/Windows binaries) and Security47006819678. See ANVILYN_MILESTONE_8C_VALIDATION_REPORT.md for exact evidence. Public-release human gates remain open. Counts:91 Rust tests on Linux/macOS,87 on Windows;77 tooling tests, five explicit POSIX-only skips on Windows. Native Windows helper13 plus storage3 are included in those totals. The remaining checklist is for future public release readiness, not a claim that this development source is released.
+
+
+## Current platform-engineering continuation
+
+The next selected P1 increment implements structured offline Doctor locally, with fixed safe findings, preserved legacy success/error fields and real audit failure regressions. The latest brief prohibits pushing/distributing changes, so historical hosted acceptance is not current-source evidence. Policy Explain already exists. Policy simulation/graph/security diff/replay and gateway/budget/provider modules remain staged future work, not placeholder commands. See docs/DOCTOR.md and the current platform-engineering report.
+
+Final local evidence and explicit feature-status labels are in ANVILYN_PLATFORM_ENGINEERING_REPORT.md. Native current-source validation is BLOCKED; maintainer readiness is failed rather than waived. No source commits, uploads or settings changes accompany this continuation.
+
+## P1.2 continuation
+
+The later P1.2 brief adds bounded nonexecuting capability-request simulation locally; earlier Doctor-only deferral statements above retain their historical scope. `policy simulate` reuses the actual evaluator, requires a real policy, rejects executable/approval declarations and does not initialize Runtime/audit. There is no approval-required execution capability to simulate: unsupported actions remain denied, approval model is explicitly not_implemented. Resource/workflow execution simulation, graph/diff/replay/gateway/provider budgets remain deferred. Native current-source Linux/Windows acceptance remains blocked by unavailable authorized routes and no external source uploads. Exact evidence and governance gates are in ANVILYN_P1_2_NATIVE_VALIDATION_POLICY_SIMULATION_REPORT.md.

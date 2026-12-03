@@ -118,3 +118,11 @@ anvilyn --json security explain write_file
 These commands explain the actual configured capability gate without running a tool or creating audit state. Unknown operations remain denied; an allowed capability still needs resource validation and mandatory runtime audit. Start with the [tested no-model tutorial](examples/security-inspector/README.md) and [CLI reference](docs/CLI_REFERENCE.md).
 
 The [next-generation release plan](ANVILYN_NEXT_GENERATION_RELEASE_PLAN.md) inventories current features, prioritizes P0–P4 improvements and records a measured local baseline. Workflow/SDK/provider/network/approval expansions remain staged proposals.
+
+## Diagnose local readiness
+
+Run `anvilyn doctor --json` for PASS/WARN/FAIL findings with safe explanations and remedies. Doctor checks actual configuration, policy and runtime/audit startup/shutdown; optional Git discovery never executes the candidate. It preserves the existing initialization fields and failure codes, and does not probe a remote client or advisory service. As before, it creates private audit state and appends lifecycle records. Start with the [tested offline walkthrough](examples/doctor/README.md) and [Doctor guide](docs/DOCTOR.md).
+
+This structured-Doctor continuation is local and uncommitted under the latest instruction. Its native Linux/Windows execution remains unverified; earlier CI results cover their recorded revisions.
+
+For a nonexecuting capability check, try the [bounded policy simulation walkthrough](examples/policy-simulation/README.md): `anvilyn policy simulate workflow.json --json`. It requires a real owner configuration and does not execute operations, grant permissions or initialize audit state. The current local P1.2 increment has separate source-bound validation; native current-source Linux/Windows acceptance remains pending.

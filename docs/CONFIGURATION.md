@@ -90,3 +90,7 @@ Names must match their containing directory and use 1–64 lowercase ASCII lette
 `allowed-tools` is untrusted metadata, not authorization. Validation reports duplicate names, format errors and heuristic risky-instruction warnings. Successful validation does not certify instructions as safe. Listing and inspection return metadata, not the full instruction body.
 
 Install snapshots are bounded by the configured per-file/depth/entry ceilings and an 8 MiB total. Symbolic links, special files, excluded names and existing destination directories are rejected. Installation writes a hash receipt for imported files. A failure can leave an incomplete new destination; ANVILYN does not overwrite it or delete it automatically. Owner review/recovery is required before retrying that same name.
+
+## Simulation input and configuration
+
+The owner-only `policy simulate` command requires a real configuration and uses the existing validated policy without changes. A request file must satisfy file_read, confined relative path/no-follow/exclusion rules and max_file_bytes as well as the64KiB request ceiling. Use `-` stdin to evaluate capability requests with file reads disabled. No argument/approval declaration can widen the fixed read-only ceiling; disabled approval requirements remain invalid configuration. See [bounded policy simulation](POLICY_SIMULATION.md). Existing older commands retain their documented default-config behavior.

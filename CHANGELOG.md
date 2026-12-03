@@ -2,6 +2,22 @@
 
 ## 0.1.0 — unreleased
 
+P1.3 local security validation (native acceptance BLOCKED):
+
+- Preserve P1.1/P1.2 implementation; capture reproducible source inventories and fresh required checks, diagnostic/simulation security matrices and original command evidence.
+- Fresh macOS checks:124 Rust/zero ignored,77 tooling/zero skipped; nine additional optimized-binary contracts. Required Cargo, MSRV, foreign-target checks, Actionlint and strict current-database audit passed; readiness still fails without waivers.
+- Correct stale workflow push authority and document exact current native/approval/integration acceptance limits. No runtime dependency, permission, workflow or product-code change.
+- Native Linux/Windows execution remains unaccepted without an authorized route. Existing governance/notice/human release gates remain open. See ANVILYN_P1_3_NATIVE_SECURITY_ACCEPTANCE_REPORT.md.
+
+P1.2 local additions (native Linux/Windows acceptance blocked):
+
+- Add bounded nonexecuting `policy simulate` with strict object-only JSON, real-policy evaluation, safe decision/constraint reports and no runtime/audit initialization or grants.
+- Add capability/denial/unsupported-approval, bounds, confinement, no-write/no-network and actual-example regressions; a reviewed positional-array schema defect was reproduced and fixed.
+- Preserve all prior Doctor changes and no-upload/no-commit/no-push restrictions. Existing governance and two third-party notice-text blockers remain open.
+- Post-review local validation:124 Rust tests and77 tooling tests passed; formatting/check/strict Clippy/release/MSRV/target compilation/Actionlint/strict advisory checks passed. Native execution and release governance remain separately blocked.
+
+Current platform-engineering validation (local, uncommitted):104 Rust tests and77 tooling tests passed on macOS; formatting/check/all-target/strict Clippy/release/MSRV checks passed. Linux/Windows compilation and workflow lint passed; changed-source native execution remains blocked. Strict dependency audit is clean; two notice-text gaps and administrative/human release gates remain open. See ANVILYN_PLATFORM_ENGINEERING_REPORT.md. The earlier 8C local-incomplete notes below are historical and were followed by native acceptance recorded later in this file.
+
 Milestone 8C local additions (native Windows acceptance incomplete):
 
 - Protected current-user-only Windows audit DACL creation, strict retained-handle validation and revalidation before reads/appends; insecure existing stores are rejected without repair.
@@ -53,3 +69,15 @@ Added a bounded exact-artifact downloader with404-only retries, upload-ZIP/build
 ## Final Milestone8C and selected DX acceptance
 
 Native acceptance passed at `efc69c2233057a1e60cdd304412550ce9bb8d33d`: CI47006819728 (Linux/macOS/Windows plus Ubuntu/Windows Rust1.89), native47006836058 (downloaded Linux/Windows binaries) and Security47006819678. See ANVILYN_MILESTONE_8C_VALIDATION_REPORT.md for exact evidence. Public-release human gates remain open. Native Windows helper13/storage3 and downloaded-binary enforcement passed; no ACL requirement was relaxed. Full counts91 Unix/87 Windows Rust and77 tooling, with five Windows POSIX-only skips. Policy inspector/explainer, tested examples and measured local baseline are included. All original failures remain recorded; contacts/legal/settings/authenticity gates remain pending. No release/signing/tag/deployment.
+
+## Local structured-Doctor continuation — uncommitted
+
+- Add safe PASS/WARN/FAIL findings, remedies, actual policy/tool counts, optional Git candidate presence and explicitly unassessed integrations.
+- Preserve existing success fields and stderr error codes; failed diagnoses additionally return structured stdout reports.
+- Treat failed shutdown audit persistence as unhealthy readiness, preserving fail-closed storage and history.
+- Add real CLI/filesystem regressions and an isolated offline walkthrough. No new dependencies, MCP tools or permission grants.
+- Current changes are local; prior hosted acceptance is historical, and changed-source native Linux/Windows execution remains blocked by the no-upload restriction.
+
+## P1.3 native execution authorization resumed
+
+The owner now authorizes source commits/pushes to main, native Linux/Windows CI and failure fixes. This supersedes earlier local-only restrictions. Existing source is preserved. Publication, signing, tags, deployment and security-setting changes remain prohibited. Native acceptance is pending actual exact-source CI/security/downloaded-binary results in ANVILYN_P1_3_NATIVE_SECURITY_ACCEPTANCE_REPORT.md. No earlier blocked status is silently presented as a pass.

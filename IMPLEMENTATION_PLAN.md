@@ -88,3 +88,23 @@ Execute docs/superpowers/plans/2026-12-03-nextgen-dx.md. The selected increment 
 ## Final Milestone8C and selected DX acceptance
 
 Native acceptance passed at `efc69c2233057a1e60cdd304412550ce9bb8d33d`: CI47006819728 (Linux/macOS/Windows plus Ubuntu/Windows Rust1.89), native47006836058 (downloaded Linux/Windows binaries) and Security47006819678. See ANVILYN_MILESTONE_8C_VALIDATION_REPORT.md for exact evidence. Public-release human gates remain open. Native Windows helper13/storage3 and downloaded-binary enforcement passed; no ACL requirement was relaxed. Full counts91 Unix/87 Windows Rust and77 tooling, with five Windows POSIX-only skips. Policy inspector/explainer, tested examples and measured local baseline are included. All original failures remain recorded; contacts/legal/settings/authenticity gates remain pending. No release/signing/tag/deployment.
+
+## Structured Doctor — selected P1 local milestone
+
+Execute docs/superpowers/plans/2026-12-03-structured-doctor.md. The latest owner brief authorizes local changes/tests only and prohibits pushing, publishing, signing, tagging, deploying, distributing artifacts or changing repository/security settings. Preserve main9450d4f as the base, leave implementation uncommitted, verify historical CI through read-only lookups and report new native execution as blocked without an authorized environment. Existing Policy Explain is reused; simulation/graph/diff/replay/gateway/budget modules remain staged future work.
+
+Local implementation and validation are complete:104 Rust/77 tooling tests passed on macOS, including real corrupt/insecure/capacity audit failures, safe diagnostics and the runnable example. Formatting/check/all-target/strict Clippy/release/MSRV/target compilation/Actionlint/strict advisory checks passed. Native current-source Linux/Windows acceptance remains blocked, and maintainer readiness remains failed for actual administrative/notice gates. See ANVILYN_PLATFORM_ENGINEERING_REPORT.md; do not treat this local increment as native release acceptance.
+
+## P1.2 — native-route audit and bounded policy simulation
+
+Execute docs/superpowers/plans/2026-12-03-p1-2-simulation.md. Preserve prior dirty Doctor work and rerun available native Mac validation before adding code. Reuse the existing pure policy evaluator for a bounded strict JSON capability list; input is not an executable workflow or approval assertion. Owner CLI dispatch must return before Runtime, retain confined file reading or bounded stdin, require a real config and never grant permissions. Native Linux/Windows current-source execution is BLOCKED without an authorized route; historical CI is not new evidence. Keep all changes local/uncommitted/unpushed. Final acceptance scope and current release gates belong in the required outputs P1.2 report.
+
+## P1.3 — native validation and security acceptance
+
+Preserve the existing dirty P1.1/P1.2 implementation and review actual source/reports before verification. Record deterministic inventories including current content, type, executable mode and link identity; compare with P1.2 instead of assuming equality. Run the required pinned Cargo/MSRV/tooling/Actionlint/strict fresh-advisory checks, safe optimized-binary contracts and read-only native-route/governance inspection. Retain original argv/exits/output and distinguish local execution, foreign compilation and hosted execution. No implementation rewrite or new dependency is justified without a verified defect.
+
+Current-source Linux/Windows execution is BLOCKED: no authorized route was identified and external source uploads are prohibited. Historical green CI at9450d4f is not acceptance of this dirty tree. Update docs/WORKFLOW_STRUCTURE.md to remove stale push authorization; preserve actual workflow files. Required report: ANVILYN_P1_3_NATIVE_SECURITY_ACCEPTANCE_REPORT.md. P1.3 remains incomplete until both native execution gates pass; settings/legal/contact/signing approvals remain separate.
+
+## P1.3 native execution authorization resumed
+
+The owner now authorizes source commits/pushes to main, native Linux/Windows CI and failure fixes. This supersedes earlier local-only restrictions. Existing source is preserved. Publication, signing, tags, deployment and security-setting changes remain prohibited. Native acceptance is pending actual exact-source CI/security/downloaded-binary results in ANVILYN_P1_3_NATIVE_SECURITY_ACCEPTANCE_REPORT.md. No earlier blocked status is silently presented as a pass.

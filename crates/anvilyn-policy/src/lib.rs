@@ -4,6 +4,7 @@
 //! Symbolic links are never followed, including inside the root. This is a
 //! capability boundary, not an operating-system sandbox: other code in the
 //! process and same-user processes retain their ambient OS permissions.
+mod simulation;
 use anvilyn_core::{Config, Error, Result, TOOLS};
 use cap_fs_ext::{DirExt, FollowSymlinks, OpenOptionsFollowExt, OpenOptionsSyncExt};
 use cap_std::{
@@ -12,6 +13,7 @@ use cap_std::{
 };
 use globset::{GlobBuilder, GlobSet, GlobSetBuilder};
 use serde::Serialize;
+pub use simulation::*;
 use std::{
     io::Read,
     path::{Component, Path, PathBuf},

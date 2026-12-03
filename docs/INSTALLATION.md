@@ -79,3 +79,13 @@ Fetch the locked dependencies/toolchain components in a prepared trusted environ
 Before upgrading, stop client-owned runtimes and preserve owner-approved configuration/audit backups, review the source revision/changelog and Windows migration limits, rebuild and rerun doctor. Existing audit history is not automatically migrated or removed. For an actual Cargo installation, `cargo uninstall anvilyn-cli` removes that installed binary; source-built binaries and client launch entries are owner-managed. Do not remove personal configs, credentials or audit history as automatic cleanup. No Homebrew/Scoop/APT/container or signed binary distribution is claimed.
 
 For no-model onboarding, use the tested examples/security-inspector tutorial and docs/CLI_REFERENCE.md in the source repository.
+
+## Readiness and troubleshooting
+
+After `anvilyn init`, run `anvilyn doctor --json`. Review each finding's status, why and remediation, then check the process exit code. An empty configured tool set or unavailable optional Git produces WARN; malformed configuration or failed audit startup/shutdown produces FAIL/exit1. Doctor does not install dependencies, execute Git, query a model, edit config or repair audit permissions. See [DOCTOR.md](DOCTOR.md) and the [small tested example](../examples/doctor/README.md).
+
+After init → doctor → the read-only example → security inspection, use the [policy simulation example](../examples/policy-simulation/README.md) to check a bounded request list without execution or additional audit writes. It needs no provider or MCP client and never changes configuration. See [troubleshooting](TROUBLESHOOTING.md) for missing config, stdin, bounds and denial results.
+
+## P1.3 onboarding validation status
+
+The real Doctor and policy-simulation example files reran successfully on the local Mac. These are source-built/local-executable observations, not evidence of a newly downloaded Linux/Windows release. Current-source native acceptance and public release gates remain open. A source inventory or checksum identifies bytes; it does not establish publisher authenticity or signing. See ../ANVILYN_P1_3_NATIVE_SECURITY_ACCEPTANCE_REPORT.md before broadening platform claims.
