@@ -81,7 +81,7 @@ class Session:
         self.child.stdin.write((json.dumps({"jsonrpc":"2.0","id":self.identifier,"method":method,"params":params})+"\n").encode());self.child.stdin.flush()
         start=time.monotonic()
         while time.monotonic()-start<10:
-            if max(self.out.tell(),self.err.tell())>release.MAX_DOCUMENT_BYTES:
+            if max(release._capture_size(self.out),release._capture_size(self.err))>release.MAX_DOCUMENT_BYTES:
                 raise release.ReleaseError("execution_failed","MCP output exceeded bound")
             data=release._read(self.out_path,release.MAX_DOCUMENT_BYTES)
             for line in data[:data.rfind(b"\n")+1].splitlines():
@@ -113,7 +113,7 @@ def _execute(binary,args,project,env,logs,label,commands,success=True):
         with subprocess.Popen([str(binary),*args],cwd=project,env=env,stdin=subprocess.DEVNULL,stdout=stdout,stderr=stderr) as child:
             start=time.monotonic()
             while child.poll() is None:
-                if time.monotonic()-start>15 or max(stdout.tell(),stderr.tell())>release.MAX_DOCUMENT_BYTES:
+                if time.monotonic()-start>15 or max(release._capture_size(stdout),release._capture_size(stderr))>release.MAX_DOCUMENT_BYTES:
                     child.kill();child.wait(timeout=5)
                     raise release.ReleaseError("execution_failed","Native CLI exceeded execution bounds")
                 time.sleep(0.01)

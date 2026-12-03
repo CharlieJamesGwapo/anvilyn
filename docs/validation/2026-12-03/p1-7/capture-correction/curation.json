@@ -1,0 +1,86 @@
+[
+  {
+    "source": "work/p1-7/384082605527278b69b0332f71ee75eb9e1f9942/selected-runs.json",
+    "curated": "selected-runs.json",
+    "raw_sha256": "1c720a79b1f9cb019d1e53cc4450eac9a9158597462a5e65453af64a9afdaeae",
+    "curated_sha256": "1c720a79b1f9cb019d1e53cc4450eac9a9158597462a5e65453af64a9afdaeae"
+  },
+  {
+    "source": "work/p1-7/384082605527278b69b0332f71ee75eb9e1f9942/47076284086-run.json",
+    "curated": "47076284086-run.json",
+    "raw_sha256": "733fa02917006af7f808a4601705fed914a70896cbf36c96d8e61d804cb77754",
+    "curated_sha256": "733fa02917006af7f808a4601705fed914a70896cbf36c96d8e61d804cb77754"
+  },
+  {
+    "source": "work/p1-7/384082605527278b69b0332f71ee75eb9e1f9942/47076284086-jobs.json",
+    "curated": "47076284086-jobs.json",
+    "raw_sha256": "f49ea912fea1847a577681ed0f2feab7d27dc74015874e480e27d277ca713682",
+    "curated_sha256": "f49ea912fea1847a577681ed0f2feab7d27dc74015874e480e27d277ca713682"
+  },
+  {
+    "source": "work/p1-7/384082605527278b69b0332f71ee75eb9e1f9942/47076284086-artifacts.json",
+    "curated": "47076284086-artifacts.json",
+    "raw_sha256": "c759249fae2d45c2417639dc60e4512efa2d0ba4c30593a0dd8e5d4fe8e124a2",
+    "curated_sha256": "c759249fae2d45c2417639dc60e4512efa2d0ba4c30593a0dd8e5d4fe8e124a2"
+  },
+  {
+    "source": "work/p1-7/384082605527278b69b0332f71ee75eb9e1f9942/native-artifacts/anvilyn-native-evidence-windows-47076284086-1/checks.json",
+    "curated": "failed-windows-checks.json",
+    "raw_sha256": "e6576d9c8507763ace2e3f52356bb7fa22946904cb6f960dc794e6123745eb6b",
+    "curated_sha256": "e6576d9c8507763ace2e3f52356bb7fa22946904cb6f960dc794e6123745eb6b"
+  },
+  {
+    "source": "work/p1-7/384082605527278b69b0332f71ee75eb9e1f9942/native-artifacts/anvilyn-native-evidence-windows-47076284086-1/release-tests.log",
+    "curated": "failed-windows-tooling.log",
+    "raw_sha256": "ea24235a4c8fe2fe678c376c850f066f8b61a34b8f35af52377d08e5d90373e9",
+    "curated_sha256": "d7110996099a47bbd672697d1c01690005167c6bee939d04a98246750e9b679f"
+  },
+  {
+    "source": "work/p1-7/384082605527278b69b0332f71ee75eb9e1f9942/native-artifacts/anvilyn-native-evidence-linux-47076284086-1/execution.json",
+    "curated": "initial-linux-execution.json",
+    "raw_sha256": "db8d1f2ebe63be3a9c4ebd456cfe6570ffbc5f36e993df9c214de365f245a73c",
+    "curated_sha256": "db8d1f2ebe63be3a9c4ebd456cfe6570ffbc5f36e993df9c214de365f245a73c"
+  },
+  {
+    "source": "work/p1-7/capture-red.log",
+    "curated": "capture-red.log",
+    "raw_sha256": "42e7eb8377dc852ca984b53d1714df79e4291d933969b3fc6971a0ff1ffb6b93",
+    "curated_sha256": "42e7eb8377dc852ca984b53d1714df79e4291d933969b3fc6971a0ff1ffb6b93"
+  },
+  {
+    "source": "work/p1-7/capture-green.log",
+    "curated": "capture-green.log",
+    "raw_sha256": "fc607007889d5eecae72aa40ac3c2b517cfc8e14bdd910e1237b6c44bffb07d9",
+    "curated_sha256": "fc607007889d5eecae72aa40ac3c2b517cfc8e14bdd910e1237b6c44bffb07d9"
+  },
+  {
+    "source": "work/p1-7/capture-green-r2.log",
+    "curated": "capture-green-r2.log",
+    "raw_sha256": "1368707845c86a3078d8aa168ce286a13ad497f3cca1b3a8d894daaf16f21acf",
+    "curated_sha256": "1368707845c86a3078d8aa168ce286a13ad497f3cca1b3a8d894daaf16f21acf"
+  },
+  {
+    "source": "work/p1-7/validation-r4/commands.json",
+    "curated": "local-commands.json",
+    "raw_sha256": "ef5690dc657407ccc009b98df7d92aea54e640aae26d6ab50c509d89e567c6b1",
+    "curated_sha256": "ef5690dc657407ccc009b98df7d92aea54e640aae26d6ab50c509d89e567c6b1"
+  },
+  {
+    "source": "work/p1-7/validation-r4/local/checks.json",
+    "curated": "local-checks.json",
+    "raw_sha256": "4bccc0378493fc8494d2c2380018f1b106c27d70a2f8890471612773b6f70f83",
+    "curated_sha256": "4bccc0378493fc8494d2c2380018f1b106c27d70a2f8890471612773b6f70f83"
+  },
+  {
+    "source": "work/p1-7/validation-r4/local/release-tests.log",
+    "curated": "local-tooling.log",
+    "raw_sha256": "c8c551f022102623ccaf75abb0e3241323ebece9971f19972f3db14150b77e04",
+    "curated_sha256": "c8c551f022102623ccaf75abb0e3241323ebece9971f19972f3db14150b77e04"
+  },
+  {
+    "source": "work/p1-7/capture-local/comparison.json",
+    "curated": "local-capture-comparison.json",
+    "raw_sha256": "b9064da7946d44d3f0f76803c1b951fe568859ad8506b3efd404f58c894c5a91",
+    "curated_sha256": "b9064da7946d44d3f0f76803c1b951fe568859ad8506b3efd404f58c894c5a91"
+  }
+]

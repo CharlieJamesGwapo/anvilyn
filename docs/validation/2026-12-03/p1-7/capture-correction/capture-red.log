@@ -1,0 +1,40 @@
+test_executable_captures_never_query_shared_cursor (test_capture_observation.CaptureObservationTests) ... FAIL
+test_metadata_capture_never_queries_shared_cursor (test_capture_observation.CaptureObservationTests) ... FAIL
+test_size_observation_preserves_cursor_and_rejects_overflow (test_capture_observation.CaptureObservationTests) ... ERROR
+
+======================================================================
+ERROR: test_size_observation_preserves_cursor_and_rejects_overflow (test_capture_observation.CaptureObservationTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/a1234/Documents/Codex/2026-12-03/first-execution-sequence-1-initialize-repository/scripts/tests/test_capture_observation.py", line 47, in test_size_observation_preserves_cursor_and_rejects_overflow
+    self.assertEqual(release._capture_size(stream), 5)
+AttributeError: module 'release' has no attribute '_capture_size'
+
+======================================================================
+FAIL: test_executable_captures_never_query_shared_cursor (test_capture_observation.CaptureObservationTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/a1234/Documents/Codex/2026-12-03/first-execution-sequence-1-initialize-repository/scripts/tests/test_capture_observation.py", line 40, in test_executable_captures_never_query_shared_cursor
+    self.assertEqual(release._smoke_command(sys.executable, args, root, dict(os.environ), logs).strip(), b'123')
+  File "/Users/a1234/Documents/Codex/2026-12-03/first-execution-sequence-1-initialize-repository/scripts/release.py", line 322, in _smoke_command
+    if time.monotonic() - started > 10 or max(stdout.tell(), stderr.tell()) > MAX_DOCUMENT_BYTES:
+  File "/Users/a1234/Documents/Codex/2026-12-03/first-execution-sequence-1-initialize-repository/scripts/tests/test_capture_observation.py", line 23, in tell
+    def tell(self): raise AssertionError("shared child output cursor queried")
+AssertionError: shared child output cursor queried
+
+======================================================================
+FAIL: test_metadata_capture_never_queries_shared_cursor (test_capture_observation.CaptureObservationTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/a1234/Documents/Codex/2026-12-03/first-execution-sequence-1-initialize-repository/scripts/tests/test_capture_observation.py", line 29, in test_metadata_capture_never_queries_shared_cursor
+    value = release._run_metadata([sys.executable, '-c', "import time;time.sleep(0.05);print(123)"], Path(directory))
+  File "/Users/a1234/Documents/Codex/2026-12-03/first-execution-sequence-1-initialize-repository/scripts/release.py", line 440, in _run_metadata
+    if time.monotonic() - started > timeout or stdout.tell() > MAX_DOCUMENT_BYTES:
+  File "/Users/a1234/Documents/Codex/2026-12-03/first-execution-sequence-1-initialize-repository/scripts/tests/test_capture_observation.py", line 23, in tell
+    def tell(self): raise AssertionError("shared child output cursor queried")
+AssertionError: shared child output cursor queried
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.144s
+
+FAILED (failures=2, errors=1)

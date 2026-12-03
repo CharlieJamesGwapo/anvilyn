@@ -1,0 +1,24 @@
+test_executable_captures_never_query_shared_cursor (test_capture_observation.CaptureObservationTests) ... ERROR
+test_metadata_capture_never_queries_shared_cursor (test_capture_observation.CaptureObservationTests) ... ok
+test_size_observation_preserves_cursor_and_rejects_overflow (test_capture_observation.CaptureObservationTests) ... ok
+
+======================================================================
+ERROR: test_executable_captures_never_query_shared_cursor (test_capture_observation.CaptureObservationTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/a1234/Documents/Codex/2026-12-03/first-execution-sequence-1-initialize-repository/scripts/tests/test_capture_observation.py", line 37, in test_executable_captures_never_query_shared_cursor
+    self.assertEqual(release._smoke_command(sys.executable, args, root, dict(os.environ), logs).strip(), b'123')
+  File "/Users/a1234/Documents/Codex/2026-12-03/first-execution-sequence-1-initialize-repository/scripts/release.py", line 333, in _smoke_command
+    return _read(logs / (args[-1] + ".stdout"), MAX_DOCUMENT_BYTES)
+  File "/Users/a1234/Documents/Codex/2026-12-03/first-execution-sequence-1-initialize-repository/scripts/release.py", line 82, in _read
+    path = _no_links(path)
+  File "/Users/a1234/Documents/Codex/2026-12-03/first-execution-sequence-1-initialize-repository/scripts/release.py", line 75, in _no_links
+    _fail("unsafe_path", "Symbolic paths are not accepted")
+  File "/Users/a1234/Documents/Codex/2026-12-03/first-execution-sequence-1-initialize-repository/scripts/release.py", line 63, in _fail
+    raise ReleaseError(code, message)
+release.ReleaseError: Symbolic paths are not accepted
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.224s
+
+FAILED (errors=1)

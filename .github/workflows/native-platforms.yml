@@ -38,6 +38,8 @@ jobs:
         run: |
           rustup toolchain install --no-self-update --profile minimal --component rustfmt,clippy
           rustup show
+      - name: Compare legacy and metadata-only output capture without weakening help acceptance
+        run: python scripts/capture_probe.py --evidence-directory work/native-validation/capture-comparison
       - name: Execute Windows security-helper preflight
         if: runner.os == 'Windows'
         shell: bash

@@ -1,0 +1,7 @@
+{
+  "base_revision": "384082605527278b69b0332f71ee75eb9e1f9942",
+  "source_dirty": true,
+  "code_examples_sha256": "4d6a3e54ba77c0517c6b1dc6cb0723462fc00ea82b03d842e04363fa79f29d6f",
+  "runtime_code_changed": false,
+  "scope": "capture instrumentation and regression changes only; new exact-source native validation required"
+}

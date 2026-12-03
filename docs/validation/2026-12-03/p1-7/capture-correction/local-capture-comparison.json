@@ -1,0 +1,131 @@
+{
+  "scope": "synthetic capture comparison; legacy is diagnostic, not accepted execution",
+  "platform": "macOS-15.5-arm64-arm-64bit",
+  "python": "3.9.6 (default, Apr 30 2025, 02:07:17) \n[Clang 17.0.0 (clang-1700.0.13.5)]",
+  "expected_bytes": 65536,
+  "expected_sha256": "2a7b6338832842d5034bc83850f83b1608990204adf4e99264eb458f21e5d4d2",
+  "metadata_controls_passed": true,
+  "legacy_corruption_observed": false,
+  "results": [
+    {
+      "method": "legacy_tell",
+      "round": 0,
+      "exit_code": 0,
+      "polls": 2133,
+      "bytes": [
+        65536,
+        65536
+      ],
+      "sha256": [
+        "2a7b6338832842d5034bc83850f83b1608990204adf4e99264eb458f21e5d4d2",
+        "2a7b6338832842d5034bc83850f83b1608990204adf4e99264eb458f21e5d4d2"
+      ],
+      "matches": true
+    },
+    {
+      "method": "legacy_tell",
+      "round": 1,
+      "exit_code": 0,
+      "polls": 2155,
+      "bytes": [
+        65536,
+        65536
+      ],
+      "sha256": [
+        "2a7b6338832842d5034bc83850f83b1608990204adf4e99264eb458f21e5d4d2",
+        "2a7b6338832842d5034bc83850f83b1608990204adf4e99264eb458f21e5d4d2"
+      ],
+      "matches": true
+    },
+    {
+      "method": "legacy_tell",
+      "round": 2,
+      "exit_code": 0,
+      "polls": 2187,
+      "bytes": [
+        65536,
+        65536
+      ],
+      "sha256": [
+        "2a7b6338832842d5034bc83850f83b1608990204adf4e99264eb458f21e5d4d2",
+        "2a7b6338832842d5034bc83850f83b1608990204adf4e99264eb458f21e5d4d2"
+      ],
+      "matches": true
+    },
+    {
+      "method": "legacy_tell",
+      "round": 3,
+      "exit_code": 0,
+      "polls": 2132,
+      "bytes": [
+        65536,
+        65536
+      ],
+      "sha256": [
+        "2a7b6338832842d5034bc83850f83b1608990204adf4e99264eb458f21e5d4d2",
+        "2a7b6338832842d5034bc83850f83b1608990204adf4e99264eb458f21e5d4d2"
+      ],
+      "matches": true
+    },
+    {
+      "method": "handle_metadata",
+      "round": 0,
+      "exit_code": 0,
+      "polls": 2122,
+      "bytes": [
+        65536,
+        65536
+      ],
+      "sha256": [
+        "2a7b6338832842d5034bc83850f83b1608990204adf4e99264eb458f21e5d4d2",
+        "2a7b6338832842d5034bc83850f83b1608990204adf4e99264eb458f21e5d4d2"
+      ],
+      "matches": true
+    },
+    {
+      "method": "handle_metadata",
+      "round": 1,
+      "exit_code": 0,
+      "polls": 2122,
+      "bytes": [
+        65536,
+        65536
+      ],
+      "sha256": [
+        "2a7b6338832842d5034bc83850f83b1608990204adf4e99264eb458f21e5d4d2",
+        "2a7b6338832842d5034bc83850f83b1608990204adf4e99264eb458f21e5d4d2"
+      ],
+      "matches": true
+    },
+    {
+      "method": "handle_metadata",
+      "round": 2,
+      "exit_code": 0,
+      "polls": 2148,
+      "bytes": [
+        65536,
+        65536
+      ],
+      "sha256": [
+        "2a7b6338832842d5034bc83850f83b1608990204adf4e99264eb458f21e5d4d2",
+        "2a7b6338832842d5034bc83850f83b1608990204adf4e99264eb458f21e5d4d2"
+      ],
+      "matches": true
+    },
+    {
+      "method": "handle_metadata",
+      "round": 3,
+      "exit_code": 0,
+      "polls": 2121,
+      "bytes": [
+        65536,
+        65536
+      ],
+      "sha256": [
+        "2a7b6338832842d5034bc83850f83b1608990204adf4e99264eb458f21e5d4d2",
+        "2a7b6338832842d5034bc83850f83b1608990204adf4e99264eb458f21e5d4d2"
+      ],
+      "matches": true
+    }
+  ]
+}

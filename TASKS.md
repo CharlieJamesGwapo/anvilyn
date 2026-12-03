@@ -285,8 +285,10 @@ P1.6 final follow-up adds32paired help-capture rounds (64calls) to110tooling tes
 - [x] Add owner CLI plan/verify with mandatory private audit, stable exit semantics, no project/config repair and unchanged legacy context/MCP behavior.
 - [x] Add real policy/planner/CLI tests, deterministic partial-read/enumeration fault regressions and independent native extracted-binary hashes/audit-delta assertions.
 - [x] Complete one independent review and address its six findings without reducing security restrictions.
-- [x] Complete final local Cargo/tooling/MSRV/lint/security evidence:168 Rust/113 tooling,0ignored/skips; strict audit0findings, notices158/96/0, readiness1 retained.
+- [x] Complete final local Cargo/tooling/MSRV/lint/security evidence:168 Rust/116 tooling,0ignored/skips; strict audit0findings, notices158/96/0, readiness1 retained.
 - [ ] Push authorized exact source and accept native downloaded Linux/Windows execution plus hosted macOS/MSRV checks.
 - [ ] Record source-bound results, remaining client/human release gates and final pushed-main verification.
 
 Design: docs/superpowers/specs/2026-12-03-p1-7-context-design.md. Plan: docs/superpowers/plans/2026-12-03-p1-7-context.md. Guide: docs/CONTEXT_PLANNING.md. Report: ANVILYN_P1_7_TASK_CONTEXT_ACCEPTANCE_REPORT.md (local PASS; exact-source native pending). Hashes cover sanitized views, not hidden raw bytes or authorship; no atomic snapshot or complete secret detection is promised. Original P1.6 Windows incomplete-help observation remains an unexplained release-quality investigation. Named-client results remain historical/partial P1.5. Public-release human gates remain pending; no publishing, signing, tags, deployment or settings change.
+
+P1.7 initial3840826 native Windows FAILED mandatory full-help capture at round26, despite passing CI/Security/Linux. Failure retained; capture helpers now use metadata sizes and three regressions, controlled native probe added. Latest local168Rust/116tooling/MSRV/checks pass. Native acceptance for the corrected exact source is pending; historical help root cause remains under investigation.

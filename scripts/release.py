@@ -314,12 +314,17 @@ def verify(archive, checksum):
     return _checked_contents(archive, checksum)[0]
 
 
+def _capture_size(stream):
+    # Metadata inspection must not seek a cursor shared with a writing child.
+    return os.fstat(stream.fileno()).st_size
+
+
 def _smoke_command(binary, args, project, env, logs):
     with (logs / (args[-1] + ".stdout")).open("wb") as stdout, (logs / (args[-1] + ".stderr")).open("wb") as stderr:
         with subprocess.Popen([str(binary), *args], cwd=project, env=env, stdout=stdout, stderr=stderr, stdin=subprocess.DEVNULL) as child:
             started = time.monotonic()
             while child.poll() is None:
-                if time.monotonic() - started > 10 or max(stdout.tell(), stderr.tell()) > MAX_DOCUMENT_BYTES:
+                if time.monotonic() - started > 10 or max(_capture_size(stdout), _capture_size(stderr)) > MAX_DOCUMENT_BYTES:
                     child.kill(); child.wait()
                     _fail("smoke_failed", "Candidate command exceeded validation limits")
                 time.sleep(0.01)
@@ -379,7 +384,7 @@ def _protocol_smoke(binary, project, env, logs):
                 send({"jsonrpc": "2.0", "id": identifier, "method": method, "params": params})
                 started = time.monotonic()
                 while time.monotonic() - started < 10:
-                    if max(stdout.tell(), stderr.tell()) > MAX_DOCUMENT_BYTES:
+                    if max(_capture_size(stdout), _capture_size(stderr)) > MAX_DOCUMENT_BYTES:
                         _fail("smoke_failed", "Candidate protocol output exceeded limit")
                     data = _read(output_path, MAX_DOCUMENT_BYTES)
                     complete = data[:data.rfind(b"\n") + 1]
@@ -437,11 +442,11 @@ def _run_metadata(command, root, env=None, timeout=15):
                                   stdin=subprocess.DEVNULL) as child:
                 started = time.monotonic()
                 while child.poll() is None:
-                    if time.monotonic() - started > timeout or stdout.tell() > MAX_DOCUMENT_BYTES:
+                    if time.monotonic() - started > timeout or _capture_size(stdout) > MAX_DOCUMENT_BYTES:
                         child.kill(); child.wait()
                         _fail("input_unavailable", "Build metadata command exceeded limits")
                     time.sleep(0.01)
-                if child.returncode or stdout.tell() > MAX_DOCUMENT_BYTES:
+                if child.returncode or _capture_size(stdout) > MAX_DOCUMENT_BYTES:
                     _fail("input_unavailable", "Build metadata could not be read within limits")
             stdout.seek(0)
             return stdout.read(MAX_DOCUMENT_BYTES)
