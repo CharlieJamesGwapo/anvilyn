@@ -1,0 +1,34 @@
+   Compiling anvilyn-policy v0.1.0 (/Users/a1234/Documents/Codex/2026-12-03/first-execution-sequence-1-initialize-repository/crates/anvilyn-policy)
+   Compiling anvilyn-context v0.1.0 (/Users/a1234/Documents/Codex/2026-12-03/first-execution-sequence-1-initialize-repository/crates/anvilyn-context)
+   Compiling anvilyn-skills v0.1.0 (/Users/a1234/Documents/Codex/2026-12-03/first-execution-sequence-1-initialize-repository/crates/anvilyn-skills)
+   Compiling anvilyn-mcp v0.1.0 (/Users/a1234/Documents/Codex/2026-12-03/first-execution-sequence-1-initialize-repository/crates/anvilyn-mcp)
+   Compiling anvilyn-cli v0.1.0 (/Users/a1234/Documents/Codex/2026-12-03/first-execution-sequence-1-initialize-repository/crates/anvilyn-cli)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 1.98s
+     Running tests/context_planning.rs (target/debug/build/anvilyn-cli/e5724bbb54ad03f8/out/context_planning-e5724bbb54ad03f8)
+
+running 8 tests
+test receipt_text_never_enters_verification_output_or_audit ... ok
+test real_selected_config_and_narrowed_root_work_outside_the_project_cwd ... ok
+test plan_and_verify_are_real_audited_commands_and_legacy_context_keeps_its_shape ... ok
+test edited_and_missing_sources_print_index_only_stale_reports_and_exit_one ... FAILED
+test default_results_respect_owner_limits_and_input_file_limit_remains_enforced ... ok
+test malformed_and_oversized_receipts_and_tasks_do_not_echo_inputs ... ok
+test blocked_receipt_paths_and_corrupt_audit_fail_closed_without_repair ... ok
+test new_modes_require_real_config_and_current_context_and_search_grants ... ok
+
+failures:
+
+---- edited_and_missing_sources_print_index_only_stale_reports_and_exit_one stdout ----
+
+thread 'edited_and_missing_sources_print_index_only_stale_reports_and_exit_one' (3004185) panicked at crates/anvilyn-cli/tests/context_planning.rs:126:5:
+completed mismatch is not invalid input: {"error":{"code":"invalid_input","message":"Invalid operation parameters"}}
+
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    edited_and_missing_sources_print_index_only_stale_reports_and_exit_one
+
+test result: FAILED. 7 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.83s
+
+error: test failed, to rerun pass `-p anvilyn-cli --test context_planning`

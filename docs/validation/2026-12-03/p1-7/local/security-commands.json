@@ -1,0 +1,67 @@
+[
+  {
+    "check": "fetch-database",
+    "command": [
+      "git",
+      "clone",
+      "--depth",
+      "1",
+      "https://github.com/RustSec/advisory-db",
+      "/Users/a1234/Documents/Codex/2026-12-03/first-execution-sequence-1-initialize-repository/work/p1-7/security/advisory-db"
+    ],
+    "exit_code": 0,
+    "seconds": 1.75
+  },
+  {
+    "check": "audit",
+    "command": [
+      "work/native-validation/security-tools/bin/cargo-audit",
+      "audit",
+      "--db",
+      "/Users/a1234/Documents/Codex/2026-12-03/first-execution-sequence-1-initialize-repository/work/p1-7/security/advisory-db",
+      "--file",
+      "Cargo.lock",
+      "--no-fetch",
+      "--json",
+      "--deny",
+      "warnings"
+    ],
+    "exit_code": 0,
+    "seconds": 0.09
+  },
+  {
+    "check": "metadata",
+    "command": [
+      "/Users/a1234/Documents/Codex/2026-12-03/first-execution-sequence-1-initialize-repository/work/cargo",
+      "metadata",
+      "--format-version",
+      "1",
+      "--locked",
+      "--offline"
+    ],
+    "exit_code": 0,
+    "seconds": 0.26
+  },
+  {
+    "check": "notices",
+    "command": [
+      "python3",
+      "scripts/check_notices.py",
+      "--metadata",
+      "/Users/a1234/Documents/Codex/2026-12-03/first-execution-sequence-1-initialize-repository/work/p1-7/security/metadata.json"
+    ],
+    "exit_code": 0,
+    "seconds": 0.06
+  },
+  {
+    "check": "maintainer-readiness",
+    "command": [
+      "python3",
+      "scripts/maintainer_readiness.py",
+      "--repository",
+      "CharlieJamesGwapo/anvilyn"
+    ],
+    "exit_code": 1,
+    "seconds": 3.25
+  }
+]

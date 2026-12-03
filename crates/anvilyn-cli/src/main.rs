@@ -1,5 +1,6 @@
 //! Owner CLI. MCP never exposes installation or permission-changing commands.
 mod client_preview;
+mod context_planning;
 mod doctor;
 mod onboarding;
 mod simulation;
@@ -53,7 +54,10 @@ enum Commands {
     /// Inspect recognized manifests and technologies.
     Inspect,
     /// Summarize bounded local project context.
-    Context,
+    Context {
+        #[command(subcommand)]
+        command: Option<ContextCommand>,
+    },
     #[command(subcommand)]
     Skills(Skills),
     /// Query recent local metadata-only audit records.
@@ -90,6 +94,22 @@ enum ConfigCommand {
 enum ClientCommand {
     /// Emit a mergeable entry: codex, claude-code, cursor, gemini-cli, opencode-v1, opencode-v2.
     Preview { client: String },
+}
+#[derive(Subcommand)]
+enum ContextCommand {
+    /// Select bounded local excerpts and sanitized-source receipts; private audit is mandatory.
+    Plan {
+        #[arg(long)]
+        task: String,
+        /// Total UTF-8 excerpt bytes (1..32768); complete JSON separately capped at 64 KiB.
+        #[arg(long, default_value_t = 16384)]
+        max_bytes: usize,
+        /// Selected files (1..32), also bounded by configured max_results. Defaults to min(8, owner limit).
+        #[arg(long)]
+        max_files: Option<usize>,
+    },
+    /// Recheck a confined relative plan file or bounded stdin '-'; changed/unavailable exits 1.
+    Verify { plan: String },
 }
 #[derive(Subcommand)]
 enum Skills {
@@ -145,6 +165,9 @@ fn main() {
         Err(_) => Err(anyhow::anyhow!("runtime initialization failed")),
     };
     if let Err(error) = result {
+        if error.is::<context_planning::SourcesNotFresh>() {
+            std::process::exit(1);
+        }
         let (code, message) = if let Some(e) = error.downcast_ref::<Error>() {
             (e.code(), e.safe_message())
         } else {
@@ -201,7 +224,18 @@ async fn run(cli: Cli) -> anyhow::Result<()> {
             Ok(())
         };
     }
-    let config = load(cli.config.as_deref())?;
+    let detailed_context = matches!(&cli.command, Commands::Context { command: Some(_) });
+    let verifying_context = matches!(
+        &cli.command,
+        Commands::Context {
+            command: Some(ContextCommand::Verify { .. })
+        }
+    );
+    let config = if detailed_context {
+        Config::load(cli.config.as_deref().unwrap_or(Path::new("anvilyn.toml")))?
+    } else {
+        load(cli.config.as_deref())?
+    };
     if matches!(cli.command, Commands::Config(ConfigCommand::Show)) {
         return print(serde_json::to_value(config)?, cli.json);
     }
@@ -237,7 +271,12 @@ async fn run(cli: Cli) -> anyhow::Result<()> {
             json!({"health":runtime.health(),"scope":"this local runtime initialization","daemon":false}),
         ),
         Commands::Inspect => runtime.invoke("project_inspect", json!({})),
-        Commands::Context => runtime.invoke("project_context", json!({})),
+        Commands::Context { command: None } => runtime.invoke("project_context", json!({})),
+        Commands::Context {
+            command: Some(command),
+        } => owner_operation(&runtime, "project_context", || {
+            context_planning::run(&runtime.policy, &command)
+        }),
         Commands::Audit { limit } => runtime.invoke("audit_recent", json!({"limit":limit})),
         Commands::Skills(Skills::List) => runtime.invoke("skills_list", json!({})),
         Commands::Skills(Skills::Validate) => runtime.invoke("skills_validate", json!({})),
@@ -281,7 +320,13 @@ async fn run(cli: Cli) -> anyhow::Result<()> {
     let shutdown = runtime.shutdown();
     let value = result?;
     shutdown?;
-    print(value, cli.json)
+    let stale = verifying_context && value["all_fresh"] == false;
+    print(value, cli.json)?;
+    if stale {
+        Err(context_planning::SourcesNotFresh.into())
+    } else {
+        Ok(())
+    }
 }
 fn owner_operation(
     runtime: &Runtime,

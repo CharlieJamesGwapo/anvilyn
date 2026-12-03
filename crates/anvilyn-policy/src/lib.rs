@@ -46,6 +46,84 @@ pub struct Entry {
 pub struct DirectoryListing {
     pub entries: Vec<Entry>,
     pub truncated: bool,
+    /// Physical entries examined, including exclusions and at most one limit probe.
+    pub examined: usize,
+}
+
+/// Shared data-byte allowance; failed reads and the final one-byte probe are charged.
+#[derive(Debug)]
+pub struct ReadBudget {
+    remaining: u64,
+    consumed: u64,
+}
+impl ReadBudget {
+    pub fn new(maximum: u64) -> Self {
+        Self {
+            remaining: maximum,
+            consumed: 0,
+        }
+    }
+    pub fn remaining(&self) -> u64 {
+        self.remaining
+    }
+    pub fn consumed(&self) -> u64 {
+        self.consumed
+    }
+    fn charge(&mut self, bytes: u64) {
+        self.remaining = self.remaining.saturating_sub(bytes);
+        self.consumed = self.consumed.saturating_add(bytes);
+    }
+}
+pub struct BudgetedRead {
+    pub result: Result<Vec<u8>>,
+    pub limited_by_budget: bool,
+}
+pub struct DirectoryAttempt {
+    pub result: Result<DirectoryListing>,
+    pub examined: usize,
+}
+
+fn read_accounted(reader: impl Read, maximum: u64, budget: &mut ReadBudget) -> Result<Vec<u8>> {
+    let maximum = maximum.min(budget.remaining());
+    if maximum == 0 {
+        return Err(Error::InvalidInput("read budget must be positive".into()));
+    }
+    let mut bytes = Vec::new();
+    let result = reader
+        .take(maximum.saturating_add(1))
+        .read_to_end(&mut bytes);
+    // read_to_end retains successfully read bytes even if a subsequent read errors.
+    budget.charge(bytes.len() as u64);
+    result?;
+    if bytes.len() as u64 > maximum {
+        return Err(denied());
+    }
+    Ok(bytes)
+}
+fn collect_entries<T>(
+    entries: impl Iterator<Item = std::io::Result<T>>,
+    maximum: usize,
+    examined: &mut usize,
+    mut inspect: impl FnMut(T) -> Result<Option<Entry>>,
+) -> Result<DirectoryListing> {
+    let mut output = Vec::new();
+    let mut truncated = false;
+    for (index, entry) in entries.enumerate() {
+        *examined += 1;
+        if index >= maximum {
+            truncated = true;
+            break;
+        }
+        if let Some(entry) = inspect(entry?)? {
+            output.push(entry);
+        }
+    }
+    output.sort_by(|a, b| a.path.cmp(&b.path));
+    Ok(DirectoryListing {
+        entries: output,
+        truncated,
+        examined: *examined,
+    })
 }
 
 impl Policy {
@@ -188,31 +266,70 @@ impl Policy {
 
     /// Bounded binary access for inspecting untrusted skill assets without executing them.
     pub fn read_bytes(&self, path: &str) -> Result<Vec<u8>> {
+        self.read_bytes_limited(path, self.config.limits.max_file_bytes)
+    }
+
+    /// Apply an additional caller budget before opening/reading; never expand owner limits.
+    pub fn read_bytes_limited(&self, path: &str, maximum: u64) -> Result<Vec<u8>> {
+        let mut budget = ReadBudget::new(maximum);
+        self.read_bytes_budgeted(path, maximum, &mut budget).result
+    }
+
+    /// Preserve actual consumed bytes on every outcome, and distinguish a tighter global allowance.
+    pub fn read_bytes_budgeted(
+        &self,
+        path: &str,
+        maximum: u64,
+        budget: &mut ReadBudget,
+    ) -> BudgetedRead {
+        let mut limited = false;
+        let result = self.read_bytes_measured(path, maximum, budget, &mut limited);
+        BudgetedRead {
+            result,
+            limited_by_budget: limited,
+        }
+    }
+    fn read_bytes_measured(
+        &self,
+        path: &str,
+        maximum: u64,
+        budget: &mut ReadBudget,
+        limited: &mut bool,
+    ) -> Result<Vec<u8>> {
+        if maximum == 0 || budget.remaining() == 0 {
+            return Err(Error::InvalidInput("read budget must be positive".into()));
+        }
+        let file_limit = maximum.min(self.config.limits.max_file_bytes);
+        let remaining = budget.remaining();
+        let limit = file_limit.min(remaining);
         self.allow_read()?;
         let parts = self.parts(path, false)?;
         let (parent, leaf) = self.parent(&parts)?;
         let metadata = parent.symlink_metadata(leaf).map_err(|_| denied())?;
-        if !metadata.is_file()
-            || metadata.file_type().is_symlink()
-            || metadata.len() > self.config.limits.max_file_bytes
-        {
+        if !metadata.is_file() || metadata.file_type().is_symlink() {
             return Err(denied());
         }
-        // Nonblocking mode prevents a concurrently swapped FIFO from hanging.
+        if metadata.len() > limit {
+            *limited = metadata.len() <= file_limit && metadata.len() > remaining;
+            return Err(denied());
+        }
+        // Preserve no-follow/nonblocking handle validation and the existing growth probe.
         let mut options = OpenOptions::new();
         options.read(true).follow(FollowSymlinks::No).nonblock(true);
         let file = parent.open_with(leaf, &options).map_err(|_| denied())?;
         let metadata = file.metadata()?;
-        if !metadata.is_file() || metadata.len() > self.config.limits.max_file_bytes {
+        if !metadata.is_file() {
             return Err(denied());
         }
-        let mut bytes = Vec::new();
-        file.take(self.config.limits.max_file_bytes + 1)
-            .read_to_end(&mut bytes)?;
-        if bytes.len() as u64 > self.config.limits.max_file_bytes {
+        if metadata.len() > limit {
+            *limited = metadata.len() <= file_limit && metadata.len() > remaining;
             return Err(denied());
         }
-        Ok(bytes)
+        let result = read_accounted(file, limit, budget);
+        if result.is_err() && budget.remaining() == 0 {
+            *limited = true;
+        }
+        result
     }
 
     /// Strict listing refuses to return an incomplete snapshot.
@@ -227,23 +344,39 @@ impl Policy {
     /// Returns a bounded prefix, sorted by path, with explicit truncation.
     /// At most max_entries+1 physical entries are examined, including exclusions.
     pub fn list_dir_bounded(&self, path: &str) -> Result<DirectoryListing> {
+        self.list_dir_with_limit(path, self.config.limits.max_entries)
+    }
+
+    /// A tighter physical-entry budget, including excluded entries; one extra probe detects truncation.
+    pub fn list_dir_with_limit(&self, path: &str, maximum: usize) -> Result<DirectoryListing> {
+        self.list_dir_attempt(path, maximum).result
+    }
+    /// Includes examined entries even when enumeration or metadata inspection fails partway.
+    pub fn list_dir_attempt(&self, path: &str, maximum: usize) -> DirectoryAttempt {
+        let mut examined = 0;
+        let result = self.list_dir_measured(path, maximum, &mut examined);
+        DirectoryAttempt { result, examined }
+    }
+    fn list_dir_measured(
+        &self,
+        path: &str,
+        maximum: usize,
+        examined: &mut usize,
+    ) -> Result<DirectoryListing> {
+        if maximum == 0 {
+            return Err(Error::InvalidInput("entry budget must be positive".into()));
+        }
+        let maximum = maximum.min(self.config.limits.max_entries);
         self.allow_read()?;
         let parts = self.parts(path, true)?;
         let mut dir = self.dir.try_clone()?;
         for part in &parts {
             dir = dir.open_dir_nofollow(part).map_err(|_| denied())?;
         }
-        let mut entries = Vec::new();
-        let mut truncated = false;
-        for (examined, entry) in dir.entries()?.enumerate() {
-            if examined >= self.config.limits.max_entries {
-                truncated = true;
-                break;
-            }
-            let entry = entry?;
+        collect_entries(dir.entries()?, maximum, examined, |entry| {
             let name = entry.file_name();
             let Some(name) = name.to_str() else {
-                continue;
+                return Ok(None);
             };
             let relative = if parts.is_empty() {
                 name.to_owned()
@@ -251,19 +384,17 @@ impl Policy {
                 format!("{}/{}", parts.join("/"), name)
             };
             if self.parts(&relative, false).is_err() {
-                continue;
+                return Ok(None);
             }
             let file_type = entry.file_type()?;
             if file_type.is_symlink() || (!file_type.is_file() && !file_type.is_dir()) {
-                continue;
+                return Ok(None);
             }
-            entries.push(Entry {
+            Ok(Some(Entry {
                 path: relative,
                 is_dir: file_type.is_dir(),
-            });
-        }
-        entries.sort_by(|a, b| a.path.cmp(&b.path));
-        Ok(DirectoryListing { entries, truncated })
+            }))
+        })
     }
 
     fn allow_read(&self) -> Result<()> {
@@ -388,4 +519,68 @@ fn sensitive(component: &str) -> bool {
         "com9", "lpt1", "lpt2", "lpt3", "lpt4", "lpt5", "lpt6", "lpt7", "lpt8", "lpt9",
     ]
     .contains(&stem)
+}
+
+#[cfg(test)]
+mod context_budget_tests {
+    use super::*;
+    use std::io::{self, Cursor};
+    struct PartialFailure(bool);
+    impl Read for PartialFailure {
+        fn read(&mut self, buf: &mut [u8]) -> io::Result<usize> {
+            if self.0 {
+                return Err(io::Error::other("synthetic partial read failure"));
+            }
+            self.0 = true;
+            buf[..4].copy_from_slice(b"1234");
+            Ok(4)
+        }
+    }
+    #[test]
+    fn partial_errors_and_growth_probes_charge_the_shared_byte_budget() {
+        let mut budget = ReadBudget::new(6);
+        assert!(read_accounted(PartialFailure(false), 6, &mut budget).is_err());
+        assert_eq!(budget.consumed(), 4);
+        assert_eq!(budget.remaining(), 2);
+        assert!(read_accounted(Cursor::new(b"abc"), 2, &mut budget).is_err());
+        assert_eq!(budget.consumed(), 7);
+        assert_eq!(budget.remaining(), 0);
+        assert!(read_accounted(Cursor::new(b"more"), 1, &mut budget).is_err());
+        assert_eq!(budget.consumed(), 7);
+    }
+    #[test]
+    fn listing_errors_carry_examined_counts_into_a_pending_sibling_budget() {
+        let first = vec![
+            Ok("a"),
+            Ok("b"),
+            Err(io::Error::other("synthetic directory failure")),
+        ];
+        let mut examined = 0;
+        assert!(
+            collect_entries(first.into_iter(), 4, &mut examined, |name| Ok(Some(
+                Entry {
+                    path: name.into(),
+                    is_dir: false
+                }
+            )))
+            .is_err()
+        );
+        assert_eq!(examined, 3);
+        let mut sibling = 0;
+        let listing = collect_entries(
+            vec![Ok("c"), Ok("d")].into_iter(),
+            4 - examined,
+            &mut sibling,
+            |name| {
+                Ok(Some(Entry {
+                    path: name.into(),
+                    is_dir: false,
+                }))
+            },
+        )
+        .unwrap();
+        assert!(listing.truncated);
+        assert_eq!(sibling, 2);
+        assert_eq!(examined + sibling, 5);
+    }
 }

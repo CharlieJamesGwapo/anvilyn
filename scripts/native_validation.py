@@ -291,6 +291,103 @@ def _onboarding_cases(binary, project, config, env, logs, commands):
             "guided_onboarding": {"status": "passed", "capability_decisions": 10, "lifecycle_recorded": True, "actual_audit_records": 2, "fixture_grants_verified": True, "configuration_preserved": True}}
 
 
+def _require_context_plan(value, canonical_root):
+    expected_text = "bounded-audit-flow"
+    expected_source = release._sha(b'anvilyn:sanitized-lines:v1\0"bounded-audit-flow"\nnull\n"source footer"\n')
+    expected_root = release._sha(b"anvilyn:root:v1\0" + canonical_root.encode("utf-8"))
+    if (value.get("schema_version") != 1 or value.get("scope") != "task_context_plan"
+            or value.get("view_format") != "sanitized_lines_v1" or value.get("root_binding_sha256") != expected_root
+            or len(value.get("fragments", [])) != 1 or value["stats"]["selected_bytes"] != len(expected_text)
+            or value["stats"]["redacted_lines"] < 1
+            or len(json.dumps(value, indent=2).encode("utf-8")) > 65536):
+        raise release.ReleaseError("execution_failed", "Context plan scope/bounds differ from fixture")
+    fragment = value["fragments"][0]
+    expected = {"path":"focus.txt", "line_start":1, "line_end":1, "text":expected_text,
+                "score":1, "reasons":["content_match"], "end_line_truncated":False,
+                "source_sha256":expected_source, "excerpt_sha256":release._sha(expected_text.encode())}
+    if fragment != expected:
+        raise release.ReleaseError("execution_failed", "Context receipt differs from independent sanitized fixture hashes")
+
+
+def _require_context_audit_delta(before, after):
+    if not after.startswith(before):
+        raise release.ReleaseError("execution_failed", "Context operation changed existing audit history")
+    rows = [json.loads(line) for line in after[len(before):].splitlines()]
+    expected = []
+    for outcome in ["success"] * 5 + ["denied"] * 2:
+        expected.extend([("runtime_start", "success"), ("project_context", "started"),
+                         ("project_context", outcome), ("runtime_stop", "success")])
+    if ([(r.get("operation"), r.get("outcome")) for r in rows] != expected
+            or any(set(r) != {"timestamp_ms", "operation", "outcome", "duration_ms"} for r in rows)):
+        raise release.ReleaseError("execution_failed", "Context audit requires each new ordered invocation/lifecycle pair")
+    return len(rows)
+
+
+def _context_planning_cases(binary, project, config, restricted, env, logs, commands):
+    execute = lambda args, label, success=True: _execute(binary, args, project, env, logs, label, commands, success)
+    before_audit = release._read(project / ".anvilyn/audit.jsonl", release.MAX_DOCUMENT_BYTES)
+    source = project / "focus.txt"
+    original = b"bounded-audit-flow\napi_key=NATIVE_CONTEXT_PRIVATE_CANARY\nsource footer\n"
+    source.write_bytes(original)
+    configuration = release._read(config, 65536)
+    root_info = json.loads(execute(["--json", "--config", str(config), "config", "show"], "context-config"))
+    canonical_root = root_info["filesystem"]["root"]
+    if not Path(canonical_root).samefile(project):
+        raise release.ReleaseError("execution_failed", "Context configuration selects an unexpected root")
+    raw = execute(["--json", "--config", str(config), "context", "plan", "--task", "bounded-audit-flow", "--max-files", "1", "--max-bytes", "128"], "context-plan")
+    if b"NATIVE_CONTEXT_PRIVATE_CANARY" in raw:
+        raise release.ReleaseError("execution_failed", "Sensitive context content was returned")
+    planned = json.loads(raw)
+    _require_context_plan(planned, canonical_root)
+    receipt = project / "context-plan.json"
+    receipt.write_bytes(raw)
+    prefix = ["--json", "--config", str(config), "context", "verify"]
+    fresh = json.loads(execute(prefix + [receipt.name], "context-fresh"))
+    if fresh.get("all_fresh") is not True or fresh["entries"] != [{"index":0,"status":"fresh","code":"snapshot_matches"}]:
+        raise release.ReleaseError("execution_failed", "Current context receipt did not verify")
+    if source.read_bytes() != original or release._read(config, 65536) != configuration:
+        raise release.ReleaseError("execution_failed", "Context commands modified source/configuration")
+    source.write_bytes(original.replace(b"bounded-audit-flow", b"bounded-audit-flow changed", 1))
+    changed_source = source.read_bytes()
+    changed = json.loads(execute(prefix + [receipt.name], "context-changed", False))
+    if source.read_bytes() != changed_source:
+        raise release.ReleaseError("execution_failed", "Context verification repaired or changed source")
+    if commands[-1]["exit_code"] != 1 or changed.get("all_fresh") is not False or changed["entries"][0]["status"] != "changed":
+        raise release.ReleaseError("execution_failed", "Changed context incorrectly reported freshness")
+    source.rename(project / "saved-focus.txt")
+    missing = json.loads(execute(prefix + [receipt.name], "context-missing", False))
+    if commands[-1]["exit_code"] != 1 or missing["entries"][0]["status"] != "unavailable":
+        raise release.ReleaseError("execution_failed", "Missing context incorrectly reported freshness")
+    planned["fragments"][0]["path"] = "../outside/private.txt"
+    hostile = project / "context-traversal.json"
+    hostile.write_text(json.dumps(planned), encoding="utf-8")
+    denied = execute(prefix + [hostile.name], "context-traversal", False)
+    if commands[-1]["exit_code"] != 1 or json.loads(denied)["entries"][0]["status"] != "unavailable" or b"ANVILYN_NATIVE_OUTSIDE_SENTINEL" in denied:
+        raise release.ReleaseError("execution_failed", "Context receipt bypassed filesystem confinement")
+    wrong_root = json.loads(raw)
+    wrong_root["root_binding_sha256"] = "0" * 64
+    wrong_receipt = project / "context-wrong-root.json"
+    wrong_receipt.write_text(json.dumps(wrong_root), encoding="utf-8")
+    wrong_output = execute(prefix + [wrong_receipt.name], "context-wrong-root", False)
+    wrong_error = json.loads(release._read(logs / "context-wrong-root.stderr", 65536))
+    if wrong_output or commands[-1]["exit_code"] != 1 or wrong_error["error"]["code"] != "permission_denied":
+        raise release.ReleaseError("execution_failed", "Context receipt accepted a different root")
+    execute(["--json", "--config", str(restricted), "context", "plan", "--task", "bounded-audit-flow"], "context-read-denied", False)
+    denied_error = json.loads(release._read(logs / "context-read-denied.stderr", 65536))
+    if commands[-1]["exit_code"] != 1 or denied_error["error"]["code"] != "permission_denied":
+        raise release.ReleaseError("execution_failed", "Context planning bypassed current read permission")
+    after_audit = release._read(project / ".anvilyn/audit.jsonl", release.MAX_DOCUMENT_BYTES)
+    new_records = _require_context_audit_delta(before_audit, after_audit)
+    rows = [json.loads(line) for line in after_audit.splitlines()]
+    if os.path.lexists(source) or release._read(project / "saved-focus.txt", release.MAX_DOCUMENT_BYTES) != changed_source or release._read(config, 65536) != configuration:
+        raise release.ReleaseError("execution_failed", "Context verification modified missing source/configuration")
+    audit = json.dumps(rows)
+    if any(value in audit for value in ["NATIVE_CONTEXT_PRIVATE_CANARY", "bounded-audit-flow", "focus.txt"]):
+        raise release.ReleaseError("execution_failed", "Context data entered metadata audit")
+    return {"status":"passed", "independent_sanitized_hashes":True, "fresh_changed_missing":True,
+            "confinement_and_read_denial":True, "metadata_only_audit":True, "new_audit_records":new_records, "audited_operations":7, "cli_source_config_preserved":True}
+
+
 def _native_cases(binary,root,context,checks,commands):
     project=root/"project with spaces Ω";project.mkdir()
     logs=root/"native-logs";logs.mkdir()
@@ -363,6 +460,7 @@ def _native_cases(binary,root,context,checks,commands):
     checks["audit"]={"status":"passed","success_and_denial_records":True,"metadata_only":True}
     checks["filesystem_permissions"]=_permissions(project,env)
     checks["audit_permission_rejections"]=_audit_permission_rejections(binary,root,env,logs,commands)
+    checks["task_context"]=_context_planning_cases(binary,project,config,restricted,env,logs,commands)
 
 
 def run_validation(directory,expected_os,expected_sha256,expected_source_sha,evidence,allow_local=False,artifact_id=None):

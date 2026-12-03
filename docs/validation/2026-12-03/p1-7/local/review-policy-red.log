@@ -1,0 +1,40 @@
+   Compiling anvilyn-policy v0.1.0 (/Users/a1234/Documents/Codex/2026-12-03/first-execution-sequence-1-initialize-repository/crates/anvilyn-policy)
+error[E0433]: cannot find type `ReadBudget` in this scope
+   --> crates/anvilyn-policy/src/lib.rs:428:24
+    |
+428 |         let mut budget=ReadBudget::new(6);
+    |                        ^^^^^^^^^^ use of undeclared type `ReadBudget`
+
+error[E0425]: cannot find function `read_accounted` in this scope
+   --> crates/anvilyn-policy/src/lib.rs:429:17
+    |
+429 |         assert!(read_accounted(PartialFailure(false),6,&mut budget).is_err());
+    |                 ^^^^^^^^^^^^^^ not found in this scope
+
+error[E0425]: cannot find function `read_accounted` in this scope
+   --> crates/anvilyn-policy/src/lib.rs:431:17
+    |
+431 |         assert!(read_accounted(Cursor::new(b"abc"),2,&mut budget).is_err());
+    |                 ^^^^^^^^^^^^^^ not found in this scope
+
+error[E0425]: cannot find function `read_accounted` in this scope
+   --> crates/anvilyn-policy/src/lib.rs:433:17
+    |
+433 |         assert!(read_accounted(Cursor::new(b"more"),1,&mut budget).is_err());
+    |                 ^^^^^^^^^^^^^^ not found in this scope
+
+error[E0425]: cannot find function `collect_entries` in this scope
+   --> crates/anvilyn-policy/src/lib.rs:440:17
+    |
+440 |         assert!(collect_entries(first.into_iter(),4,&mut examined,|name|Ok(Some(Entry{path:name.into(),is_dir:false}))).is_err());
+    |                 ^^^^^^^^^^^^^^^ not found in this scope
+
+error[E0425]: cannot find function `collect_entries` in this scope
+   --> crates/anvilyn-policy/src/lib.rs:443:21
+    |
+443 | ...   let listing=collect_entries(vec![Ok("c"),Ok("d")].into_iter(),4-examined,&mut sibling,|name|Ok(Some(Entry{path:name.into(),is...
+    |                   ^^^^^^^^^^^^^^^ not found in this scope
+
+Some errors have detailed explanations: E0425, E0433.
+For more information about an error, try `rustc --explain E0425`.
+error: could not compile `anvilyn-policy` (lib test) due to 6 previous errors

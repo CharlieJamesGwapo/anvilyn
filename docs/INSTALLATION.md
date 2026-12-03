@@ -93,3 +93,7 @@ Real Doctor/simulation examples passed on native Linux/Windows/Mac atc38cb76. Ho
 ## First useful session
 
 After building/installing, select a real configuration (`init` refuses overwrite), run `anvilyn onboard --json`, inspect the findings, then `anvilyn client preview CLIENT --json`. Merge only the native entry after owner review; nothing edits client settings automatically. Onboard needs writable private audit storage; preview writes no audit. Try the dependency-free examples/project-understanding fixture using ONBOARDING.md. No Node/model/provider installation is required for local walkthrough checks; actual client requirements are separate.
+
+## Task-context CLI availability
+
+P1.7 adds context plan/verify to the same binary; no separate index, daemon, model key or package installation is needed. Use a real reviewed configuration and context/search/read grants. Windows uses anvilyn.exe with normal argument-array quoting; --config accepts the owner configuration path and receipt files remain confined relative project paths. See CONTEXT_PLANNING.md for stdin, safe output storage, bounds and exact exit semantics. Build/native execution evidence is revision-specific.

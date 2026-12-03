@@ -1,0 +1,11 @@
+{
+  "command": [
+    "work/cargo",
+    "test",
+    "-p",
+    "anvilyn-policy",
+    "--lib",
+    "context_budget_tests"
+  ],
+  "exit_code": 101
+}

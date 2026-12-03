@@ -1,0 +1,30 @@
+    Checking anvilyn-policy v0.1.0 (/Users/a1234/Documents/Codex/2026-12-03/first-execution-sequence-1-initialize-repository/crates/anvilyn-policy)
+    Checking anvilyn-context v0.1.0 (/Users/a1234/Documents/Codex/2026-12-03/first-execution-sequence-1-initialize-repository/crates/anvilyn-context)
+    Checking anvilyn-skills v0.1.0 (/Users/a1234/Documents/Codex/2026-12-03/first-execution-sequence-1-initialize-repository/crates/anvilyn-skills)
+error: this `if` statement can be collapsed
+   --> crates/anvilyn-context/src/receipts.rs:274:13
+    |
+274 | /             if let Ok(bytes) = attempt.result {
+275 | |                 if let Ok(text) = String::from_utf8(bytes) {
+276 | |                     let hash = source_view::fingerprint(&text)?;
+277 | |                     entry.status = "changed";
+...   |
+291 | |             }
+    | |_____________^
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.100.0/index.html#collapsible_if
+    = note: `-D clippy::collapsible-if` implied by `-D warnings`
+    = help: to override `-D warnings` add `#[allow(clippy::collapsible_if)]`
+help: collapse nested if block
+    |
+274 ~             if let Ok(bytes) = attempt.result
+275 ~                 && let Ok(text) = String::from_utf8(bytes) {
+276 |                     let hash = source_view::fingerprint(&text)?;
+...
+289 |                     }
+290 ~                 }
+    |
+
+error: could not compile `anvilyn-context` (lib test) due to 1 previous error
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `anvilyn-context` (lib) due to 1 previous error

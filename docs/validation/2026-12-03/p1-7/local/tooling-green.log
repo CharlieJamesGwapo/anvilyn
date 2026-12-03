@@ -1,0 +1,123 @@
+test_authorization_failure_is_not_retried (test_artifact_availability.ArtifactAvailabilityTests) ... ok
+test_exact_id_must_be_visible_in_the_downloader_run_listing (test_artifact_availability.ArtifactAvailabilityTests) ... ok
+test_foreign_expired_and_bad_identity_fail_without_retry (test_artifact_availability.ArtifactAvailabilityTests) ... ok
+test_immediate_exact_identity (test_artifact_availability.ArtifactAvailabilityTests) ... ok
+test_missing_artifact_exhausts_finite_budget (test_artifact_availability.ArtifactAvailabilityTests) ... ok
+test_missing_listing_entry_is_retried_even_if_id_endpoint_would_exist (test_artifact_availability.ArtifactAvailabilityTests) ... ok
+test_only_missing_identity_is_retried (test_artifact_availability.ArtifactAvailabilityTests) ... ok
+test_404_exhaustion_is_failure_and_creates_no_destination (test_artifact_download.ArtifactDownloadTests) ... ok
+test_auth_network_and_validation_failures_are_never_retried (test_artifact_download.ArtifactDownloadTests) ... ok
+test_duplicate_and_link_members_are_rejected_before_writes (test_artifact_download.ArtifactDownloadTests) ... /Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/zipfile.py:1505: UserWarning: Duplicate name: 'anvilyn-0.1.zip'
+  return self._open_to_write(zinfo, force_zip64=force_zip64)
+ok
+test_existing_destination_is_preserved_before_network (test_artifact_download.ArtifactDownloadTests) ... ok
+test_outer_and_candidate_hash_mismatches_are_not_retried (test_artifact_download.ArtifactDownloadTests) ... ok
+test_retry_only_not_found_then_validate_exact_pair (test_artifact_download.ArtifactDownloadTests) ... ok
+test_traversal_unexpected_and_wrong_sidecar_rejected (test_artifact_download.ArtifactDownloadTests) ... ok
+test_actual_binary_baseline_and_no_overwrite (test_benchmark.BenchmarkTests) ... ok
+test_invalid_sample_budget_fails_before_execution (test_benchmark.BenchmarkTests) ... ok
+test_discovery_requires_exact_read_only_inventory_not_just_count (test_client_protocol.ClientProtocolTests) ... ok
+test_log_creation_is_exclusive_and_link_paths_are_rejected (test_client_protocol.ClientProtocolTests) ... ok
+test_log_failure_before_forwarding_starts_reaps_the_real_server (test_client_protocol.ClientProtocolTests) ... ok
+test_malformed_duplicate_json_and_oversized_records_fail_closed (test_client_protocol.ClientProtocolTests) ... ok
+test_metadata_redacts_all_arbitrary_request_and_response_values (test_client_protocol.ClientProtocolTests) ... ok
+test_nonstandard_json_and_contradictory_responses_are_rejected (test_client_protocol.ClientProtocolTests) ... ok
+test_proxy_forwards_real_server_protocol_and_records_only_metadata (test_client_protocol.ClientProtocolTests) ... ok
+test_real_multiple_transport_launches_use_independent_logs (test_client_protocol.ClientProtocolTests) ... ok
+test_server_notifications_do_not_consume_pending_client_requests (test_client_protocol.ClientProtocolTests) ... ok
+test_session_log_directory_keeps_each_transport_exclusive (test_client_protocol.ClientProtocolTests) ... ok
+test_unanswered_requests_prevent_successful_session_completion (test_client_protocol.ClientProtocolTests) ... ok
+test_unknown_method_tool_version_and_error_never_escape_allowlists (test_client_protocol.ClientProtocolTests) ... ok
+test_unmatched_duplicate_and_overflowing_request_ids_fail_closed (test_client_protocol.ClientProtocolTests) ... ok
+test_api_auth_errors_and_malformed_json_cannot_become_absent_controls (test_maintainer_readiness.MaintainerReadinessTests) ... ok
+test_cli_current_blockers_exit_one_with_machine_readable_report (test_maintainer_readiness.MaintainerReadinessTests) ... ok
+test_cli_unavailable_api_exits_two_without_secrets (test_maintainer_readiness.MaintainerReadinessTests) ... ok
+test_cli_zero_only_means_automated_checks_passed (test_maintainer_readiness.MaintainerReadinessTests) ... ok
+test_collect_only_uses_explicit_get_and_keeps_absent_legacy_protection_distinct (test_maintainer_readiness.MaintainerReadinessTests) ... ok
+test_complete_technical_snapshot_still_requires_human_decisions (test_maintainer_readiness.MaintainerReadinessTests) ... ok
+test_dangling_notice_reference_is_a_technical_readiness_blocker (test_maintainer_readiness.MaintainerReadinessTests) ... ok
+test_disabled_private_reporting_and_unprotected_branch_block (test_maintainer_readiness.MaintainerReadinessTests) ... ok
+test_effective_rules_collects_later_pages_and_bounds_pagination (test_maintainer_readiness.MaintainerReadinessTests) ... ok
+test_generic_not_found_on_protection_remains_an_evidence_failure (test_maintainer_readiness.MaintainerReadinessTests) ... ok
+test_missing_notice_text_and_coverage_mismatch_block (test_maintainer_readiness.MaintainerReadinessTests) ... ok
+test_missing_required_document_and_active_funding_stay_visible (test_maintainer_readiness.MaintainerReadinessTests) ... ok
+test_missing_secret_state_is_unknown_and_does_not_pass (test_maintainer_readiness.MaintainerReadinessTests) ... ok
+test_remote_identity_and_malformed_values_fail_closed (test_maintainer_readiness.MaintainerReadinessTests) ... ok
+test_rules_for_another_branch_cannot_substitute_for_effective_rules (test_maintainer_readiness.MaintainerReadinessTests) ... ok
+test_verified_notice_summary_remains_distinct_from_manual_approval (test_maintainer_readiness.MaintainerReadinessTests) ... ok
+test_available_host_runs_downloaded_artifact_without_native_claim (test_native_validation.NativeValidationTests) ... ok
+test_candidate_directory_must_contain_exactly_one_archive_pair (test_native_validation.NativeValidationTests) ... ok
+test_context_native_acceptance_rejects_self_reported_or_raw_sensitive_hashes (test_native_validation.NativeValidationTests) ... ok
+test_downloaded_pair_is_bound_to_external_hash_and_source_revision (test_native_validation.NativeValidationTests) ... ok
+test_existing_evidence_is_preserved_before_any_validation (test_native_validation.NativeValidationTests) ... ok
+test_hosted_dirty_candidate_is_rejected_before_execution (test_native_validation.NativeValidationTests) ... ok
+test_hosted_metadata_retains_actual_image_and_run_fields (test_native_validation.NativeValidationTests) ... ok
+test_incomplete_cli_help_retains_actual_bounded_output_before_failure (test_native_validation.NativeValidationTests) ... ok
+test_local_cannot_claim_github_execution (test_native_validation.NativeValidationTests) ... ok
+test_local_mode_is_labelled_local_even_with_ci_variables (test_native_validation.NativeValidationTests) ... ok
+test_metadata_parser_requires_run_identity_and_hosted_runner (test_native_validation.NativeValidationTests) ... ok
+test_missing_hosted_context_writes_failed_evidence_without_execution (test_native_validation.NativeValidationTests) ... ok
+test_onboarding_requires_actual_complete_lifecycle_and_fixture_policy (test_native_validation.NativeValidationTests) ... ok
+test_preview_launch_matches_identity_and_rejects_relative_or_different_objects (test_native_validation.NativeValidationTests) ... ok
+test_preview_mutations_are_rejected_without_discarding_evidence (test_native_validation.NativeValidationTests) ... ok
+test_repeated_cli_help_capture_matches_pipe_and_retains_complete_commands (test_native_validation.NativeValidationTests) ... ok
+test_windows_acl_acceptance_rejects_every_unexpected_security_property (test_native_validation.NativeValidationTests) ... ok
+test_windows_acl_acceptance_requires_protected_exact_current_user_policy (test_native_validation.NativeValidationTests) ... ok
+test_windows_acl_observation_errors_never_count_as_enforcement (test_native_validation.NativeValidationTests) ... ok
+test_wrong_host_cannot_claim_linux (test_native_validation.NativeValidationTests) ... ok
+test_cli_preserves_crlf_in_real_files (test_notice_integrity.NoticeIntegrityTests) ... ok
+test_cli_requires_text_completeness_not_only_matching_package_rows (test_notice_integrity.NoticeIntegrityTests) ... ok
+test_missing_or_forged_references_cannot_look_complete (test_notice_integrity.NoticeIntegrityTests) ... ok
+test_tampered_empty_duplicate_and_unreferenced_blocks_are_errors (test_notice_integrity.NoticeIntegrityTests) ... ok
+test_verified_text_preserves_crlf_bytes_and_does_not_grant_legal_approval (test_notice_integrity.NoticeIntegrityTests) ... ok
+test_coverage_is_distinct_from_missing_text_and_legal_approval (test_notice_inventory.NoticeInventoryTests) ... ok
+test_missing_extra_or_duplicate_rows_are_errors (test_notice_inventory.NoticeInventoryTests) ... ok
+test_archive_or_license_tampering_fails_closed (test_notice_sources.NoticeSourceTests) ... ok
+test_crlf_license_bytes_are_not_normalized (test_notice_sources.NoticeSourceTests) ... ok
+test_matching_archives_and_licenses_are_source_equivalence_not_legal_approval (test_notice_sources.NoticeSourceTests) ... ok
+test_traversing_archive_is_rejected_without_extracting_files (test_notice_sources.NoticeSourceTests) ... ok
+test_upstream_blob_mismatch_is_detected_even_with_matching_tree_input_hash (test_notice_sources.NoticeSourceTests) ... ok
+test_boolean_schema_version_is_not_an_integer_schema_version (test_release.BoundaryTests) ... ok
+test_document_limit_fails_before_output_creation (test_release.BoundaryTests) ... ok
+test_hidden_pax_header_cannot_request_unbounded_decompression (test_release.BoundaryTests) ... ok
+test_metadata_timeout_kills_child_and_returns_failure (test_release.BoundaryTests) ... ok
+test_native_platform_mismatch_does_not_extract_or_execute (test_release.BoundaryTests) ... ok
+test_output_symlink_ancestor_cannot_redirect_writes (test_release.BoundaryTests) ... ok
+test_zip_directory_budget_precedes_zipinfo_allocation (test_release.BoundaryTests) ... ok
+test_dependency_free_fixture_is_locked_without_running_lock_generation (test_release.MetadataFixtureTests) ... ok
+test_clean_source_and_staged_only_changes_are_distinguished (test_release.MetadataTests) ... ok
+test_default_cargo_never_executes_a_project_local_candidate (test_release.MetadataTests) ... ok
+test_default_command_proxy_inside_project_is_not_selected (test_release.MetadataTests) ... ok
+test_executable_mode_only_change_is_dirty (test_release.MetadataTests) ... ok
+test_external_command_proxy_keeps_its_invocation_name (test_release.MetadataTests) ... ok
+test_git_metadata_cannot_lazy_fetch_or_execute_transport_helpers (test_release.MetadataTests) ... ok
+test_repository_checkout_policy_preserves_blob_bytes_with_autocrlf (test_release.MetadataTests) ... ok
+test_native_cli_candidate_extraction_and_smoke (test_release.NativeReleaseTests) ... ok
+test_checksum_sidecar_requires_exact_lf_bytes (test_release.ReleaseTests) ... ok
+test_checksum_tampering_is_denied_without_execution (test_release.ReleaseTests) ... ok
+test_context_planning_guide_is_a_verified_required_payload (test_release.ReleaseTests) ... ok
+test_declared_oversized_member_is_rejected_before_payload_read (test_release.ReleaseTests) ... ok
+test_existing_checksum_alone_is_preserved_before_writing_archive (test_release.ReleaseTests) ... ok
+test_existing_output_is_preserved (test_release.ReleaseTests) ... ok
+test_guided_onboarding_and_project_fixture_are_required_candidate_payloads (test_release.ReleaseTests) ... ok
+test_invalid_identity_cannot_create_traversing_archive_name (test_release.ReleaseTests) ... ok
+test_missing_required_notice_fails_before_output_creation (test_release.ReleaseTests) ... ok
+test_notice_provenance_and_maintainer_decisions_are_required_archive_payloads (test_release.ReleaseTests) ... ok
+test_payload_tampering_with_recomputed_outer_checksum_is_rejected (test_release.ReleaseTests) ... ok
+test_symlink_inputs_and_output_ancestors_are_denied (test_release.ReleaseTests) ... ok
+test_tar_and_zip_roundtrip_include_notices_guides_and_payload_hashes (test_release.ReleaseTests) ... ok
+test_traversal_symlink_and_duplicate_members_are_denied (test_release.ReleaseTests) ... ok
+test_exact_revision_successful_gates (test_workflow_checks.WorkflowChecks) ... ok
+test_failure_or_missing_or_foreign_gates_cannot_prepare (test_workflow_checks.WorkflowChecks) ... ok
+test_failure_stops_commands_and_retains_exit_result (test_workflow_checks.WorkflowChecks) ... {"verification": "cli-help-capture-stress", "rounds": 32, "invocations": 64, "stdout_bytes": 1527, "stdout_sha256": "b6c764d219b5ae73e309fea95ca7b4880c90ee7066eaf24a0b05965896efb455", "binary_sha256": "0709e65c8d31695d6dba406aca669598a0ee69817ad36f776df0152acdb84c40"}
+{"check": "fails", "command": ["/Library/Developer/CommandLineTools/usr/bin/python3", "-c", "raise SystemExit(7)"], "exit_code": 7, "seconds": 0.02}
+
+ok
+test_newer_failure_supersedes_older_success (test_workflow_checks.WorkflowChecks) ... ok
+test_real_pass_and_test_count_parsing (test_workflow_checks.WorkflowChecks) ... {"check": "ok", "command": ["/Library/Developer/CommandLineTools/usr/bin/python3", "-c", "print('fixture')"], "exit_code": 0, "seconds": 0.02}
+ok
+
+----------------------------------------------------------------------
+Ran 112 tests in 12.902s
+
+OK

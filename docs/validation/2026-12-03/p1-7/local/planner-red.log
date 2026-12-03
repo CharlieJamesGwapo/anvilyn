@@ -1,0 +1,14 @@
+   Compiling anvilyn-policy v0.1.0 (/Users/a1234/Documents/Codex/2026-12-03/first-execution-sequence-1-initialize-repository/crates/anvilyn-policy)
+   Compiling anvilyn-context v0.1.0 (/Users/a1234/Documents/Codex/2026-12-03/first-execution-sequence-1-initialize-repository/crates/anvilyn-context)
+error[E0432]: unresolved imports `anvilyn_context::PlanRequest`, `anvilyn_context::decode_plan`, `anvilyn_context::plan`, `anvilyn_context::verify`
+ --> crates/anvilyn-context/tests/planning.rs:1:23
+  |
+1 | use anvilyn_context::{PlanRequest, decode_plan, plan, verify};
+  |                       ^^^^^^^^^^^  ^^^^^^^^^^^  ^^^^  ^^^^^^ no `verify` in the root
+  |                       |            |            |
+  |                       |            |            no `plan` in the root
+  |                       |            no `decode_plan` in the root
+  |                       no `PlanRequest` in the root
+
+For more information about this error, try `rustc --explain E0432`.
+error: could not compile `anvilyn-context` (test "planning") due to 1 previous error

@@ -135,6 +135,41 @@ class NativeValidationTests(unittest.TestCase):
                               "stdout_bytes":len(reference.stdout), "stdout_sha256":hashlib.sha256(reference.stdout).hexdigest(),
                               "binary_sha256":hashlib.sha256(binary.read_bytes()).hexdigest()}))
 
+    def test_context_native_acceptance_rejects_self_reported_or_raw_sensitive_hashes(self):
+        import copy
+        root = "canonical-root-fixture"
+        text = "bounded-audit-flow"
+        value = {"schema_version":1,"scope":"task_context_plan","view_format":"sanitized_lines_v1",
+                 "root_binding_sha256":hashlib.sha256(b"anvilyn:root:v1\0"+root.encode()).hexdigest(),
+                 "stats":{"selected_bytes":len(text),"redacted_lines":1},
+                 "fragments":[{"path":"focus.txt","line_start":1,"line_end":1,"text":text,
+                    "score":1,"reasons":["content_match"],"end_line_truncated":False,
+                    "excerpt_sha256":hashlib.sha256(text.encode()).hexdigest(),
+                    "source_sha256":hashlib.sha256(b'anvilyn:sanitized-lines:v1\0"bounded-audit-flow"\nnull\n"source footer"\n').hexdigest()}]}
+        native._require_context_plan(value, root)
+        for field in ["source_sha256","excerpt_sha256","text","path"]:
+            bad = copy.deepcopy(value)
+            bad["fragments"][0][field] = "private-input-canary"
+            with self.assertRaises(release.ReleaseError):
+                native._require_context_plan(bad, root)
+        bad = copy.deepcopy(value)
+        bad["fragments"] = []
+        with self.assertRaises(release.ReleaseError):
+            native._require_context_plan(bad, root)
+
+    def test_context_audit_requires_new_ordered_pairs_not_historical_success(self):
+        def row(operation,outcome):
+            return json.dumps({"timestamp_ms":0,"operation":operation,"outcome":outcome,"duration_ms":0}).encode()+b"\n"
+        legacy=row("project_context","success")
+        new=[]
+        for outcome in ["success"]*5+["denied"]*2:
+            new.extend([row("runtime_start","success"),row("project_context","started"),row("project_context",outcome),row("runtime_stop","success")])
+        self.assertEqual(native._require_context_audit_delta(legacy,legacy+b"".join(new)),28)
+        with self.assertRaises(release.ReleaseError):
+            native._require_context_audit_delta(legacy,legacy+b"".join(new[:5]+new[6:]))
+        with self.assertRaises(release.ReleaseError):
+            native._require_context_audit_delta(legacy,b"".join(new))
+
     def private_acl(self):
         sid="S-1-5-21-1-2-3-1000"
         return {"owner_sid":sid,"current_user_sid":sid,"protected":True,"rules":[{"sid":sid,"mask":0x001f01ff,"type":"Allow","inherited":False,"inheritance":0,"propagation":0}]}
@@ -267,7 +302,7 @@ class NativeValidationTests(unittest.TestCase):
             self.assertEqual(value["execution_kind"],"local_calibration")
             self.assertFalse(value["native_github_execution"])
             self.assertEqual(value["checks"]["audit_permission_rejections"],{"status":"passed","case_count":2,"data_and_security_unchanged":True})
-            for name in ["cli_help","configuration_init","runtime_lifecycle","mcp_discovery","read_only_inspection","permission_denial","filesystem_confinement","portable_path_denials","audit","client_preview","guided_onboarding"]:
+            for name in ["cli_help","configuration_init","runtime_lifecycle","mcp_discovery","read_only_inspection","permission_denial","filesystem_confinement","portable_path_denials","audit","client_preview","guided_onboarding","task_context"]:
                 self.assertEqual(value["checks"][name]["status"],"passed",name)
 
 if __name__=="__main__":unittest.main()

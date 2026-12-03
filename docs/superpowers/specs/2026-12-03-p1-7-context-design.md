@@ -1,0 +1,25 @@
+# P1.7 bounded task context — approved direction
+
+The owner approved CLI-first task-focused context and source receipts with “GO DO IT”. Existing authority covers main source commits/push and native CI; publishing/signing/tags/deploy/security-settings changes remain prohibited. Preserve all work and existing context/MCP behavior.
+
+## Interface and boundaries
+
+Keep bare `anvilyn context` unchanged. Add `context plan --task TEXT [--max-bytes N] [--max-files N]` and `context verify PLAN_OR_DASH`. New modes require a real owner configuration, both project_context/project_search grants and file_read; they use the existing Runtime's mandatory private metadata audit and record project_context owner operations. No new MCP capability/schema, project/source writes, model/provider/client/network request, shell, approvals, automatic repair or executable skill is added. Private lifecycle/invocation audit writes remain explicit. Operational errors are sanitized; clap usage errors may echo argv.
+
+## Bounded selection and receipts
+
+Normalize1..256-byte printable task into at most16 distinct lowercase literal alphanumeric/underscore/hyphen terms (max64bytes/term); omit common English stop words. Do not return/store raw task/terms in reports/audit. Rank unique path matches at4 and unique shareable-content matches at1; path/line ties sort lexically. Select one contiguous up-to4-line excerpt per file, max1024 UTF8 bytes each, default max8 files (clamped to configured max_results), hard max32; requested text budget default16KiB,1..32768bytes. Complete pretty/compact report is bounded64KiB independently of excerpt text.
+
+Use existing policy traversal/read confinement, with additive bounded-read and bounded-list helpers to enforce global budgets before reading/metadata traversal: at most1024 policy-relative physical entries plus one truncation probe,256 files,4MiB consumed source bytes including failed reads plus at most one final global probe byte, configured depth<=12/per-file<=1MiB/results ceilings. Excluded/symbolic/special paths stay hidden; report aggregate omissions/incomplete/budget flags without revealing excluded names. A truncated physical prefix is not globally deterministic across filesystem enumerations; sorting/ranking is deterministic for a fixed observed set.
+
+Sanitize controls before the existing sensitive-line heuristic. Keep original line positions with redacted placeholders; never select sensitive lines. SHA256 fingerprints cover the canonical sanitized line view and displayed excerpt, never hidden raw sensitive values. Domain/version and canonical-root-path binding are explicit. Canonical-view freshness intentionally cannot detect secret-value-only or line-ending-only changes; it is not raw-file identity, a signature, original-author proof, an atomic filesystem snapshot, complete DLP or injection protection.
+
+## Freshness and input
+
+Plan output includes typed fragments with path/range/text/hash/reasons/score and fixed schema/scope/view, root binding, metrics, budgets and limitations. Verify consumes that full report from confined relative file or bounded stdin, max64KiB. Reject malformed, duplicate/unknown fields, array-for-object, excessive fragments/ranges/text/bounds, wrong version/scope/hash/root and inconsistent excerpt hashes before source reads. Reapply current grants, exclusions, depth/per-file/result/global budgets. Return index-only fresh/changed/unavailable statuses, never caller-provided text/path/hash. Empty receipts cannot claim freshness. CLI exit0 only when every nonempty receipt is fresh; completed stale/unavailable verification prints its report and exits1. Audit success means evaluation completed, not that sources matched; permission/parse failures retain normal denied/invalid audit outcomes.
+
+## Acceptance
+
+RED/GREEN policy/core/CLI tests: ranking/line attribution, deterministic observed ordering, keyword-only/path-only matches, stop words, UTF8 clipping, secret/control normalization, omission/privacy, all budgets, unchanged files except private audit, actual hashes, strict receipt parsing, unchanged/edited/deleted/excluded/linked sources, changed root, reduced permissions/limits and input redaction. Native downloaded candidates must execute plan/verify/changed/denial cases and retain source/binary/runner/command evidence. Cargo/MSRV/strict Clippy/tooling/audit/notices/Actionlint and existing MCP/Windows ACL/help-capture checks remain required. Retain the unresolved P1.6 original Windows help finding and historical partial named-client/human release gates; do not invent a fix or approval.
+
+Review refinement: shared byte accounting debits partial failures/probes; listing attempts preserve partial examined counts; non-exact scan-budget rejection has a distinct aggregate flag. Native acceptance validates28new ordered audit records, unchanged history and actual operational denials, not historical successes. Completed non-fresh verification returns only its valid stdout report/exit1; receipt counters are structurally consistent as well as bounded.

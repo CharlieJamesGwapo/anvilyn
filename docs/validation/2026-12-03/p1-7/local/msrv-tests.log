@@ -1,0 +1,327 @@
+
+running 2 tests
+test tests::tampered_records_cannot_echo_secret_fields ... ok
+test tests::invocation_outcomes_survive_restart_without_secrets ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+
+
+running 2 tests
+test doctor::tests::optional_warning_has_warning_severity_and_does_not_become_a_required_failure ... ok
+test doctor::tests::an_error_forces_failure_even_without_a_failed_finding_and_cannot_echo_details ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 14 tests
+test invalid_configuration_fails_without_echoing_values ... ok
+test current_protocol_supports_request_metadata_without_legacy_handshake ... ok
+test oversized_and_malformed_frames_do_not_corrupt_following_requests ... ok
+test security_explainer_denies_unknown_without_echoing_sensitive_input ... ok
+test security_inspector_and_explainer_are_read_only_and_policy_derived ... ok
+test security_tutorial_configuration_matches_documented_decisions ... ok
+test cli_detects_new_local_source_without_modifying_installed_skill ... ok
+test guided_project_walkthrough_runs_real_stdio_inspection_denial_redaction_audit_and_eof ... ok
+test real_stdio_initialization_tools_resources_prompts_and_eof ... ok
+test cli_local_install_requires_opt_in_and_never_executes_scripts ... ok
+test cli_help_version_and_init_never_overwrites ... ok
+test project_local_git_is_never_selected_from_path ... ok
+test interrupt_after_initialization_shuts_down_with_open_stdin ... ok
+test termination_signal_before_mcp_handshake_does_not_hang ... ok
+
+test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.67s
+
+
+running 8 tests
+test receipt_text_never_enters_verification_output_or_audit ... ok
+test real_selected_config_and_narrowed_root_work_outside_the_project_cwd ... ok
+test default_results_respect_owner_limits_and_input_file_limit_remains_enforced ... ok
+test plan_and_verify_are_real_audited_commands_and_legacy_context_keeps_its_shape ... ok
+test edited_and_missing_sources_print_index_only_stale_reports_and_exit_one ... ok
+test malformed_and_oversized_receipts_and_tasks_do_not_echo_inputs ... ok
+test blocked_receipt_paths_and_corrupt_audit_fail_closed_without_repair ... ok
+test new_modes_require_real_config_and_current_context_and_search_grants ... ok
+
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.34s
+
+
+running 11 tests
+test doctor_reports_invalid_config_without_echoing_input_or_initializing_audit ... ok
+test doctor_does_not_grant_tools_when_the_allowlist_is_empty ... ok
+test doctor_explains_real_initialization_and_preserves_success_fields ... ok
+test git_candidate_discovery_does_not_execute_it_or_echo_environment_values ... ok
+test invalid_policy_stops_before_audit_and_explains_the_failure ... ok
+test insecure_audit_mode_is_refused_without_permission_repair ... ok
+test symbolic_config_is_refused_before_audit_initialization ... ok
+test corrupt_audit_history_is_preserved_and_reported_without_echoing_it ... ok
+test documented_offline_example_uses_real_diagnostics_without_changing_config ... ok
+test shutdown_audit_failure_cannot_report_ready_or_discard_existing_history ... ok
+test diagnostics_cannot_accept_escalated_or_unbounded_configuration ... ok
+
+test result: ok. 11 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.11s
+
+
+running 15 tests
+test onboard_combines_real_readiness_decisions_and_config_bound_next_steps ... ok
+test failed_onboard_cannot_claim_persisted_lifecycle_records ... ok
+test onboard_preserves_corrupt_audit_and_cannot_produce_healthy_next_steps ... ok
+test onboard_keeps_empty_grants_as_warning_and_does_not_suggest_enabling_them ... ok
+test onboard_reports_missing_invalid_configuration_and_policy_without_audit_or_echo ... ok
+test preview_requires_a_real_configuration_even_when_runtime_defaults_would_work ... ok
+test opencode_preview_refuses_env_and_file_interpolation_but_keeps_literal_dollars ... ok
+test preview_rejects_bad_config_policy_and_unknown_client_without_echo_or_audit ... ok
+test previews_roundtrip_quote_and_backslash_paths_without_shell_interpolation ... ok
+test preview_rejects_linked_config_control_and_non_utf8_paths_without_writing ... ok
+test onboard_audit_suggestion_respects_the_selected_result_budget ... ok
+test preview_uses_explicit_configuration_outside_cwd_and_preserves_existing_audit ... ok
+test emitted_steps_use_the_narrowed_project_from_a_foreign_working_directory ... ok
+test previews_serialize_six_native_schemas_without_changing_project_or_settings ... ok
+test preview_rejects_client_interpolation_in_config_and_executable_paths ... ok
+
+test result: ok. 15 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.62s
+
+
+running 16 tests
+test denied_and_unknown_requests_fail_closed_without_echoing_input_or_claiming_approval ... ok
+test actual_documented_example_has_two_allows_and_preserves_all_inputs ... ok
+test existing_corrupt_audit_and_unrelated_files_remain_untouched ... ok
+test positional_array_cannot_replace_a_step_object ... ok
+test allowed_simulation_is_structured_repeatable_and_does_not_initialize_audit ... ok
+test missing_cli_arguments_keep_usage_exit_two ... ok
+test fifo_workflow_is_rejected_without_waiting_for_a_writer ... ok
+test input_byte_and_step_boundaries_are_accepted_without_truncation ... ok
+test positional_array_cannot_replace_the_request_object ... ok
+test missing_configuration_does_not_fall_back_to_implicit_defaults ... ok
+test symlinked_request_cannot_read_external_contents ... ok
+test stdin_can_diagnose_disabled_reads_without_opening_the_workflow_file ... ok
+test simulation_succeeds_when_os_denies_network_writes_and_other_program_execution ... ok
+test malformed_and_conflicting_policy_is_never_repaired_or_simulated ... ok
+test traversal_exclusions_and_configured_read_limits_still_apply_to_request_files ... ok
+test malformed_and_unbounded_workflows_fail_with_safe_errors_before_evaluation ... ok
+
+test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.09s
+
+
+running 2 tests
+test git::tests::detects_dangerous_section_variants_without_echoing_values ... ok
+test git::tests::inherited_stdout_cannot_hold_reader_past_timeout ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.08s
+
+
+running 17 tests
+test explicit_tool_denial_is_enforced ... ok
+test git_rejects_external_metadata_symlinks ... ok
+test context_has_manifest_and_tree_information ... ok
+test bounded_tree_omits_sensitive_files ... ok
+test git_rejects_configuration_includes ... ok
+test git_inspection_supports_spaces_and_unicode_in_project_root ... ok
+test literal_search_is_bounded_and_redacts_secret_lines ... ok
+test recognizes_manifests_without_exposing_values ... ok
+test tree_and_search_never_follow_symlinks ... ok
+test tree_marks_budget_exhaustion ... ok
+test git_disables_project_fsmonitor_commands ... ok
+test git_cannot_redirect_to_other_worktree ... ok
+test git_reports_visible_untracked_files_in_directories ... ok
+test git_rejects_valid_legacy_case_and_whitespace_filter_sections ... ok
+test git_rejects_clean_filters_before_they_can_execute ... ok
+test git_rejects_symlinked_reference_leaves ... ok
+test git_reports_clean_and_dirty_without_secret_paths ... ok
+
+test result: ok. 17 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.15s
+
+
+running 16 tests
+test invalid_tasks_and_limits_fail_instead_of_expanding_budgets ... ok
+test binary_and_oversized_sources_are_unavailable_and_do_not_enter_receipts ... ok
+test excludes_sensitive_content_before_matching_and_hashing_even_with_control_characters ... ok
+test clips_utf8_and_respects_result_and_text_budgets_with_stable_observed_ties ... ok
+test context_and_search_grants_and_file_read_are_all_required ... ok
+test inconsistent_numeric_receipt_counters_cannot_claim_freshness ... ok
+test path_only_matches_take_shareable_context_without_claiming_content_matches ... ok
+test ranks_literal_path_and_content_matches_and_preserves_real_line_ranges ... ok
+test current_exclusions_and_depth_limits_are_reapplied_to_receipts ... ok
+test receipt_decoder_is_bounded_and_rejects_duplicate_unknown_and_array_objects ... ok
+test receipts_report_changed_unavailable_and_reject_wrong_root_or_tampered_text ... ok
+test source_symlinks_are_never_followed_during_planning_or_verification ... ok
+test file_scan_budget_stops_before_an_unexamined_matching_file ... ok
+test long_paths_cannot_exceed_the_complete_json_report_bound ... ok
+test non_exact_scan_exhaustion_reports_why_a_larger_matching_source_was_unread ... ok
+test physical_entry_and_scan_byte_limits_are_explicit_without_disclosing_excluded_names ... ok
+
+test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.64s
+
+
+running 2 tests
+test executables::tests::resolves_only_absolute_external_executables ... ok
+test executables::tests::rejects_symlink_targets_inside_project_and_nonexecutables ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 7 tests
+test lifecycle_is_explicit_and_cannot_restart_after_shutdown ... ok
+test configuration_symlinks_are_rejected ... ok
+test defaults_are_read_only_and_bounded ... ok
+test parse_errors_do_not_disclose_secret_values ... ok
+test configuration_can_only_reduce_capabilities ... ok
+test root_is_relative_to_configuration_not_process_directory ... ok
+test malformed_unknown_and_privileged_configuration_are_rejected ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 4 tests
+test schemas_are_typed_and_read_only ... ok
+test audit_failure_prevents_invocation_output ... ok
+test typed_validation_denial_and_shutdown_are_enforced ... ok
+test dispatcher_implements_and_audits_every_initial_tool ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.15s
+
+
+running 2 tests
+test context_budget_tests::partial_errors_and_growth_probes_charge_the_shared_byte_budget ... ok
+test context_budget_tests::listing_errors_carry_examined_counts_into_a_pending_sibling_budget ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 13 tests
+test invalid_globs_and_duplicate_capabilities_are_rejected ... ok
+test denies_traversal_absolute_and_portability_ambiguities ... ok
+test disabling_file_read_applies_at_every_access_boundary ... ok
+test bounded_binary_reads_are_available_without_weakening_text_validation ... ok
+test nonregular_files_are_rejected_before_reading ... ok
+test missing_paths_are_visible_only_when_lexically_safe ... ok
+test denies_external_internal_and_sensitive_symlink_aliases ... ok
+test owner_config_cannot_enable_mutations_and_allowlist_is_enforced ... ok
+test reads_public_files_and_lists_safe_entries ... ok
+test bounded_listing_reports_truncation_instead_of_silent_omission ... ok
+test file_size_and_configured_exclusions_are_enforced ... ok
+test exclusion_globs_cover_case_aliases_and_all_ancestors ... ok
+test sensitive_components_are_hidden_and_unreadable ... ok
+
+test result: ok. 13 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+
+running 2 tests
+test limited_read_refuses_oversized_sources_without_truncating_or_expanding_owner_bounds ... ok
+test limited_listing_counts_excluded_physical_entries_and_applies_the_tighter_limit ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+
+running 1 test
+test explanation_matches_authorization_for_every_capability_and_restriction ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 4 tests
+test unsupported_execution_is_denied_without_inventing_an_approval ... ok
+test simulation_preserves_order_and_distinguishes_grants_from_unknown_operations ... ok
+test simulation_rejects_unsupported_versions_invalid_names_and_step_budgets ... ok
+test simulation_reuses_actual_authorization_and_restrictions_for_every_tool ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 3 tests
+test git::executable_tests::project_local_git_on_absolute_path_never_executes ... ok
+test git::tests::rejects_git_symlinks_before_installing ... ok
+test git::tests::reads_pinned_git_objects_without_checkout_or_filters ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.24s
+
+
+running 21 tests
+test capability_denial_prevents_skill_discovery ... ok
+test git_install_denies_without_both_consents_and_immutable_revision ... ok
+test discovers_valid_skill_and_does_not_return_body ... ok
+test installer_enforces_configured_exclusions_before_creating_destination ... ok
+test duplicate_names_and_dangerous_instructions_are_flagged ... ok
+test fifo_source_is_rejected_without_creating_destination ... ok
+test installs_only_after_explicit_write_consent_and_never_executes_scripts ... ok
+test binary_assets_and_new_visible_files_are_included_in_update_detection ... ok
+test local_source_updates_reject_corrupt_receipts_and_policy_denial ... ok
+test local_source_updates_detect_changed_added_removed_without_mutation ... ok
+test local_source_updates_reject_forbidden_files ... ok
+test local_source_updates_require_installed_receipt_and_valid_metadata ... ok
+test name_must_match_directory_and_follow_portable_constraints ... ok
+test rejects_secret_files_and_invalid_skill_before_writing_destination ... ok
+test rejects_nested_symlinks_in_skill_source ... ok
+test missing_and_malformed_frontmatter_are_reported ... ok
+test source_secret_configuration_files_are_rejected ... ok
+test rejects_source_symlinks_and_destination_symlink_ancestors ... ok
+test local_source_update_paths_are_bounded_and_counts_remain_complete ... ok
+test local_source_updates_reject_symlink_and_fifo_sources ... ok
+test yaml_frontmatter_preserves_folded_descriptions_and_rejects_ambiguous_metadata ... ok
+
+test result: ok. 21 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.14s
+
+
+running 6 tests
+test tests::truncated_tail_blocks_append_and_restart ... ok
+test tests::rejects_oversized_record_and_corrupt_tail ... ok
+test tests::roundtrip_newest_first_and_reopen ... ok
+test tests::private_permissions_and_no_symlink_storage ... ok
+test tests::concurrent_writers_keep_whole_records ... ok
+test tests::contended_audit_lock_fails_within_a_bounded_wait ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.52s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s

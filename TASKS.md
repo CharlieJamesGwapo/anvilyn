@@ -276,3 +276,17 @@ Plan: docs/superpowers/plans/2026-12-03-p1-6-onboarding.md. Report: ANVILYN_P1_6
 P1.6 accepted source `88662da1b9ae320cfd63dcadfdf72d823f79c1e3`: CI 47062892135 success, Security 47062891976 success, Native downloaded-artifact verification 47062892402 success. New guide/fixture hashes and actual onboard lifecycle/preview no-mutation checks passed downloaded native binaries. Historical clients and human release gates remain partial/pending.
 
 P1.6 final follow-up adds32paired help-capture rounds (64calls) to110tooling tests. Local full release-binary tooling passed; exact final-source native execution is required and recorded in the delivered report. Initial3be507a Windows help failure remains an open, non-reproduced release-quality investigation, not a claimed fix. Runtime/CLI/packaging unchanged from accepted88662da.
+
+## P1.7 — task-focused context and source receipts
+
+- [x] Preserve existing implementation; record clean baseline b8ec5a7 and a reproducible source inventory.
+- [x] Add deterministic bounded literal task selection, original line ranges, reasons, omissions and sanitized-source/excerpt/root receipts using existing policy enforcement.
+- [x] Add strict bounded receipt decoding and fresh/changed/unavailable verification under current grants/root/exclusions and measured I/O budgets.
+- [x] Add owner CLI plan/verify with mandatory private audit, stable exit semantics, no project/config repair and unchanged legacy context/MCP behavior.
+- [x] Add real policy/planner/CLI tests, deterministic partial-read/enumeration fault regressions and independent native extracted-binary hashes/audit-delta assertions.
+- [x] Complete one independent review and address its six findings without reducing security restrictions.
+- [x] Complete final local Cargo/tooling/MSRV/lint/security evidence:168 Rust/113 tooling,0ignored/skips; strict audit0findings, notices158/96/0, readiness1 retained.
+- [ ] Push authorized exact source and accept native downloaded Linux/Windows execution plus hosted macOS/MSRV checks.
+- [ ] Record source-bound results, remaining client/human release gates and final pushed-main verification.
+
+Design: docs/superpowers/specs/2026-12-03-p1-7-context-design.md. Plan: docs/superpowers/plans/2026-12-03-p1-7-context.md. Guide: docs/CONTEXT_PLANNING.md. Report: ANVILYN_P1_7_TASK_CONTEXT_ACCEPTANCE_REPORT.md (local PASS; exact-source native pending). Hashes cover sanitized views, not hidden raw bytes or authorship; no atomic snapshot or complete secret detection is promised. Original P1.6 Windows incomplete-help observation remains an unexplained release-quality investigation. Named-client results remain historical/partial P1.5. Public-release human gates remain pending; no publishing, signing, tags, deployment or settings change.

@@ -12,6 +12,10 @@ This checkout is a v0.1.0 release candidate for community development. A prepare
 
 Run `anvilyn onboard --json` after selecting a real owner configuration, then `anvilyn client preview codex --json` for a mergeable entry. Onboard performs actual Doctor lifecycle/audit checks; preview validates configuration/policy without runtime startup or settings/audit writes. Other selectors cover Claude Code, Cursor, Gemini CLI and separate OpenCode V1/V2 schemas. Preview is not client connection evidence. Start with the [guided walkthrough](docs/ONBOARDING.md) and [synthetic project](examples/project-understanding/README.md); local commands and real protocol tests need no model account. Your chosen client controls provider data transfer.
 
+## Select context for a task
+
+`anvilyn context plan --task 'audit lifecycle' --max-files 4 --max-bytes 4096 --json` selects bounded local excerpts with original line ranges, selection reasons, sanitized-source hashes and explicit omission/truncation flags. `anvilyn context verify receipt.json --json` checks a saved full report against current sources and current policy. Both require a real configuration and context/search/read grants; private audit writes remain mandatory. Bare `context` and the MCP tool set retain their behavior. Start with the [context guide](docs/CONTEXT_PLANNING.md) for safe receipt storage, budgets, redaction limits and exit codes. No model account is needed.
+
 ## Build and try it
 
 Install Rust through [rustup](https://rust-lang.org/tools/install/), then run from this source checkout:
@@ -91,7 +95,7 @@ Global options: `--config`, `--verbose`, `--json`, `--help`, `--version`. `statu
 
 ## Development
 
-The eight-crate workspace separates configuration/lifecycle, policy, context, skills, storage, audit, MCP and CLI hosting. See [architecture](docs/ARCHITECTURE.md), [contributing](CONTRIBUTING.md), the [implementation plan](IMPLEMENTATION_PLAN.md) and [task evidence](TASKS.md).
+The workspace separates configuration/lifecycle, policy, context, skills, storage, audit, MCP and CLI hosting. See [architecture](docs/ARCHITECTURE.md), [contributing](CONTRIBUTING.md), the [implementation plan](IMPLEMENTATION_PLAN.md) and [task evidence](TASKS.md).
 
 ```sh
 cargo fmt --all -- --check

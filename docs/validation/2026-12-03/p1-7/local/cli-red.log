@@ -1,0 +1,105 @@
+   Compiling anvilyn-cli v0.1.0 (/Users/a1234/Documents/Codex/2026-12-03/first-execution-sequence-1-initialize-repository/crates/anvilyn-cli)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.57s
+     Running tests/context_planning.rs (target/debug/build/anvilyn-cli/e5724bbb54ad03f8/out/context_planning-e5724bbb54ad03f8)
+
+running 8 tests
+test new_modes_require_real_config_and_current_context_and_search_grants ... FAILED
+test malformed_and_oversized_receipts_and_tasks_do_not_echo_inputs ... FAILED
+test blocked_receipt_paths_and_corrupt_audit_fail_closed_without_repair ... FAILED
+test plan_and_verify_are_real_audited_commands_and_legacy_context_keeps_its_shape ... FAILED
+test default_results_respect_owner_limits_and_input_file_limit_remains_enforced ... FAILED
+test edited_and_missing_sources_print_index_only_stale_reports_and_exit_one ... FAILED
+test receipt_text_never_enters_verification_output_or_audit ... FAILED
+test real_selected_config_and_narrowed_root_work_outside_the_project_cwd ... FAILED
+
+failures:
+
+---- new_modes_require_real_config_and_current_context_and_search_grants stdout ----
+
+thread 'new_modes_require_real_config_and_current_context_and_search_grants' (2971490) panicked at crates/anvilyn-cli/tests/context_planning.rs:32:76:
+assertion `left == right` failed
+  left: Some(2)
+ right: Some(1)
+
+---- malformed_and_oversized_receipts_and_tasks_do_not_echo_inputs stdout ----
+
+thread 'malformed_and_oversized_receipts_and_tasks_do_not_echo_inputs' (2971489) panicked at crates/anvilyn-cli/tests/context_planning.rs:43:82:
+assertion `left == right` failed
+  left: Some(2)
+ right: Some(1)
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+---- blocked_receipt_paths_and_corrupt_audit_fail_closed_without_repair stdout ----
+
+thread 'blocked_receipt_paths_and_corrupt_audit_fail_closed_without_repair' (2971486) panicked at crates/anvilyn-cli/tests/context_planning.rs:9:30:
+error: unexpected argument 'plan' found
+
+Usage: anvilyn context [OPTIONS]
+
+For more information, try '--help'.
+
+
+---- plan_and_verify_are_real_audited_commands_and_legacy_context_keeps_its_shape stdout ----
+
+thread 'plan_and_verify_are_real_audited_commands_and_legacy_context_keeps_its_shape' (2971491) panicked at crates/anvilyn-cli/tests/context_planning.rs:9:30:
+error: unexpected argument 'plan' found
+
+Usage: anvilyn context [OPTIONS]
+
+For more information, try '--help'.
+
+
+---- default_results_respect_owner_limits_and_input_file_limit_remains_enforced stdout ----
+
+thread 'default_results_respect_owner_limits_and_input_file_limit_remains_enforced' (2971487) panicked at crates/anvilyn-cli/tests/context_planning.rs:9:30:
+error: unexpected argument 'plan' found
+
+Usage: anvilyn context [OPTIONS]
+
+For more information, try '--help'.
+
+
+---- edited_and_missing_sources_print_index_only_stale_reports_and_exit_one stdout ----
+
+thread 'edited_and_missing_sources_print_index_only_stale_reports_and_exit_one' (2971488) panicked at crates/anvilyn-cli/tests/context_planning.rs:9:30:
+error: unexpected argument 'plan' found
+
+Usage: anvilyn context [OPTIONS]
+
+For more information, try '--help'.
+
+
+---- receipt_text_never_enters_verification_output_or_audit stdout ----
+
+thread 'receipt_text_never_enters_verification_output_or_audit' (2971493) panicked at crates/anvilyn-cli/tests/context_planning.rs:9:30:
+error: unexpected argument 'plan' found
+
+Usage: anvilyn context [OPTIONS]
+
+For more information, try '--help'.
+
+
+---- real_selected_config_and_narrowed_root_work_outside_the_project_cwd stdout ----
+
+thread 'real_selected_config_and_narrowed_root_work_outside_the_project_cwd' (2971492) panicked at crates/anvilyn-cli/tests/context_planning.rs:9:30:
+error: unexpected argument 'plan' found
+
+Usage: anvilyn context [OPTIONS]
+
+For more information, try '--help'.
+
+
+
+failures:
+    blocked_receipt_paths_and_corrupt_audit_fail_closed_without_repair
+    default_results_respect_owner_limits_and_input_file_limit_remains_enforced
+    edited_and_missing_sources_print_index_only_stale_reports_and_exit_one
+    malformed_and_oversized_receipts_and_tasks_do_not_echo_inputs
+    new_modes_require_real_config_and_current_context_and_search_grants
+    plan_and_verify_are_real_audited_commands_and_legacy_context_keeps_its_shape
+    real_selected_config_and_narrowed_root_work_outside_the_project_cwd
+    receipt_text_never_enters_verification_output_or_audit
+
+test result: FAILED. 0 passed; 8 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.45s
+
+error: test failed, to rerun pass `-p anvilyn-cli --test context_planning`

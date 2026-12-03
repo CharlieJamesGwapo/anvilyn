@@ -1,0 +1,9 @@
+{
+  "base_revision": "b8ec5a7eb6474806839b6ec669e4bfe4f20894cb",
+  "source_dirty": true,
+  "scope": "local implementation snapshot before source commit; report/evidence docs outside code/examples digest",
+  "code_examples_sha256": "3bbd89485be8455bf7df539baaa300faa91f52d67fc0612318e7c701584b908c",
+  "binary_sha256": "b149b72a04e7038a19a25bf38c413b16a09c7cf7a1ddf1bd269ae7ef9e629809",
+  "platform": "Darwin arm64",
+  "rust": "cargo 1.100.1 (3acc79c0c 2026-11-05)"
+}

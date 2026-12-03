@@ -43,7 +43,7 @@ PAYLOAD_FILES = (
     "docs/MCP.md", "docs/AGENT_INTEGRATION.md", "docs/RELEASE_CHECKLIST.md", "docs/RELEASE_VALIDATION.md",
     "examples/clients/codex.toml", "examples/clients/claude-code.json",
     "docs/CLIENT_VALIDATION.md", "docs/WORKFLOW_STRUCTURE.md", "docs/MAINTAINER_SETUP.md",
-    "docs/ONBOARDING.md", "examples/project-understanding/README.md",
+    "docs/ONBOARDING.md", "docs/CONTEXT_PLANNING.md", "examples/project-understanding/README.md",
     "examples/project-understanding/anvilyn.toml", "examples/project-understanding/package.json", "examples/project-understanding/src/index.js",
     "docs/LICENSE_REVIEW.md", "docs/RELEASE_SIGNING.md", "examples/clients/opencode-v1.json",
     "docs/MAINTAINER_DECISIONS.md", "docs/MAINTAINER_HANDOFF.md", "docs/CLIENT_TESTING.md",

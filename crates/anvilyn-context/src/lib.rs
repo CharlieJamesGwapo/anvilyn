@@ -1,6 +1,9 @@
 //! Bounded, local project context. File content always crosses the central policy boundary.
 mod git;
 mod manifests;
+mod planning;
+mod receipts;
+mod source_view;
 mod traversal;
 
 use anvilyn_core::Result;
@@ -8,6 +11,12 @@ use anvilyn_policy::Policy;
 use serde_json::{Value, json};
 
 pub use git::git_inspect;
+pub use planning::{PlanRequest, plan};
+pub use receipts::MAX_REPORT_BYTES as MAX_CONTEXT_PLAN_BYTES;
+pub use receipts::{
+    ContextPlan, Fragment, LimitHit, MatchReason, PlanLimits, PlanStats, VerificationEntry,
+    VerificationReport, decode_plan, verify,
+};
 pub use traversal::{search, tree};
 
 /// Inspect recognized root manifests without executing or returning their contents.

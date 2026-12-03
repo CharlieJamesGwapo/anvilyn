@@ -8,7 +8,7 @@ Implemented: ten-tool read-only MCP ceiling, bounded project/context/search/Git 
 
 P1.5 engineering acceptance passed at fec83ef2d67156e20a3158b81f0c14f9d631c229. Actual installed-client probes belong to c0388d9 and remain partial: Codex backend scenarios, Claude/OpenCode discovery, incomplete relay teardown scopes, Cursor unavailable and Gemini trust-policy blocked. Preview schemas and server CI do not establish named-client compatibility.
 
-## Selected increment: P1.6 guided project understanding
+## Previous increment: P1.6 guided project understanding
 
 Implemented with source-bound native acceptance at 88662da: safe client configuration previews, actionable onboard summaries backed by actual Doctor/policy checks, and a real no-model MCP project walkthrough. Existing source/runtime boundaries remain. See docs/ONBOARDING.md, examples/project-understanding/README.md and the P1.6 acceptance report for actual execution status; a planned test is not a passed check.
 
@@ -32,3 +32,7 @@ Human decisions remain pending: private vulnerability reporting/recipients, cond
 ## Detailed design references and historical evidence
 
 ANVILYN_OPEN_SOURCE_EXCELLENCE_ROADMAP.md and ANVILYN_NEXT_GENERATION_RELEASE_PLAN.md retain the detailed security/architecture proposals and historical measurements. Their dated baseline inventories are historical; current status is TASKS.md plus source-bound milestone reports. IMPLEMENTATION_PLAN.md records accepted execution increments; old results never validate newly changed source automatically.
+
+## Selected increment: P1.7 task-focused context
+
+Implemented CLI plan/verify selects bounded literal excerpts with line attribution, reasons, explicit omissions and sanitized-view receipts. Native acceptance is source-bound in ANVILYN_P1_7_TASK_CONTEXT_ACCEPTANCE_REPORT.md; implementing a check does not mean it passed. Current policy and mandatory audit remain authoritative. Proposed P1.8: audit resilience design with explicit owner-approved retention/recovery, evidence preservation and fail-closed regression tests. No automatic history deletion, execution grant, background service or new MCP tool is authorized by this roadmap. Investigate the original unexplained P1.6 Windows help capture before public release; human/client release gates remain separate.

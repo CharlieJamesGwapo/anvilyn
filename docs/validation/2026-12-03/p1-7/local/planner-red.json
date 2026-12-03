@@ -1,0 +1,11 @@
+{
+  "command": [
+    "work/cargo",
+    "test",
+    "-p",
+    "anvilyn-context",
+    "--test",
+    "planning"
+  ],
+  "exit_code": 101
+}

@@ -68,6 +68,12 @@ class ReleaseTests(unittest.TestCase):
         self.assertTrue(required.issubset(info["payload_sha256"]))
         self.assertLessEqual(len(info["payload_sha256"]) + 1, 64)
 
+    def test_context_planning_guide_is_a_verified_required_payload(self):
+        result = self.build()
+        info = release.verify(Path(result["archive"]), Path(result["checksum"]))
+        self.assertIn("docs/CONTEXT_PLANNING.md", info["payload_sha256"])
+        self.assertLessEqual(len(info["payload_sha256"]) + 1, 64)
+
     def test_existing_output_is_preserved(self):
         result = self.build()
         archive = Path(result["archive"]); before = archive.read_bytes()

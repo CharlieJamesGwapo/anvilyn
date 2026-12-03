@@ -1,0 +1,9 @@
+   Compiling anvilyn-policy v0.1.0 (/Users/a1234/Documents/Codex/2026-12-03/first-execution-sequence-1-initialize-repository/crates/anvilyn-policy)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 1.03s
+     Running tests/context_limits.rs (target/debug/build/anvilyn-policy/94244a45377f22a5/out/context_limits-94244a45377f22a5)
+
+running 2 tests
+test limited_read_refuses_oversized_sources_without_truncating_or_expanding_owner_bounds ... ok
+test limited_listing_counts_excluded_physical_entries_and_applies_the_tighter_limit ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s

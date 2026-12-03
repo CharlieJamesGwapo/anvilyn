@@ -16,6 +16,7 @@ anvilyn-core.workspace = true
 anvilyn-policy.workspace = true
 serde.workspace = true
 serde_json.workspace = true
+sha2.workspace = true
 toml.workspace = true
 cap-std.workspace = true
 cap-fs-ext.workspace = true

@@ -1,0 +1,81 @@
+   Compiling anvilyn-policy v0.1.0 (/Users/a1234/Documents/Codex/2026-12-03/first-execution-sequence-1-initialize-repository/crates/anvilyn-policy)
+error[E0599]: no method named `read_bytes_limited` found for struct `Policy` in the current scope
+   --> crates/anvilyn-policy/tests/context_limits.rs:11:20
+    |
+ 11 |     assert!(policy.read_bytes_limited("source.txt", 100).is_err());
+    |                    ^^^^^^^^^^^^^^^^^^
+    |
+help: there is a method `read_bytes` with a similar name, but with different arguments
+   --> crates/anvilyn-policy/src/lib.rs:190:5
+    |
+190 |     pub fn read_bytes(&self, path: &str) -> Result<Vec<u8>> {
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error[E0599]: no method named `read_bytes_limited` found for struct `Policy` in the current scope
+   --> crates/anvilyn-policy/tests/context_limits.rs:12:20
+    |
+ 12 |     assert!(policy.read_bytes_limited("source.txt", 4).is_err());
+    |                    ^^^^^^^^^^^^^^^^^^
+    |
+help: there is a method `read_bytes` with a similar name, but with different arguments
+   --> crates/anvilyn-policy/src/lib.rs:190:5
+    |
+190 |     pub fn read_bytes(&self, path: &str) -> Result<Vec<u8>> {
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error[E0599]: no method named `read_bytes_limited` found for struct `Policy` in the current scope
+   --> crates/anvilyn-policy/tests/context_limits.rs:13:20
+    |
+ 13 |     assert!(policy.read_bytes_limited("source.txt", 0).is_err());
+    |                    ^^^^^^^^^^^^^^^^^^
+    |
+help: there is a method `read_bytes` with a similar name, but with different arguments
+   --> crates/anvilyn-policy/src/lib.rs:190:5
+    |
+190 |     pub fn read_bytes(&self, path: &str) -> Result<Vec<u8>> {
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error[E0599]: no method named `read_bytes_limited` found for struct `Policy` in the current scope
+   --> crates/anvilyn-policy/tests/context_limits.rs:15:23
+    |
+ 15 |     assert_eq!(policy.read_bytes_limited("source.txt", 4).unwrap(), b"1234");
+    |                       ^^^^^^^^^^^^^^^^^^
+    |
+help: there is a method `read_bytes` with a similar name, but with different arguments
+   --> crates/anvilyn-policy/src/lib.rs:190:5
+    |
+190 |     pub fn read_bytes(&self, path: &str) -> Result<Vec<u8>> {
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error[E0599]: no method named `read_bytes_limited` found for struct `Policy` in the current scope
+   --> crates/anvilyn-policy/tests/context_limits.rs:16:20
+    |
+ 16 |     assert!(policy.read_bytes_limited("../source.txt", 4).is_err());
+    |                    ^^^^^^^^^^^^^^^^^^
+    |
+help: there is a method `read_bytes` with a similar name, but with different arguments
+   --> crates/anvilyn-policy/src/lib.rs:190:5
+    |
+190 |     pub fn read_bytes(&self, path: &str) -> Result<Vec<u8>> {
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error[E0599]: no method named `list_dir_with_limit` found for struct `Policy` in the current scope
+  --> crates/anvilyn-policy/tests/context_limits.rs:28:30
+   |
+28 |         let listing = policy.list_dir_with_limit(".", requested).unwrap();
+   |                              ^^^^^^^^^^^^^^^^^^^ method not found in `Policy`
+
+error[E0599]: no method named `list_dir_with_limit` found for struct `Policy` in the current scope
+  --> crates/anvilyn-policy/tests/context_limits.rs:33:20
+   |
+33 |     assert!(policy.list_dir_with_limit(".", 0).is_err());
+   |                    ^^^^^^^^^^^^^^^^^^^ method not found in `Policy`
+
+error[E0599]: no method named `list_dir_with_limit` found for struct `Policy` in the current scope
+  --> crates/anvilyn-policy/tests/context_limits.rs:34:20
+   |
+34 |     assert!(policy.list_dir_with_limit("../", 2).is_err());
+   |                    ^^^^^^^^^^^^^^^^^^^ method not found in `Policy`
+
+For more information about this error, try `rustc --explain E0599`.
+error: could not compile `anvilyn-policy` (test "context_limits") due to 8 previous errors

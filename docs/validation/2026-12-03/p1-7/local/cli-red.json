@@ -1,0 +1,12 @@
+{
+  "command": [
+    "work/cargo",
+    "test",
+    "-p",
+    "anvilyn-cli",
+    "--test",
+    "context_planning",
+    "--locked"
+  ],
+  "exit_code": 101
+}

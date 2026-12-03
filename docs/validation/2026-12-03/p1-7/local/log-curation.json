@@ -1,0 +1,275 @@
+[
+  {
+    "source": "work/p1-7/validation-r3/local/checks.json",
+    "curated": "local-checks.json",
+    "raw_sha256": "e46d05dadfbeeffec9efd6a1a2880ee19bca0000b3cef65de257d6510d7b2960",
+    "curated_sha256": "e46d05dadfbeeffec9efd6a1a2880ee19bca0000b3cef65de257d6510d7b2960",
+    "normalization": "none"
+  },
+  {
+    "source": "work/p1-7/validation-r3/commands.json",
+    "curated": "local-additional-checks.json",
+    "raw_sha256": "20c45143c259f97416d86f8110cd70820283b759d3363d53518b14fcfbe2e8c7",
+    "curated_sha256": "20c45143c259f97416d86f8110cd70820283b759d3363d53518b14fcfbe2e8c7",
+    "normalization": "none"
+  },
+  {
+    "source": "work/p1-7/security/commands.json",
+    "curated": "security-commands.json",
+    "raw_sha256": "742352f496dfcab0aa1109fd06eebe2e579b9c3841a7fc441438f37d2b3c3c8d",
+    "curated_sha256": "742352f496dfcab0aa1109fd06eebe2e579b9c3841a7fc441438f37d2b3c3c8d",
+    "normalization": "none"
+  },
+  {
+    "source": "work/p1-7/security/audit.json",
+    "curated": "security-audit.json",
+    "raw_sha256": "c3a657c5606890c63720ea3dcc4d1d8fef6152a1f5acf435103319809a88079a",
+    "curated_sha256": "c3a657c5606890c63720ea3dcc4d1d8fef6152a1f5acf435103319809a88079a",
+    "normalization": "none"
+  },
+  {
+    "source": "work/p1-7/security/audit-identity.json",
+    "curated": "security-audit-identity.json",
+    "raw_sha256": "e8826d20a94c1aef8d36e82ba930d628943bfae87d8cf3052004d900a3eb3f5e",
+    "curated_sha256": "e8826d20a94c1aef8d36e82ba930d628943bfae87d8cf3052004d900a3eb3f5e",
+    "normalization": "none"
+  },
+  {
+    "source": "work/p1-7/security/notices.json",
+    "curated": "security-notices.json",
+    "raw_sha256": "49e7b04ae5a6addcef3001aad637b0bd7f6a5c422f30da49a0ad4d90e13d4c19",
+    "curated_sha256": "49e7b04ae5a6addcef3001aad637b0bd7f6a5c422f30da49a0ad4d90e13d4c19",
+    "normalization": "none"
+  },
+  {
+    "source": "work/p1-7/security/maintainer-readiness.json",
+    "curated": "security-maintainer-readiness.json",
+    "raw_sha256": "0d35337472767625e672994fc2e143e6ad42d701abbe015831155f52a2f87fab",
+    "curated_sha256": "0d35337472767625e672994fc2e143e6ad42d701abbe015831155f52a2f87fab",
+    "normalization": "none"
+  },
+  {
+    "source": "work/p1-7/cli-green.log",
+    "curated": "cli-green.log",
+    "raw_sha256": "097f696f3210b1ac14251d1890fab4e0151a6ad09923afafd080354999616945",
+    "curated_sha256": "2f753df53650395494b0914546cc8ff16a9be8089956bd51f5b308af102ae341",
+    "normalization": "trailing whitespace and terminal empty lines only"
+  },
+  {
+    "source": "work/p1-7/cli-red.log",
+    "curated": "cli-red.log",
+    "raw_sha256": "a194298df5f54dd4e7c9a2ae0b0c7a7cbba6d180020a4ed77dcd56497d36a434",
+    "curated_sha256": "a194298df5f54dd4e7c9a2ae0b0c7a7cbba6d180020a4ed77dcd56497d36a434",
+    "normalization": "none"
+  },
+  {
+    "source": "work/p1-7/context-payload-red.log",
+    "curated": "context-payload-red.log",
+    "raw_sha256": "15997ee4ab817e476a307e41581618b5044d7cdd199c897d0e4836d6ee4fa891",
+    "curated_sha256": "15997ee4ab817e476a307e41581618b5044d7cdd199c897d0e4836d6ee4fa891",
+    "normalization": "none"
+  },
+  {
+    "source": "work/p1-7/native-checker-red.log",
+    "curated": "native-checker-red.log",
+    "raw_sha256": "ed70f613970db18d9545c754b686812a75a840cbe0316a27526b7ac748614d7f",
+    "curated_sha256": "ed70f613970db18d9545c754b686812a75a840cbe0316a27526b7ac748614d7f",
+    "normalization": "none"
+  },
+  {
+    "source": "work/p1-7/native-context-red.log",
+    "curated": "native-context-red.log",
+    "raw_sha256": "de707293fd62411e1821f1f1760aef992bde856b8d1252de1c5f430358344d65",
+    "curated_sha256": "de707293fd62411e1821f1f1760aef992bde856b8d1252de1c5f430358344d65",
+    "normalization": "none"
+  },
+  {
+    "source": "work/p1-7/planner-green.log",
+    "curated": "planner-green.log",
+    "raw_sha256": "c27635c5e7c1a389207248752c578888644a08370c816365acc1f54001e298ae",
+    "curated_sha256": "c27635c5e7c1a389207248752c578888644a08370c816365acc1f54001e298ae",
+    "normalization": "none"
+  },
+  {
+    "source": "work/p1-7/planner-red.log",
+    "curated": "planner-red.log",
+    "raw_sha256": "0a105a8a527e801f8408686462343dfac6a3ab05560667980c8ed7b372451bed",
+    "curated_sha256": "0a105a8a527e801f8408686462343dfac6a3ab05560667980c8ed7b372451bed",
+    "normalization": "none"
+  },
+  {
+    "source": "work/p1-7/policy-green.log",
+    "curated": "policy-green.log",
+    "raw_sha256": "4c7102fad009ad508911dcd94a5c65915993745c67560d922b0d2d368a98cd4d",
+    "curated_sha256": "7a118eebcc7a93e55fa2a54ba6ab0df2d58e781695cb85a9ff86a2824a41afc0",
+    "normalization": "trailing whitespace and terminal empty lines only"
+  },
+  {
+    "source": "work/p1-7/policy-red.log",
+    "curated": "policy-red.log",
+    "raw_sha256": "06f6af1fe347e56dd4dd7408092504d9f004e257f3620e343bfed1913e5bcd69",
+    "curated_sha256": "06f6af1fe347e56dd4dd7408092504d9f004e257f3620e343bfed1913e5bcd69",
+    "normalization": "none"
+  },
+  {
+    "source": "work/p1-7/review-audit-red.log",
+    "curated": "review-audit-red.log",
+    "raw_sha256": "5275f046d0c90de7ed98713b66793aa6f22e3ec925c578d6e8ad51675459f312",
+    "curated_sha256": "5275f046d0c90de7ed98713b66793aa6f22e3ec925c578d6e8ad51675459f312",
+    "normalization": "none"
+  },
+  {
+    "source": "work/p1-7/review-cli-red.log",
+    "curated": "review-cli-red.log",
+    "raw_sha256": "c4cb6b37bed41504f06aeb371fa181b47a09102627b35fea4840f1ec77b25bb4",
+    "curated_sha256": "c4cb6b37bed41504f06aeb371fa181b47a09102627b35fea4840f1ec77b25bb4",
+    "normalization": "none"
+  },
+  {
+    "source": "work/p1-7/review-core-red.log",
+    "curated": "review-core-red.log",
+    "raw_sha256": "8eae54edddd065736f69d67d84d3cf0962e24ac645d2c450fac1fb01701539e9",
+    "curated_sha256": "8eae54edddd065736f69d67d84d3cf0962e24ac645d2c450fac1fb01701539e9",
+    "normalization": "none"
+  },
+  {
+    "source": "work/p1-7/review-policy-red.log",
+    "curated": "review-policy-red.log",
+    "raw_sha256": "51f8ff69a4f09eb3e865892835fd330e10563ef63b3a74146c031f505194547e",
+    "curated_sha256": "51f8ff69a4f09eb3e865892835fd330e10563ef63b3a74146c031f505194547e",
+    "normalization": "none"
+  },
+  {
+    "source": "work/p1-7/review-rust-green.log",
+    "curated": "review-rust-green.log",
+    "raw_sha256": "a2ad6d7438955d9cf94618c0b136e77517bc76ccb50c93f6d9e1c07c724550c3",
+    "curated_sha256": "091d4c9067a588a2879af4aa5d27079e48fb20390cb33858ad202fdb7e5f3bad",
+    "normalization": "trailing whitespace and terminal empty lines only"
+  },
+  {
+    "source": "work/p1-7/review-tooling-green.log",
+    "curated": "review-tooling-green.log",
+    "raw_sha256": "3a31078ac7bea331a2515ed62b5ed3c4b3777c3acac6976c8c12010355865c8b",
+    "curated_sha256": "3a31078ac7bea331a2515ed62b5ed3c4b3777c3acac6976c8c12010355865c8b",
+    "normalization": "none"
+  },
+  {
+    "source": "work/p1-7/task1-workspace.log",
+    "curated": "task1-workspace.log",
+    "raw_sha256": "a156c29e500bb50f54cef212c0ebeebf832011ae99822a4a4982cedddcc8a74d",
+    "curated_sha256": "d34a3dd0565765838f5232b6349c2420256fda6cdf4e7a6bef4eeeabce948bcb",
+    "normalization": "trailing whitespace and terminal empty lines only"
+  },
+  {
+    "source": "work/p1-7/task2-workspace.log",
+    "curated": "task2-workspace.log",
+    "raw_sha256": "737fb319357b6c061303452c059573b02f58254fa26222774343b5c6d06ec9cc",
+    "curated_sha256": "87b3bc5ce597dcbe35344f06b1bbd24e15093c6c1fefe6d4594203dcda6f9b1c",
+    "normalization": "trailing whitespace and terminal empty lines only"
+  },
+  {
+    "source": "work/p1-7/tooling-green.log",
+    "curated": "tooling-green.log",
+    "raw_sha256": "c055079fcf4111419362ad1e942e8890f91496a9f4b9ed0fa21593a831c46265",
+    "curated_sha256": "c055079fcf4111419362ad1e942e8890f91496a9f4b9ed0fa21593a831c46265",
+    "normalization": "none"
+  },
+  {
+    "source": "work/p1-7/cli-red.json",
+    "curated": "cli-red.json",
+    "raw_sha256": "b657b95f83ac2c092dff0d3d3c35a83319ae593351de96eba446e69cc19330a1",
+    "curated_sha256": "b657b95f83ac2c092dff0d3d3c35a83319ae593351de96eba446e69cc19330a1",
+    "normalization": "none"
+  },
+  {
+    "source": "work/p1-7/context-payload-red.json",
+    "curated": "context-payload-red.json",
+    "raw_sha256": "5eadbf028a32f4ce720889ba06a7556ad0f7495ce5a2221e19b4e4374f8b75c9",
+    "curated_sha256": "5eadbf028a32f4ce720889ba06a7556ad0f7495ce5a2221e19b4e4374f8b75c9",
+    "normalization": "none"
+  },
+  {
+    "source": "work/p1-7/native-checker-red.json",
+    "curated": "native-checker-red.json",
+    "raw_sha256": "3ac8cdc241ce5bf704327a57fe97887f5466913afe4db0100d28eb5b53bed451",
+    "curated_sha256": "3ac8cdc241ce5bf704327a57fe97887f5466913afe4db0100d28eb5b53bed451",
+    "normalization": "none"
+  },
+  {
+    "source": "work/p1-7/native-context-red.json",
+    "curated": "native-context-red.json",
+    "raw_sha256": "3ac8cdc241ce5bf704327a57fe97887f5466913afe4db0100d28eb5b53bed451",
+    "curated_sha256": "3ac8cdc241ce5bf704327a57fe97887f5466913afe4db0100d28eb5b53bed451",
+    "normalization": "none"
+  },
+  {
+    "source": "work/p1-7/planner-red.json",
+    "curated": "planner-red.json",
+    "raw_sha256": "6bdc25fc1e8303d7f3c1ab39a5fcc58ad11c2b30f3fe9b6e1dceed952f3ef938",
+    "curated_sha256": "6bdc25fc1e8303d7f3c1ab39a5fcc58ad11c2b30f3fe9b6e1dceed952f3ef938",
+    "normalization": "none"
+  },
+  {
+    "source": "work/p1-7/policy-red.json",
+    "curated": "policy-red.json",
+    "raw_sha256": "1d52624098ab4722a6689ce5ee8a749c8d65df2b2e315ba1846bfacff77afbe6",
+    "curated_sha256": "1d52624098ab4722a6689ce5ee8a749c8d65df2b2e315ba1846bfacff77afbe6",
+    "normalization": "none"
+  },
+  {
+    "source": "work/p1-7/review-audit-red.json",
+    "curated": "review-audit-red.json",
+    "raw_sha256": "3ac8cdc241ce5bf704327a57fe97887f5466913afe4db0100d28eb5b53bed451",
+    "curated_sha256": "3ac8cdc241ce5bf704327a57fe97887f5466913afe4db0100d28eb5b53bed451",
+    "normalization": "none"
+  },
+  {
+    "source": "work/p1-7/review-cli-red.json",
+    "curated": "review-cli-red.json",
+    "raw_sha256": "d3e036aed7c62df64aba5e3e0b48e1e5d2bbea0280d55dc2341d3ebfdbaf22ff",
+    "curated_sha256": "d3e036aed7c62df64aba5e3e0b48e1e5d2bbea0280d55dc2341d3ebfdbaf22ff",
+    "normalization": "none"
+  },
+  {
+    "source": "work/p1-7/review-core-red.json",
+    "curated": "review-core-red.json",
+    "raw_sha256": "6bdc25fc1e8303d7f3c1ab39a5fcc58ad11c2b30f3fe9b6e1dceed952f3ef938",
+    "curated_sha256": "6bdc25fc1e8303d7f3c1ab39a5fcc58ad11c2b30f3fe9b6e1dceed952f3ef938",
+    "normalization": "none"
+  },
+  {
+    "source": "work/p1-7/review-policy-red.json",
+    "curated": "review-policy-red.json",
+    "raw_sha256": "860e2b11fffb07024f4aae0c60a0b3fd15196fc459ac865e8af756fb59064c6b",
+    "curated_sha256": "860e2b11fffb07024f4aae0c60a0b3fd15196fc459ac865e8af756fb59064c6b",
+    "normalization": "none"
+  },
+  {
+    "source": "work/p1-7/validation-r2/local/clippy.log",
+    "curated": "initial-strict-clippy-failure.log",
+    "raw_sha256": "f0116fc8e826fe1e7a321a8ad5ab9dfbbc3b470decd37e25a80942b04c6eb9dd",
+    "curated_sha256": "f0116fc8e826fe1e7a321a8ad5ab9dfbbc3b470decd37e25a80942b04c6eb9dd",
+    "normalization": "none"
+  },
+  {
+    "source": "work/p1-7/validation-r3/local/rust-tests.log",
+    "curated": "rust-tests.log",
+    "raw_sha256": "6baf95313694a25978d099554bb83930a38ccf7e0ee59c288a7ff671a39037da",
+    "curated_sha256": "12b6407c7cd75f35484dfd0ea0912aa25615ff9617ce434318b9c2e17797bf2e",
+    "normalization": "trailing whitespace and terminal empty lines only"
+  },
+  {
+    "source": "work/p1-7/validation-r3/local/release-tests.log",
+    "curated": "tooling-tests.log",
+    "raw_sha256": "fc3ee16f08113e872d72d2868526a4d1fd1b09833243376dad1f08db0e949404",
+    "curated_sha256": "fc3ee16f08113e872d72d2868526a4d1fd1b09833243376dad1f08db0e949404",
+    "normalization": "none"
+  },
+  {
+    "source": "work/p1-7/validation-r3/msrv-tests.stdout",
+    "curated": "msrv-tests.log",
+    "raw_sha256": "444bda88580242f3d7169f16a10f08ea78908dc671d759f8017443c3e84b7124",
+    "curated_sha256": "05ccf8867a39defefd6a7f45b6da2f2213031491c2f674aefcbcc91fb8268bcb",
+    "normalization": "trailing whitespace and terminal empty lines only"
+  }
+]
