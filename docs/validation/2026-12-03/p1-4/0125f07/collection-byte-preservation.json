@@ -1,0 +1,18 @@
+{
+  "previous_notice_sha256": "295568fed178c20d5b8e17e152b6a1eba833cd019718987024cab68e01683ee0",
+  "current_notice_sha256": "b1505d9f322be6bc4654e52a4daaa5bb9c42f39e1a36ef2c6624d1361975b61b",
+  "previous_raw_blocks_preserved": 95,
+  "current_raw_blocks": 96,
+  "source_equivalent_commit": "9497609ef44cc9bcd16cd2411c0ee6ccaf5483aa",
+  "package_matches": [
+    [
+      "winapi-i686-pc-windows-gnu",
+      1390
+    ],
+    [
+      "winapi-x86_64-pc-windows-gnu",
+      1419
+    ]
+  ],
+  "legal_approval": false
+}

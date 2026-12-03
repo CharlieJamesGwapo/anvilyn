@@ -1,0 +1,37 @@
+test_api_auth_errors_and_malformed_json_cannot_become_absent_controls (test_maintainer_readiness.MaintainerReadinessTests) ... ok
+test_cli_current_blockers_exit_one_with_machine_readable_report (test_maintainer_readiness.MaintainerReadinessTests) ... ok
+test_cli_unavailable_api_exits_two_without_secrets (test_maintainer_readiness.MaintainerReadinessTests) ... ok
+test_cli_zero_only_means_automated_checks_passed (test_maintainer_readiness.MaintainerReadinessTests) ... ok
+test_collect_only_uses_explicit_get_and_keeps_absent_legacy_protection_distinct (test_maintainer_readiness.MaintainerReadinessTests) ... ok
+test_complete_technical_snapshot_still_requires_human_decisions (test_maintainer_readiness.MaintainerReadinessTests) ... ok
+test_dangling_notice_reference_is_a_technical_readiness_blocker (test_maintainer_readiness.MaintainerReadinessTests) ... FAIL
+test_disabled_private_reporting_and_unprotected_branch_block (test_maintainer_readiness.MaintainerReadinessTests) ... ok
+test_effective_rules_collects_later_pages_and_bounds_pagination (test_maintainer_readiness.MaintainerReadinessTests) ... ok
+test_generic_not_found_on_protection_remains_an_evidence_failure (test_maintainer_readiness.MaintainerReadinessTests) ... ok
+test_missing_notice_text_and_coverage_mismatch_block (test_maintainer_readiness.MaintainerReadinessTests) ... ok
+test_missing_required_document_and_active_funding_stay_visible (test_maintainer_readiness.MaintainerReadinessTests) ... ok
+test_missing_secret_state_is_unknown_and_does_not_pass (test_maintainer_readiness.MaintainerReadinessTests) ... ok
+test_remote_identity_and_malformed_values_fail_closed (test_maintainer_readiness.MaintainerReadinessTests) ... ok
+test_rules_for_another_branch_cannot_substitute_for_effective_rules (test_maintainer_readiness.MaintainerReadinessTests) ... ok
+test_verified_notice_summary_remains_distinct_from_manual_approval (test_maintainer_readiness.MaintainerReadinessTests) ... ERROR
+
+======================================================================
+ERROR: test_verified_notice_summary_remains_distinct_from_manual_approval (test_maintainer_readiness.MaintainerReadinessTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/a1234/Documents/Codex/2026-12-03/first-execution-sequence-1-initialize-repository/scripts/tests/test_maintainer_readiness.py", line 74, in test_verified_notice_summary_remains_distinct_from_manual_approval
+    notice = report['observations']['notice_inventory']
+KeyError: 'notice_inventory'
+
+======================================================================
+FAIL: test_dangling_notice_reference_is_a_technical_readiness_blocker (test_maintainer_readiness.MaintainerReadinessTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/a1234/Documents/Codex/2026-12-03/first-execution-sequence-1-initialize-repository/scripts/tests/test_maintainer_readiness.py", line 69, in test_dangling_notice_reference_is_a_technical_readiness_blocker
+    self.assertFalse(report['automated_checks_passed'])
+AssertionError: True is not false
+
+----------------------------------------------------------------------
+Ran 16 tests in 0.047s
+
+FAILED (failures=1, errors=1)

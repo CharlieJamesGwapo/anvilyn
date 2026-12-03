@@ -45,5 +45,7 @@
     }
   ],
   "corroborating_packaging_fix": "fa4e2c5a6dc495c71e6031bdde2e52870ebf6fdf",
-  "source_members_sha256": "20e2ac57cf47bd4ba028233de913f817764f79e5e4080d75570ebfaaa48507a6"
+  "source_members_sha256": "20e2ac57cf47bd4ba028233de913f817764f79e5e4080d75570ebfaaa48507a6",
+  "source_git_tree_sha1": "8146a2db00f01713763b925d8b5a8f13bf917f7a",
+  "tree_identity_note": "upstream_tree_sha1 is the GitHub recursive-tree response sha when requested by commit (the commit alias); source_git_tree_sha1 is the actual tree object from the pinned Git commit API. The canonical response hash binds the complete enumerated evidence."
 }

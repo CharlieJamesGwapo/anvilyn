@@ -1,0 +1,47 @@
+test_boolean_schema_version_is_not_an_integer_schema_version (test_release.BoundaryTests) ... ok
+test_document_limit_fails_before_output_creation (test_release.BoundaryTests) ... ok
+test_hidden_pax_header_cannot_request_unbounded_decompression (test_release.BoundaryTests) ... ok
+test_metadata_timeout_kills_child_and_returns_failure (test_release.BoundaryTests) ... ok
+test_native_platform_mismatch_does_not_extract_or_execute (test_release.BoundaryTests) ... ok
+test_output_symlink_ancestor_cannot_redirect_writes (test_release.BoundaryTests) ... ok
+test_zip_directory_budget_precedes_zipinfo_allocation (test_release.BoundaryTests) ... ok
+test_dependency_free_fixture_is_locked_without_running_lock_generation (test_release.MetadataFixtureTests) ... ERROR
+test_clean_source_and_staged_only_changes_are_distinguished (test_release.MetadataTests) ... ok
+test_default_cargo_never_executes_a_project_local_candidate (test_release.MetadataTests) ... ok
+test_default_command_proxy_inside_project_is_not_selected (test_release.MetadataTests) ... ok
+test_executable_mode_only_change_is_dirty (test_release.MetadataTests) ... ok
+test_external_command_proxy_keeps_its_invocation_name (test_release.MetadataTests) ... ok
+test_git_metadata_cannot_lazy_fetch_or_execute_transport_helpers (test_release.MetadataTests) ... ok
+test_repository_checkout_policy_preserves_blob_bytes_with_autocrlf (test_release.MetadataTests) ... ok
+test_native_cli_candidate_extraction_and_smoke (test_release.NativeReleaseTests) ... ok
+test_checksum_sidecar_requires_exact_lf_bytes (test_release.ReleaseTests) ... ok
+test_checksum_tampering_is_denied_without_execution (test_release.ReleaseTests) ... ok
+test_declared_oversized_member_is_rejected_before_payload_read (test_release.ReleaseTests) ... ok
+test_existing_checksum_alone_is_preserved_before_writing_archive (test_release.ReleaseTests) ... ok
+test_existing_output_is_preserved (test_release.ReleaseTests) ... ok
+test_invalid_identity_cannot_create_traversing_archive_name (test_release.ReleaseTests) ... ok
+test_missing_required_notice_fails_before_output_creation (test_release.ReleaseTests) ... ok
+test_notice_provenance_and_maintainer_decisions_are_required_archive_payloads (test_release.ReleaseTests) ... ok
+test_payload_tampering_with_recomputed_outer_checksum_is_rejected (test_release.ReleaseTests) ... ok
+test_symlink_inputs_and_output_ancestors_are_denied (test_release.ReleaseTests) ... ok
+test_tar_and_zip_roundtrip_include_notices_guides_and_payload_hashes (test_release.ReleaseTests) ... ok
+test_traversal_symlink_and_duplicate_members_are_denied (test_release.ReleaseTests) ... ok
+
+======================================================================
+ERROR: test_dependency_free_fixture_is_locked_without_running_lock_generation (test_release.MetadataFixtureTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/a1234/Documents/Codex/2026-12-03/first-execution-sequence-1-initialize-repository/scripts/tests/test_release.py", line 269, in test_dependency_free_fixture_is_locked_without_running_lock_generation
+    self.assertEqual((fixture.root / "rust-toolchain.toml").read_bytes(),
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/pathlib.py", line 1249, in read_bytes
+    with self.open(mode='rb') as f:
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/pathlib.py", line 1242, in open
+    return io.open(self, mode, buffering, encoding, errors, newline,
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/pathlib.py", line 1110, in _opener
+    return self._accessor.open(self, flags, mode)
+FileNotFoundError: [Errno 2] No such file or directory: '/private/var/folders/1q/jkh387bn6hg3pxmsv_t2r5j80000gn/T/tmp6gyokj_4/source/rust-toolchain.toml'
+
+----------------------------------------------------------------------
+Ran 28 tests in 5.432s
+
+FAILED (errors=1)

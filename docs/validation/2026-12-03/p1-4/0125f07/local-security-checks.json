@@ -1,0 +1,56 @@
+[
+  {
+    "check": "fetch-database",
+    "command": [
+      "git",
+      "clone",
+      "--depth",
+      "1",
+      "https://github.com/RustSec/advisory-db",
+      "/Users/a1234/Documents/Codex/2026-12-03/first-execution-sequence-1-initialize-repository/work/p1-4/validation/security/advisory-db"
+    ],
+    "exit_code": 0,
+    "seconds": 1.92
+  },
+  {
+    "check": "notice-inventory",
+    "command": [
+      "/Library/Developer/CommandLineTools/usr/bin/python3",
+      "scripts/check_notices.py",
+      "--metadata",
+      "work/p1-4/validation/metadata.json"
+    ],
+    "exit_code": 0,
+    "seconds": 0.08
+  },
+  {
+    "check": "source-replay",
+    "command": [
+      "/Library/Developer/CommandLineTools/usr/bin/python3",
+      "scripts/verify_winapi_notice_sources.py",
+      "--archives",
+      "work/toolchain/cargo/registry/cache/index.crates.io-1949cf8c6b5b557f",
+      "--tree",
+      "work/p1-4/candidate-949.json"
+    ],
+    "exit_code": 0,
+    "seconds": 0.46
+  },
+  {
+    "check": "advisory-audit",
+    "command": [
+      "work/native-validation/security-tools/bin/cargo-audit",
+      "audit",
+      "--db",
+      "/Users/a1234/Documents/Codex/2026-12-03/first-execution-sequence-1-initialize-repository/work/p1-4/validation/security/advisory-db",
+      "--file",
+      "Cargo.lock",
+      "--no-fetch",
+      "--json",
+      "--deny",
+      "warnings"
+    ],
+    "exit_code": 0,
+    "seconds": 0.14
+  }
+]

@@ -1,0 +1,51 @@
+test_archive_or_license_tampering_fails_closed (test_notice_sources.NoticeSourceTests) ... FAIL
+test_crlf_license_bytes_are_not_normalized (test_notice_sources.NoticeSourceTests) ... FAIL
+test_matching_archives_and_licenses_are_source_equivalence_not_legal_approval (test_notice_sources.NoticeSourceTests) ... FAIL
+test_traversing_archive_is_rejected_without_extracting_files (test_notice_sources.NoticeSourceTests) ... FAIL
+test_upstream_blob_mismatch_is_detected_even_with_matching_tree_input_hash (test_notice_sources.NoticeSourceTests) ... FAIL
+
+======================================================================
+FAIL: test_archive_or_license_tampering_fails_closed (test_notice_sources.NoticeSourceTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/a1234/Documents/Codex/2026-12-03/first-execution-sequence-1-initialize-repository/scripts/tests/test_notice_sources.py", line 48, in test_archive_or_license_tampering_fails_closed
+    self.assertEqual(self.run_tool().returncode,1)
+AssertionError: 2 != 1
+
+======================================================================
+FAIL: test_crlf_license_bytes_are_not_normalized (test_notice_sources.NoticeSourceTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/a1234/Documents/Codex/2026-12-03/first-execution-sequence-1-initialize-repository/scripts/tests/test_notice_sources.py", line 53, in test_crlf_license_bytes_are_not_normalized
+    self.assertEqual(self.run_tool().returncode,1)
+AssertionError: 2 != 1
+
+======================================================================
+FAIL: test_matching_archives_and_licenses_are_source_equivalence_not_legal_approval (test_notice_sources.NoticeSourceTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/a1234/Documents/Codex/2026-12-03/first-execution-sequence-1-initialize-repository/scripts/tests/test_notice_sources.py", line 44, in test_matching_archives_and_licenses_are_source_equivalence_not_legal_approval
+    r=self.run_tool();self.assertEqual(r.returncode,0,r.stderr);d=json.loads(r.stdout)
+AssertionError: 2 != 0 : /Library/Developer/CommandLineTools/usr/bin/python3: can't open file '/Users/a1234/Documents/Codex/2026-12-03/first-execution-sequence-1-initialize-repository/scripts/verify_winapi_notice_sources.py': [Errno 2] No such file or directory
+
+
+======================================================================
+FAIL: test_traversing_archive_is_rejected_without_extracting_files (test_notice_sources.NoticeSourceTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/a1234/Documents/Codex/2026-12-03/first-execution-sequence-1-initialize-repository/scripts/tests/test_notice_sources.py", line 57, in test_traversing_archive_is_rejected_without_extracting_files
+    r=self.run_tool();self.assertEqual(r.returncode,1);self.assertFalse((self.root/'outside').exists())
+AssertionError: 2 != 1
+
+======================================================================
+FAIL: test_upstream_blob_mismatch_is_detected_even_with_matching_tree_input_hash (test_notice_sources.NoticeSourceTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/a1234/Documents/Codex/2026-12-03/first-execution-sequence-1-initialize-repository/scripts/tests/test_notice_sources.py", line 50, in test_upstream_blob_mismatch_is_detected_even_with_matching_tree_input_hash
+    self.tree['tree'][-1]['sha']='c'*40;self.save();self.assertEqual(self.run_tool().returncode,1)
+AssertionError: 2 != 1
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.094s
+
+FAILED (failures=5)

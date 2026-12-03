@@ -1,0 +1,10 @@
+test_archive_or_license_tampering_fails_closed (test_notice_sources.NoticeSourceTests) ... ok
+test_crlf_license_bytes_are_not_normalized (test_notice_sources.NoticeSourceTests) ... ok
+test_matching_archives_and_licenses_are_source_equivalence_not_legal_approval (test_notice_sources.NoticeSourceTests) ... ok
+test_traversing_archive_is_rejected_without_extracting_files (test_notice_sources.NoticeSourceTests) ... ok
+test_upstream_blob_mismatch_is_detected_even_with_matching_tree_input_hash (test_notice_sources.NoticeSourceTests) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.182s
+
+OK

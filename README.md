@@ -123,6 +123,10 @@ The [next-generation release plan](ANVILYN_NEXT_GENERATION_RELEASE_PLAN.md) inve
 
 Run `anvilyn doctor --json` for PASS/WARN/FAIL findings with safe explanations and remedies. Doctor checks actual configuration, policy and runtime/audit startup/shutdown; optional Git discovery never executes the candidate. It preserves the existing initialization fields and failure codes, and does not probe a remote client or advisory service. As before, it creates private audit state and appends lifecycle records. Start with the [tested offline walkthrough](examples/doctor/README.md) and [Doctor guide](docs/DOCTOR.md).
 
-This structured-Doctor continuation is local and uncommitted under the latest instruction. Its native Linux/Windows execution remains unverified; earlier CI results cover their recorded revisions.
+The structured Doctor and bounded simulation passed native Linux/Windows and hosted macOS execution at the P1.3 revision. Each acceptance result remains tied to its recorded source.
 
 For a nonexecuting capability check, try the [bounded policy simulation walkthrough](examples/policy-simulation/README.md): `anvilyn policy simulate workflow.json --json`. It requires a real owner configuration and does not execute operations, grant permissions or initialize audit state. The P1.1/P1.2 implementation passed native Linux/Windows and hosted macOS checks atc38cb76; see ANVILYN_P1_3_NATIVE_SECURITY_ACCEPTANCE_REPORT.md for exact evidence and open release gates.
+
+## Maintainer readiness
+
+P1.4 closes two technical notice-text gaps using verified source-equivalent upstream files and a strict raw-text integrity gate. Human legal/distribution review remains pending. Use the [decision worksheet](docs/MAINTAINER_DECISIONS.md), [read-only readiness checker](docs/MAINTAINER_READINESS.md) and [P1.4 validation report](ANVILYN_P1_4_MAINTAINER_READINESS_REPORT.md). Private reporting and branch controls remain unresolved; no repository settings were changed. This preparation is separate from public-release approval.

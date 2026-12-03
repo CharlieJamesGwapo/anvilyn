@@ -85,3 +85,5 @@ Native acceptance passed at `efc69c2233057a1e60cdd304412550ce9bb8d33d`: CI470068
 ## P1.3 native execution authorization resumed
 
 The owner now authorizes source commits/pushes to main, native Linux/Windows CI and failure fixes. This supersedes earlier local-only restrictions. Existing source is preserved. Publication, signing, tags, deployment and security-setting changes remain prohibited. Native acceptance is pending actual exact-source CI/security/downloaded-binary results in ANVILYN_P1_3_NATIVE_SECURITY_ACCEPTANCE_REPORT.md. No earlier blocked status is silently presented as a pass.
+
+P1.4 native Windows fixture correction: replace unnecessary synthetic offline lock generation after its20-second setup timeout with a fixed dependency-free LF lockfile; retain real locked/offline metadata and every source-security assertion. Add a failing-then-passing fixture regression. Original Windows failure remains recorded, acceptance pending rerun.

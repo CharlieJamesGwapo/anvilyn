@@ -1,0 +1,88 @@
+test_cli_preserves_crlf_in_real_files (test_notice_integrity.NoticeIntegrityTests) ... ERROR
+test_cli_requires_text_completeness_not_only_matching_package_rows (test_notice_integrity.NoticeIntegrityTests) ... FAIL
+test_missing_or_forged_references_cannot_look_complete (test_notice_integrity.NoticeIntegrityTests) ... test_tampered_empty_duplicate_and_unreferenced_blocks_are_errors (test_notice_integrity.NoticeIntegrityTests) ... test_verified_text_preserves_crlf_bytes_and_does_not_grant_legal_approval (test_notice_integrity.NoticeIntegrityTests) ... ERROR
+
+======================================================================
+ERROR: test_cli_preserves_crlf_in_real_files (test_notice_integrity.NoticeIntegrityTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/a1234/Documents/Codex/2026-12-03/first-execution-sequence-1-initialize-repository/scripts/tests/test_notice_integrity.py", line 40, in test_cli_preserves_crlf_in_real_files
+    self.assertTrue(json.loads(result.stdout)['notice_text_integrity_verified'])
+KeyError: 'notice_text_integrity_verified'
+
+======================================================================
+ERROR: test_verified_text_preserves_crlf_bytes_and_does_not_grant_legal_approval (test_notice_integrity.NoticeIntegrityTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/a1234/Documents/Codex/2026-12-03/first-execution-sequence-1-initialize-repository/scripts/tests/test_notice_integrity.py", line 24, in test_verified_text_preserves_crlf_bytes_and_does_not_grant_legal_approval
+    self.assertTrue(result['notice_text_complete'])
+KeyError: 'notice_text_complete'
+
+======================================================================
+FAIL: test_cli_requires_text_completeness_not_only_matching_package_rows (test_notice_integrity.NoticeIntegrityTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/a1234/Documents/Codex/2026-12-03/first-execution-sequence-1-initialize-repository/scripts/tests/test_notice_integrity.py", line 33, in test_cli_requires_text_completeness_not_only_matching_package_rows
+    self.assertEqual(result.returncode,1)
+AssertionError: 0 != 1
+
+======================================================================
+FAIL: test_missing_or_forged_references_cannot_look_complete (test_notice_integrity.NoticeIntegrityTests) (text='one 1.0.0 | MIT | LICENSE [0123456789abcdef]\n')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/a1234/Documents/Codex/2026-12-03/first-execution-sequence-1-initialize-repository/scripts/tests/test_notice_integrity.py", line 16, in test_missing_or_forged_references_cannot_look_complete
+    with self.assertRaises(ValueError):check_notices.inventory(META,text)
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_missing_or_forged_references_cannot_look_complete (test_notice_integrity.NoticeIntegrityTests) (text='one 1.0.0 | MIT | LICENSE\n')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/a1234/Documents/Codex/2026-12-03/first-execution-sequence-1-initialize-repository/scripts/tests/test_notice_integrity.py", line 16, in test_missing_or_forged_references_cannot_look_complete
+    with self.assertRaises(ValueError):check_notices.inventory(META,text)
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_missing_or_forged_references_cannot_look_complete (test_notice_integrity.NoticeIntegrityTests) (text='one 1.0.0 | MIT | LICENSE [not-a-hash]\n')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/a1234/Documents/Codex/2026-12-03/first-execution-sequence-1-initialize-repository/scripts/tests/test_notice_integrity.py", line 16, in test_missing_or_forged_references_cannot_look_complete
+    with self.assertRaises(ValueError):check_notices.inventory(META,text)
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_tampered_empty_duplicate_and_unreferenced_blocks_are_errors (test_notice_integrity.NoticeIntegrityTests) (text='one 1.0.0 | MIT | LICENSE [886a13036750c61b]\n\n===== 886a13036750c61b =====\ntampered fixture\n\n\n')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/a1234/Documents/Codex/2026-12-03/first-execution-sequence-1-initialize-repository/scripts/tests/test_notice_integrity.py", line 21, in test_tampered_empty_duplicate_and_unreferenced_blocks_are_errors
+    with self.assertRaises(ValueError):check_notices.inventory(META,text)
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_tampered_empty_duplicate_and_unreferenced_blocks_are_errors (test_notice_integrity.NoticeIntegrityTests) (text='one 1.0.0 | MIT | LICENSE [886a13036750c61b]\n\n===== 886a13036750c61b =====\n\n\n\n')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/a1234/Documents/Codex/2026-12-03/first-execution-sequence-1-initialize-repository/scripts/tests/test_notice_integrity.py", line 21, in test_tampered_empty_duplicate_and_unreferenced_blocks_are_errors
+    with self.assertRaises(ValueError):check_notices.inventory(META,text)
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_tampered_empty_duplicate_and_unreferenced_blocks_are_errors (test_notice_integrity.NoticeIntegrityTests) (text='one 1.0.0 | MIT | LICENSE [886a13036750c61b]\n\n===== 886a13036750c61b =====\npermission fixture\n\n\n===== 886a13036750c61b =====\npermission fixture\n\n\n')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/a1234/Documents/Codex/2026-12-03/first-execution-sequence-1-initialize-repository/scripts/tests/test_notice_integrity.py", line 21, in test_tampered_empty_duplicate_and_unreferenced_blocks_are_errors
+    with self.assertRaises(ValueError):check_notices.inventory(META,text)
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_tampered_empty_duplicate_and_unreferenced_blocks_are_errors (test_notice_integrity.NoticeIntegrityTests) (text='one 1.0.0 | MIT | LICENSE [886a13036750c61b]\n\n===== 886a13036750c61b =====\npermission fixture\n\n\n===== 853ef7d0fad966fa =====\nother fixture\n\n\n')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/a1234/Documents/Codex/2026-12-03/first-execution-sequence-1-initialize-repository/scripts/tests/test_notice_integrity.py", line 21, in test_tampered_empty_duplicate_and_unreferenced_blocks_are_errors
+    with self.assertRaises(ValueError):check_notices.inventory(META,text)
+AssertionError: ValueError not raised
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.067s
+
+FAILED (failures=8, errors=2)

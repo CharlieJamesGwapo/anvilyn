@@ -253,9 +253,28 @@ class NativeReleaseTests(unittest.TestCase):
         self.assertTrue(checked["path_denial"])
         self.assertTrue(Path(checked["retained_fixture"]).is_dir())
 
+class MetadataFixtureTests(unittest.TestCase):
+    def test_dependency_free_fixture_is_locked_without_running_lock_generation(self):
+        import subprocess
+        from unittest.mock import patch
+        original = subprocess.run
+        def run(command, *args, **kwargs):
+            self.assertNotIn("generate-lockfile", command,
+                             "Synthetic source identity fixture must not generate a lockfile")
+            return original(command, *args, **kwargs)
+        fixture = MetadataTests("test_clean_source_and_staged_only_changes_are_distinguished")
+        self.addCleanup(fixture.doCleanups)
+        with patch.object(subprocess, "run", side_effect=run):
+            fixture.setUp()
+            self.assertEqual((fixture.root / "rust-toolchain.toml").read_bytes(),
+                             (MODULE.parents[1] / "rust-toolchain.toml").read_bytes())
+            identity = release.build_identity(fixture.root, fixture.cargo)
+        self.assertEqual(identity["version"], "0.1.0")
+        self.assertFalse(identity["source_dirty"])
+
 class MetadataTests(unittest.TestCase):
     def setUp(self):
-        import os, shutil, subprocess
+        import os, shutil
         self.temp=tempfile.TemporaryDirectory();self.addCleanup(self.temp.cleanup)
         self.base=Path(self.temp.name).resolve();self.root=self.base/"source";self.root.mkdir()
         wrapper=Path(__file__).resolve().parents[2]/"work/cargo"
@@ -267,7 +286,12 @@ class MetadataTests(unittest.TestCase):
         self.env.update(GIT_CONFIG_NOSYSTEM="1",GIT_CONFIG_GLOBAL=os.devnull,GIT_CONFIG_SYSTEM=os.devnull)
         (self.root/"Cargo.toml").write_text('[package]\nname="anvilyn-cli"\nversion="0.1.0"\nedition="2024"\n')
         (self.root/"src").mkdir();self.original="pub fn fixture() {}\n";(self.root/"src/lib.rs").write_text(self.original)
-        subprocess.run([self.cargo,"generate-lockfile","--offline"],cwd=self.root,env=self.env,check=True,capture_output=True,timeout=20)
+        # Fixed, dependency-free fixture: lock generation is unrelated to the
+        # source identity assertions and exceeded its native setup time budget.
+        # Real build_identity still invokes Cargo metadata --locked --offline.
+        (self.root/"Cargo.lock").write_bytes(
+            b'version = 4\n\n[[package]]\nname = "anvilyn-cli"\nversion = "0.1.0"\n')
+        (self.root/"rust-toolchain.toml").write_bytes((MODULE.parents[1]/"rust-toolchain.toml").read_bytes())
         self.command("init","--quiet")
         self.command("add","--all")
         self.command("-c","user.name=Fixture","-c","user.email=fixture@example.invalid","commit","--quiet","-m","synthetic release metadata fixture")

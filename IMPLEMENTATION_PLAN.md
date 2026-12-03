@@ -124,3 +124,5 @@ Implementation c38cb76c4b63ac017c1bb345848b1b13fd337b35 passed exact-revision CI
 - [ ] Human reporting, branch policy, legal/distribution, conduct/security responders, publisher identity, independent assurance and intended-client decisions remain pending and separately authorized.
 
 Current source/evidence and next task: ANVILYN_P1_4_MAINTAINER_READINESS_REPORT.md. No publication/signing/tags/deployment/security-setting changes.
+
+P1.4 initial exact-source CI47037895895/Security47037895856/Linux native47037899949 passed; Windows native failed on an unrelated dependency-free metadata fixture lock-generation20sec timeout, after115 Rust/helper13 passed. Failure retained. Fixed fixture lock input and pinned its compiler, retaining real locked/offline metadata and all source-security assertions; regression RED→GREEN and corrected local124 Rust/91 tooling/full checks passed. Corrected-source native acceptance remains pending; no gate waived.

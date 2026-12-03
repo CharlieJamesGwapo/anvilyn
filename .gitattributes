@@ -2,3 +2,6 @@
 # identity compares raw working bytes to Git blobs without executing filters.
 # Source text uses LF; bundled third-party notices preserve upstream bytes.
 * -text
+
+# Preserve and recognize the actual Windows CRLF failure evidence.
+docs/validation/2026-12-03/p1-4/0125f07/initial-windows-tooling-failure.log whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol

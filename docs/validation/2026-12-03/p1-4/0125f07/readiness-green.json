@@ -1,0 +1,1 @@
+{"command": ["python3", "-m", "unittest", "discover", "-s", "scripts/tests", "-p", "test_maintainer_readiness.py", "-v"], "exit_code": 0}

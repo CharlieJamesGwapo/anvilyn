@@ -1,0 +1,10 @@
+test_cli_preserves_crlf_in_real_files (test_notice_integrity.NoticeIntegrityTests) ... ok
+test_cli_requires_text_completeness_not_only_matching_package_rows (test_notice_integrity.NoticeIntegrityTests) ... ok
+test_missing_or_forged_references_cannot_look_complete (test_notice_integrity.NoticeIntegrityTests) ... ok
+test_tampered_empty_duplicate_and_unreferenced_blocks_are_errors (test_notice_integrity.NoticeIntegrityTests) ... ok
+test_verified_text_preserves_crlf_bytes_and_does_not_grant_legal_approval (test_notice_integrity.NoticeIntegrityTests) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.062s
+
+OK
