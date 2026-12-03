@@ -20,12 +20,16 @@ use windows_sys::Win32::{
 const SENTINEL: &[u8] = b"{\"unchanged\":true}\n";
 
 fn set_path_security(path: &Path, sddl: &str, owner: bool) -> io::Result<()> {
-    let descriptor = descriptor(sddl)?;
     let file = OpenOptions::new()
         .access_mode(READ_CONTROL | WRITE_DAC | if owner { WRITE_OWNER } else { 0 })
         .share_mode(FILE_SHARE_READ | FILE_SHARE_WRITE)
         .custom_flags(FILE_FLAG_BACKUP_SEMANTICS | FILE_FLAG_OPEN_REPARSE_POINT)
         .open(path)?;
+    set_handle_security(&file, sddl, owner)
+}
+
+fn set_handle_security(file: &File, sddl: &str, owner: bool) -> io::Result<()> {
+    let descriptor = descriptor(sddl)?;
     let mut present = 0;
     let mut defaulted = 0;
     let mut acl = null_mut();
@@ -87,6 +91,10 @@ fn security_snapshot(path: &Path) -> io::Result<Vec<u16>> {
         .share_mode(FILE_SHARE_READ | FILE_SHARE_WRITE)
         .custom_flags(FILE_FLAG_BACKUP_SEMANTICS | FILE_FLAG_OPEN_REPARSE_POINT)
         .open(path)?;
+    handle_security_snapshot(&file)
+}
+
+fn handle_security_snapshot(file: &File) -> io::Result<Vec<u16>> {
     let mut security = null_mut();
     // SAFETY: live READ_CONTROL handle and writable SDK output pointer.
     let result = unsafe {
@@ -182,14 +190,22 @@ fn existing_bad_directory_and_file_acls_are_rejected_unchanged() {
             } else {
                 ".anvilyn/audit.jsonl"
             });
-            set_path_security(&path, &acl, false).unwrap();
-            let before = security_snapshot(&path).unwrap();
+            // Retain inspection/restore rights before denying new opens. A
+            // restrictive fixture must not depend on reopening itself later.
+            let control = OpenOptions::new()
+                .access_mode(READ_CONTROL | WRITE_DAC)
+                .share_mode(FILE_SHARE_READ | FILE_SHARE_WRITE)
+                .custom_flags(FILE_FLAG_BACKUP_SEMANTICS | FILE_FLAG_OPEN_REPARSE_POINT)
+                .open(&path)
+                .unwrap();
+            set_handle_security(&control, &acl, false).unwrap();
+            let before = handle_security_snapshot(&control).unwrap();
             assert!(PrivateHandles::open(root.path()).is_err(), "{acl}");
-            assert_eq!(security_snapshot(&path).unwrap(), before, "{acl}");
+            assert_eq!(handle_security_snapshot(&control).unwrap(), before, "{acl}");
             assert_eq!(read_retained(audit.file()), SENTINEL);
             // Restore only this generated fixture after preservation assertions,
             // so the temporary directory can be cleaned up normally.
-            set_path_security(&path, &format!("D:P(A;;FA;;;{owner})"), false).unwrap();
+            set_handle_security(&control, &format!("D:P(A;;FA;;;{owner})"), false).unwrap();
         }
     }
 }
@@ -415,7 +431,7 @@ fn invalid_roots_fail_without_creating_audit_objects() {
 }
 
 #[test]
-fn inaccessible_effective_thread_token_never_falls_back_to_process_identity() {
+fn anonymous_thread_never_uses_process_identity_or_accesses_existing_store() {
     let root = tempfile::tempdir().unwrap();
     let audit = PrivateHandles::open(root.path()).unwrap();
     struct Revert;
@@ -434,11 +450,28 @@ fn inaccessible_effective_thread_token_never_falls_back_to_process_identity() {
     // restores its original process identity on normal and unwinding paths.
     win32(unsafe { ImpersonateAnonymousToken(GetCurrentThread()) }).unwrap();
     let guard = Revert;
-    let error = effective_sid()
-        .err()
-        .expect("anonymous thread must not use process SID");
-    assert_eq!(error.raw_os_error(), Some(ERROR_CANT_OPEN_ANONYMOUS as i32));
+    // An anonymous logon identity is distinct from the SecurityAnonymous
+    // impersonation level. Some Windows tokens remain queryable; neither case
+    // may silently select the process user or access the retained private store.
+    match effective_sid() {
+        Ok(sid) => {
+            assert_eq!(sid.text().unwrap(), "S-1-5-7");
+            assert!(!sid.matches(&audit.sid));
+        }
+        Err(error) => assert_eq!(error.raw_os_error(), Some(ERROR_CANT_OPEN_ANONYMOUS as i32)),
+    }
     assert!(audit.verify().is_err());
+    assert!(PrivateHandles::open(root.path()).is_err());
     drop(guard);
     audit.verify().unwrap();
+}
+
+#[test]
+fn invalid_security_descriptor_api_error_is_not_success() {
+    let error = descriptor("D:invalid")
+        .err()
+        .expect("invalid SDDL must fail");
+    assert!(error.raw_os_error().is_some());
+    let root = tempfile::tempdir().unwrap();
+    assert!(PrivateHandles::open(root.path()).is_ok());
 }

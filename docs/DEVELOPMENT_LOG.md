@@ -117,3 +117,10 @@ The test-spec push predates the latest local-only restriction. No subsequent com
 ### Native acceptance authorization resumed
 
 On 2026-12-03 the owner explicitly authorized committing/pushing all changes to main and running/fixing native Linux/Windows CI. This supersedes the preceding source-upload restriction. Publication, signing, tags and deployment remain prohibited. Current-source results will be recorded separately from the local snapshot and old baseline failure.
+
+
+### First 8C native execution findings (c34a58e)
+
+Native run47002412095 retained two failures: Ubuntu artifact listing succeeded but its ZIP endpoint returned404; Windows storage ACL integration tests passed3/3, while helper tests passed9/11. Restrictive ACL fixture observation incorrectly depended on reopening the denied object; it now retains inspection/restore handles before mutation. Anonymous-user identity is now checked explicitly instead of assuming every anonymous logon token has an unqueryable SecurityAnonymous impersonation level; process identity fallback and access to the original private store remain forbidden. Added an actual invalid-SDDL SDK error regression. No runtime ACL policy or security assertion was weakened.
+
+Added a bounded exact-artifact downloader with404-only retries, upload-ZIP/builder/sidecar hashes, bounded flat inventory and seven adversarial tests. The real prior Linux artifact passed this downloader locally. Authentication/network/integrity failures are not retried and raw download diagnostics/bodies are excluded from uploaded evidence. Full local tooling rerun passed75 tests after fixing Mac fixture paths to resolve the system temporary-directory symlink. Native rerun is required before acceptance.
