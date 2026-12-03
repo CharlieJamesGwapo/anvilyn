@@ -130,3 +130,6 @@ Windows follow-up atdcbb3e8: anonymous identity and retained-control-handle regr
 
 
 At e4d8d2f, the SDK inherited-marker rejection/normalization regression passed, but a propagation-flag object fixture was also normalized by Windows. Reworked the fixture strategy to independently inspect the actual stored SDDL for each ID/CI/OI/NP/IO flag on both directories and files: persistent flags must be denied; fully normalized private descriptors must satisfy strict validation. All original SDK flag rejection assertions remain. The invalid-object matrix now uses an additional SYSTEM ACE, which must always be rejected. Runtime policy is unchanged. Original run47004963623/job143907487333 failure retained.
+
+
+The effective-user lookup explicitly rejects the well-known Anonymous Logon SID using `IsWellKnownSid(WinAnonymousSid)`. A queryable anonymous identity is not accepted as the authenticated audit owner, and cannot fall back to process authority. The native impersonation regression requires rejection before access; restored normal identity must still work. This tightens the authenticated-owner requirement without adding a dependency.

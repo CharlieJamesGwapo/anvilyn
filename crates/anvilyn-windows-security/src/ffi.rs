@@ -34,8 +34,9 @@ use windows_sys::{
             },
             DACL_SECURITY_INFORMATION, EqualSid, GetAce, GetLengthSid,
             GetSecurityDescriptorControl, GetSecurityDescriptorDacl, GetTokenInformation,
-            IsValidAcl, IsValidSecurityDescriptor, IsValidSid, OWNER_SECURITY_INFORMATION, PSID,
-            SE_DACL_PRESENT, SE_DACL_PROTECTED, TOKEN_QUERY, TOKEN_USER, TokenUser,
+            IsValidAcl, IsValidSecurityDescriptor, IsValidSid, IsWellKnownSid,
+            OWNER_SECURITY_INFORMATION, PSID, SE_DACL_PRESENT, SE_DACL_PROTECTED, TOKEN_QUERY,
+            TOKEN_USER, TokenUser, WinAnonymousSid,
         },
         Storage::FileSystem::{
             BY_HANDLE_FILE_INFORMATION, FILE_ALL_ACCESS, FILE_APPEND_DATA,
@@ -194,6 +195,11 @@ fn effective_sid() -> io::Result<Sid> {
     // SAFETY: SID bytes are bounded by the initialized token allocation above.
     if unsafe { IsValidSid(pointer) } == 0 {
         return Err(invalid("invalid effective user SID"));
+    }
+    // SAFETY: the bounded SDK-valid SID is live. Anonymous logon is not an
+    // authenticated owner identity, even when Windows allows querying it.
+    if unsafe { IsWellKnownSid(pointer, WinAnonymousSid) } != 0 {
+        return Err(invalid("anonymous audit identity is not allowed"));
     }
     // SAFETY: SDK-valid SID pointer stays live; GetLengthSid reads that SID.
     if unsafe { GetLengthSid(pointer) } as usize != sid_len {

@@ -450,16 +450,15 @@ fn anonymous_thread_never_uses_process_identity_or_accesses_existing_store() {
     // restores its original process identity on normal and unwinding paths.
     win32(unsafe { ImpersonateAnonymousToken(GetCurrentThread()) }).unwrap();
     let guard = Revert;
-    // An anonymous logon identity is distinct from the SecurityAnonymous
-    // impersonation level. Some Windows tokens remain queryable; neither case
-    // may silently select the process user or access the retained private store.
-    match effective_sid() {
-        Ok(sid) => {
-            assert_eq!(sid.text().unwrap(), "S-1-5-7");
-            assert!(!sid.matches(&audit.sid));
-        }
-        Err(error) => assert_eq!(error.raw_os_error(), Some(ERROR_CANT_OPEN_ANONYMOUS as i32)),
-    }
+    // Anonymous logon tokens can be queryable on Windows, but they are not
+    // authenticated owner identities and must never select the process user.
+    let error = effective_sid()
+        .err()
+        .expect("anonymous audit identity must be rejected");
+    assert!(
+        error.raw_os_error() == Some(ERROR_CANT_OPEN_ANONYMOUS as i32)
+            || error.kind() == io::ErrorKind::PermissionDenied
+    );
     assert!(audit.verify().is_err());
     assert!(PrivateHandles::open(root.path()).is_err());
     drop(guard);
