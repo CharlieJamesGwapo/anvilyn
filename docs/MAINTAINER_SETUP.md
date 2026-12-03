@@ -1,6 +1,6 @@
 # Maintainer setup before public distribution
 
-> Authorization update, 2026-12-03: the owner now authorizes committing/pushing all project changes to main and running native Linux/Windows CI, including fixes and validation evidence. This supersedes the local-only restriction described below. Publishing, signing, tagging and deployment remain prohibited. Native results for the new committed source are pending; earlier evidence retains its recorded scope.
+> Current authorization, 2026-12-03: source commits/pushes to main, native CI and failure fixes are approved. Publishing, signing, tags and deployment remain prohibited. Exact acceptance evidence is in the 8C validation report.
 
 Repository selection, private reporting contacts and release identity remain owner decisions. This guide prepares those decisions; no repository settings, sponsorship account or signing identity has been configured by writing it.
 
@@ -8,7 +8,7 @@ The initial preparation check found no remote. The owner has since created [Char
 
 ## Repository and hosted evidence
 
-The source repository is `CharlieJamesGwapo/anvilyn`, its default branch is `main`. Earlier source uploads and CI had owner approval. The latest instruction supersedes that authority: current work stays local, uncommitted and unpushed; no settings changes, source uploads, tags, signing, publication or deployment. Test-specification commit `566ef52` predates the restriction and does not contain the new implementation. Use source-bound evidence when reviewing a candidate.
+The source repository is `CharlieJamesGwapo/anvilyn`, its default branch is `main`. Earlier source uploads and CI had owner approval. The current owner instruction authorizes source commits/pushes and native CI/fixes. Settings changes, tags, signing, publication and deployment remain outside this task. Test-specification commit `566ef52` predates the restriction and does not contain the new implementation. Use source-bound evidence when reviewing a candidate.
 
 For the native-validation workflow, retain a run URL and the exact commit, workflow revision, runner OS/architecture, toolchain and conclusion. The Linux and Windows build jobs must complete their native checks, upload the candidate packages, and download the exact uploaded immutable artifact ID into a fresh directory and execute only its extracted binary. Review each result separately. A configured workflow, uploaded archive, cross-target `cargo check`, or successful macOS run is not a native Linux/Windows execution result.
 

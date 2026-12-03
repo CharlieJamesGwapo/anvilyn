@@ -1,6 +1,6 @@
 # ANVILYN build tasks
 
-> Authorization update, 2026-12-03: the owner now authorizes committing/pushing all project changes to main and running native Linux/Windows CI, including fixes and validation evidence. This supersedes the local-only restriction described below. Publishing, signing, tagging and deployment remain prohibited. Native results for the new committed source are pending; earlier evidence retains its recorded scope.
+> Current authorization, 2026-12-03: source commits/pushes to main, native CI and failure fixes are approved. Publishing, signing, tags and deployment remain prohibited. Exact acceptance evidence is in the 8C validation report.
 
 - [x] M1 Foundation: workspace, CLI, strict configuration and tests
 - [x] M2 Runtime lifecycle and health

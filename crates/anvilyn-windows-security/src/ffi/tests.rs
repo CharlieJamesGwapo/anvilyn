@@ -178,7 +178,7 @@ fn existing_bad_directory_and_file_acls_are_rejected_unchanged() {
             "D:(A;ID;FA;;;WD)".to_owned(),
             format!("D:(A;;FA;;;{owner})"),
             format!("D:P(A;;FA;;;{owner})(A;;GR;;;WD)"),
-            format!("D:P(A;CI;FA;;;{owner})"),
+            format!("D:P(A;;FA;;;{owner})(A;;FA;;;SY)"),
             format!("D:P(D;;GR;;;WD)(A;;FA;;;{owner})"),
         ] {
             let root = tempfile::tempdir().unwrap();
@@ -477,23 +477,53 @@ fn invalid_security_descriptor_api_error_is_not_success() {
 }
 
 #[test]
-fn sdk_inherited_ace_is_rejected_even_when_kernel_protection_normalizes_it() {
+fn sdk_ace_flags_are_rejected_and_actual_kernel_normalization_is_observed() {
     let sid = effective_sid().unwrap();
-    let sddl = format!("D:P(A;ID;FA;;;{})", sid.text().unwrap());
-    // The SDK descriptor really contains ID; the production ACE parser must
-    // reject it, independent of the filesystem's normalization on SetSecurityInfo.
-    let original = descriptor(&sddl).unwrap();
-    assert!(verify_acl(&original, &sid).is_err());
-    let root = tempfile::tempdir().unwrap();
-    let audit = PrivateHandles::open(root.path()).unwrap();
-    let path = root.path().join(".anvilyn/audit.jsonl");
-    set_path_security(&path, &sddl, false).unwrap();
-    let actual = String::from_utf16(&security_snapshot(&path).unwrap()).unwrap();
-    assert!(
-        !actual.contains(";ID;"),
-        "Windows protection converts inherited ACEs to explicit entries"
-    );
-    // Only the normalized, fully strict policy may pass actual handle validation.
-    verify_security(audit.file(), &sid).unwrap();
-    assert!(PrivateHandles::open(root.path()).is_ok());
+    let owner = sid.text().unwrap();
+    for flags in ["ID", "CI", "OI", "NP", "IO"] {
+        let sddl = format!("D:P(A;{flags};FA;;;{owner})");
+        let original = descriptor(&sddl).unwrap();
+        // Every nonzero flag is rejected by the production parser of an actual
+        // SDK descriptor. SetSecurityInfo may subsequently normalize flags on
+        // filesystem objects; requested SDDL is not proof of stored ACL state.
+        assert!(verify_acl(&original, &sid).is_err(), "{flags}");
+        for directory in [true, false] {
+            let root = tempfile::tempdir().unwrap();
+            let audit = PrivateHandles::open(root.path()).unwrap();
+            let path = root.path().join(if directory {
+                ".anvilyn"
+            } else {
+                ".anvilyn/audit.jsonl"
+            });
+            let control = OpenOptions::new()
+                .access_mode(READ_CONTROL | WRITE_DAC)
+                .share_mode(FILE_SHARE_READ | FILE_SHARE_WRITE)
+                .custom_flags(FILE_FLAG_BACKUP_SEMANTICS | FILE_FLAG_OPEN_REPARSE_POINT)
+                .open(&path)
+                .unwrap();
+            set_handle_security(&control, &sddl, false).unwrap();
+            let before = handle_security_snapshot(&control).unwrap();
+            let actual = String::from_utf16(&before).unwrap();
+            // SDDL here is independently obtained from GetSecurityInfo plus
+            // ConvertSecurityDescriptorToStringSecurityDescriptorW, not the
+            // input string or the production validator's result.
+            let ace = actual.split("(A;").nth(1).expect("actual allow ACE");
+            let stored_flags = ace.split(';').next().unwrap();
+            if stored_flags.is_empty() {
+                verify_security(&control, &sid).unwrap();
+                assert!(
+                    PrivateHandles::open(root.path()).is_ok(),
+                    "normalized {flags}, directory={directory}: {actual}"
+                );
+            } else {
+                assert!(
+                    PrivateHandles::open(root.path()).is_err(),
+                    "stored flags must be denied: {actual}"
+                );
+            }
+            assert_eq!(handle_security_snapshot(&control).unwrap(), before);
+            set_handle_security(&control, &format!("D:P(A;;FA;;;{owner})"), false).unwrap();
+            drop(audit);
+        }
+    }
 }

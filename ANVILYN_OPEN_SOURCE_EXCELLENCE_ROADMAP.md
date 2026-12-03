@@ -1,12 +1,12 @@
 # ANVILYN Open-Source Excellence Roadmap
 
-> Authorization update, 2026-12-03: the owner now authorizes committing/pushing all project changes to main and running native Linux/Windows CI, including fixes and validation evidence. This supersedes the local-only restriction described below. Publishing, signing, tagging and deployment remain prohibited. Native results for the new committed source are pending; earlier evidence retains its recorded scope.
+> Current authorization, 2026-12-03: source commits/pushes to main, native CI and failure fixes are approved. Publishing, signing, tags and deployment remain prohibited. Exact acceptance evidence is in the 8C validation report.
 
 Prepared 2026-12-03 from the local architecture, implementation, tests and retained validation evidence. This is an engineering proposal and capability inventory, not a release approval, security certification or license clearance.
 
 **Next implementation milestone: finish P0 Milestone 8C, Windows private audit storage and maintainer readiness.** Keep its scope narrow. Do not implement orchestration, arbitrary commands, network tools or executable plugins alongside it.
 
-The current authorization is local work and local validation only. Changes remain uncommitted and unpushed. No source upload, repository setting change, tag, signing, publication or deployment is authorized. Native acceptance of the new Windows implementation remains pending until an authorized Windows execution route is available; historical CI cannot validate uncommitted changes.
+Source commits/pushes and native CI are now owner-authorized; implementation is on main. Repository administrative changes, tags, signing, publication and deployment remain outside this task. Use exact-source current native evidence in the 8C report; historical CI cannot validate newer code.
 
 ## 1. Product vision and scope
 
@@ -196,7 +196,7 @@ Proposed governance should fit the actual current maintainer capacity:
 - Keep existing issue/PR templates and contribution guide. Add governance/maintainer recognition documents only when substantive decisions are available. Recognize contributions accurately and avoid using authorship as an invented copyright assignment.
 - Keep sponsorship voluntary and recipient verification explicit. Inactive funding is acceptable and not a release blocker.
 
-The user's current local-only instruction overrides older source-push permission. This roadmap does not change remote settings, dispatch hosted jobs or upload source to get native results. Record the missing authorized execution route as a blocker instead of treating old CI as current.
+The earlier local-only restriction was superseded by explicit approval to commit/push all changes and run native verification. This roadmap does not change remote settings or authorize release publication. Treat only exact-source runner evidence as current acceptance.
 
 ## 8. Testing, compatibility and performance program
 
@@ -299,6 +299,6 @@ A public release requires evidence for each applicable item, not only a passing 
 - Documented residual hard-link/same-user/client-provider/prompt-injection limits, audit exhaustion recovery expectations and no OS sandbox promise without evidence.
 - Chosen publisher identity, verification policy, credential/custody/recovery decisions and final-byte signing/provenance plan appropriate to distribution; independent security assurance scoped honestly.
 - Working quick start, examples, troubleshooting, changelog and final extracted notices/guides.
-- Explicit authorization for the exact signing, tagging, uploading, publishing or deployment actions. **None of these actions is authorized by the current local-only request.**
+- Explicit authorization for the exact signing, tagging, uploading, publishing or deployment actions. **Source uploads and internal native-verification artifacts are authorized; signing, tagging, public release artifacts, publication and deployment remain prohibited.**
 
 Funding enrollment, executable plugins, orchestration and every research module are not prerequisites for a useful initial read-only release. Safety, maintainability, evidence and accountable release ownership are.

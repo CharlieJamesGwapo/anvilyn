@@ -127,3 +127,6 @@ Added a bounded exact-artifact downloader with404-only retries, upload-ZIP/build
 
 
 Windows follow-up atdcbb3e8: anonymous identity and retained-control-handle regressions passed. One fixture still assumed an inherited ACE marker would survive protected-DACL normalization. Microsoft documents that protecting the input descriptor clears inherited markers. The test now separately rejects the real SDK inherited-ACE descriptor, observes the kernel normalization and rejects a persistent propagation-flag filesystem fixture. Production continues to require flags0; no ACL entry is ignored or permitted. Original CI47003528390/job143902346944 failure retained.
+
+
+At e4d8d2f, the SDK inherited-marker rejection/normalization regression passed, but a propagation-flag object fixture was also normalized by Windows. Reworked the fixture strategy to independently inspect the actual stored SDDL for each ID/CI/OI/NP/IO flag on both directories and files: persistent flags must be denied; fully normalized private descriptors must satisfy strict validation. All original SDK flag rejection assertions remain. The invalid-object matrix now uses an additional SYSTEM ACE, which must always be rejected. Runtime policy is unchanged. Original run47004963623/job143907487333 failure retained.

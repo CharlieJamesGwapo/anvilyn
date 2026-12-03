@@ -1,6 +1,6 @@
 # v0.1.0 release checklist
 
-> Authorization update, 2026-12-03: the owner now authorizes committing/pushing all project changes to main and running native Linux/Windows CI, including fixes and validation evidence. This supersedes the local-only restriction described below. Publishing, signing, tagging and deployment remain prohibited. Native results for the new committed source are pending; earlier evidence retains its recorded scope.
+> Current authorization, 2026-12-03: source commits/pushes to main, native CI and failure fixes are approved. Publishing, signing, tags and deployment remain prohibited. Exact acceptance evidence is in the 8C validation report.
 
 This is a preparation checklist. Unchecked items are intentional release gates, not claims of failed implementation. Actual local test results and build evidence belong in `TASKS.md` and `docs/DEVELOPMENT_LOG.md`.
 
@@ -46,7 +46,7 @@ This is a preparation checklist. Unchecked items are intentional release gates, 
 - [x] Verify Linux/Windows candidate extraction/startup on their native hosted runners.
 - [ ] Review the final release-preparation macOS distribution and other intended targets.
 - [ ] Establish publisher authenticity/signing expectations; checksum files alone are not signatures.
-- [x] Historical source upload approval recorded; latest continuation prohibits further commits/pushes/source uploads.
+- [x] Current source commit/push and native-verification approval recorded; publication remains separately gated.
 - [ ] Obtain separate explicit approval before tags, signing, public releases, package publication or deployment.
 - [ ] Publish only after approval, then record the actual source revision and artifact hashes.
 
@@ -79,4 +79,4 @@ Historical checked items above do not accept this local implementation.
 - [ ] Enable/test private reporting, assign responders/conduct contact and review branch controls under separate administrative authorization.
 - [ ] Choose signer/provenance identity, obtain independent assurance and review intended named-client claims.
 
-No source upload is authorized now. Signing, publication, tags, public artifacts and deployment remain prohibited. See the current [8C report](../ANVILYN_MILESTONE_8C_VALIDATION_REPORT.md) and [readiness guide](MAINTAINER_READINESS.md).
+Source pushes and internal validation artifacts are authorized now. Signing, publication, tags, public artifacts and deployment remain prohibited. See the current [8C report](../ANVILYN_MILESTONE_8C_VALIDATION_REPORT.md) and [readiness guide](MAINTAINER_READINESS.md).
