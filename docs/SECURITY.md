@@ -45,3 +45,7 @@ The client decides whether to send returned context to its model provider. ANVIL
 ## Release security checks
 
 Run the policy, context, skills, audit, runtime and STDIO tests on each supported native platform. Review the crate lockfile, Git helper defenses, import receipts and artifact hashes before release. Independent review, actual native CI results and a real private vulnerability-reporting channel remain release gates. See `RELEASE_CHECKLIST.md` and the root `SECURITY.md`.
+
+## Capability explanations
+
+Owner `security inspect`/`security explain` reports derive from the same evaluator as real authorization. They are read-only policy diagnostics, not an approval or a claim that a resource can be accessed. No arbitrary unknown operation, root path, secret or caller value is included in explanation text. These commands deliberately do not initialize audit storage, so their success says nothing about audit readiness; actual invocations still fail closed on storage errors. Configuration/policy construction remains validated and can fail.

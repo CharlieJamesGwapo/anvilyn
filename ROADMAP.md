@@ -17,3 +17,5 @@ The initial scope is a local Rust runtime, STDIO MCP, ten read-only tools, bound
 - Better Windows ACL handling and adversarial filesystem tests across platforms.
 
 These are planning candidates, not delivery commitments. No cloud dependency, mandatory account, paywall for essential capabilities or arbitrary shell MCP tool is planned. Sponsorship must remain optional.
+
+The [next-generation release plan](ANVILYN_NEXT_GENERATION_RELEASE_PLAN.md) develops the universal-DX, signature-feature, example, compatibility and accessibility tracks with a current feature inventory and measured local baseline. It complements the security-first Open-Source Excellence Roadmap.

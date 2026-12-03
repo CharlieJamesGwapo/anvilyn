@@ -1,0 +1,150 @@
+{
+  "schema_version": 1,
+  "scope": "warm local process latency including spawn; synthetic project; no performance threshold",
+  "platform": "macOS-15.5-arm64-arm-64bit",
+  "architecture": "arm64",
+  "python": "3.9.6",
+  "binary_sha256": "63eda0100423ca2f6ece3200234047ac00ad69ad60ce749a506be7294820eeda",
+  "iterations": 20,
+  "warmups_per_case": 2,
+  "fixture": {
+    "source_files": 32,
+    "external_services": false
+  },
+  "results": {
+    "version_startup": {
+      "arguments": [
+        "--version"
+      ],
+      "samples_ms": [
+        6.99025,
+        6.613916,
+        6.309625,
+        6.623667,
+        6.116416,
+        6.664625,
+        6.123375,
+        5.721209,
+        6.136959,
+        5.974375,
+        5.885292,
+        5.980833,
+        5.742,
+        5.981458,
+        5.953042,
+        5.683875,
+        6.115,
+        5.802916,
+        5.741,
+        5.95
+      ],
+      "median_ms": 5.9811455,
+      "p95_ms": 6.664625
+    },
+    "security_inspector": {
+      "arguments": [
+        "--json",
+        "security",
+        "inspect"
+      ],
+      "samples_ms": [
+        6.02275,
+        5.659333,
+        5.595291,
+        5.9785,
+        5.673334,
+        5.607917,
+        5.988292,
+        5.675417,
+        5.502708,
+        5.801833,
+        5.724042,
+        5.6095,
+        5.824333,
+        5.60975,
+        5.60125,
+        5.794375,
+        5.556209,
+        5.717458,
+        5.781792,
+        5.539458
+      ],
+      "median_ms": 5.6743755,
+      "p95_ms": 5.988292
+    },
+    "runtime_doctor": {
+      "arguments": [
+        "--json",
+        "doctor"
+      ],
+      "samples_ms": [
+        23.3845,
+        24.182,
+        12.32025,
+        12.115,
+        11.936042,
+        11.751292,
+        11.849959,
+        11.446666,
+        23.914458,
+        24.117083,
+        24.163917,
+        11.132375,
+        12.007708,
+        11.911375,
+        12.052875,
+        12.266417,
+        11.741709,
+        11.848125,
+        11.453417,
+        11.92025
+      ],
+      "median_ms": 11.971875,
+      "p95_ms": 24.163917
+    },
+    "project_inspection": {
+      "arguments": [
+        "--json",
+        "inspect"
+      ],
+      "samples_ms": [
+        22.364334,
+        24.09225,
+        24.061125,
+        21.916125,
+        24.320375,
+        40.444625,
+        24.282416,
+        22.94325,
+        24.298708,
+        23.752625,
+        45.350625,
+        23.25,
+        38.020292,
+        24.742166,
+        24.73175,
+        24.812042,
+        24.731333,
+        24.801042,
+        46.745708,
+        49.147666
+      ],
+      "median_ms": 24.525854,
+      "p95_ms": 46.745708
+    }
+  },
+  "unmeasured": [
+    "memory_high_water",
+    "isolated_policy_latency",
+    "audit_throughput",
+    "workflow_execution",
+    "concurrent_workflows",
+    "provider_cost"
+  ],
+  "limitations": [
+    "OS caches and scheduling are uncontrolled",
+    "No cross-platform comparison or cold-start guarantee",
+    "Runtime cases include mandatory audit writes",
+    "Capability inspector does not initialize audit storage"
+  ]
+}

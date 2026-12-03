@@ -71,3 +71,11 @@ Replace the URL and revision with a source you reviewed; the shown values are pl
 ## Troubleshooting
 
 Use `--help`, subcommand `--help`, `--verbose` and `--json` for diagnostics. Malformed configuration, denied paths and unavailable/full audit storage are errors, not reasons to relax the policy. Git worktrees, configuration includes and custom helper/filter setups may be rejected. Read the structured error code and check `docs/SECURITY.md` before changing configuration.
+
+## Offline builds, upgrades and uninstall
+
+Fetch the locked dependencies/toolchain components in a prepared trusted environment before an offline build: `cargo fetch --locked`, then `cargo build --release --locked --offline -p anvilyn-cli`. Missing cached dependencies cause failure; this is not a shipped vendor bundle. Native tests, toolchain installation and source acquisition may still need network access.
+
+Before upgrading, stop client-owned runtimes and preserve owner-approved configuration/audit backups, review the source revision/changelog and Windows migration limits, rebuild and rerun doctor. Existing audit history is not automatically migrated or removed. For an actual Cargo installation, `cargo uninstall anvilyn-cli` removes that installed binary; source-built binaries and client launch entries are owner-managed. Do not remove personal configs, credentials or audit history as automatic cleanup. No Homebrew/Scoop/APT/container or signed binary distribution is claimed.
+
+For no-model onboarding, use the tested examples/security-inspector tutorial and docs/CLI_REFERENCE.md in the source repository.

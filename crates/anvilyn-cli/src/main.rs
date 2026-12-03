@@ -52,8 +52,18 @@ enum Commands {
         #[arg(long, default_value_t = 20)]
         limit: usize,
     },
+    /// Inspect configured capability policy without starting a runtime or writing audit state.
+    #[command(subcommand)]
+    Security(SecurityCommand),
     #[command(subcommand)]
     Config(ConfigCommand),
+}
+#[derive(Subcommand)]
+enum SecurityCommand {
+    /// List actual configured tool decisions; does not query agents or MCP connections.
+    Inspect,
+    /// Explain the capability gate; does not execute the operation or validate a resource.
+    Explain { operation: String },
 }
 #[derive(Subcommand)]
 enum ConfigCommand {
@@ -140,6 +150,29 @@ async fn run(cli: Cli) -> anyhow::Result<()> {
     let config = load(cli.config.as_deref())?;
     if matches!(cli.command, Commands::Config(ConfigCommand::Show)) {
         return print(serde_json::to_value(config)?, cli.json);
+    }
+    if let Commands::Security(command) = &cli.command {
+        let policy = anvilyn_policy::Policy::new(&config)?;
+        let value = match command {
+            SecurityCommand::Inspect => {
+                let tools = anvilyn_core::TOOLS.iter().map(|operation| {
+                    json!({"operation":operation,"authorization":policy.explain_capability(operation)})
+                }).collect::<Vec<_>>();
+                json!({"schema_version":1,"scope":"configured_capability_policy","tools":tools,
+                    "mcp_file_write":false,"mcp_network":false,"mcp_shell":false,
+                    "not_implemented":["agent_registry","pending_approvals","executable_plugins"],
+                    "limitation":"Does not inspect running clients, OS sandboxing, resource access or audit readiness."})
+            }
+            SecurityCommand::Explain { operation } => {
+                let known = anvilyn_core::TOOLS
+                    .iter()
+                    .find(|name| **name == operation)
+                    .copied();
+                json!({"schema_version":1,"scope":"capability_gate_only","operation":known,
+                    "authorization":policy.explain_capability(operation)})
+            }
+        };
+        return print(value, cli.json);
     }
     let runtime = Arc::new(Runtime::new(config)?);
     if matches!(cli.command, Commands::Start | Commands::Mcp) {

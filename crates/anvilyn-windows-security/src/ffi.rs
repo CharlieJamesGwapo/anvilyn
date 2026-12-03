@@ -444,6 +444,11 @@ fn verify_security(file: &File, expected: &Sid) -> io::Result<()> {
     if control & (SE_DACL_PRESENT | SE_DACL_PROTECTED) != SE_DACL_PRESENT | SE_DACL_PROTECTED {
         return Err(invalid("audit DACL must be present and protected"));
     }
+    verify_acl(&descriptor, expected)
+}
+
+/// Inspect an SDK-owned valid descriptor, retaining its allocation throughout.
+fn verify_acl(descriptor: &LocalAllocation, expected: &Sid) -> io::Result<()> {
     let mut present = 0;
     let mut defaulted = 0;
     let mut acl = null_mut();

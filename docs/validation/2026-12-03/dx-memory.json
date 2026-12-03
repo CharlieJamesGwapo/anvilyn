@@ -1,0 +1,50 @@
+{
+  "platform": "macOS15.5 arm64 / Apple M1",
+  "method": "/usr/bin/time -l; maximum resident set size in bytes; five fresh process samples per case, synthetic32-file project",
+  "exit_codes": {
+    "all_20_commands": 0
+  },
+  "scope": "per-process OS maximum RSS; excludes separate harness memory; no cross-platform inference",
+  "results": {
+    "version_startup": {
+      "max_rss_bytes_samples": [
+        2097152,
+        2048000,
+        2048000,
+        2048000,
+        2048000
+      ],
+      "median_max_rss_bytes": 2048000
+    },
+    "security_inspector": {
+      "max_rss_bytes_samples": [
+        3702784,
+        3653632,
+        3637248,
+        3686400,
+        3686400
+      ],
+      "median_max_rss_bytes": 3686400
+    },
+    "runtime_doctor": {
+      "max_rss_bytes_samples": [
+        3866624,
+        3866624,
+        3850240,
+        3883008,
+        3833856
+      ],
+      "median_max_rss_bytes": 3866624
+    },
+    "project_inspection": {
+      "max_rss_bytes_samples": [
+        3981312,
+        4063232,
+        3981312,
+        3932160,
+        3981312
+      ],
+      "median_max_rss_bytes": 3981312
+    }
+  }
+}

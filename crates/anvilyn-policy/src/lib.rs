@@ -25,6 +25,15 @@ pub struct Policy {
     exclusions: Arc<GlobSet>,
 }
 
+/// Capability-gate result only; resource validation and audit still run at invocation.
+/// All explanation fields are fixed text and never contain caller input.
+#[derive(Clone, Debug, PartialEq, Eq, Serialize)]
+pub struct CapabilityDecision {
+    pub allowed: bool,
+    pub code: &'static str,
+    pub explanation: &'static str,
+}
+
 #[derive(Clone, Debug, Serialize)]
 pub struct Entry {
     pub path: String,
@@ -86,23 +95,55 @@ impl Policy {
     }
 
     pub fn authorize(&self, capability: &str) -> Result<()> {
-        if !TOOLS.contains(&capability)
-            || !self
-                .config
-                .permissions
-                .capabilities
-                .iter()
-                .any(|v| v == capability)
+        if self.explain_capability(capability).allowed {
+            Ok(())
+        } else {
+            Err(denied())
+        }
+    }
+
+    /// Evaluate the same capability gate used by real invocation, without I/O,
+    /// permission changes, approval grants or an implication of resource access.
+    pub fn explain_capability(&self, capability: &str) -> CapabilityDecision {
+        let (code, explanation) = if !TOOLS.contains(&capability) {
+            (
+                "unknown_capability",
+                "This operation is outside the fixed read-only capability ceiling.",
+            )
+        } else if !self
+            .config
+            .permissions
+            .capabilities
+            .iter()
+            .any(|v| v == capability)
         {
-            return Err(denied());
+            (
+                "capability_not_granted",
+                "The owner configuration does not grant this capability.",
+            )
+        } else if (capability.starts_with("project_") || capability.starts_with("skills_"))
+            && !self.config.permissions.file_read
+        {
+            (
+                "file_read_disabled",
+                "The owner configuration disables project file reads.",
+            )
+        } else if capability == "git_inspect" && !self.config.permissions.git_inspect {
+            (
+                "git_inspection_disabled",
+                "The owner configuration disables Git inspection.",
+            )
+        } else {
+            (
+                "allowed",
+                "The capability gate permits this read-only operation; resource validation and audit must still succeed.",
+            )
+        };
+        CapabilityDecision {
+            allowed: code == "allowed",
+            code,
+            explanation,
         }
-        if capability.starts_with("project_") || capability.starts_with("skills_") {
-            self.allow_read()?;
-        }
-        if capability == "git_inspect" && !self.config.permissions.git_inspect {
-            return Err(denied());
-        }
-        Ok(())
     }
 
     /// Check visibility for Git's missing/deleted paths without exposing a read.

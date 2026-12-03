@@ -178,7 +178,7 @@ fn existing_bad_directory_and_file_acls_are_rejected_unchanged() {
             "D:(A;ID;FA;;;WD)".to_owned(),
             format!("D:(A;;FA;;;{owner})"),
             format!("D:P(A;;FA;;;{owner})(A;;GR;;;WD)"),
-            format!("D:P(A;ID;FA;;;{owner})"),
+            format!("D:P(A;CI;FA;;;{owner})"),
             format!("D:P(D;;GR;;;WD)(A;;FA;;;{owner})"),
         ] {
             let root = tempfile::tempdir().unwrap();
@@ -473,5 +473,27 @@ fn invalid_security_descriptor_api_error_is_not_success() {
         .expect("invalid SDDL must fail");
     assert!(error.raw_os_error().is_some());
     let root = tempfile::tempdir().unwrap();
+    assert!(PrivateHandles::open(root.path()).is_ok());
+}
+
+#[test]
+fn sdk_inherited_ace_is_rejected_even_when_kernel_protection_normalizes_it() {
+    let sid = effective_sid().unwrap();
+    let sddl = format!("D:P(A;ID;FA;;;{})", sid.text().unwrap());
+    // The SDK descriptor really contains ID; the production ACE parser must
+    // reject it, independent of the filesystem's normalization on SetSecurityInfo.
+    let original = descriptor(&sddl).unwrap();
+    assert!(verify_acl(&original, &sid).is_err());
+    let root = tempfile::tempdir().unwrap();
+    let audit = PrivateHandles::open(root.path()).unwrap();
+    let path = root.path().join(".anvilyn/audit.jsonl");
+    set_path_security(&path, &sddl, false).unwrap();
+    let actual = String::from_utf16(&security_snapshot(&path).unwrap()).unwrap();
+    assert!(
+        !actual.contains(";ID;"),
+        "Windows protection converts inherited ACEs to explicit entries"
+    );
+    // Only the normalized, fully strict policy may pass actual handle validation.
+    verify_security(audit.file(), &sid).unwrap();
     assert!(PrivateHandles::open(root.path()).is_ok());
 }

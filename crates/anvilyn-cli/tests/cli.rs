@@ -414,3 +414,111 @@ fn cli_detects_new_local_source_without_modifying_installed_skill() {
         original
     );
 }
+
+#[test]
+fn security_inspector_and_explainer_are_read_only_and_policy_derived() {
+    let root = tempfile::tempdir().unwrap();
+    assert!(run(root.path(), &["init"]).status.success());
+    let path = root.path().join("anvilyn.toml");
+    let initial = std::fs::read(&path).unwrap();
+    let out = run(root.path(), &["--json", "security", "inspect"]);
+    assert!(
+        out.status.success(),
+        "{}",
+        String::from_utf8_lossy(&out.stderr)
+    );
+    let value: Value = serde_json::from_slice(&out.stdout).unwrap();
+    assert_eq!(value["tools"].as_array().unwrap().len(), 10);
+    assert_eq!(value["scope"], "configured_capability_policy");
+    assert_eq!(value["mcp_file_write"], false);
+    assert_eq!(value["mcp_network"], false);
+    for tool in value["tools"].as_array().unwrap() {
+        assert_eq!(tool["authorization"]["allowed"], true);
+    }
+    let out = run(
+        root.path(),
+        &["--json", "security", "explain", "project_inspect"],
+    );
+    let value: Value = serde_json::from_slice(&out.stdout).unwrap();
+    assert_eq!(value["authorization"]["code"], "allowed");
+    let config = String::from_utf8(initial.clone())
+        .unwrap()
+        .replace("file_read = true", "file_read = false");
+    std::fs::write(&path, &config).unwrap();
+    let out = run(root.path(), &["security", "explain", "project_inspect"]);
+    assert!(out.status.success());
+    let value: Value = serde_json::from_slice(&out.stdout).unwrap();
+    assert_eq!(value["authorization"]["code"], "file_read_disabled");
+    assert_eq!(value["authorization"]["allowed"], false);
+    assert_eq!(std::fs::read_to_string(path).unwrap(), config);
+    assert!(!root.path().join(".anvilyn").exists());
+}
+
+#[test]
+fn security_explainer_denies_unknown_without_echoing_sensitive_input() {
+    let root = tempfile::tempdir().unwrap();
+    let out = run(
+        root.path(),
+        &[
+            "--json",
+            "security",
+            "explain",
+            "untrusted-secret-operation",
+        ],
+    );
+    assert!(out.status.success());
+    let value: Value = serde_json::from_slice(&out.stdout).unwrap();
+    assert_eq!(value["authorization"]["code"], "unknown_capability");
+    assert!(value["operation"].is_null());
+    assert!(!String::from_utf8_lossy(&out.stdout).contains("untrusted-secret-operation"));
+    assert!(!root.path().join(".anvilyn").exists());
+    std::fs::write(
+        root.path().join("bad.toml"),
+        "[permissions]\nfile_write = true",
+    )
+    .unwrap();
+    let out = run(
+        root.path(),
+        &["--config", "bad.toml", "--json", "security", "inspect"],
+    );
+    assert!(!out.status.success());
+    assert_eq!(
+        serde_json::from_slice::<Value>(&out.stderr).unwrap()["error"]["code"],
+        "configuration_error"
+    );
+}
+
+#[test]
+fn security_tutorial_configuration_matches_documented_decisions() {
+    let root = tempfile::tempdir().unwrap();
+    let example = std::path::Path::new(env!("CARGO_MANIFEST_DIR"))
+        .join("../../examples/security-inspector/anvilyn.toml")
+        .canonicalize()
+        .unwrap();
+    for (operation, expected) in [
+        ("project_inspect", "allowed"),
+        ("project_tree", "capability_not_granted"),
+        ("write_file", "unknown_capability"),
+    ] {
+        let out = run(
+            root.path(),
+            &[
+                "--config",
+                example.to_str().unwrap(),
+                "--json",
+                "security",
+                "explain",
+                operation,
+            ],
+        );
+        assert!(
+            out.status.success(),
+            "{}",
+            String::from_utf8_lossy(&out.stderr)
+        );
+        let value: Value = serde_json::from_slice(&out.stdout).unwrap();
+        assert_eq!(value["authorization"]["code"], expected);
+    }
+    assert!(!example.parent().unwrap().join(".anvilyn").exists());
+    assert!(!root.path().join(".anvilyn").exists());
+}

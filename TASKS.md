@@ -147,3 +147,17 @@ Current-source native execution is blocked by unavailable local Linux/Windows en
 Native run47002412095 retained two failures: Ubuntu artifact listing succeeded but its ZIP endpoint returned404; Windows storage ACL integration tests passed3/3, while helper tests passed9/11. Restrictive ACL fixture observation incorrectly depended on reopening the denied object; it now retains inspection/restore handles before mutation. Anonymous-user identity is now checked explicitly instead of assuming every anonymous logon token has an unqueryable SecurityAnonymous impersonation level; process identity fallback and access to the original private store remain forbidden. Added an actual invalid-SDDL SDK error regression. No runtime ACL policy or security assertion was weakened.
 
 Added a bounded exact-artifact downloader with404-only retries, upload-ZIP/builder/sidecar hashes, bounded flat inventory and seven adversarial tests. The real prior Linux artifact passed this downloader locally. Authentication/network/integrity failures are not retried and raw download diagnostics/bodies are excluded from uploaded evidence. Full local tooling rerun passed75 tests after fixing Mac fixture paths to resolve the system temporary-directory symlink. Native rerun is required before acceptance.
+
+## Next-generation developer experience increment
+
+- [x] Inspect architecture/CLI/config/examples and write docs/superpowers/plans/2026-12-03-nextgen-dx.md before implementation.
+- [x] Implement shared deterministic capability reasons and owner security inspect/explain, preserving actual allow/deny semantics and avoiding runtime/audit initialization.
+- [x] Add an exhaustive decision matrix, real process no-write/secret-safe/config validation tests and a tested tutorial/configuration.
+- [x] Add a Rust policy example compiled by all-target checks; run it locally.
+- [x] Add a bounded local latency benchmark and real measurements; memory/workflow/concurrency/provider metrics remain explicitly unmeasured.
+- [x] Produce ANVILYN_NEXT_GENERATION_RELEASE_PLAN.md covering feature inventory, DX, CLI/install/examples/SDK/MCP/accessibility/performance/governance/migration and P0–P4 research.
+- [ ] Finish source-bound native acceptance for this increment and record actual final counts.
+- [ ] Structured doctor findings, completion, richer configuration/schema and advanced workflow/extension/provider/approval capabilities remain planned; no placeholder commands.
+
+
+Windows follow-up atdcbb3e8: anonymous identity and retained-control-handle regressions passed. One fixture still assumed an inherited ACE marker would survive protected-DACL normalization. Microsoft documents that protecting the input descriptor clears inherited markers. The test now separately rejects the real SDK inherited-ACE descriptor, observes the kernel normalization and rejects a persistent propagation-flag filesystem fixture. Production continues to require flags0; no ACL entry is ignored or permitted. Original CI47003528390/job143902346944 failure retained.

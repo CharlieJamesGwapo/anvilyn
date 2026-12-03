@@ -80,3 +80,7 @@ Execute docs/superpowers/plans/2026-12-03-milestone-8c.md. Add atomic current-us
 Latest8C authorization supersedes the preceding commit/push instruction: subsequent changes stay local/uncommitted/unpushed. No remote settings or source uploads. Baseline test-spec566ef52 was already pushed under prior authority; record its results separately. Native checks for the uncommitted implementation may remain blocked and must not be claimed from historical evidence.
 
 Local implementation, meaningful Windows/helper/storage/tool tests, MSRV checks and maintainer/roadmap documentation are prepared. Current native Windows/Linux acceptance is blocked, so 8C is incomplete. See ANVILYN_MILESTONE_8C_VALIDATION_REPORT.md and TASKS.md. The platform-expansion request is satisfied by the source-backed P0–P4 roadmap and this selected P0 foundation; advanced subsystems and license changes are proposals, not parallel implementations.
+
+## Next-generation developer experience
+
+Execute docs/superpowers/plans/2026-12-03-nextgen-dx.md. The selected increment adds actual policy inspection/explanations, tested no-model onboarding, a compile-tested Rust example and measured local process baselines. Advanced feature proposals are staged in ANVILYN_NEXT_GENERATION_RELEASE_PLAN.md and do not replace the fixed runtime ceiling. Current owner approval covers source pushes and native CI; publishing/signing/tags/deployment remain prohibited.

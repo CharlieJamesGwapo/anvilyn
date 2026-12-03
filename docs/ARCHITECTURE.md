@@ -42,3 +42,7 @@ Health describes this process's initialization state. `status` is not a discover
 The original eight application crates retain `unsafe_code = "forbid"`. A ninth workspace crate isolates Windows SDK calls behind `PrivateAudit::open`, `file` and `verify`; its documented FFI module is the only unsafe exception. Storage retains the validated root/directory/file handles and revalidates after acquiring its OS lock before reads and appends. No unrelated runtime or capability architecture changed.
 
 See [Windows audit security](WINDOWS_AUDIT_SECURITY.md) for the exact owner-only DACL, error paths, token handling and limits. This implementation has cross-target compilation evidence; native acceptance of the current uncommitted source remains pending. The [threat model](../THREAT_MODEL.md) distinguishes application authorization from OS isolation.
+
+## Explainable capability policy
+
+`Policy::explain_capability` is the pure fixed-text capability evaluator consumed by `authorize`. Owner CLI security commands load validated policy without constructing Runtime or audit storage. They do not execute tools, validate a target resource, change grants or probe another process. All real invocation checks/audit remain unchanged. The compile-tested `anvilyn-policy/examples/explain.rs` demonstrates the current pre1.0 API. See CLI_REFERENCE.md and the next-generation plan.

@@ -102,6 +102,19 @@ See the [code of conduct](CODE_OF_CONDUCT.md), [security reporting policy](SECUR
 
 ## Current local continuation
 
-Milestone 8C adds protected Windows audit ACLs, retained-handle revalidation, adversarial tests, MSRV jobs and read-only maintainer readiness tooling. **Native acceptance of this new implementation is incomplete.** Earlier hosted results above apply only to their recorded revisions. Current changes remain local, uncommitted and unpushed.
+Milestone 8C adds protected Windows audit ACLs, retained-handle revalidation, adversarial tests, MSRV jobs and read-only maintainer readiness tooling. Source has been pushed with owner approval and native acceptance is being recorded in the validation report. Historical hosted results apply only to their recorded revisions.
 
 Read the [8C validation report](ANVILYN_MILESTONE_8C_VALIDATION_REPORT.md), [Windows security policy](docs/WINDOWS_AUDIT_SECURITY.md), [threat model](THREAT_MODEL.md), [maintainer responsibilities](MAINTAINERS.md) and [Open-Source Excellence Roadmap](ANVILYN_OPEN_SOURCE_EXCELLENCE_ROADMAP.md). The roadmap inventories existing capabilities and prioritizes P0–P4 proposals; advanced orchestration, network tools, plugins and licensing changes are not implemented by this continuation.
+
+
+## Understand permissions before connecting a client
+
+```sh
+anvilyn security inspect
+anvilyn --json security explain project_inspect
+anvilyn --json security explain write_file
+```
+
+These commands explain the actual configured capability gate without running a tool or creating audit state. Unknown operations remain denied; an allowed capability still needs resource validation and mandatory runtime audit. Start with the [tested no-model tutorial](examples/security-inspector/README.md) and [CLI reference](docs/CLI_REFERENCE.md).
+
+The [next-generation release plan](ANVILYN_NEXT_GENERATION_RELEASE_PLAN.md) inventories current features, prioritizes P0–P4 improvements and records a measured local baseline. Workflow/SDK/provider/network/approval expansions remain staged proposals.
