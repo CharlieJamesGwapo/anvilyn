@@ -304,13 +304,45 @@ mod tests {
         assert_eq!(s.recent(10).unwrap(), vec![json!({"resumed":true})]);
     }
     #[test]
+    fn contended_startup_refuses_within_the_same_budget_without_mutation() {
+        let root = tempfile::tempdir().unwrap();
+        let store = Store::open(root.path()).unwrap();
+        store.append(&json!({"retained":true})).unwrap();
+        let path = root.path().join(".anvilyn/audit.jsonl");
+        let before = std::fs::read(&path).unwrap();
+        let held = std::fs::OpenOptions::new()
+            .read(true)
+            .write(true)
+            .open(&path)
+            .unwrap();
+        FileExt::lock_exclusive(&held).unwrap();
+        let start = std::time::Instant::now();
+        let result = Store::open(root.path());
+        assert!(start.elapsed() < std::time::Duration::from_secs(3));
+        let error = result
+            .err()
+            .expect("startup must refuse a contended validation lock");
+        assert_eq!(error.kind(), io::ErrorKind::TimedOut);
+        assert_eq!(error.to_string(), "audit lock wait exceeded one second");
+        FileExt::unlock(&held).unwrap();
+        assert_eq!(std::fs::read(&path).unwrap(), before);
+        assert_eq!(
+            Store::open(root.path()).unwrap().recent(10).unwrap(),
+            vec![json!({"retained":true})]
+        );
+    }
+    #[test]
     fn concurrent_writers_keep_whole_records() {
         let root = tempfile::tempdir().unwrap();
+        // Startup also validates the tail under the same bounded read lock.
+        // Prepare independent handles before the hot-writer phase; startup contention
+        // is tested separately and must not be mistaken for record corruption.
+        let stores = (0..4)
+            .map(|_| Store::open(root.path()).unwrap())
+            .collect::<Vec<_>>();
         std::thread::scope(|scope| {
-            for i in 0..4 {
-                let root = root.path();
+            for (i, s) in stores.into_iter().enumerate() {
                 scope.spawn(move || {
-                    let s = Store::open(root).unwrap();
                     for j in 0..20 {
                         // Independent hot writers can legitimately exhaust the one-second
                         // OS-lock budget on a loaded runner. Only TimedOut is retryable:

@@ -318,8 +318,10 @@ P1.8 accepted source `96a80bdb025617115678ed3f847f3d9432d6ca15`: CI 47091117980 
 - [x] Implement explicit private existing-store selection (16 sources,16MiB/source,32MiB total) under one shared bounded lock; reuse existing platform security.
 - [x] Add owner audit verify with real config/grant, strict shared schema and separate snapshot integrity, privacy-bounded ordinal reports and no partial success/mutation.
 - [x] Add Rust/CLI/storage/native harness negative controls and actual Windows snapshot/intent ACL mutation tests.
-- [x] Complete full local205Rust/122tooling,205MSRV/security/lint/notices/extracted-binary validation and one fresh review/fixes (all five findings corrected).
+- [x] Complete full local206Rust/122tooling,206MSRV/security/lint/notices/extracted-binary validation and one fresh review/fixes (all five findings corrected).
 - [ ] Push accepted implementation, execute exact-source native Linux/Windows plus macOS CI, preserve/fix actual failures and record evidence.
 - [ ] Update accepted report/docs, push final main and independently verify it; export report/quickstart/evidence.
 
 Design/plan: docs/superpowers/specs/2026-12-03-p1-9-evidence-design.md and docs/superpowers/plans/2026-12-03-p1-9-evidence.md. Native engineering acceptance pending. Existing active anchor required even archive-only; copied-file import, authenticity/completeness/chronology/reset proof and release/client approval remain outside this feature. No publishing/signing/tags/deploy/settings changes.
+
+P1.9 initial22382ae Linux CI47105616213 failed startup contention in the existing concurrent-writer test. Original failure retained. Prepare four independent handles before hot writes; keep exact80unique records and all bounded failures. Add forced startup-timeout/no-mutation/reopen regression. Corrected-source local206Rust/122tooling/206MSRV passed; native acceptance still pending. No production deadline/security/retry change.

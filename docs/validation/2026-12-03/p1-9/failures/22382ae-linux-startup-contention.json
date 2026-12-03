@@ -1,0 +1,27 @@
+{
+  "source_revision": "22382aeacf034675222d3dbbed0eedf97023b230",
+  "run_id": 47105616213,
+  "job": "Native checks (ubuntu-latest)",
+  "job_id": 144250514990,
+  "url": "https://github.com/CharlieJamesGwapo/anvilyn/actions/runs/47105616213/job/144250514990",
+  "conclusion": "failure",
+  "failed_step": "Run shared source and executable checks",
+  "command": [
+    "cargo",
+    "test",
+    "--workspace",
+    "--locked"
+  ],
+  "original_log_sha256": "f2327e8a33151661469cb77fc93f5ad62e35aa2691db105383d390e58185535e",
+  "original_log_bytes": 36322,
+  "original_log_retained": "work/p1-9/failed-jobs/144250514990.log",
+  "test": "tests::concurrent_writers_keep_whole_records",
+  "failure_at": "crates/anvilyn-storage/src/lib.rs:313",
+  "error": "called Result::unwrap() on Err(TimedOut: audit lock wait exceeded one second) during Store::open",
+  "root_cause": "Each hot writer opened its store after other writers could already hold the bounded startup validation read lock; success was incorrectly assumed at initialization.",
+  "fix": "Prepare four independent Store handles before the parallel writing phase; retain exact80unique whole-record checks and existing bounded append timeout handling. Add actual forced startup timeout/unchanged bytes/reopen regression.",
+  "production_timeout_changed": false,
+  "production_retry_added": false,
+  "security_requirements_relaxed": false,
+  "status": "original source failed/superseded; acceptance requires corrected exact-source runs"
+}

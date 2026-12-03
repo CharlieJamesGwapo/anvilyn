@@ -1,0 +1,7 @@
+{
+  "base_commit": "22382aeacf034675222d3dbbed0eedf97023b230",
+  "code_and_examples_sha256": "503da83ac929a3d87ee96b76cae5d64fe6a3e8687004d9b85f3e7173dc62624f",
+  "host": "macOS-15.5-arm64-arm-64bit",
+  "architecture": "arm64",
+  "release_binary_sha256": "47fd3f2d6d26d3322d184b7da1f41de382d40ae75690d05a8d0b01de13db0832"
+}
