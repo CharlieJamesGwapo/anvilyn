@@ -63,3 +63,7 @@ Owner CLI `policy simulate` accepts a strict bounded capability list, not an exe
 ## P1.3 native audit and open public-release gates
 
 Implementationc38cb76 passed native Linux/Windows workspace/Doctor/simulation/CLI, Windows helper13/storage3, downloaded binaries/MCP/confinement/audit/privacy and strict advisory checks. Hosted macOS/no-effect tests also passed. No implementation/workflow failure required a fix; controls were preserved. This is engineering evidence, not independent assurance or legal approval. Unsupported hosts and genuine approval transitions remain outside implemented scope. Disabled private reporting, absent observed branch controls, two notice gaps and human decisions remain release gates; no settings changed. See ../ANVILYN_P1_3_NATIVE_SECURITY_ACCEPTANCE_REPORT.md.
+
+## P1.4 distribution notice integrity
+
+The shared notice gate rejects missing and corrupt referenced text and preserves raw CRLF bytes. This is technical inventory integrity, not legal approval or publisher authentication. The two winapi GNU0.4.0 supplements use pinned source-equivalent upstream files; no unique publishing checkout is asserted. No runtime policy, Windows ACL enforcement, STDIO handling or dependency changed. Maintainer reporting/branch controls and accountable human/legal/publisher decisions remain separate release blockers; see MAINTAINER_DECISIONS.md.

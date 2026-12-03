@@ -44,6 +44,9 @@ PAYLOAD_FILES = (
     "examples/clients/codex.toml", "examples/clients/claude-code.json",
     "docs/CLIENT_VALIDATION.md", "docs/WORKFLOW_STRUCTURE.md", "docs/MAINTAINER_SETUP.md",
     "docs/LICENSE_REVIEW.md", "docs/RELEASE_SIGNING.md", "examples/clients/opencode-v1.json",
+    "docs/MAINTAINER_DECISIONS.md",
+    "docs/third-party/winapi-gnu-0.4.0/LICENSE-MIT", "docs/third-party/winapi-gnu-0.4.0/LICENSE-APACHE",
+    "docs/third-party/winapi-gnu-0.4.0/provenance.json", "docs/third-party/winapi-gnu-0.4.0/source-members.json",
     "examples/clients/cursor.json", "examples/clients/gemini-cli.json", "examples/clients/opencode-v2.json",
 )
 IDENTITY_KEYS = {"version", "source_revision", "source_dirty", "os", "architecture", "cargo"}

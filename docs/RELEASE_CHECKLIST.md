@@ -20,7 +20,7 @@ This is a preparation checklist. Unchecked items are intentional release gates, 
 
 - [x] Linux CI and downloaded-artifact execution passed on the recorded acceptance revision; see native validation report.
 - [x] Hosted macOS CI passed on the recorded acceptance revision.
-- [x] Windows CI and downloaded-ZIP execution passed, including Git, path, symlink and ACL-observation cases; ACL hardening remains open.
+- [x] Windows CI and downloaded-ZIP execution passed, including Git, path, symlink and enforced protected-DACL cases; see the8C/P1.3 exact-source reports.
 - [x] Record actual Codex CLI 0.144.6 backend connection/discovery, resource and direct-tool checks (scope: CLIENT_VALIDATION.md).
 - [x] Record actual Claude Code 2.1.293 local connection/discovery (invocation/UI unverified).
 - [ ] Record actual Cursor client integration/version or label unverified.
@@ -75,7 +75,8 @@ Historical checked items above do not accept this local implementation.
 - [x] Preserve existing notices and add two verified exact-source supplements without changing root MIT licensing.
 - [x] Execute current-source Windows ACL tests and downloaded-binary enforcement on native Windows.
 - [x] Execute current-source hosted Linux/macOS CI and native Linux candidate acceptance.
-- [ ] Resolve two remaining winapi GNU notice gaps and obtain human distribution/license review.
+- [x] Resolve two winapi GNU notice-text collection gaps with source-equivalent provenance and strict referenced-text checks (P1.4).
+- [ ] Obtain human distribution/license review, including the provenance limitation and target-specific obligations.
 - [ ] Enable/test private reporting, assign responders/conduct contact and review branch controls under separate administrative authorization.
 - [ ] Choose signer/provenance identity, obtain independent assurance and review intended named-client claims.
 
@@ -83,3 +84,11 @@ Source pushes and internal validation artifacts are authorized now. Signing, pub
 
 
 Native acceptance passed at `efc69c2233057a1e60cdd304412550ce9bb8d33d`: CI47006819728 (Linux/macOS/Windows plus Ubuntu/Windows Rust1.89), native47006836058 (downloaded Linux/Windows binaries) and Security47006819678. See ANVILYN_MILESTONE_8C_VALIDATION_REPORT.md for exact evidence. Public-release human gates remain open. Final engineering counts91 Unix/87 Windows Rust,77 tooling with five Windows POSIX-only skips. No public release was created.
+
+## P1.4 readiness handoff
+
+- [x] Preserve all95 prior raw notice blocks; collect one additional verified MIT block and independently verify reused Apache text.
+- [x] Prepare human decision/evidence worksheet without assigning people or approvals.
+- [ ] Close reporting/branch governance, human legal/contact/publisher/independent assurance/intended-client gates through separately authorized human decisions.
+
+Follow MAINTAINER_DECISIONS.md; current source-specific results belong in the P1.4 report. Zero technical notice gaps do not authorize release.

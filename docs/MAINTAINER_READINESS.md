@@ -26,7 +26,7 @@ Private reporting must be enabled. Secret scanning and secret-scanning push prot
 
 Local inputs include the lockfile, collected notices, project license, security and conduct policies, funding file, maintainer setup, license review, signing preparation and client evidence. The output records exact byte counts and SHA-256 digests. These hashes identify the reviewed local inputs; they do not establish a clean checkout or equality with the remote branch SHA. Exact-revision CI acceptance remains the responsibility of [release validation](RELEASE_VALIDATION.md) and `scripts/release_gate.py`.
 
-Registry package identities are read from Cargo-generated lockfile blocks without running Cargo, build scripts or Git. The reader accepts the generated identity-string syntax and fails the inventory check on unsupported syntax. The existing `check_notices.py` inventory reconciles those package/version pairs against the notice rows. A coverage mismatch and any explicit missing-text row block the check; a matching inventory does not establish that every notice is legally sufficient.
+Registry package identities are read from Cargo-generated lockfile blocks without running Cargo, build scripts or Git. The reader accepts the generated identity-string syntax and fails the inventory check on unsupported syntax. The existing `check_notices.py` inventory reconciles those package/version pairs against the notice rows. Coverage mismatch, invalid referenced text/digests and any explicit missing-text row block the check. Raw newline bytes are retained. `observations.notice_inventory` reports block count, completeness/integrity and `legal_approval: false`. A matching inventory does not establish legal sufficiency. Local inputs now require [MAINTAINER_DECISIONS.md](MAINTAINER_DECISIONS.md), a concrete pending human evidence worksheet.
 
 Funding is observed independently. A comment-only or empty funding file is inactive and acceptable. Any active content requires the owner to verify its intended recipient; the script neither parses every YAML form nor verifies account ownership or sponsor enrollment. Funding is optional and does not grant product privileges.
 
@@ -38,7 +38,7 @@ The real authenticated check of `CharlieJamesGwapo/anvilyn` returned exit `1`:
 - Default branch `main`: unprotected; effective branch rules empty; no legacy branch protection.
 - Secret scanning and secret-scanning push protection: enabled.
 - Funding: inactive.
-- Notice rows: reconciled with the locked registry package/version inventory; two missing notice texts remain (both `winapi-*-pc-windows-gnu 0.4.0` packages). The `r-efi` published `AUTHORS` and `valuable` exact-revision upstream license were collected with provenance in [license review](LICENSE_REVIEW.md); this resolves collection gaps only, not legal review.
+- P1.4 notice rows:158 locked registry packages,96 verified raw text blocks and zero explicit missing-text gaps. Both winapi GNU0.4.0 supplements now have full original-member source equivalence and raw upstream license provenance. The unique publishing checkout remains unidentified; legal approval remainsfalse. The `r-efi` published `AUTHORS` and `valuable` exact-revision upstream license were collected with provenance in [license review](LICENSE_REVIEW.md); this resolves collection gaps only, not legal review.
 
 These are dated observations, not assertions that remote settings remain unchanged. Re-run the check before a release decision. No remote settings were changed by this checker or its verification.
 
@@ -51,7 +51,7 @@ Every snapshot reports the following reviews as `unreviewed`. The checker does n
 | Security responders | Named accountable recipients, functioning private report flow and benign notification test; update [security policy](../SECURITY.md) once verified. |
 | Conduct reporting | Real private contact, responsible recipient and conflict handling; see [code of conduct](../CODE_OF_CONDUCT.md). |
 | Branch policy | Owner-approved required checks, review and bypass policy on the intended default branch. |
-| License treatment | Provenance for missing notices, review of combined/alternative declarations and exact target distributions; see [license review](LICENSE_REVIEW.md). |
+| License treatment | Review of collected provenance, combined/alternative declarations and exact target distributions; see [license review](LICENSE_REVIEW.md). |
 | Publisher identity | Owner-selected signing/provenance policy, expected verifier identity, custody/recovery and separate authorization; see [signing preparation](RELEASE_SIGNING.md). |
 | External security | Independent assurance appropriate to the intended distribution; internal tests are separate evidence. |
 | Client acceptance | Version-scoped evidence for intended clients, including outstanding broader interactive flows; see [client validation](CLIENT_VALIDATION.md). |

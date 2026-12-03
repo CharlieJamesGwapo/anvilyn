@@ -20,6 +20,7 @@ REQUIRED_FILES = (
     'Cargo.lock', 'THIRD_PARTY_NOTICES.txt', 'LICENSE', 'SECURITY.md',
     'CODE_OF_CONDUCT.md', '.github/FUNDING.yml', 'docs/MAINTAINER_SETUP.md',
     'docs/LICENSE_REVIEW.md', 'docs/RELEASE_SIGNING.md', 'docs/CLIENT_VALIDATION.md',
+    'docs/MAINTAINER_DECISIONS.md',
 )
 MANUAL_REVIEWS = (
     ('security_responders', 'Name security responders; verify their notifications and benign private reporting flow.'),
@@ -154,14 +155,15 @@ def evaluate(repository, root, remote):
             files[name] = {'available': False}
             block('local_file:' + name, 'Required local review input could not be read as UTF-8.')
     notice_gaps = None
+    notice_summary = None
     if 'Cargo.lock' in contents and 'THIRD_PARTY_NOTICES.txt' in contents:
         try:
-            summary = inventory({'packages': locked_packages(contents['Cargo.lock'])}, contents['THIRD_PARTY_NOTICES.txt'])
-            notice_gaps = summary['notice_text_gaps']
+            notice_summary = inventory({'packages': locked_packages(contents['Cargo.lock'])}, contents['THIRD_PARTY_NOTICES.txt'])
+            notice_gaps = notice_summary['notice_text_gaps']
             if notice_gaps:
                 block('notice_text_gaps', 'Collected notice text is missing for: ' + ', '.join(notice_gaps))
         except (ValueError, KeyError, TypeError):
-            block('notice_inventory', 'Locked registry dependencies and collected notice rows could not be reconciled.')
+            block('notice_inventory', 'Locked registry dependencies or referenced notice-text integrity could not be verified.')
     funding = contents.get('.github/FUNDING.yml')
     funding_state = 'unavailable' if funding is None else (
         'active_entries_require_owner_verification' if any(line.strip() and not line.lstrip().startswith('#') for line in funding.splitlines()) else 'inactive')
@@ -174,7 +176,7 @@ def evaluate(repository, root, remote):
                          'effective_rule_types': sorted({rule['type'] for rule in rules}),
                          'legacy_branch_protection_present': protection is not None,
                          'security_features': feature_states, 'funding': funding_state,
-                         'notice_text_gaps': notice_gaps, 'legal_approval': False},
+                         'notice_text_gaps': notice_gaps, 'notice_inventory': notice_summary, 'legal_approval': False},
         'manual_reviews': [{'id': identity, 'status': 'unreviewed', 'required_evidence': detail} for identity, detail in MANUAL_REVIEWS],
         'scope': 'Read-only technical snapshot; local file hashes do not assert a clean checkout or match to the remote revision. No settings or approval state changed.',
     }

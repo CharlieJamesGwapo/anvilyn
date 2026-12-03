@@ -38,7 +38,7 @@ To enable funding later, choose a real, owner-approved recipient and verify its 
 | Native Linux/Windows acceptance | Successful run/job URLs and downloaded-package execution evidence tied to that same revision |
 | Private security reporting | Working private route, named responders, tested notifications and updated `SECURITY.md` |
 | Conduct reporting | Real private contact and responsible recipient |
-| License review | Resolved two remaining notice gaps and a recorded review of the final target distributions; see [LICENSE_REVIEW.md](LICENSE_REVIEW.md) |
+| License review | Verified supplement provenance and a recorded human review of the final target distributions; see [LICENSE_REVIEW.md](LICENSE_REVIEW.md) |
 | Publisher identity | Chosen signing/provenance method, expected verifier identity and reviewed workflow/key custody; see [RELEASE_SIGNING.md](RELEASE_SIGNING.md) |
 | Funding | Recorded choice to remain inactive, or verified owner-approved recipient and working funding link |
 
@@ -48,6 +48,10 @@ No security-audit conclusion, license clearance or native hosted-CI success is i
 
 Start with [MAINTAINERS.md](../MAINTAINERS.md) and [GOVERNANCE.md](../GOVERNANCE.md). Named security/conduct/release responders remain pending. Grant contributors only the repository access their task needs; administration, publishing and signing require separate human decisions. Verify required-check names and bypass rules against actual runs before configuring protection. Test security notifications with benign synthetic reports after a real responder and private route exist.
 
-Run `python3 scripts/maintainer_readiness.py --repository CharlieJamesGwapo/anvilyn --root .` using an existing authenticated `gh` session. It uses GET requests only, reports missing controls as blockers and never grants legal/release approval. See [MAINTAINER_READINESS.md](MAINTAINER_READINESS.md) for exit statuses and manual gates. The current snapshot has private reporting disabled, no observed branch protection/rules and two unresolved winapi GNU notice gaps. Secret scanning and push protection are enabled; optional funding remains inactive. No settings were changed.
+Run `python3 scripts/maintainer_readiness.py --repository CharlieJamesGwapo/anvilyn --root .` using an existing authenticated `gh` session. It uses GET requests only, reports missing controls as blockers and never grants legal/release approval. See [MAINTAINER_READINESS.md](MAINTAINER_READINESS.md) for exit statuses and manual gates. The current snapshot has private reporting disabled, no observed branch protection/rules ; P1.4 closes the two technical winapi GNU notice gaps, with human legal review pending. Secret scanning and push protection are enabled; optional funding remains inactive. No settings were changed.
 
 Actual hosted Ubuntu/Windows MSRV checks/tests and new Windows ACL enforcement suites passed at the source revision in the 8C report. Remaining settings/contacts/legal/signing reviews are distinct human gates.
+
+## P1.4 handoff
+
+Use [MAINTAINER_DECISIONS.md](MAINTAINER_DECISIONS.md) for accountable people, review evidence and separate approval records. P1.4 ships verified notice supplements and a stricter fail-closed notice gate. Private reporting and branch governance remain separately authorized administrative work; source push permission does not authorize changing settings. No contact, legal conclusion or publisher identity is inferred. Current P1.4 checks and exact source/native results are in ../ANVILYN_P1_4_MAINTAINER_READINESS_REPORT.md.

@@ -51,6 +51,14 @@ class ReleaseTests(unittest.TestCase):
                 self.assertIn("THIRD_PARTY_NOTICES.txt", info["payload_sha256"])
                 self.assertIn("docs/CONFIGURATION.md", info["payload_sha256"])
 
+    def test_notice_provenance_and_maintainer_decisions_are_required_archive_payloads(self):
+        required = {'docs/MAINTAINER_DECISIONS.md'} | {
+            'docs/third-party/winapi-gnu-0.4.0/' + name
+            for name in ['LICENSE-MIT', 'LICENSE-APACHE', 'provenance.json', 'source-members.json']}
+        result = self.build()
+        info = release.verify(Path(result['archive']), Path(result['checksum']))
+        self.assertTrue(required.issubset(info['payload_sha256']))
+
     def test_existing_output_is_preserved(self):
         result = self.build()
         archive = Path(result["archive"]); before = archive.read_bytes()

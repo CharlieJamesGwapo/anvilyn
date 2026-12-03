@@ -2,6 +2,8 @@
 
 ## 0.1.0 — unreleased
 
+P1.4: close two winapi GNU0.4.0 technical notice-text gaps with checksum-matched published archives, complete original-member source equivalence and verbatim pinned upstream licenses. Preserve all95 prior raw blocks; strict notice validation rejects forged/dangling/corrupt text, preserves CRLF and fails on any remaining gap. Add an offline provenance verifier, adversarial tests, concrete pending maintainer decision worksheet and candidate payload provenance. Root MIT, runtime behavior and lockfile unchanged; human legal/reporting/branch/publisher/client gates remain open. Exact checks/native evidence: ANVILYN_P1_4_MAINTAINER_READINESS_REPORT.md.
+
 P1.3 hosted acceptance completed atc38cb76: Linux123/Windows115/Mac124 Rust tests, zero ignored;77 tooling run with five explicit POSIX-only skips on Windows. Native Windows helper13/storage3, downloaded Linux/Windows integrity/execution/MCP/audit enforcement and strict advisory checks passed. Versioned runner/source/command/artifact evidence and the acceptance report are included. Maintainer/legal/notice/client/signing gates remain open; no release or settings change.
 
 P1.3 local security validation (native acceptance BLOCKED):

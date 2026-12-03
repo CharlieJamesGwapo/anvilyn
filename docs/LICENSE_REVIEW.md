@@ -4,12 +4,12 @@ This is a technical inventory snapshot from 2026-12-03. It records package decla
 
 ## Inputs and reconciliation
 
-The review compared `Cargo.lock`, `THIRD_PARTY_NOTICES.txt`, fresh locked/offline metadata in `work/m8c/notice-resolution/metadata.json`, and its verified summary in `work/m8c/notice-resolution/inventory.json`. The local Windows security helper adds one internal workspace package; no registry package/version pair changed in this follow-up.
+The review compared `Cargo.lock`, `THIRD_PARTY_NOTICES.txt`, locked metadata and the shared strict notice inventory. The earlier metadata/inventory hashes below identify the historical collection checkpoint; P1.4 commands and results are in the P1.4 report. The local Windows security helper adds one internal workspace package; no registry package/version pair changed in this follow-up.
 
 - `Cargo.lock` contains 167 package records: nine ANVILYN workspace crates and 158 registry package/version pairs.
 - The notice inventory contains exactly those 158 registry package/version pairs, with no missing or extra registry pair after excluding its table header.
-- It collects 95 distinct notice-text blocks, deduplicated by the identifiers shown in the notice file. The original 93 raw text blocks are preserved byte-for-byte; two verified supplemental collections are appended below them.
-- Two packages still have declared licenses but no collected notice text. Two previous collection gaps were resolved technically as described below; no license option or legal conclusion was selected.
+- It collects 96 distinct notice-text blocks, deduplicated by the identifiers shown in the notice file. All95 pre-P1.4 raw text blocks remain byte-for-byte, including CRLF. One independently verified MIT block is appended; the Apache text independently matches an existing block.
+- Zero explicit notice-text gaps remain after the P1.4 supplements described below. No license option or legal conclusion was selected.
 
 The inventory deliberately includes development and platform-specific dependencies. It does not prove that all 158 packages are linked into each binary. It also does not cover every toolchain, operating-system, Git executable or platform-SDK component that might be involved in a build/distribution.
 
@@ -18,9 +18,9 @@ Input SHA-256 values for this snapshot:
 | Input | SHA-256 |
 | --- | --- |
 | `Cargo.lock` | `3eaa2839a3c876854197ecb9eecba9862f17be96eab2b213dba1d9025efe7b1c` |
-| `THIRD_PARTY_NOTICES.txt` | `295568fed178c20d5b8e17e152b6a1eba833cd019718987024cab68e01683ee0` |
+| `THIRD_PARTY_NOTICES.txt` | `b1505d9f322be6bc4654e52a4daaa5bb9c42f39e1a36ef2c6624d1361975b61b` |
 | `work/m8c/notice-resolution/metadata.json` | `90448a11e99418cfb496d953cd07d2ea44435ad301ab25970bc653c13271c366` |
-| `work/m8c/notice-resolution/inventory.json` | `cc2e8b974f488e59909e6d9f39ed00dfe30319ecf97281900113ec966afad773` |
+| `work/m8c/notice-resolution/inventory.json (historical)` | `cc2e8b974f488e59909e6d9f39ed00dfe30319ecf97281900113ec966afad773` |
 
 Changes to dependencies, features, notice collection or distribution targets require a fresh review. The ignored `work/` evidence remains local; the notice file is the distributable collected text.
 
@@ -71,21 +71,42 @@ No current-HEAD substitution, generic license template or invented copyright sta
 
 These steps close two **technical collection gaps** only. They do not establish final distribution obligations, copyright ownership, license compatibility, relicensing permission or legal approval. ANVILYN's current root license remains MIT.
 
-## Two remaining notice gaps
+## P1.4: winapi GNU0.4.0 supplements
 
-| Package | Declared license | Observed gap and source pointer |
+Both published target crates declare `MIT/Apache-2.0`, but omit root licenses and `.cargo_vcs_info.json`. Their build-script headers refer to repository-root LICENSE-MIT/LICENSE-APACHE. The verified snapshot is [winapi-rs9497609ef44cc9bcd16cd2411c0ee6ccaf5483aa](https://github.com/retep998/winapi-rs/tree/9497609ef44cc9bcd16cd2411c0ee6ccaf5483aa), dated2018-02-05. Both target manifests remain0.4.0. Every original member, including import libraries and original manifests, matches its pinned upstream Git blob. Cargo's generated normalized Cargo.toml is separately checked for name/version/license/repository identity. These are supplemental upstream files, not files claimed present in the crates.
+
+| Published archive | Cargo.lock-matching SHA-256 | Original members matched / total |
 | --- | --- | --- |
-| `winapi-i686-pc-windows-gnu 0.4.0` | `MIT/Apache-2.0` | Cached crate has no top-level notice text; declared upstream is [retep998/winapi-rs](https://github.com/retep998/winapi-rs). A nested `libwinapi_oemlicense.a` filename denotes a binary archive, not collected license text. Exact published-source/revision provenance for a supplemental license file has not been established. |
-| `winapi-x86_64-pc-windows-gnu 0.4.0` | `MIT/Apache-2.0` | Same notice-text gap and declared upstream as the i686 package; no package VCS metadata file was available in the cached crate inspected. Exact published-source/revision provenance remains unresolved. |
+| winapi-i686-pc-windows-gnu0.4.0 | `ac3b87c63620426dd9b991e5ce0329eff545bccbbb34f3be09ff6fb6ab51b7b6` |1390 /1391 |
+| winapi-x86_64-pc-windows-gnu0.4.0 | `712e227841d057c1ee1cd2fb22fa7e5a5461ae8e48fa2ca79ec42cfc1931183f` |1419 /1420 |
 
-Do not substitute the current upstream HEAD, the separate `winapi 0.3.9` package/tag, another package's copyright line or a generic template for these target crates. Their declared expressions and unresolved rows remain unchanged. Missing collected text is not evidence that no text is required.
+| Supplemental raw file | Bytes | SHA-256 / notice block |
+| --- | ---: | --- |
+| [LICENSE-APACHE](https://github.com/retep998/winapi-rs/blob/9497609ef44cc9bcd16cd2411c0ee6ccaf5483aa/LICENSE-APACHE) |11357 | `b40930bbcf80744c86c46a12bc9da056641d722716c378f5659b9e555ef833e1` / `b40930bbcf80744c86` |
+| [LICENSE-MIT](https://github.com/retep998/winapi-rs/blob/9497609ef44cc9bcd16cd2411c0ee6ccaf5483aa/LICENSE-MIT) |1068 | `5b19674a1db628a475850a131956ed49521b744e3dda8f5a94141f9aba681219` / `5b19674a1db628a4` |
 
-## Remaining maintainer review
+The MIT file carries the upstream2015 copyright verbatim. [Upstream's2018-06-07 packaging fix](https://github.com/retep998/winapi-rs/commit/fa4e2c5a6dc495c71e6031bdde2e52870ebf6fdf) confirms missing target-crate license packaging, but its later2015–2018 copyright text was not substituted. An earlier2017-12-28 snapshotce77bee was rejected because manifests and library members did not match.
 
-1. Determine the exact source/binary distributions and target dependency graphs, including the features actually built. Use locked target-specific Cargo metadata/tree output to separate development/platform packages from shipped components; retain the conservative full inventory until that mapping is reviewed.
-2. Resolve the two remaining winapi GNU notice gaps against matching published crate/upstream provenance and review the two newly collected supplements in the final distribution context. Record provenance and any applicable copyright/notice text, then regenerate/reconcile the notice artifact. Missing collected text is an unresolved review item, not evidence that no text is required.
-3. Review alternative/combined declarations, exception texts, the two Unicode-bearing packages and the BSD-bearing `encoding_rs` declaration. Record the distribution's selected license treatment through the maintainer's review process; this document makes no such selection.
-4. Confirm ANVILYN's own MIT attribution and contribution permissions, plus any bundled non-Cargo assets or platform components. The root MIT license does not replace third-party declarations.
-5. Check the final extracted Linux/Windows/macOS archives for the approved notice material and preserve the reviewed inventory/hash snapshot with the exact release bytes.
+**Limitation:** the matching snapshot postdates the2018-01-18 publication, and neither crate identifies a VCS checkout. Complete original-member equivalence supports the supplemental source selection; it does not identify a unique publishing commit, prove copyright ownership or grant distribution clearance. No current HEAD, generic template or separate winapi0.3.9 license was substituted.
 
-The original collected texts come from actual current crate files. The follow-up adds the verified published `AUTHORS` and exact-revision upstream `LICENSE` described above; each is a regular UTF-8 file below 256 KiB and its raw bytes are retained. No missing text was invented. Native CI execution, a successful build and a signing result do not close the two remaining collection gaps or the separate human/legal review by themselves. The inventory continues to record `legal_approval: false`.
+[Versioned provenance](third-party/winapi-gnu-0.4.0/provenance.json), [member fingerprints](third-party/winapi-gnu-0.4.0/source-members.json) and both raw files accompany candidate archives. An owner can independently fetch the pinned public tree and replay comparison against the checksum-verified Cargo cache, without extracting or executing archive content:
+
+```sh
+gh api repos/retep998/winapi-rs/git/trees/9497609ef44cc9bcd16cd2411c0ee6ccaf5483aa --field recursive=1 --method GET > tree-949.json
+python3 scripts/verify_winapi_notice_sources.py --archives /absolute/path/to/cargo/registry/cache/index-directory --tree tree-949.json
+cargo metadata --format-version 1 --locked --offline > metadata.json
+python3 scripts/check_notices.py --metadata metadata.json
+```
+
+The tree API must return a complete, untruncated tree with the pinned canonical-response hash. The offline verifier reads bounded regular files/archives only, compares locked archive SHA-256 and every original Git blob, validates both manifest identities and raw license digests, rejects traversal/links/duplicates/size overflow and performs no network, extraction or execution. It exits1 on mismatch,0 on technical equivalence. Its always-false legal/unique-publishing-checkout fields are intentional.
+
+## Technical notice gate and human review
+
+The shared inventory now validates the actual referenced raw text blocks and16-hex SHA-256 prefix identifiers, not just package rows. It rejects malformed, dangling, duplicate, empty, tampered and orphan blocks. Raw CRLF is preserved; only zero to two legacy framing LF bytes are considered when matching an identifier. `check_notices.py` exits1 for explicit gaps as well as malformed/inconsistent inventories, and0 only for full technical coverage/integrity. There is no ignore/approval switch. Block IDs are inventory integrity markers, not publisher signatures; full SHA-256 hashes and immutable primary source pointers accompany these supplements. Review source authenticity separately.
+
+Remaining human review:
+
+1. Map exact shipped source/binary targets/features and non-Cargo bundled components. The full158-package inventory includes dev/platform dependencies and is not a per-binary SBOM.
+2. Review all supplemental provenance, source-equivalence limitations and applicable text in the final distribution. Do not infer legal approval from zero collection gaps.
+3. Record treatment of alternatives/combined declarations, Unicode/BSD/LLVM-exception obligations, ANVILYN attribution and contribution permissions in [MAINTAINER_DECISIONS.md](MAINTAINER_DECISIONS.md).
+4. Review extracted target archives and retain exact input/payload hashes with the human decision. Root MIT remains unchanged; `legal_approval` remainsfalse.

@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "repository": "https://github.com/retep998/winapi-rs",
+  "source_equivalent_commit": "9497609ef44cc9bcd16cd2411c0ee6ccaf5483aa",
+  "source_commit_date": "2018-02-05T21:56:26Z",
+  "upstream_tree_sha1": "9497609ef44cc9bcd16cd2411c0ee6ccaf5483aa",
+  "canonical_tree_response_sha256": "58b17a0464e7a38e92a494d2af36ab6e2ee4dfbb2aabead523767c788265c8b1",
+  "unique_publishing_checkout_identified": false,
+  "legal_approval": false,
+  "scope": "All original archive members match this pinned source snapshot; Cargo-generated normalized Cargo.toml is separately identity-checked. Snapshot postdates publication and does not identify a unique publisher checkout.",
+  "packages": [
+    {
+      "name": "winapi-i686-pc-windows-gnu",
+      "version": "0.4.0",
+      "crate_sha256": "ac3b87c63620426dd9b991e5ce0329eff545bccbbb34f3be09ff6fb6ab51b7b6",
+      "published_at": "2018-01-18T00:55:38.910834Z",
+      "upstream_subdirectory": "i686",
+      "member_count": 1391,
+      "matched_original_members": 1390
+    },
+    {
+      "name": "winapi-x86_64-pc-windows-gnu",
+      "version": "0.4.0",
+      "crate_sha256": "712e227841d057c1ee1cd2fb22fa7e5a5461ae8e48fa2ca79ec42cfc1931183f",
+      "published_at": "2018-01-18T00:55:12.008307Z",
+      "upstream_subdirectory": "x86_64",
+      "member_count": 1420,
+      "matched_original_members": 1419
+    }
+  ],
+  "licenses": [
+    {
+      "path": "LICENSE-APACHE",
+      "source_url": "https://github.com/retep998/winapi-rs/blob/9497609ef44cc9bcd16cd2411c0ee6ccaf5483aa/LICENSE-APACHE",
+      "git_blob_sha1": "8dada3edaf50dbc082c9a125058f25def75e625a",
+      "bytes": 11357,
+      "sha256": "b40930bbcf80744c86c46a12bc9da056641d722716c378f5659b9e555ef833e1"
+    },
+    {
+      "path": "LICENSE-MIT",
+      "source_url": "https://github.com/retep998/winapi-rs/blob/9497609ef44cc9bcd16cd2411c0ee6ccaf5483aa/LICENSE-MIT",
+      "git_blob_sha1": "796e929aa550bcf4840b199500b7c5bf96edcb75",
+      "bytes": 1068,
+      "sha256": "5b19674a1db628a475850a131956ed49521b744e3dda8f5a94141f9aba681219"
+    }
+  ],
+  "corroborating_packaging_fix": "fa4e2c5a6dc495c71e6031bdde2e52870ebf6fdf",
+  "source_members_sha256": "20e2ac57cf47bd4ba028233de913f817764f79e5e4080d75570ebfaaa48507a6"
+}

@@ -1,5 +1,6 @@
 """Readiness checks must not turn missing evidence into release approval."""
 import copy
+import hashlib
 import importlib.util
 import json
 from pathlib import Path
@@ -34,7 +35,10 @@ class MaintainerReadinessTests(unittest.TestCase):
             path.parent.mkdir(parents=True, exist_ok=True)
             path.write_text('review remains manual\n', encoding='utf-8')
         (self.root / 'Cargo.lock').write_text('version = 4\n\n[[package]]\nname = "one"\nversion = "1.0.0"\nsource = "registry+https://example.invalid/index"\n', encoding='utf-8')
-        (self.root / 'THIRD_PARTY_NOTICES.txt').write_text('one 1.0.0 | MIT | LICENSE [123]\n', encoding='utf-8')
+        body = 'permission fixture\n'
+        identity = hashlib.sha256(body.encode()).hexdigest()[:16]
+        self.valid_notices = 'one 1.0.0 | MIT | LICENSE [' + identity + ']\n\n===== ' + identity + ' =====\n' + body + '\n\n'
+        (self.root / 'THIRD_PARTY_NOTICES.txt').write_bytes(self.valid_notices.encode())
         (self.root / '.github/FUNDING.yml').write_text('# deliberately inactive\n', encoding='utf-8')
         self.remote = {
             'repository': {'full_name': 'CharlieJamesGwapo/anvilyn', 'default_branch': 'main', 'security_and_analysis': {
@@ -58,6 +62,21 @@ class MaintainerReadinessTests(unittest.TestCase):
             'publisher_identity', 'external_security', 'client_acceptance'})
         self.assertEqual(len(report['local_files']['Cargo.lock']['sha256']), 64)
         self.assertEqual(report['observations']['funding'], 'inactive')
+
+    def test_dangling_notice_reference_is_a_technical_readiness_blocker(self):
+        (self.root / 'THIRD_PARTY_NOTICES.txt').write_bytes(b'one 1.0.0 | MIT | LICENSE [0123456789abcdef]\n')
+        report = self.report()
+        self.assertFalse(report['automated_checks_passed'])
+        self.assertIn('notice_inventory', {item['id'] for item in report['blockers']})
+
+    def test_verified_notice_summary_remains_distinct_from_manual_approval(self):
+        report = self.report()
+        notice = report['observations']['notice_inventory']
+        self.assertTrue(notice['notice_text_complete'])
+        self.assertTrue(notice['notice_text_integrity_verified'])
+        self.assertEqual(notice['notice_text_blocks'], 1)
+        self.assertFalse(report['public_release_ready'])
+        self.assertTrue(all(item['status'] == 'unreviewed' for item in report['manual_reviews']))
 
     def test_disabled_private_reporting_and_unprotected_branch_block(self):
         self.remote['private_reporting']['enabled'] = False

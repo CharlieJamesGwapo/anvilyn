@@ -166,3 +166,15 @@ The owner now authorizes source commits/pushes to main, native Linux/Windows CI 
 ## P1.3 exact-source native acceptance
 
 After explicit commit/push/native-CI approval, c38cb76c4b63ac017c1bb345848b1b13fd337b35 passed all three workflows: CI47024987582, Security47024987438, native47024990462. Actual counts123 Linux/115 Windows/124 Mac Rust, zero ignored;77 tooling run, five POSIX-only Windows skips. Native Windows helper13/storage3 and actual protected DACL/unchanged insecure stores passed. Downloaded clean-source Linux/Windows candidates passed integrity/CLI/MCP/confinement/audit/privacy/symlink/EOF. No implementation/workflow fix needed. Fresh advisory audit clean; readiness still fails for existing reporting/branch/two notice/human gates. No publication/signing/tag/deployment/settings changes. Evidence report: ../ANVILYN_P1_3_NATIVE_SECURITY_ACCEPTANCE_REPORT.md.
+
+## P1.4 — notice provenance and maintainer readiness
+
+- [x] Preserve clean mainca2213b baseline and existing runtime/security/ACL behavior; no dependency or root-license change.
+- [x] Match both published winapi GNU0.4.0 archive checksums and all1390/1419 original members to pinned9497609 upstream source; explicitly retain the unrecorded unique-publishing-checkout limitation.
+- [x] Preserve all95 prior raw notice blocks; add verified MIT text and independently match Apache text, closing two technical collection gaps.
+- [x] Add failing-then-passing raw notice/CLI/readiness/provenance regressions, strict shared validation and an offline bounded source verifier.
+- [x] Add pending maintainer decision/evidence worksheet and synchronized license/security/setup/checklist/workflow documentation without inventing approval or changing settings.
+- [ ] Complete fresh local checks/current advisory/GET-only readiness evidence and exact-source hosted CI/security/native Linux/Windows acceptance; update P1.4 report with actual results.
+- [ ] Human reporting, branch policy, legal/distribution, conduct/security responders, publisher identity, independent assurance and intended-client decisions remain pending and separately authorized.
+
+Current source/evidence and next task: ANVILYN_P1_4_MAINTAINER_READINESS_REPORT.md. No publication/signing/tags/deployment/security-setting changes.
