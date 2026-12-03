@@ -1,0 +1,42 @@
+{
+  "binary_sha256": "b149b72a04e7038a19a25bf38c413b16a09c7cf7a1ddf1bd269ae7ef9e629809",
+  "plan_command": [
+    "/Users/a1234/Documents/Codex/2026-12-03/first-execution-sequence-1-initialize-repository/target/release/anvilyn",
+    "--config",
+    "examples/project-understanding/anvilyn.toml",
+    "context",
+    "plan",
+    "--task",
+    "greeting",
+    "--max-files",
+    "4",
+    "--max-bytes",
+    "4096",
+    "--json"
+  ],
+  "plan_exit": 0,
+  "verify_exit": 0,
+  "plan_bytes": 2403,
+  "selected_bytes": 590,
+  "files": 2,
+  "fragments": [
+    {
+      "path": "README.md",
+      "line_start": 21,
+      "line_end": 21,
+      "score": 1,
+      "reasons": [
+        "content_match"
+      ]
+    },
+    {
+      "path": "src/index.js",
+      "line_start": 2,
+      "line_end": 4,
+      "score": 1,
+      "reasons": [
+        "content_match"
+      ]
+    }
+  ]
+}

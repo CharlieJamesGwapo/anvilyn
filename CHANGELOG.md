@@ -8,7 +8,7 @@
 - Enforce current policy on all source reads and strict receipt decoding; preserve private audit, no-repair behavior, legacy context and the MCP capability ceiling. Completed freshness mismatches return structured output/exit1 without an invalid-input error.
 - Charge partial/failed read and directory attempts to shared budgets; add fault regressions and native downloaded-binary independent hashes plus seven-operation/28-record audit-delta checks.
 - Replace live capture cursor polling with handle metadata sizes and add regressions plus retained native comparison after the initial Windows full-help check failed; whole-output assertions remain mandatory.
-- Add a context guide and synchronize onboarding/security/architecture documentation. Exact-source local/native acceptance is recorded separately; historical clients, human release gates and the unexplained P1.6 Windows help finding retain their scope.
+- Add a context guide and synchronize onboarding/security/architecture documentation. Exact-source native acceptance passed at f87f2c4 and is recorded separately; historical clients, human release gates and the unexplained P1.6 Windows help finding retain their scope.
 
 ### P1.6 guided project understanding
 

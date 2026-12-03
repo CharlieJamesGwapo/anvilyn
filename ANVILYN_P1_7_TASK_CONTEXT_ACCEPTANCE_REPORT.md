@@ -4,7 +4,7 @@ Date:2026-12-03 (Asia/Manila).
 
 ## Decision
 
-**Local engineering checks: PASS. New-source native execution: PENDING. Intended-client acceptance: PARTIAL / historical P1.5. Public-release readiness: FAIL / human decisions pending.** Authorized unsigned source commits/push and native CI; no publishing/signing/tags/deployment/security-setting changes. Prior platform results do not validate this implementation.
+**Local and native engineering acceptance: PASS at `f87f2c457eb320ea2ed8e216c4a770e549a51ec2`. Intended-client acceptance: PARTIAL / historical P1.5. Public-release readiness: FAIL / human decisions pending.** Authorized unsigned source commits/push and native CI; no publishing/signing/tags/deployment/security-setting changes. Prior platform results do not validate this implementation.
 
 ## Source identity
 
@@ -38,7 +38,7 @@ macOS ARM64: cargo fmt --all -- --check; cargo check --workspace --locked; all-t
 | Traversal/absolute/symlink sources, invalid UTF8, denied read | No unauthorized data/receipt echo; Unix symlink case platform-specific |
 | Legacy context, real Runtime audit and no source/config mutation or silent repair | PASS |
 | Corrupt audit and capability failures | FAIL CLOSED; history preserved |
-| Downloaded-candidate independent fixed hashes and audit-delta negative guards | PASS in local calibration; new-source hosted execution separately pending |
+| Downloaded-candidate independent fixed hashes and audit-delta negative guards | PASS in local calibration; actual hosted results below |
 
 ## Failures, review and fixes
 
@@ -73,3 +73,69 @@ Source5490b3af32f195a0e4d5332ab1e374c4064e8119 native run47079003925: Windows sy
 That Windows job then failed an existing concurrent-writer storage test before release build: one append reached the enforced one-second lock acquisition deadline. Failing stack/result retained. This is a legitimate bounded error, inconsistent with the test's unconditional success assumption under four hot durable writers. Production storage, ACL inspection and deadline remain unchanged. Only test code retries the exact lock-acquisition TimedOut under a finite ten-second per-record deadline; any other error or exhausted deadline fails. All80exact records must exist once, with no duplicates/missing records, and the forced-contention test now proves failed acquisition produced no record before successful retry. This preserves fail-closed behavior and strengthens integrity assertions; no automatic runtime retry or lock/security relaxation was added.
 
 Latest local validation-r6 passed168Rust/116tooling, zero ignored/skipped, MSRV168 and all formatting/check/all-target/strictClippy/release/Actionlint/foreign compilation gates. Actual new-source native acceptance is still required.
+
+## Exact-source native acceptance — PASS
+
+Accepted source `f87f2c457eb320ea2ed8e216c4a770e549a51ec2`, Git tree `72689c5648a4965e0d04115c44b9db9e5126e999`, clean complete source inventory aggregate `bfe8d2f9129ff2fc4660eca55b47287c7e4102726c3590a0368edc83e551bec0`, code/tests/examples/tools/workflows digest `256eaa5912744f129c7e6d75772f25304c739175a8553bf936cbb18b94f1c12f`. Actual execution and individual commands/artifact IDs/hashes are retained in the source-bound evidence, not inferred from local compilation.
+
+- [CI 47080133519](https://github.com/CharlieJamesGwapo/anvilyn/actions/runs/47080133519): completed/success at `f87f2c457eb320ea2ed8e216c4a770e549a51ec2`.
+- [Security 47080133543](https://github.com/CharlieJamesGwapo/anvilyn/actions/runs/47080133543): completed/success at `f87f2c457eb320ea2ed8e216c4a770e549a51ec2`.
+- [Native downloaded-artifact verification 47080143858](https://github.com/CharlieJamesGwapo/anvilyn/actions/runs/47080143858): completed/success at `f87f2c457eb320ea2ed8e216c4a770e549a51ec2`.
+
+| Native host | Image / version / architecture | Rust passed / ignored | Tooling run / passed / skipped | Artifact ID | Archive SHA256 |
+| --- | --- | --- | --- | --- | --- |
+| linux | ubuntu26 / 20261122.9.1 / X64 | 167 / 0 | 116 / 116 / 0 | 15705961644 | `471dba89184357d3d120f10c2b8a7b34a159e12e72c3db4878eafb8a122c75c9` |
+| windows | win25-vs2026 / 20261123.321.1 / X64 | 155 / 0 | 116 / 111 / 5 | 15707240710 | `f297af9747b60af5e6a987520839464e1d626d2fa2c8bf8bcd220e8500460446` |
+
+Native compiler 1.100.1 (20ddd0171 2026-11-25). Windows security helper13/storage3 passed, included/repeated rather than extra unique workspace cases. Windows's five existing POSIX-only tooling skips remain explicit; all new context cases ran where applicable. No administrator/multi-account case or named-client session is inferred.
+
+| CI job | Rust passed / ignored | Tooling run / skipped | Result |
+| --- | --- | --- | --- |
+| Native checks (macos-latest) | 168 / 0 | 116 / 0 | every command exit0 |
+| Native checks (ubuntu-latest) | 167 / 0 | 116 / 0 | every command exit0 |
+| Native checks (windows-latest) | 155 / 0 | 116 / 5 | every command exit0 |
+| Rust 1.89 minimum (ubuntu-latest) | 167 / 0 | not part of MSRV job | every command exit0 |
+| Rust 1.89 minimum (windows-latest) | 155 / 0 | not part of MSRV job | every command exit0 |
+
+Runner image observations: `{"Native checks (macos-latest)": {"image": "macos-26-arm64", "version": "20261130.0538.1"}, "Native checks (ubuntu-latest)": {"image": "ubuntu-26", "version": "20261122.9.1"}, "Native checks (windows-latest)": {"image": "windows-2025-vs2026", "version": "20261123.321.1"}, "Rust 1.89 minimum (ubuntu-latest)": {"image": "ubuntu-26", "version": "20261122.9.1"}, "Rust 1.89 minimum (windows-latest)": {"image": "windows-2025-vs2026", "version": "20261129.326.1"}}`.
+
+| Native host | Actual command | Exit |
+| --- | --- | --- |
+| linux | `/home/runner/.cargo/bin/cargo fmt --all -- --check` | 0 |
+| linux | `/home/runner/.cargo/bin/cargo check --workspace --locked` | 0 |
+| linux | `/home/runner/.cargo/bin/cargo check --workspace --all-targets --all-features --locked` | 0 |
+| linux | `/home/runner/.cargo/bin/cargo clippy --workspace --all-targets --all-features --locked -- -D warnings` | 0 |
+| linux | `/home/runner/.cargo/bin/cargo test --workspace --locked` | 0 |
+| linux | `/home/runner/.cargo/bin/cargo build --release --locked -p anvilyn-cli` | 0 |
+| linux | `/usr/bin/python -m unittest discover -s scripts/tests -v` | 0 |
+| windows | `C:\Users\runneradmin\.cargo\bin\cargo.exe fmt --all -- --check` | 0 |
+| windows | `C:\Users\runneradmin\.cargo\bin\cargo.exe check --workspace --locked` | 0 |
+| windows | `C:\Users\runneradmin\.cargo\bin\cargo.exe check --workspace --all-targets --all-features --locked` | 0 |
+| windows | `C:\Users\runneradmin\.cargo\bin\cargo.exe clippy --workspace --all-targets --all-features --locked -- -D warnings` | 0 |
+| windows | `C:\Users\runneradmin\.cargo\bin\cargo.exe test --workspace --locked` | 0 |
+| windows | `C:\Users\runneradmin\.cargo\bin\cargo.exe build --release --locked -p anvilyn-cli` | 0 |
+| windows | `C:\hostedtoolcache\windows\Python\3.12.10\x64\python.exe -m unittest discover -s scripts/tests -v` | 0 |
+
+Both candidates passed immutable artifact download/checksum/archive traversal/payload/source identity before running only the extracted binary. Actual startup/version/help/config lifecycle, MCP STDIO initialization/discovery/invocation/denial/confinement/audit/redaction/clean EOF, Windows audit permission checks and existing onboarding/preview checks passed. New guide/fixture/notice payload hashes match the committed source bytes.
+
+linux controlled capture comparison: metadata_controls_passed=True, legacy_corruption_observed=False; four rounds/method, exact stdout/stderr hashes retained. Legacy observations are diagnostic; current metadata controls and real-binary help assertions are mandatory.
+
+linux: extracted binary SHA256 `5cc653502fc40ec07535e273fea16c42d3df1da06a3642b7f3a6e6be1d4c0687`; task context `{"audited_operations": 7, "cli_source_config_preserved": true, "confinement_and_read_denial": true, "fresh_changed_missing": true, "independent_sanitized_hashes": true, "metadata_only_audit": true, "new_audit_records": 28, "status": "passed"}`; onboarding `{"actual_audit_records": 2, "capability_decisions": 10, "configuration_preserved": true, "fixture_grants_verified": true, "lifecycle_recorded": true, "status": "passed"}`; preview `{"client_executed": false, "native_toml_syntax": "passed", "no_project_changes": true, "schemas": 6, "status": "passed"}`; symlink `{"external_directory_denied": true, "status": "passed"}`; platform limits `[]`.
+
+linux release-binary help stress: 32paired pipe/file rounds/64calls, complete matching bytes/required commands, binary SHA256 `5cc653502fc40ec07535e273fea16c42d3df1da06a3642b7f3a6e6be1d4c0687`. This is current evidence, not a retrospective explanation of the initial P1.6 failure.
+
+windows controlled capture comparison: metadata_controls_passed=True, legacy_corruption_observed=True; four rounds/method, exact stdout/stderr hashes retained. Legacy observations are diagnostic; current metadata controls and real-binary help assertions are mandatory.
+
+windows: extracted binary SHA256 `ce5be11c059ff0d0c8233d16ce17fd20725ab0d31227371275ef5862984a4e36`; task context `{"audited_operations": 7, "cli_source_config_preserved": true, "confinement_and_read_denial": true, "fresh_changed_missing": true, "independent_sanitized_hashes": true, "metadata_only_audit": true, "new_audit_records": 28, "status": "passed"}`; onboarding `{"actual_audit_records": 2, "capability_decisions": 10, "configuration_preserved": true, "fixture_grants_verified": true, "lifecycle_recorded": true, "status": "passed"}`; preview `{"client_executed": false, "native_toml_syntax": "passed", "no_project_changes": true, "schemas": 6, "status": "passed"}`; symlink `{"external_directory_denied": true, "status": "passed"}`; platform limits `["Does not isolate administrators, SYSTEM or malicious processes with the same SID; existing insecure stores are rejected, not repaired"]`.
+
+windows release-binary help stress: 32paired pipe/file rounds/64calls, complete matching bytes/required commands, binary SHA256 `ce5be11c059ff0d0c8233d16ce17fd20725ab0d31227371275ef5862984a4e36`. This is current evidence, not a retrospective explanation of the initial P1.6 failure.
+
+Hosted strict audit cargo-audit 0.23.0, current DB `469edb06225dcd3108eb63c4280b8818a22af072`, exit0: no advisories/warnings/ignored findings. Notices158packages/96blocks/0gaps, technical integrity/completeness true, legal approvalfalse. PR-only dependency review is skipped on push; strict audit actually ran. GET-only readiness exit1 retains disabled private reporting/absent effective branch controls and seven unreviewed human decisions. Source gate exit0 grants no release authority. No settings changed.
+
+Native engineering acceptance PASS is source-specific. Named clients remain PARTIAL/historical P1.5, public-release readiness FAIL, original P1.6 capture attribution is not retroactively proven; current Windows harness corruption is reproduced and corrected. No universal client compatibility, full secret detection, atomic snapshot, legal/security approval, human onboarding-time result or public release is claimed. Proposed P1.8 audit resilience requires explicit owner-approved recovery/retention while preserving evidence and fail-closed behavior.
+
+[Exact-source inventory](docs/validation/2026-12-03/p1-7/f87f2c4/source-inventory.json) and [runner/commands/artifact evidence](docs/validation/2026-12-03/p1-7/f87f2c4/acceptance-summary.json). This follow-up changes report/evidence/docs only; final pushed-main execution is recorded separately in the delivered outputs to avoid claiming unexecuted future revisions.
+
+Final disposition of observed failures: legacy cursor-polling corruption is directly reproduced by Windows synthetic controls and removed from active capture helpers; metadata controls and current exact-output native assertions passed. The original P1.6 run lacked equivalent instrumentation, so historical attribution remains limited. The separate audit failure was an incompatible unconditional-success test assumption; only its finite driver and exact/no-write assertions changed, with production storage bytes/deadline/ACL unchanged. Source5490b3a CI was cancelled when superseded by the corrected source; it is not reported as a pass.
+
+Documented release-binary quickstart actually executed on local macOS: task greeting selected README.md line21 and src/index.js lines2-4;2403serialized bytes/590excerpt bytes/twofiles, then full report via stdin verified all-fresh, both exit0. This is a fixed synthetic literal-selection observation, not semantic relevance, human timing or platform-wide benchmarking. Local binary hash and exact plan argv are retained in local-quickstart.json under the accepted-source evidence folder.

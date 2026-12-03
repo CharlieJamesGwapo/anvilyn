@@ -1,0 +1,97 @@
+[
+  {
+    "check": "format",
+    "command": [
+      "/home/runner/.cargo/bin/cargo",
+      "fmt",
+      "--all",
+      "--",
+      "--check"
+    ],
+    "exit_code": 0,
+    "seconds": 0.16
+  },
+  {
+    "check": "check",
+    "command": [
+      "/home/runner/.cargo/bin/cargo",
+      "check",
+      "--workspace",
+      "--locked"
+    ],
+    "exit_code": 0,
+    "seconds": 22.76
+  },
+  {
+    "check": "all-target-check",
+    "command": [
+      "/home/runner/.cargo/bin/cargo",
+      "check",
+      "--workspace",
+      "--all-targets",
+      "--all-features",
+      "--locked"
+    ],
+    "exit_code": 0,
+    "seconds": 0.92
+  },
+  {
+    "check": "clippy",
+    "command": [
+      "/home/runner/.cargo/bin/cargo",
+      "clippy",
+      "--workspace",
+      "--all-targets",
+      "--all-features",
+      "--locked",
+      "--",
+      "-D",
+      "warnings"
+    ],
+    "exit_code": 0,
+    "seconds": 1.52
+  },
+  {
+    "check": "rust-tests",
+    "command": [
+      "/home/runner/.cargo/bin/cargo",
+      "test",
+      "--workspace",
+      "--locked"
+    ],
+    "exit_code": 0,
+    "seconds": 33.3,
+    "passed": 167,
+    "ignored": 0,
+    "doctests_included": true
+  },
+  {
+    "check": "release-build",
+    "command": [
+      "/home/runner/.cargo/bin/cargo",
+      "build",
+      "--release",
+      "--locked",
+      "-p",
+      "anvilyn-cli"
+    ],
+    "exit_code": 0,
+    "seconds": 63.01
+  },
+  {
+    "check": "release-tests",
+    "command": [
+      "/usr/bin/python",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "scripts/tests",
+      "-v"
+    ],
+    "exit_code": 0,
+    "seconds": 6.03,
+    "tests_run": 116,
+    "skipped": 0
+  }
+]
