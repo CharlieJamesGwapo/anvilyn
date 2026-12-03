@@ -506,9 +506,14 @@ fn sdk_ace_flags_are_rejected_and_actual_kernel_normalization_is_observed() {
             // SDDL here is independently obtained from GetSecurityInfo plus
             // ConvertSecurityDescriptorToStringSecurityDescriptorW, not the
             // input string or the production validator's result.
-            let ace = actual.split("(A;").nth(1).expect("actual allow ACE");
-            let stored_flags = ace.split(';').next().unwrap();
-            if stored_flags.is_empty() {
+            let stored_flags = actual
+                .split("(A;")
+                .nth(1)
+                .and_then(|ace| ace.split(';').next());
+            // Inapplicable inherit-only ACEs can be removed entirely. An empty
+            // or otherwise unexpected DACL must be rejected, never mistaken
+            // for a normalized private allow entry.
+            if stored_flags == Some("") {
                 verify_security(&control, &sid).unwrap();
                 assert!(
                     PrivateHandles::open(root.path()).is_ok(),

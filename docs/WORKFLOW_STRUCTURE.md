@@ -80,3 +80,6 @@ The Windows available-host tooling integration test has a bounded 600-second out
 ### Native artifact endpoint regression (c34a58e)
 
 The exact candidate appeared in the per-run listing, but the archive download endpoint still returned404. Listing visibility does not imply content readiness. The native workflow will use a small standard-library/installed-gh downloader that retries only explicit HTTP404 responses (at most five requests, two-second gaps,45-second request/output bounds), then validates the upload ZIP digest, bounded flat two-file inventory, builder candidate digest and exact checksum bytes before creating the fresh destination. Authentication/network/integrity/execution failures are not retried. Existing exact-ID/run/SHA metadata checks remain required. Download bodies/diagnostics stay outside uploaded evidence; only sanitized attempt/hash metadata is retained.
+
+
+Native Windows runs a fast security-helper preflight immediately after toolchain setup, before the full workspace suite. Its separate durable summary reports the13 helper tests; the full workspace reruns them as part of its complete count. Do not add preflight and workspace counts as distinct tests. This surfaces SDK/ACL fixture failures before slower PowerShell and extracted-binary cases; it does not replace any required check.

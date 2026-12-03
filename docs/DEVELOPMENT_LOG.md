@@ -133,3 +133,6 @@ At e4d8d2f, the SDK inherited-marker rejection/normalization regression passed, 
 
 
 The effective-user lookup explicitly rejects the well-known Anonymous Logon SID using `IsWellKnownSid(WinAnonymousSid)`. A queryable anonymous identity is not accepted as the authenticated audit owner, and cannot fall back to process authority. The native impersonation regression requires rejection before access; restored normal identity must still work. This tightens the authenticated-owner requirement without adding a dependency.
+
+
+Atb988dc4, the invalid-object matrix, anonymous refusal and all other helper tests passed; the extended normalization observer encountered an empty DACL after an inapplicable ACE was removed. It now explicitly requires denial for absent/unexpected allow entries while preserving all SDK flag rejection and unchanged-object assertions. Added a separate fast native Windows helper preflight before the full workspace suite for earlier SDK feedback; full tests remain required. Original CI47006087479/job143911621982 log retained.

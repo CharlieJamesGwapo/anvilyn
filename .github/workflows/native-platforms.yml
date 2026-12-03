@@ -38,6 +38,18 @@ jobs:
         run: |
           rustup toolchain install --no-self-update --profile minimal --component rustfmt,clippy
           rustup show
+      - name: Execute Windows security-helper preflight
+        if: runner.os == 'Windows'
+        shell: bash
+        run: |
+          python - <<'PY_ACL'
+          from pathlib import Path
+          import sys
+          sys.path.insert(0, "scripts")
+          from ci_checks import run_commands
+          records = run_commands([("rust-tests", ["cargo", "test", "--locked", "-p", "anvilyn-windows-security", "--lib"])], Path.cwd(), Path("work/native-validation/windows-acl-preflight/checks.json"))
+          raise SystemExit(0 if all(record["exit_code"] == 0 for record in records) else 1)
+          PY_ACL
       - name: Run native workspace checks including Windows protected-DACL tests
         run: python scripts/ci_checks.py --profile native --evidence work/native-validation/checks.json
       - name: Package the native binary and capture its source-bound digest
