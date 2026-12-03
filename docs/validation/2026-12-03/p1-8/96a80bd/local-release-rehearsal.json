@@ -1,0 +1,100 @@
+{
+  "scope": "synthetic local release-binary owner recovery; no personal history altered",
+  "binary_sha256": "b2b2c269762c80f9c469d8849cab54e451dd0a5abe967272a1ef9ec10bf2e042",
+  "commands": [
+    {
+      "case": "missing",
+      "command": [
+        "/Users/a1234/Documents/Codex/2026-12-03/first-execution-sequence-1-initialize-repository/target/release/anvilyn",
+        "--json",
+        "--config",
+        "/Users/a1234/Documents/Codex/2026-12-03/first-execution-sequence-1-initialize-repository/work/p1-8/demo/project/anvilyn.toml",
+        "audit",
+        "health"
+      ],
+      "exit_code": 1
+    },
+    {
+      "case": "initialize",
+      "command": [
+        "/Users/a1234/Documents/Codex/2026-12-03/first-execution-sequence-1-initialize-repository/target/release/anvilyn",
+        "--json",
+        "--config",
+        "/Users/a1234/Documents/Codex/2026-12-03/first-execution-sequence-1-initialize-repository/work/p1-8/demo/project/anvilyn.toml",
+        "doctor"
+      ],
+      "exit_code": 0
+    },
+    {
+      "case": "corrupt",
+      "command": [
+        "/Users/a1234/Documents/Codex/2026-12-03/first-execution-sequence-1-initialize-repository/target/release/anvilyn",
+        "--json",
+        "--config",
+        "/Users/a1234/Documents/Codex/2026-12-03/first-execution-sequence-1-initialize-repository/work/p1-8/demo/project/anvilyn.toml",
+        "audit",
+        "health"
+      ],
+      "exit_code": 1
+    },
+    {
+      "case": "recover",
+      "command": [
+        "/Users/a1234/Documents/Codex/2026-12-03/first-execution-sequence-1-initialize-repository/target/release/anvilyn",
+        "--json",
+        "--config",
+        "/Users/a1234/Documents/Codex/2026-12-03/first-execution-sequence-1-initialize-repository/work/p1-8/demo/project/anvilyn.toml",
+        "audit",
+        "recover",
+        "--archive",
+        "rehearsal",
+        "--expect-sha256",
+        "8668ebaf9e7bc9bbd722f51d9d5b94959532b744faa974e8f62c637cdbb9e9bc",
+        "--allow-write"
+      ],
+      "exit_code": 0
+    },
+    {
+      "case": "archive",
+      "command": [
+        "/Users/a1234/Documents/Codex/2026-12-03/first-execution-sequence-1-initialize-repository/target/release/anvilyn",
+        "--json",
+        "--config",
+        "/Users/a1234/Documents/Codex/2026-12-03/first-execution-sequence-1-initialize-repository/work/p1-8/demo/project/anvilyn.toml",
+        "audit",
+        "health",
+        "--archive",
+        "rehearsal"
+      ],
+      "exit_code": 0
+    },
+    {
+      "case": "healthy",
+      "command": [
+        "/Users/a1234/Documents/Codex/2026-12-03/first-execution-sequence-1-initialize-repository/target/release/anvilyn",
+        "--json",
+        "--config",
+        "/Users/a1234/Documents/Codex/2026-12-03/first-execution-sequence-1-initialize-repository/work/p1-8/demo/project/anvilyn.toml",
+        "audit",
+        "health"
+      ],
+      "exit_code": 0
+    },
+    {
+      "case": "resumed",
+      "command": [
+        "/Users/a1234/Documents/Codex/2026-12-03/first-execution-sequence-1-initialize-repository/target/release/anvilyn",
+        "--json",
+        "--config",
+        "/Users/a1234/Documents/Codex/2026-12-03/first-execution-sequence-1-initialize-repository/work/p1-8/demo/project/anvilyn.toml",
+        "doctor"
+      ],
+      "exit_code": 0
+    }
+  ],
+  "original_bytes": 218,
+  "original_sha256": "8668ebaf9e7bc9bbd722f51d9d5b94959532b744faa974e8f62c637cdbb9e9bc",
+  "snapshot_exact": true,
+  "active_and_archive_health_distinguished": true,
+  "runtime_resumed": true
+}

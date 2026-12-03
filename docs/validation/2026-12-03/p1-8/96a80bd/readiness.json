@@ -1,0 +1,124 @@
+{
+  "automated_checks_passed": false,
+  "blockers": [
+    {
+      "detail": "GitHub private vulnerability reporting is disabled.",
+      "id": "private_reporting"
+    },
+    {
+      "detail": "No protection or effective branch rules were observed on the default branch.",
+      "id": "branch_controls"
+    }
+  ],
+  "default_branch": "main",
+  "local_files": {
+    ".github/FUNDING.yml": {
+      "bytes": 229,
+      "sha256": "ed9eb1750a2f599f5f566d4ff8f5310cae5c5b9190cc752c7da873ed9b237d01"
+    },
+    "CODE_OF_CONDUCT.md": {
+      "bytes": 1336,
+      "sha256": "58057dd4f9fe5ab830928d2f0de15f1c425e649b99ce3c18e0d9ff71ff4448e1"
+    },
+    "Cargo.lock": {
+      "bytes": 39140,
+      "sha256": "9c945a5357b7d1e5731eed78d2d4883aee4e727cfcd07a49d9f47ebd1620ac39"
+    },
+    "LICENSE": {
+      "bytes": 1077,
+      "sha256": "3f89607cec6415630d781a88b4f850d66771347c9d272163a5c29c97e19c0edb"
+    },
+    "SECURITY.md": {
+      "bytes": 2947,
+      "sha256": "fef98c4f8db3732129b0b3be429c3a380d88527015f0d251dfd7fbe034714bb4"
+    },
+    "THIRD_PARTY_NOTICES.txt": {
+      "bytes": 300639,
+      "sha256": "b1505d9f322be6bc4654e52a4daaa5bb9c42f39e1a36ef2c6624d1361975b61b"
+    },
+    "docs/CLIENT_VALIDATION.md": {
+      "bytes": 10804,
+      "sha256": "e358b5d4830357f8a26c081be5bb1cad403df18946919ae88074b032ff3483e0"
+    },
+    "docs/LICENSE_REVIEW.md": {
+      "bytes": 13625,
+      "sha256": "79cc700b3f1745bcfdd395bd9b43895af4e18347bba3eee94160a91e9ce0a120"
+    },
+    "docs/MAINTAINER_DECISIONS.md": {
+      "bytes": 5030,
+      "sha256": "5d936f803fa1ae81ace7a465b5e2938132a7bd30b2593fb9217f0af1322d035e"
+    },
+    "docs/MAINTAINER_SETUP.md": {
+      "bytes": 8946,
+      "sha256": "5b381600b5532db4ecf61e9bb06603944486b2b599f038a868ae441581a675b2"
+    },
+    "docs/RELEASE_SIGNING.md": {
+      "bytes": 5736,
+      "sha256": "cae2d21dae9a7504885c5fb457b810b575d705568a5e656c77fd4a12f758f83e"
+    }
+  },
+  "manual_reviews": [
+    {
+      "id": "security_responders",
+      "required_evidence": "Name security responders; verify their notifications and benign private reporting flow.",
+      "status": "unreviewed"
+    },
+    {
+      "id": "conduct_contact",
+      "required_evidence": "Provide an accountable private conduct contact and verify its recipient.",
+      "status": "unreviewed"
+    },
+    {
+      "id": "branch_policy",
+      "required_evidence": "Review effective required checks, bypasses, review requirements and administrator enforcement.",
+      "status": "unreviewed"
+    },
+    {
+      "id": "license_review",
+      "required_evidence": "Review notice provenance, selected license treatment and final target distributions; inventory is not legal approval.",
+      "status": "unreviewed"
+    },
+    {
+      "id": "publisher_identity",
+      "required_evidence": "Choose signer/provenance identity, verification policy and custody; obtain separate signing/publication authorization.",
+      "status": "unreviewed"
+    },
+    {
+      "id": "external_security",
+      "required_evidence": "Obtain independent security assurance appropriate to the intended release.",
+      "status": "unreviewed"
+    },
+    {
+      "id": "client_acceptance",
+      "required_evidence": "Review version-scoped acceptance evidence for the intended clients and platforms.",
+      "status": "unreviewed"
+    }
+  ],
+  "observations": {
+    "branch_protected": false,
+    "effective_rule_types": [],
+    "funding": "inactive",
+    "legacy_branch_protection_present": false,
+    "legal_approval": false,
+    "notice_inventory": {
+      "coverage_matches": true,
+      "legal_approval": false,
+      "notice_text_blocks": 96,
+      "notice_text_complete": true,
+      "notice_text_gaps": [],
+      "notice_text_integrity_verified": true,
+      "registry_packages": 158
+    },
+    "notice_text_gaps": [],
+    "private_reporting_enabled": false,
+    "security_features": {
+      "secret_scanning": "enabled",
+      "secret_scanning_push_protection": "enabled"
+    }
+  },
+  "public_release_ready": false,
+  "remote_branch_sha": "96a80bdb025617115678ed3f847f3d9432d6ca15",
+  "repository": "CharlieJamesGwapo/anvilyn",
+  "schema_version": 1,
+  "scope": "Read-only technical snapshot; local file hashes do not assert a clean checkout or match to the remote revision. No settings or approval state changed."
+}

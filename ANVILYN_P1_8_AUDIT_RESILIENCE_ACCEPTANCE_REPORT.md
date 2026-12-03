@@ -4,7 +4,7 @@ Date:2026-12-03 (Asia/Manila).
 
 ## Decision
 
-**Local engineering checks: PASS. New-source native execution: PENDING. Intended-client acceptance: PARTIAL / historical P1.5. Public-release readiness: FAIL / human decisions pending.** Unsigned commits/main pushes/native CI authorized. No publishing/signing/tags/deployment/security-setting changes. Historical native results do not validate this new transaction or Windows modes.
+**Local and native engineering acceptance: PASS at `96a80bdb025617115678ed3f847f3d9432d6ca15`. Intended-client acceptance: PARTIAL / historical P1.5. Public-release readiness: FAIL / human decisions pending.** Unsigned commits/main pushes/native CI authorized. No publishing/signing/tags/deployment/security-setting changes. Historical native results do not validate this new transaction or Windows modes.
 
 ## Source identity and implementation
 
@@ -67,3 +67,69 @@ Private snapshots can contain sensitive corrupt bytes. Raw hashes correlate data
 File sync is required; POSIX directory sync is requested. Windows directory-entry/power-loss/remote-filesystem durability is not attested; this is not a universally crash-proof backup mechanism. Same-user/admin/SYSTEM and non-cooperating processes remain outside application isolation. No destructive recovery was performed against maintainer/user history—only synthetic fixtures. No independent power-cut/hardware/multi-account assessment, legal/signing/publisher approval or universal secret prevention is claimed.
 
 Remaining release gates: human security/contact/branch/license/contribution/publisher/provenance/assurance/client decisions and external assurance. New source native acceptance remains pending until evidenced below. Recommended P1.9: offline evidence verification across specifically selected snapshots/active history, keeping raw private content out of reports and retaining explicit authenticity limits. No automatic retention deletion or execution grant follows from this recommendation.
+
+## Exact-source native acceptance — PASS
+
+Accepted source `96a80bdb025617115678ed3f847f3d9432d6ca15`, Git tree `c2be203001629e49cac1b70371469ecb366b5a12`, clean complete source inventory aggregate `1a963df08814c824dad0f60d7b5778c4f902ec218a819767440f0eef967b6fcd`, code/tests/examples/tools/workflows digest `a082da7729feac8c2e18147c1a0dd3e5d66e86e9945c52ac57765f120059a041`. Actual execution and individual commands/artifact IDs/hashes are retained in the source-bound evidence, not inferred from local compilation.
+
+- [CI 47091117980](https://github.com/CharlieJamesGwapo/anvilyn/actions/runs/47091117980): completed/success at `96a80bdb025617115678ed3f847f3d9432d6ca15`.
+- [Security 47091118112](https://github.com/CharlieJamesGwapo/anvilyn/actions/runs/47091118112): completed/success at `96a80bdb025617115678ed3f847f3d9432d6ca15`.
+- [Native downloaded-artifact verification 47091127138](https://github.com/CharlieJamesGwapo/anvilyn/actions/runs/47091127138): completed/success at `96a80bdb025617115678ed3f847f3d9432d6ca15`.
+
+| Native host | Image / version / architecture | Rust passed / ignored | Tooling run / passed / skipped | Artifact ID | Archive SHA256 |
+| --- | --- | --- | --- | --- | --- |
+| linux | ubuntu26 / 20261129.15.1 / X64 | 192 / 0 | 120 / 120 / 0 | 15711746138 | `4a7815bea362f0b1cb50d071e1c718a14ebd9634bd4b4bbf28420d6d7ef38af7` |
+| windows | win25-vs2026 / 20261123.321.1 / X64 | 179 / 0 | 120 / 115 / 5 | 15712163115 | `bc2edb2472215cb738d414ed4f0140b6d8aa2a6130ed441ea27eba2716573eee` |
+
+Native compiler 1.100.1 (20ddd0171 2026-11-25). Windows security helper16/storage3 passed, included/repeated rather than extra unique workspace cases. Windows's five existing POSIX-only tooling skips remain explicit; all new context cases ran where applicable. No administrator/multi-account case or named-client session is inferred.
+
+| CI job | Rust passed / ignored | Tooling run / skipped | Result |
+| --- | --- | --- | --- |
+| Native checks (macos-latest) | 192 / 0 | 120 / 0 | every command exit0 |
+| Native checks (ubuntu-latest) | 192 / 0 | 120 / 0 | every command exit0 |
+| Native checks (windows-latest) | 179 / 0 | 120 / 5 | every command exit0 |
+| Rust 1.89 minimum (ubuntu-latest) | 192 / 0 | not part of MSRV job | every command exit0 |
+| Rust 1.89 minimum (windows-latest) | 179 / 0 | not part of MSRV job | every command exit0 |
+
+Runner image observations: `{"Native checks (macos-latest)": {"image": "macos-26-arm64", "version": "20261130.0538.1"}, "Native checks (ubuntu-latest)": {"image": "ubuntu-26", "version": "20261129.15.1"}, "Native checks (windows-latest)": {"image": "windows-2025-vs2026", "version": "20261123.321.1"}, "Rust 1.89 minimum (ubuntu-latest)": {"image": "ubuntu-26", "version": "20261129.15.1"}, "Rust 1.89 minimum (windows-latest)": {"image": "windows-2025-vs2026", "version": "20261123.321.1"}}`.
+
+| Native host | Actual command | Exit |
+| --- | --- | --- |
+| linux | `/home/runner/.cargo/bin/cargo fmt --all -- --check` | 0 |
+| linux | `/home/runner/.cargo/bin/cargo check --workspace --locked` | 0 |
+| linux | `/home/runner/.cargo/bin/cargo check --workspace --all-targets --all-features --locked` | 0 |
+| linux | `/home/runner/.cargo/bin/cargo clippy --workspace --all-targets --all-features --locked -- -D warnings` | 0 |
+| linux | `/home/runner/.cargo/bin/cargo test --workspace --locked` | 0 |
+| linux | `/home/runner/.cargo/bin/cargo build --release --locked -p anvilyn-cli` | 0 |
+| linux | `/usr/bin/python -m unittest discover -s scripts/tests -v` | 0 |
+| windows | `C:\Users\runneradmin\.cargo\bin\cargo.exe fmt --all -- --check` | 0 |
+| windows | `C:\Users\runneradmin\.cargo\bin\cargo.exe check --workspace --locked` | 0 |
+| windows | `C:\Users\runneradmin\.cargo\bin\cargo.exe check --workspace --all-targets --all-features --locked` | 0 |
+| windows | `C:\Users\runneradmin\.cargo\bin\cargo.exe clippy --workspace --all-targets --all-features --locked -- -D warnings` | 0 |
+| windows | `C:\Users\runneradmin\.cargo\bin\cargo.exe test --workspace --locked` | 0 |
+| windows | `C:\Users\runneradmin\.cargo\bin\cargo.exe build --release --locked -p anvilyn-cli` | 0 |
+| windows | `C:\hostedtoolcache\windows\Python\3.12.10\x64\python.exe -m unittest discover -s scripts/tests -v` | 0 |
+
+Both candidates passed immutable artifact download/checksum/archive traversal/payload/source identity before running only the extracted binary. Actual startup/version/help/config lifecycle, MCP STDIO initialization/discovery/invocation/denial/confinement/audit/redaction/clean EOF, Windows audit permission checks and existing onboarding/preview checks passed. New guide/fixture/notice payload hashes match the committed source bytes.
+
+linux controlled capture comparison: metadata_controls_passed=True, legacy_corruption_observed=False; four rounds/method, exact stdout/stderr hashes retained. Legacy observations are diagnostic; current metadata controls and real-binary help assertions are mandatory.
+
+linux owner audit recovery: `{"archive_preserved_after_runtime": true, "both_output_channels_checked": true, "configured_grant_denied": true, "consent_and_stale_hash_denied": true, "corrupt_diagnostic_redacted": true, "exact_raw_snapshot_and_intent": true, "health_no_mutation": true, "mcp_resumed": true, "missing_store_no_creation": true, "new_active_record_only": true, "original_bytes": 7625, "original_sha256": "8dfe980c0fcdd28d4eea2a45a6457d0b613c476f06d39df257b9d96f28a78a3c", "owner_recovery_not_exposed_to_mcp": true, "private_snapshots": {"recovery-native.jsonl": {"status": "passed", "unix_modes": {"directory": "0700", "file": "0600"}}, "recovery-native.receipt.json": {"status": "passed", "unix_modes": {"directory": "0700", "file": "0600"}}}, "resumed_inspection_and_audit_verified": true, "status": "passed"}`.
+
+linux: extracted binary SHA256 `38c25778a7b3a71e14788fe38a99c5c57f39bc3afd4ee2ac4a5fbd3f19e0eb7b`; task context `{"audited_operations": 7, "cli_source_config_preserved": true, "confinement_and_read_denial": true, "fresh_changed_missing": true, "independent_sanitized_hashes": true, "metadata_only_audit": true, "new_audit_records": 28, "status": "passed"}`; onboarding `{"actual_audit_records": 2, "capability_decisions": 10, "configuration_preserved": true, "fixture_grants_verified": true, "lifecycle_recorded": true, "status": "passed"}`; preview `{"client_executed": false, "native_toml_syntax": "passed", "no_project_changes": true, "schemas": 6, "status": "passed"}`; symlink `{"external_directory_denied": true, "status": "passed"}`; platform limits `[]`.
+
+linux release-binary help stress: 32paired pipe/file rounds/64calls, complete matching bytes/required commands, binary SHA256 `38c25778a7b3a71e14788fe38a99c5c57f39bc3afd4ee2ac4a5fbd3f19e0eb7b`. This is current evidence, not a retrospective explanation of the initial P1.6 failure.
+
+windows controlled capture comparison: metadata_controls_passed=True, legacy_corruption_observed=True; four rounds/method, exact stdout/stderr hashes retained. Legacy observations are diagnostic; current metadata controls and real-binary help assertions are mandatory.
+
+windows owner audit recovery: `{"archive_preserved_after_runtime": true, "both_output_channels_checked": true, "configured_grant_denied": true, "consent_and_stale_hash_denied": true, "corrupt_diagnostic_redacted": true, "exact_raw_snapshot_and_intent": true, "health_no_mutation": true, "mcp_resumed": true, "missing_store_no_creation": true, "new_active_record_only": true, "original_bytes": 7625, "original_sha256": "8be7f8bf2f73c34b0dc8c873931001c945f61b29a18acb1d3102203c44fa9a91", "owner_recovery_not_exposed_to_mcp": true, "private_snapshots": {"recovery-native.jsonl": {"limitation": "Does not isolate administrators, SYSTEM or malicious processes with the same SID; existing insecure stores are rejected, not repaired", "policy": "protected-current-user-only", "private_acl_enforced": true, "status": "passed", "windows_acls": {"directory": {"current_user_sid": "S-1-5-21-2315611937-1800655502-2561009274-500", "owner": "runnervmop6rv\\runneradmin", "owner_sid": "S-1-5-21-2315611937-1800655502-2561009274-500", "protected": true, "rules": [{"inheritance": 0, "inherited": false, "mask": 2032127, "propagation": 0, "sid": "S-1-5-21-2315611937-1800655502-2561009274-500", "type": "Allow"}]}, "file": {"current_user_sid": "S-1-5-21-2315611937-1800655502-2561009274-500", "owner": "runnervmop6rv\\runneradmin", "owner_sid": "S-1-5-21-2315611937-1800655502-2561009274-500", "protected": true, "rules": [{"inheritance": 0, "inherited": false, "mask": 2032127, "propagation": 0, "sid": "S-1-5-21-2315611937-1800655502-2561009274-500", "type": "Allow"}]}}}, "recovery-native.receipt.json": {"limitation": "Does not isolate administrators, SYSTEM or malicious processes with the same SID; existing insecure stores are rejected, not repaired", "policy": "protected-current-user-only", "private_acl_enforced": true, "status": "passed", "windows_acls": {"directory": {"current_user_sid": "S-1-5-21-2315611937-1800655502-2561009274-500", "owner": "runnervmop6rv\\runneradmin", "owner_sid": "S-1-5-21-2315611937-1800655502-2561009274-500", "protected": true, "rules": [{"inheritance": 0, "inherited": false, "mask": 2032127, "propagation": 0, "sid": "S-1-5-21-2315611937-1800655502-2561009274-500", "type": "Allow"}]}, "file": {"current_user_sid": "S-1-5-21-2315611937-1800655502-2561009274-500", "owner": "runnervmop6rv\\runneradmin", "owner_sid": "S-1-5-21-2315611937-1800655502-2561009274-500", "protected": true, "rules": [{"inheritance": 0, "inherited": false, "mask": 2032127, "propagation": 0, "sid": "S-1-5-21-2315611937-1800655502-2561009274-500", "type": "Allow"}]}}}}, "resumed_inspection_and_audit_verified": true, "status": "passed"}`.
+
+windows: extracted binary SHA256 `78ce3d0cdf78ba4fbfd8f93a667857de6d1d9717d3d0cbab3a0685029383d048`; task context `{"audited_operations": 7, "cli_source_config_preserved": true, "confinement_and_read_denial": true, "fresh_changed_missing": true, "independent_sanitized_hashes": true, "metadata_only_audit": true, "new_audit_records": 28, "status": "passed"}`; onboarding `{"actual_audit_records": 2, "capability_decisions": 10, "configuration_preserved": true, "fixture_grants_verified": true, "lifecycle_recorded": true, "status": "passed"}`; preview `{"client_executed": false, "native_toml_syntax": "passed", "no_project_changes": true, "schemas": 6, "status": "passed"}`; symlink `{"external_directory_denied": true, "status": "passed"}`; platform limits `["Does not isolate administrators, SYSTEM or malicious processes with the same SID; existing insecure stores are rejected, not repaired"]`.
+
+windows release-binary help stress: 32paired pipe/file rounds/64calls, complete matching bytes/required commands, binary SHA256 `78ce3d0cdf78ba4fbfd8f93a667857de6d1d9717d3d0cbab3a0685029383d048`. This is current evidence, not a retrospective explanation of the initial P1.6 failure.
+
+Hosted strict audit cargo-audit 0.23.0, current DB `181bf75f2fc981102dbe7e47bd398bf2048cb57d`, exit0: no advisories/warnings/ignored findings. Notices158packages/96blocks/0gaps, technical integrity/completeness true, legal approvalfalse. PR-only dependency review is skipped on push; strict audit actually ran. GET-only readiness exit1 retains disabled private reporting/absent effective branch controls and seven unreviewed human decisions. Source gate exit0 grants no release authority. No settings changed.
+
+Native engineering acceptance PASS is source-specific. Named clients remain PARTIAL/historical P1.5, public-release readiness FAIL, original P1.6 capture attribution is not retroactively proven; current Windows harness corruption is reproduced and corrected. No universal client compatibility, full secret detection, atomic snapshot, legal/security approval, human onboarding-time result or public release is claimed. Proposed P1.9 verifies selected offline audit evidence with explicit privacy/authenticity limits; no automatic deletion or execution grant.
+
+[Exact-source inventory](docs/validation/2026-12-03/p1-8/96a80bd/source-inventory.json) and [actual runner/command/artifact/recovery evidence](docs/validation/2026-12-03/p1-8/96a80bd/acceptance-summary.json). Local release rehearsal executed seven commands with synthetic corrupt bytes: missing health1/no directory, Doctor initialization0, corrupt health1, consented exact-snapshot recovery0, archive health0, active health0/one recovery record, resumed Doctor0; original raw snapshot unchanged. It did not alter maintainer/user history. This follow-up changes only docs/evidence; final main execution is delivered separately in outputs, avoiding claims about unexecuted future commits.

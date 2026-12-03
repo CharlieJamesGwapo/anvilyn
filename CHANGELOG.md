@@ -7,7 +7,7 @@
 - Add owner audit health with existing-only private read handles, full bounded metadata-schema validation, capacity/lock/security findings and no automatic mutation.
 - Add explicit consent/hash-bound audit recover: create-only private raw snapshot and intent, flush/readback and final validation before same-object reset, then a metadata-only recovery event. Retain all old/partial evidence; no cleanup, rollback or permission repair.
 - Preserve normal append-only Windows handles and isolate owner access modes in the existing FFI helper. Add real CLI/storage/Windows/failure-boundary/native downloaded-binary tests and operational security guidance.
-- Acceptance remains source-specific; historical client and pending human release decisions are separate. No publication/signing/tags/deployment/security-setting change.
+- Native engineering acceptance passed at 96a80bd; acceptance remains source-specific; historical client and pending human release decisions are separate. No publication/signing/tags/deployment/security-setting change.
 
 ### P1.7 task-focused context and receipts
 

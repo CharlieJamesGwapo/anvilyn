@@ -1,0 +1,690 @@
+{
+  "actual_os": "linux",
+  "archive": "anvilyn-0.1.0-linux-x86_64.tar.gz",
+  "archive_sha256": "4a7815bea362f0b1cb50d071e1c718a14ebd9634bd4b4bbf28420d6d7ef38af7",
+  "artifact_id": "15711746138",
+  "checks": {
+    "archive_integrity": {
+      "builder_hash_and_sidecar": true,
+      "payload_inventory": true,
+      "status": "passed"
+    },
+    "audit": {
+      "metadata_only": true,
+      "status": "passed",
+      "success_and_denial_records": true
+    },
+    "audit_permission_rejections": {
+      "case_count": 2,
+      "data_and_security_unchanged": true,
+      "status": "passed"
+    },
+    "audit_recovery": {
+      "archive_preserved_after_runtime": true,
+      "both_output_channels_checked": true,
+      "configured_grant_denied": true,
+      "consent_and_stale_hash_denied": true,
+      "corrupt_diagnostic_redacted": true,
+      "exact_raw_snapshot_and_intent": true,
+      "health_no_mutation": true,
+      "mcp_resumed": true,
+      "missing_store_no_creation": true,
+      "new_active_record_only": true,
+      "original_bytes": 7625,
+      "original_sha256": "8dfe980c0fcdd28d4eea2a45a6457d0b613c476f06d39df257b9d96f28a78a3c",
+      "owner_recovery_not_exposed_to_mcp": true,
+      "private_snapshots": {
+        "recovery-native.jsonl": {
+          "status": "passed",
+          "unix_modes": {
+            "directory": "0700",
+            "file": "0600"
+          }
+        },
+        "recovery-native.receipt.json": {
+          "status": "passed",
+          "unix_modes": {
+            "directory": "0700",
+            "file": "0600"
+          }
+        }
+      },
+      "resumed_inspection_and_audit_verified": true,
+      "status": "passed"
+    },
+    "cli_help": {
+      "status": "passed",
+      "stdout_sha256": "637f787d06b3051f4bec15e8f7bd6fcc450a66d68b261246e9ff31be3ff5c2a5"
+    },
+    "client_preview": {
+      "client_executed": false,
+      "native_toml_syntax": "passed",
+      "no_project_changes": true,
+      "schemas": 6,
+      "status": "passed"
+    },
+    "configuration_init": {
+      "no_overwrite": true,
+      "status": "passed"
+    },
+    "configuration_path_handling": {
+      "absolute_native_config_path": true,
+      "spaces_and_unicode": true,
+      "status": "passed"
+    },
+    "extraction_and_startup": {
+      "doctor_ready": true,
+      "status": "passed",
+      "version": "anvilyn 0.1.0"
+    },
+    "filesystem_confinement": {
+      "existing_outside_directory_denied": true,
+      "status": "passed"
+    },
+    "filesystem_permissions": {
+      "status": "passed",
+      "unix_modes": {
+        "directory": "0700",
+        "file": "0600"
+      }
+    },
+    "guided_onboarding": {
+      "actual_audit_records": 2,
+      "capability_decisions": 10,
+      "configuration_preserved": true,
+      "fixture_grants_verified": true,
+      "lifecycle_recorded": true,
+      "status": "passed"
+    },
+    "mcp_discovery": {
+      "count": 10,
+      "status": "passed",
+      "tools": [
+        "audit_recent",
+        "capabilities_inspect",
+        "capabilities_list",
+        "git_inspect",
+        "project_context",
+        "project_inspect",
+        "project_search",
+        "project_tree",
+        "skills_list",
+        "skills_validate"
+      ]
+    },
+    "permission_denial": {
+      "read_disabled_hidden_and_denied": true,
+      "status": "passed"
+    },
+    "portable_path_denials": {
+      "case_count": 11,
+      "includes_windows_drive_unc_device_ads_trailing_names": true,
+      "status": "passed"
+    },
+    "read_only_inspection": {
+      "status": "passed"
+    },
+    "runtime_lifecycle": {
+      "eof_shutdown": true,
+      "health_commands": true,
+      "status": "passed"
+    },
+    "symlink": {
+      "external_directory_denied": true,
+      "status": "passed"
+    },
+    "task_context": {
+      "audited_operations": 7,
+      "cli_source_config_preserved": true,
+      "confinement_and_read_denial": true,
+      "fresh_changed_missing": true,
+      "independent_sanitized_hashes": true,
+      "metadata_only_audit": true,
+      "new_audit_records": 28,
+      "status": "passed"
+    }
+  },
+  "commands": [
+    {
+      "arguments": [
+        "--help"
+      ],
+      "case": "help",
+      "exit_code": 0,
+      "stderr_log": "/home/runner/work/anvilyn/anvilyn/work/native-validation/retained/anvilyn-verify-6x7zxuhr/native-logs/help.stderr",
+      "stdout_log": "/home/runner/work/anvilyn/anvilyn/work/native-validation/retained/anvilyn-verify-6x7zxuhr/native-logs/help.stdout"
+    },
+    {
+      "arguments": [
+        "--json",
+        "init"
+      ],
+      "case": "init",
+      "exit_code": 0,
+      "stderr_log": "/home/runner/work/anvilyn/anvilyn/work/native-validation/retained/anvilyn-verify-6x7zxuhr/native-logs/init.stderr",
+      "stdout_log": "/home/runner/work/anvilyn/anvilyn/work/native-validation/retained/anvilyn-verify-6x7zxuhr/native-logs/init.stdout"
+    },
+    {
+      "arguments": [
+        "--json",
+        "init"
+      ],
+      "case": "init-no-overwrite",
+      "exit_code": 1,
+      "stderr_log": "/home/runner/work/anvilyn/anvilyn/work/native-validation/retained/anvilyn-verify-6x7zxuhr/native-logs/init-no-overwrite.stderr",
+      "stdout_log": "/home/runner/work/anvilyn/anvilyn/work/native-validation/retained/anvilyn-verify-6x7zxuhr/native-logs/init-no-overwrite.stdout"
+    },
+    {
+      "arguments": [
+        "--json",
+        "--config",
+        "/home/runner/work/anvilyn/anvilyn/work/native-validation/retained/anvilyn-verify-6x7zxuhr/project with spaces \u03a9/anvilyn.toml",
+        "config",
+        "show"
+      ],
+      "case": "config-show",
+      "exit_code": 0,
+      "stderr_log": "/home/runner/work/anvilyn/anvilyn/work/native-validation/retained/anvilyn-verify-6x7zxuhr/native-logs/config-show.stderr",
+      "stdout_log": "/home/runner/work/anvilyn/anvilyn/work/native-validation/retained/anvilyn-verify-6x7zxuhr/native-logs/config-show.stdout"
+    },
+    {
+      "arguments": [
+        "--json",
+        "--config",
+        "/home/runner/work/anvilyn/anvilyn/work/native-validation/retained/anvilyn-verify-6x7zxuhr/project with spaces \u03a9/anvilyn.toml",
+        "client",
+        "preview",
+        "codex"
+      ],
+      "case": "preview-codex",
+      "exit_code": 0,
+      "stderr_log": "/home/runner/work/anvilyn/anvilyn/work/native-validation/retained/anvilyn-verify-6x7zxuhr/native-logs/preview-codex.stderr",
+      "stdout_log": "/home/runner/work/anvilyn/anvilyn/work/native-validation/retained/anvilyn-verify-6x7zxuhr/native-logs/preview-codex.stdout"
+    },
+    {
+      "arguments": [
+        "--json",
+        "--config",
+        "/home/runner/work/anvilyn/anvilyn/work/native-validation/retained/anvilyn-verify-6x7zxuhr/project with spaces \u03a9/anvilyn.toml",
+        "client",
+        "preview",
+        "claude-code"
+      ],
+      "case": "preview-claude-code",
+      "exit_code": 0,
+      "stderr_log": "/home/runner/work/anvilyn/anvilyn/work/native-validation/retained/anvilyn-verify-6x7zxuhr/native-logs/preview-claude-code.stderr",
+      "stdout_log": "/home/runner/work/anvilyn/anvilyn/work/native-validation/retained/anvilyn-verify-6x7zxuhr/native-logs/preview-claude-code.stdout"
+    },
+    {
+      "arguments": [
+        "--json",
+        "--config",
+        "/home/runner/work/anvilyn/anvilyn/work/native-validation/retained/anvilyn-verify-6x7zxuhr/project with spaces \u03a9/anvilyn.toml",
+        "client",
+        "preview",
+        "cursor"
+      ],
+      "case": "preview-cursor",
+      "exit_code": 0,
+      "stderr_log": "/home/runner/work/anvilyn/anvilyn/work/native-validation/retained/anvilyn-verify-6x7zxuhr/native-logs/preview-cursor.stderr",
+      "stdout_log": "/home/runner/work/anvilyn/anvilyn/work/native-validation/retained/anvilyn-verify-6x7zxuhr/native-logs/preview-cursor.stdout"
+    },
+    {
+      "arguments": [
+        "--json",
+        "--config",
+        "/home/runner/work/anvilyn/anvilyn/work/native-validation/retained/anvilyn-verify-6x7zxuhr/project with spaces \u03a9/anvilyn.toml",
+        "client",
+        "preview",
+        "gemini-cli"
+      ],
+      "case": "preview-gemini-cli",
+      "exit_code": 0,
+      "stderr_log": "/home/runner/work/anvilyn/anvilyn/work/native-validation/retained/anvilyn-verify-6x7zxuhr/native-logs/preview-gemini-cli.stderr",
+      "stdout_log": "/home/runner/work/anvilyn/anvilyn/work/native-validation/retained/anvilyn-verify-6x7zxuhr/native-logs/preview-gemini-cli.stdout"
+    },
+    {
+      "arguments": [
+        "--json",
+        "--config",
+        "/home/runner/work/anvilyn/anvilyn/work/native-validation/retained/anvilyn-verify-6x7zxuhr/project with spaces \u03a9/anvilyn.toml",
+        "client",
+        "preview",
+        "opencode-v1"
+      ],
+      "case": "preview-opencode-v1",
+      "exit_code": 0,
+      "stderr_log": "/home/runner/work/anvilyn/anvilyn/work/native-validation/retained/anvilyn-verify-6x7zxuhr/native-logs/preview-opencode-v1.stderr",
+      "stdout_log": "/home/runner/work/anvilyn/anvilyn/work/native-validation/retained/anvilyn-verify-6x7zxuhr/native-logs/preview-opencode-v1.stdout"
+    },
+    {
+      "arguments": [
+        "--json",
+        "--config",
+        "/home/runner/work/anvilyn/anvilyn/work/native-validation/retained/anvilyn-verify-6x7zxuhr/project with spaces \u03a9/anvilyn.toml",
+        "client",
+        "preview",
+        "opencode-v2"
+      ],
+      "case": "preview-opencode-v2",
+      "exit_code": 0,
+      "stderr_log": "/home/runner/work/anvilyn/anvilyn/work/native-validation/retained/anvilyn-verify-6x7zxuhr/native-logs/preview-opencode-v2.stderr",
+      "stdout_log": "/home/runner/work/anvilyn/anvilyn/work/native-validation/retained/anvilyn-verify-6x7zxuhr/native-logs/preview-opencode-v2.stdout"
+    },
+    {
+      "arguments": [
+        "--json",
+        "--config",
+        "/home/runner/work/anvilyn/anvilyn/work/native-validation/retained/anvilyn-verify-6x7zxuhr/project with spaces \u03a9/anvilyn.toml",
+        "onboard"
+      ],
+      "case": "onboard",
+      "exit_code": 0,
+      "stderr_log": "/home/runner/work/anvilyn/anvilyn/work/native-validation/retained/anvilyn-verify-6x7zxuhr/native-logs/onboard.stderr",
+      "stdout_log": "/home/runner/work/anvilyn/anvilyn/work/native-validation/retained/anvilyn-verify-6x7zxuhr/native-logs/onboard.stdout"
+    },
+    {
+      "arguments": [
+        "--json",
+        "--config",
+        "/home/runner/work/anvilyn/anvilyn/work/native-validation/retained/anvilyn-verify-6x7zxuhr/project with spaces \u03a9/anvilyn.toml",
+        "doctor"
+      ],
+      "case": "doctor",
+      "exit_code": 0,
+      "stderr_log": "/home/runner/work/anvilyn/anvilyn/work/native-validation/retained/anvilyn-verify-6x7zxuhr/native-logs/doctor.stderr",
+      "stdout_log": "/home/runner/work/anvilyn/anvilyn/work/native-validation/retained/anvilyn-verify-6x7zxuhr/native-logs/doctor.stdout"
+    },
+    {
+      "arguments": [
+        "--json",
+        "--config",
+        "/home/runner/work/anvilyn/anvilyn/work/native-validation/retained/anvilyn-verify-6x7zxuhr/project with spaces \u03a9/anvilyn.toml",
+        "status"
+      ],
+      "case": "status",
+      "exit_code": 0,
+      "stderr_log": "/home/runner/work/anvilyn/anvilyn/work/native-validation/retained/anvilyn-verify-6x7zxuhr/native-logs/status.stderr",
+      "stdout_log": "/home/runner/work/anvilyn/anvilyn/work/native-validation/retained/anvilyn-verify-6x7zxuhr/native-logs/status.stdout"
+    },
+    {
+      "arguments": [
+        "--json",
+        "--config",
+        "/home/runner/work/anvilyn/anvilyn/work/native-validation/retained/anvilyn-verify-6x7zxuhr/project with spaces \u03a9/anvilyn.toml",
+        "inspect"
+      ],
+      "case": "inspect",
+      "exit_code": 0,
+      "stderr_log": "/home/runner/work/anvilyn/anvilyn/work/native-validation/retained/anvilyn-verify-6x7zxuhr/native-logs/inspect.stderr",
+      "stdout_log": "/home/runner/work/anvilyn/anvilyn/work/native-validation/retained/anvilyn-verify-6x7zxuhr/native-logs/inspect.stdout"
+    },
+    {
+      "arguments": [
+        "--json",
+        "--config",
+        "/home/runner/work/anvilyn/anvilyn/work/native-validation/retained/anvilyn-verify-6x7zxuhr/project with spaces \u03a9/anvilyn.toml",
+        "context"
+      ],
+      "case": "context",
+      "exit_code": 0,
+      "stderr_log": "/home/runner/work/anvilyn/anvilyn/work/native-validation/retained/anvilyn-verify-6x7zxuhr/native-logs/context.stderr",
+      "stdout_log": "/home/runner/work/anvilyn/anvilyn/work/native-validation/retained/anvilyn-verify-6x7zxuhr/native-logs/context.stdout"
+    },
+    {
+      "arguments": [
+        "--json",
+        "--config",
+        "/home/runner/work/anvilyn/anvilyn/work/native-validation/retained/anvilyn-verify-6x7zxuhr/project with spaces \u03a9/anvilyn.toml",
+        "audit",
+        "--limit",
+        "100"
+      ],
+      "case": "audit",
+      "exit_code": 0,
+      "stderr_log": "/home/runner/work/anvilyn/anvilyn/work/native-validation/retained/anvilyn-verify-6x7zxuhr/native-logs/audit.stderr",
+      "stdout_log": "/home/runner/work/anvilyn/anvilyn/work/native-validation/retained/anvilyn-verify-6x7zxuhr/native-logs/audit.stdout"
+    },
+    {
+      "arguments": [
+        "--json",
+        "init"
+      ],
+      "case": "acl-directory-init",
+      "exit_code": 0,
+      "stderr_log": "/home/runner/work/anvilyn/anvilyn/work/native-validation/retained/anvilyn-verify-6x7zxuhr/native-logs/acl-directory-init.stderr",
+      "stdout_log": "/home/runner/work/anvilyn/anvilyn/work/native-validation/retained/anvilyn-verify-6x7zxuhr/native-logs/acl-directory-init.stdout"
+    },
+    {
+      "arguments": [
+        "--json",
+        "doctor"
+      ],
+      "case": "acl-directory-rejected",
+      "exit_code": 1,
+      "stderr_log": "/home/runner/work/anvilyn/anvilyn/work/native-validation/retained/anvilyn-verify-6x7zxuhr/native-logs/acl-directory-rejected.stderr",
+      "stdout_log": "/home/runner/work/anvilyn/anvilyn/work/native-validation/retained/anvilyn-verify-6x7zxuhr/native-logs/acl-directory-rejected.stdout"
+    },
+    {
+      "arguments": [
+        "--json",
+        "init"
+      ],
+      "case": "acl-file-init",
+      "exit_code": 0,
+      "stderr_log": "/home/runner/work/anvilyn/anvilyn/work/native-validation/retained/anvilyn-verify-6x7zxuhr/native-logs/acl-file-init.stderr",
+      "stdout_log": "/home/runner/work/anvilyn/anvilyn/work/native-validation/retained/anvilyn-verify-6x7zxuhr/native-logs/acl-file-init.stdout"
+    },
+    {
+      "arguments": [
+        "--json",
+        "doctor"
+      ],
+      "case": "acl-file-create-private",
+      "exit_code": 0,
+      "stderr_log": "/home/runner/work/anvilyn/anvilyn/work/native-validation/retained/anvilyn-verify-6x7zxuhr/native-logs/acl-file-create-private.stderr",
+      "stdout_log": "/home/runner/work/anvilyn/anvilyn/work/native-validation/retained/anvilyn-verify-6x7zxuhr/native-logs/acl-file-create-private.stdout"
+    },
+    {
+      "arguments": [
+        "--json",
+        "doctor"
+      ],
+      "case": "acl-file-rejected",
+      "exit_code": 1,
+      "stderr_log": "/home/runner/work/anvilyn/anvilyn/work/native-validation/retained/anvilyn-verify-6x7zxuhr/native-logs/acl-file-rejected.stderr",
+      "stdout_log": "/home/runner/work/anvilyn/anvilyn/work/native-validation/retained/anvilyn-verify-6x7zxuhr/native-logs/acl-file-rejected.stdout"
+    },
+    {
+      "arguments": [
+        "--json",
+        "--config",
+        "/home/runner/work/anvilyn/anvilyn/work/native-validation/retained/anvilyn-verify-6x7zxuhr/project with spaces \u03a9/anvilyn.toml",
+        "config",
+        "show"
+      ],
+      "case": "context-config",
+      "exit_code": 0,
+      "stderr_log": "/home/runner/work/anvilyn/anvilyn/work/native-validation/retained/anvilyn-verify-6x7zxuhr/native-logs/context-config.stderr",
+      "stdout_log": "/home/runner/work/anvilyn/anvilyn/work/native-validation/retained/anvilyn-verify-6x7zxuhr/native-logs/context-config.stdout"
+    },
+    {
+      "arguments": [
+        "--json",
+        "--config",
+        "/home/runner/work/anvilyn/anvilyn/work/native-validation/retained/anvilyn-verify-6x7zxuhr/project with spaces \u03a9/anvilyn.toml",
+        "context",
+        "plan",
+        "--task",
+        "bounded-audit-flow",
+        "--max-files",
+        "1",
+        "--max-bytes",
+        "128"
+      ],
+      "case": "context-plan",
+      "exit_code": 0,
+      "stderr_log": "/home/runner/work/anvilyn/anvilyn/work/native-validation/retained/anvilyn-verify-6x7zxuhr/native-logs/context-plan.stderr",
+      "stdout_log": "/home/runner/work/anvilyn/anvilyn/work/native-validation/retained/anvilyn-verify-6x7zxuhr/native-logs/context-plan.stdout"
+    },
+    {
+      "arguments": [
+        "--json",
+        "--config",
+        "/home/runner/work/anvilyn/anvilyn/work/native-validation/retained/anvilyn-verify-6x7zxuhr/project with spaces \u03a9/anvilyn.toml",
+        "context",
+        "verify",
+        "context-plan.json"
+      ],
+      "case": "context-fresh",
+      "exit_code": 0,
+      "stderr_log": "/home/runner/work/anvilyn/anvilyn/work/native-validation/retained/anvilyn-verify-6x7zxuhr/native-logs/context-fresh.stderr",
+      "stdout_log": "/home/runner/work/anvilyn/anvilyn/work/native-validation/retained/anvilyn-verify-6x7zxuhr/native-logs/context-fresh.stdout"
+    },
+    {
+      "arguments": [
+        "--json",
+        "--config",
+        "/home/runner/work/anvilyn/anvilyn/work/native-validation/retained/anvilyn-verify-6x7zxuhr/project with spaces \u03a9/anvilyn.toml",
+        "context",
+        "verify",
+        "context-plan.json"
+      ],
+      "case": "context-changed",
+      "exit_code": 1,
+      "stderr_log": "/home/runner/work/anvilyn/anvilyn/work/native-validation/retained/anvilyn-verify-6x7zxuhr/native-logs/context-changed.stderr",
+      "stdout_log": "/home/runner/work/anvilyn/anvilyn/work/native-validation/retained/anvilyn-verify-6x7zxuhr/native-logs/context-changed.stdout"
+    },
+    {
+      "arguments": [
+        "--json",
+        "--config",
+        "/home/runner/work/anvilyn/anvilyn/work/native-validation/retained/anvilyn-verify-6x7zxuhr/project with spaces \u03a9/anvilyn.toml",
+        "context",
+        "verify",
+        "context-plan.json"
+      ],
+      "case": "context-missing",
+      "exit_code": 1,
+      "stderr_log": "/home/runner/work/anvilyn/anvilyn/work/native-validation/retained/anvilyn-verify-6x7zxuhr/native-logs/context-missing.stderr",
+      "stdout_log": "/home/runner/work/anvilyn/anvilyn/work/native-validation/retained/anvilyn-verify-6x7zxuhr/native-logs/context-missing.stdout"
+    },
+    {
+      "arguments": [
+        "--json",
+        "--config",
+        "/home/runner/work/anvilyn/anvilyn/work/native-validation/retained/anvilyn-verify-6x7zxuhr/project with spaces \u03a9/anvilyn.toml",
+        "context",
+        "verify",
+        "context-traversal.json"
+      ],
+      "case": "context-traversal",
+      "exit_code": 1,
+      "stderr_log": "/home/runner/work/anvilyn/anvilyn/work/native-validation/retained/anvilyn-verify-6x7zxuhr/native-logs/context-traversal.stderr",
+      "stdout_log": "/home/runner/work/anvilyn/anvilyn/work/native-validation/retained/anvilyn-verify-6x7zxuhr/native-logs/context-traversal.stdout"
+    },
+    {
+      "arguments": [
+        "--json",
+        "--config",
+        "/home/runner/work/anvilyn/anvilyn/work/native-validation/retained/anvilyn-verify-6x7zxuhr/project with spaces \u03a9/anvilyn.toml",
+        "context",
+        "verify",
+        "context-wrong-root.json"
+      ],
+      "case": "context-wrong-root",
+      "exit_code": 1,
+      "stderr_log": "/home/runner/work/anvilyn/anvilyn/work/native-validation/retained/anvilyn-verify-6x7zxuhr/native-logs/context-wrong-root.stderr",
+      "stdout_log": "/home/runner/work/anvilyn/anvilyn/work/native-validation/retained/anvilyn-verify-6x7zxuhr/native-logs/context-wrong-root.stdout"
+    },
+    {
+      "arguments": [
+        "--json",
+        "--config",
+        "/home/runner/work/anvilyn/anvilyn/work/native-validation/retained/anvilyn-verify-6x7zxuhr/project with spaces \u03a9/restricted.toml",
+        "context",
+        "plan",
+        "--task",
+        "bounded-audit-flow"
+      ],
+      "case": "context-read-denied",
+      "exit_code": 1,
+      "stderr_log": "/home/runner/work/anvilyn/anvilyn/work/native-validation/retained/anvilyn-verify-6x7zxuhr/native-logs/context-read-denied.stderr",
+      "stdout_log": "/home/runner/work/anvilyn/anvilyn/work/native-validation/retained/anvilyn-verify-6x7zxuhr/native-logs/context-read-denied.stdout"
+    },
+    {
+      "arguments": [
+        "--json",
+        "--config",
+        "/home/runner/work/anvilyn/anvilyn/work/native-validation/retained/anvilyn-verify-6x7zxuhr/audit-health-missing/anvilyn.toml",
+        "audit",
+        "health"
+      ],
+      "case": "audit-health-missing",
+      "exit_code": 1,
+      "stderr_log": "/home/runner/work/anvilyn/anvilyn/work/native-validation/retained/anvilyn-verify-6x7zxuhr/native-logs/audit-health-missing.stderr",
+      "stdout_log": "/home/runner/work/anvilyn/anvilyn/work/native-validation/retained/anvilyn-verify-6x7zxuhr/native-logs/audit-health-missing.stdout"
+    },
+    {
+      "arguments": [
+        "--json",
+        "--config",
+        "/home/runner/work/anvilyn/anvilyn/work/native-validation/retained/anvilyn-verify-6x7zxuhr/audit-health-missing/anvilyn.toml",
+        "audit",
+        "recover",
+        "--archive",
+        "denied",
+        "--expect-sha256",
+        "0000000000000000000000000000000000000000000000000000000000000000",
+        "--allow-write"
+      ],
+      "case": "audit-recovery-grant-denied",
+      "exit_code": 1,
+      "stderr_log": "/home/runner/work/anvilyn/anvilyn/work/native-validation/retained/anvilyn-verify-6x7zxuhr/native-logs/audit-recovery-grant-denied.stderr",
+      "stdout_log": "/home/runner/work/anvilyn/anvilyn/work/native-validation/retained/anvilyn-verify-6x7zxuhr/native-logs/audit-recovery-grant-denied.stdout"
+    },
+    {
+      "arguments": [
+        "--json",
+        "--config",
+        "/home/runner/work/anvilyn/anvilyn/work/native-validation/retained/anvilyn-verify-6x7zxuhr/project with spaces \u03a9/anvilyn.toml",
+        "audit",
+        "health"
+      ],
+      "case": "audit-health-before",
+      "exit_code": 0,
+      "stderr_log": "/home/runner/work/anvilyn/anvilyn/work/native-validation/retained/anvilyn-verify-6x7zxuhr/native-logs/audit-health-before.stderr",
+      "stdout_log": "/home/runner/work/anvilyn/anvilyn/work/native-validation/retained/anvilyn-verify-6x7zxuhr/native-logs/audit-health-before.stdout"
+    },
+    {
+      "arguments": [
+        "--json",
+        "--config",
+        "/home/runner/work/anvilyn/anvilyn/work/native-validation/retained/anvilyn-verify-6x7zxuhr/project with spaces \u03a9/anvilyn.toml",
+        "audit",
+        "health"
+      ],
+      "case": "audit-health-corrupt",
+      "exit_code": 1,
+      "stderr_log": "/home/runner/work/anvilyn/anvilyn/work/native-validation/retained/anvilyn-verify-6x7zxuhr/native-logs/audit-health-corrupt.stderr",
+      "stdout_log": "/home/runner/work/anvilyn/anvilyn/work/native-validation/retained/anvilyn-verify-6x7zxuhr/native-logs/audit-health-corrupt.stdout"
+    },
+    {
+      "arguments": [
+        "--json",
+        "--config",
+        "/home/runner/work/anvilyn/anvilyn/work/native-validation/retained/anvilyn-verify-6x7zxuhr/project with spaces \u03a9/anvilyn.toml",
+        "doctor"
+      ],
+      "case": "audit-corrupt-runtime-blocked",
+      "exit_code": 1,
+      "stderr_log": "/home/runner/work/anvilyn/anvilyn/work/native-validation/retained/anvilyn-verify-6x7zxuhr/native-logs/audit-corrupt-runtime-blocked.stderr",
+      "stdout_log": "/home/runner/work/anvilyn/anvilyn/work/native-validation/retained/anvilyn-verify-6x7zxuhr/native-logs/audit-corrupt-runtime-blocked.stdout"
+    },
+    {
+      "arguments": [
+        "--json",
+        "--config",
+        "/home/runner/work/anvilyn/anvilyn/work/native-validation/retained/anvilyn-verify-6x7zxuhr/project with spaces \u03a9/anvilyn.toml",
+        "audit",
+        "recover",
+        "--archive",
+        "native",
+        "--expect-sha256",
+        "8dfe980c0fcdd28d4eea2a45a6457d0b613c476f06d39df257b9d96f28a78a3c"
+      ],
+      "case": "audit-recovery-no-consent",
+      "exit_code": 1,
+      "stderr_log": "/home/runner/work/anvilyn/anvilyn/work/native-validation/retained/anvilyn-verify-6x7zxuhr/native-logs/audit-recovery-no-consent.stderr",
+      "stdout_log": "/home/runner/work/anvilyn/anvilyn/work/native-validation/retained/anvilyn-verify-6x7zxuhr/native-logs/audit-recovery-no-consent.stdout"
+    },
+    {
+      "arguments": [
+        "--json",
+        "--config",
+        "/home/runner/work/anvilyn/anvilyn/work/native-validation/retained/anvilyn-verify-6x7zxuhr/project with spaces \u03a9/anvilyn.toml",
+        "audit",
+        "recover",
+        "--archive",
+        "native",
+        "--expect-sha256",
+        "0000000000000000000000000000000000000000000000000000000000000000",
+        "--allow-write"
+      ],
+      "case": "audit-recovery-stale",
+      "exit_code": 1,
+      "stderr_log": "/home/runner/work/anvilyn/anvilyn/work/native-validation/retained/anvilyn-verify-6x7zxuhr/native-logs/audit-recovery-stale.stderr",
+      "stdout_log": "/home/runner/work/anvilyn/anvilyn/work/native-validation/retained/anvilyn-verify-6x7zxuhr/native-logs/audit-recovery-stale.stdout"
+    },
+    {
+      "arguments": [
+        "--json",
+        "--config",
+        "/home/runner/work/anvilyn/anvilyn/work/native-validation/retained/anvilyn-verify-6x7zxuhr/project with spaces \u03a9/anvilyn.toml",
+        "audit",
+        "recover",
+        "--archive",
+        "native",
+        "--expect-sha256",
+        "8dfe980c0fcdd28d4eea2a45a6457d0b613c476f06d39df257b9d96f28a78a3c",
+        "--allow-write"
+      ],
+      "case": "audit-recovery",
+      "exit_code": 0,
+      "stderr_log": "/home/runner/work/anvilyn/anvilyn/work/native-validation/retained/anvilyn-verify-6x7zxuhr/native-logs/audit-recovery.stderr",
+      "stdout_log": "/home/runner/work/anvilyn/anvilyn/work/native-validation/retained/anvilyn-verify-6x7zxuhr/native-logs/audit-recovery.stdout"
+    },
+    {
+      "arguments": [
+        "--json",
+        "--config",
+        "/home/runner/work/anvilyn/anvilyn/work/native-validation/retained/anvilyn-verify-6x7zxuhr/project with spaces \u03a9/anvilyn.toml",
+        "audit",
+        "health",
+        "--archive",
+        "native"
+      ],
+      "case": "audit-health-snapshot",
+      "exit_code": 0,
+      "stderr_log": "/home/runner/work/anvilyn/anvilyn/work/native-validation/retained/anvilyn-verify-6x7zxuhr/native-logs/audit-health-snapshot.stderr",
+      "stdout_log": "/home/runner/work/anvilyn/anvilyn/work/native-validation/retained/anvilyn-verify-6x7zxuhr/native-logs/audit-health-snapshot.stdout"
+    },
+    {
+      "arguments": [
+        "--json",
+        "--config",
+        "/home/runner/work/anvilyn/anvilyn/work/native-validation/retained/anvilyn-verify-6x7zxuhr/project with spaces \u03a9/anvilyn.toml",
+        "audit",
+        "health"
+      ],
+      "case": "audit-health-after",
+      "exit_code": 0,
+      "stderr_log": "/home/runner/work/anvilyn/anvilyn/work/native-validation/retained/anvilyn-verify-6x7zxuhr/native-logs/audit-health-after.stderr",
+      "stdout_log": "/home/runner/work/anvilyn/anvilyn/work/native-validation/retained/anvilyn-verify-6x7zxuhr/native-logs/audit-health-after.stdout"
+    }
+  ],
+  "execution_kind": "github_hosted",
+  "github_hosted_context": true,
+  "image_os": "ubuntu26",
+  "image_version": "20261129.15.1",
+  "job": "native",
+  "limitations": [],
+  "machine": "x86_64",
+  "native_github_execution": true,
+  "platform_version": "7.0.0-1020-azure",
+  "python": "3.14.4",
+  "repository": "CharlieJamesGwapo/anvilyn",
+  "requested_os": "linux",
+  "retained_fixture": "/home/runner/work/anvilyn/anvilyn/work/native-validation/retained/anvilyn-verify-6x7zxuhr",
+  "run_attempt": "1",
+  "run_id": "47091127138",
+  "run_url": "https://github.com/CharlieJamesGwapo/anvilyn/actions/runs/47091127138",
+  "runner_arch": "X64",
+  "runner_name": "GitHub Actions 1000004446",
+  "runner_os": "Linux",
+  "schema_version": 1,
+  "source_dirty": false,
+  "source_revision": "96a80bdb025617115678ed3f847f3d9432d6ca15",
+  "source_sha": "96a80bdb025617115678ed3f847f3d9432d6ca15",
+  "status": "passed"
+}
