@@ -14,3 +14,7 @@ For `policy simulate`:
 | simulated allow but real invocation fails | Resource/argument/integration/audit checks were not simulated. Inspect the actual safe invocation error and Doctor findings; do not treat the report as a grant |
 
 Errors omit raw input, selected paths and SDK details. Preserve safe error codes, process exits and source identity when reporting a reproducible issue. Use the reporting procedure in [SECURITY.md](../SECURITY.md); no private contact is invented here. Current reporting/governance blockers are recorded separately in validation reports.
+
+## P1.8 audit health/recovery
+
+Inspect existing audit storage with audit health --json. Missing storage is not created; insecure or inaccessible storage is never repaired. Busy means the one-second lock deadline, not permission to bypass locking. Over16MiB requires separate owner forensic handling. For corrupt/full logs, stop sessions and review the CLI_REFERENCE.md snapshot-before-reset procedure. Consent/hash/collision failures preserve active bytes before the reset boundary; later failures are uncertain and all private evidence must be kept. No delete/retry/ACL-relaxation workaround is automatic.

@@ -1,0 +1,23 @@
+
+running 1 test
+test hyphenated_owner_values_are_validated_without_echoing_private_input ... FAILED
+
+failures:
+
+---- hyphenated_owner_values_are_validated_without_echoing_private_input stdout ----
+
+thread 'hyphenated_owner_values_are_validated_without_echoing_private_input' (3174064) panicked at crates/anvilyn-cli/tests/audit_owner.rs:157:91:
+assertion `left == right` failed
+  left: Some(2)
+ right: Some(1)
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    hyphenated_owner_values_are_validated_without_echoing_private_input
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 3 filtered out; finished in 0.43s
+
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.08s
+     Running tests/audit_owner.rs (target/debug/build/anvilyn-cli/fe3a094a2021d74b/out/audit_owner-fe3a094a2021d74b)
+error: test failed, to rerun pass `-p anvilyn-cli --test audit_owner`

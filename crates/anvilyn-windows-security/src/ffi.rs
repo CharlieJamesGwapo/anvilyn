@@ -42,8 +42,9 @@ use windows_sys::{
             BY_HANDLE_FILE_INFORMATION, FILE_ALL_ACCESS, FILE_APPEND_DATA,
             FILE_ATTRIBUTE_DIRECTORY, FILE_ATTRIBUTE_NORMAL, FILE_ATTRIBUTE_REPARSE_POINT,
             FILE_FLAG_BACKUP_SEMANTICS, FILE_FLAG_OPEN_REPARSE_POINT, FILE_GENERIC_READ,
-            FILE_READ_ATTRIBUTES, FILE_SHARE_READ, FILE_SHARE_WRITE, FILE_TRAVERSE, FILE_TYPE_DISK,
-            GetFileInformationByHandle, GetFileType, READ_CONTROL, SYNCHRONIZE,
+            FILE_GENERIC_WRITE, FILE_READ_ATTRIBUTES, FILE_SHARE_READ, FILE_SHARE_WRITE,
+            FILE_TRAVERSE, FILE_TYPE_DISK, GetFileInformationByHandle, GetFileType, READ_CONTROL,
+            SYNCHRONIZE,
         },
         System::{
             IO::IO_STATUS_BLOCK,
@@ -244,6 +245,12 @@ pub(super) struct PrivateHandles {
 }
 impl PrivateHandles {
     pub(super) fn open(root: &Path) -> io::Result<Self> {
+        Self::open_mode(root, false, false)
+    }
+    pub(super) fn open_existing(root: &Path, writable: bool) -> io::Result<Self> {
+        Self::open_mode(root, true, writable)
+    }
+    fn open_mode(root: &Path, existing: bool, writable: bool) -> io::Result<Self> {
         let sid = effective_sid()?;
         let owner = sid.text()?;
         let descriptor = descriptor(&format!("O:{owner}D:P(A;;FA;;;{owner})"))?;
@@ -253,10 +260,34 @@ impl PrivateHandles {
             .custom_flags(FILE_FLAG_BACKUP_SEMANTICS | FILE_FLAG_OPEN_REPARSE_POINT)
             .open(root)?;
         verify_type(&root, true)?;
-        let directory = open_child(&root, ".anvilyn", true, &descriptor)?;
+        let directory = if existing {
+            open_child_mode(
+                &root,
+                ".anvilyn",
+                true,
+                &descriptor,
+                FILE_OPEN,
+                false,
+                false,
+            )?
+        } else {
+            open_child(&root, ".anvilyn", true, &descriptor)?
+        };
         verify_type(&directory, true)?;
         verify_security(&directory, &sid)?;
-        let file = open_child(&directory, "audit.jsonl", false, &descriptor)?;
+        let file = if existing {
+            open_child_mode(
+                &directory,
+                "audit.jsonl",
+                false,
+                &descriptor,
+                FILE_OPEN,
+                writable,
+                false,
+            )?
+        } else {
+            open_child(&directory, "audit.jsonl", false, &descriptor)?
+        };
         let result = Self {
             root,
             directory,
@@ -265,6 +296,31 @@ impl PrivateHandles {
         };
         result.verify()?;
         Ok(result)
+    }
+
+    pub(super) fn private_file(&self, name: &str, create: bool) -> io::Result<File> {
+        self.verify()?;
+        if !archive_name(name) {
+            return Err(invalid("invalid snapshot name"));
+        }
+        let owner = self.sid.text()?;
+        let descriptor = descriptor(&format!("O:{owner}D:P(A;;FA;;;{owner})"))?;
+        let file = open_child_mode(
+            &self.directory,
+            name,
+            false,
+            &descriptor,
+            if create { FILE_CREATE } else { FILE_OPEN },
+            create,
+            false,
+        )?;
+        self.verify_private(&file)?;
+        Ok(file)
+    }
+    pub(super) fn verify_private(&self, file: &File) -> io::Result<()> {
+        self.verify()?;
+        verify_type(file, false)?;
+        verify_security(file, &self.sid)
     }
 
     pub(super) fn file(&self) -> &File {
@@ -289,9 +345,32 @@ fn open_child(
     directory: bool,
     security: &LocalAllocation,
 ) -> io::Result<File> {
+    open_child_mode(parent, name, directory, security, FILE_CREATE, false, true)
+}
+fn archive_name(name: &str) -> bool {
+    let Some(label) = name.strip_prefix("recovery-").and_then(|s| {
+        s.strip_suffix(".receipt.json")
+            .or_else(|| s.strip_suffix(".jsonl"))
+    }) else {
+        return false;
+    };
+    (1..=32).contains(&label.len())
+        && label
+            .bytes()
+            .all(|b| b.is_ascii_lowercase() || b.is_ascii_digit() || b == b'-')
+}
+fn open_child_mode(
+    parent: &File,
+    name: &str,
+    directory: bool,
+    security: &LocalAllocation,
+    disposition: u32,
+    writable: bool,
+    append: bool,
+) -> io::Result<File> {
     // Only literal single-component names may reach NtCreateFile. In
     // particular do not accept ADS colons, slashes, dot components or NUL.
-    if !matches!(name, ".anvilyn" | "audit.jsonl") {
+    if !matches!(name, ".anvilyn" | "audit.jsonl") && !archive_name(name) {
         return Err(invalid("invalid private audit component"));
     }
     let wide = name.encode_utf16().collect::<Vec<_>>();
@@ -316,7 +395,14 @@ fn open_child(
     let access = if directory {
         READ_CONTROL | FILE_READ_ATTRIBUTES | FILE_TRAVERSE | SYNCHRONIZE
     } else {
-        FILE_GENERIC_READ | FILE_APPEND_DATA
+        FILE_GENERIC_READ
+            | if writable {
+                FILE_GENERIC_WRITE
+            } else if append {
+                FILE_APPEND_DATA
+            } else {
+                0
+            }
     };
     let creation_options = FILE_SYNCHRONOUS_IO_NONALERT
         | if directory {
@@ -330,8 +416,13 @@ fn open_child(
     let mut handle = null_mut();
     let mut status_block = IO_STATUS_BLOCK::default();
     // SAFETY: parent owns the live root handle; counted UTF-16, attributes,
-    // descriptor and outputs remain alive. FILE_CREATE never opens existing
-    // data, and no overwrite, delete-on-close or handle-inheritance is enabled.
+    // descriptor and outputs remain alive. Disposition is FILE_CREATE or FILE_OPEN,
+    // never overwrite/delete-on-close. Existing opens supply no creation descriptor.
+    // No handle inheritance is enabled; owner overwrite access is a separate mode.
+    if disposition == FILE_OPEN {
+        attributes.SecurityDescriptor = null_mut();
+        attributes.Attributes = OBJ_CASE_INSENSITIVE;
+    }
     let mut status = unsafe {
         NtCreateFile(
             &mut handle,
@@ -341,13 +432,17 @@ fn open_child(
             null(),
             FILE_ATTRIBUTE_NORMAL,
             FILE_SHARE_READ | FILE_SHARE_WRITE,
-            FILE_CREATE,
-            creation_options,
+            disposition,
+            if disposition == FILE_OPEN && directory {
+                FILE_SYNCHRONOUS_IO_NONALERT | FILE_OPEN_REPARSE_POINT
+            } else {
+                creation_options
+            },
             null(),
             0,
         )
     };
-    if status == STATUS_OBJECT_NAME_COLLISION {
+    if status == STATUS_OBJECT_NAME_COLLISION && append {
         // Open the final object itself for inspection. Existing objects receive
         // no creation descriptor and no permission repair on this path.
         attributes.Attributes = OBJ_CASE_INSENSITIVE;

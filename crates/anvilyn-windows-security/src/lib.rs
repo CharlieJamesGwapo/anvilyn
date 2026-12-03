@@ -31,7 +31,23 @@ impl PrivateAudit {
         })
     }
 
-    /// The same retained append-only file handle validated by `verify`.
+    /// Existing-only owner maintenance path. Normal runtime handles stay append-only.
+    pub fn open_existing(root: &Path, writable: bool) -> io::Result<Self> {
+        Ok(Self {
+            inner: ffi::PrivateHandles::open_existing(root, writable)?,
+        })
+    }
+    /// Create-new private snapshot/receipt, or open an existing one read-only.
+    pub fn private_file(&self, name: &str, create: bool) -> io::Result<File> {
+        self.inner.private_file(name, create)
+    }
+    /// Validate a retained snapshot/receipt handle with the same strict policy.
+    pub fn verify_private(&self, file: &File) -> io::Result<()> {
+        self.inner.verify_private(file)
+    }
+
+    /// The retained handle validated by `verify`. Runtime opens remain append-only;
+    /// existing-only owner maintenance explicitly selects read-only or overwrite access.
     pub fn file(&self) -> &File {
         self.inner.file()
     }

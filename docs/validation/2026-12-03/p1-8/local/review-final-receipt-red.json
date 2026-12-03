@@ -1,0 +1,12 @@
+{
+  "command": [
+    "work/cargo",
+    "test",
+    "--locked",
+    "-p",
+    "anvilyn-storage",
+    "--lib",
+    "positional_receipt"
+  ],
+  "exit_code": 101
+}

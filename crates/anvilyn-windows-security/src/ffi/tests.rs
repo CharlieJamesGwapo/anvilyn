@@ -531,3 +531,66 @@ fn sdk_ace_flags_are_rejected_and_actual_kernel_normalization_is_observed() {
         }
     }
 }
+
+#[test]
+fn maintenance_existing_modes_do_not_create_and_runtime_stays_append_only() {
+    let root = tempfile::tempdir().unwrap();
+    assert!(PrivateHandles::open_existing(root.path(), false).is_err());
+    assert!(PrivateHandles::open_existing(root.path(), true).is_err());
+    assert!(!root.path().join(".anvilyn").exists());
+    let runtime = PrivateHandles::open(root.path()).unwrap();
+    assert!(runtime.file().set_len(0).is_err());
+    let read = PrivateHandles::open_existing(root.path(), false).unwrap();
+    assert!(
+        read.file()
+            .try_clone()
+            .unwrap()
+            .write_all(b"forbidden")
+            .is_err()
+    );
+    assert!(read.file().set_len(0).is_err());
+    let owner = PrivateHandles::open_existing(root.path(), true).unwrap();
+    owner.file().set_len(0).unwrap();
+    owner.verify().unwrap();
+}
+#[test]
+fn private_snapshots_are_create_only_protected_and_existing_reads_have_no_write_access() {
+    let root = tempfile::tempdir().unwrap();
+    let owner = PrivateHandles::open(root.path()).unwrap();
+    for name in ["recovery-test.jsonl", "recovery-test.receipt.json"] {
+        let mut file = owner.private_file(name, true).unwrap();
+        file.write_all(b"private").unwrap();
+        file.sync_all().unwrap();
+        owner.verify_private(&file).unwrap();
+        assert!(owner.private_file(name, true).is_err());
+        let mut read = owner.private_file(name, false).unwrap();
+        assert!(read.write_all(b"forbidden").is_err());
+        assert!(read.set_len(0).is_err());
+        let mut bytes = Vec::new();
+        read.read_to_end(&mut bytes).unwrap();
+        assert_eq!(bytes, b"private");
+    }
+    for name in [
+        "../bad",
+        "recovery-x:y.jsonl",
+        "audit.jsonl",
+        "recovery-Upper.jsonl",
+    ] {
+        assert!(owner.private_file(name, true).is_err());
+    }
+}
+#[test]
+fn retained_snapshot_revalidation_rejects_acl_tampering() {
+    let root = tempfile::tempdir().unwrap();
+    let owner = PrivateHandles::open(root.path()).unwrap();
+    let file = owner.private_file("recovery-tamper.jsonl", true).unwrap();
+    let sid = effective_sid().unwrap().text().unwrap();
+    set_path_security(
+        &root.path().join(".anvilyn/recovery-tamper.jsonl"),
+        &format!("D:P(A;;FA;;;{sid})(A;;FR;;;WD)"),
+        false,
+    )
+    .unwrap();
+    assert!(owner.verify_private(&file).is_err());
+    assert!(owner.private_file("recovery-tamper.jsonl", false).is_err());
+}

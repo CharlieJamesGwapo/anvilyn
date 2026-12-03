@@ -1,0 +1,13 @@
+{
+  "command": [
+    "work/cargo",
+    "test",
+    "--locked",
+    "-p",
+    "anvilyn-cli",
+    "--test",
+    "audit_owner",
+    "hyphenated"
+  ],
+  "exit_code": 101
+}

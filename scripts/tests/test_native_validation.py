@@ -199,6 +199,48 @@ class NativeValidationTests(unittest.TestCase):
             with self.subTest(value=value):
                 with self.assertRaises(release.ReleaseError):native._validate_windows_acl(value)
 
+    def test_recovery_evidence_requires_exact_private_original_intent_and_new_event(self):
+        import copy
+        original=b'private-invalid-record\xff'
+        event={"timestamp_ms":1,"operation":"audit_recover","outcome":"success","duration_ms":0}
+        intent={"schema_version":1,"archive":"recovery-native.jsonl","original_sha256":release._sha(original),"original_bytes":len(original),"intent":"verified_snapshot_before_active_reset; completion_not_attested"}
+        output={"schema_version":1,"scope":"owner_audit_recovery","active_reset_recorded":True,"snapshot":intent}
+        native._require_recovered_snapshot(original,original,json.dumps(intent).encode(),(json.dumps(event)+"\n").encode(),json.dumps(output).encode())
+        for mutation in ["snapshot","hash","bytes","operation","extra","empty","completion","schema_bool","output_schema_bool"]:
+            with self.subTest(mutation=mutation):
+                i=copy.deepcopy(intent);e=copy.deepcopy(event);o=copy.deepcopy(output);snapshot=original;active=None
+                if mutation=="snapshot":snapshot=original[:-1]
+                elif mutation=="hash":i["original_sha256"]="0"*64
+                elif mutation=="bytes":i["original_bytes"]+=1
+                elif mutation=="operation":e["operation"]="runtime_start"
+                elif mutation=="extra":e["secret"]="canary"
+                elif mutation=="empty":active=b""
+                elif mutation=="schema_bool":i["schema_version"]=True
+                elif mutation=="output_schema_bool":o["schema_version"]=True
+                else:o["active_reset_recorded"]=False
+                with self.assertRaises(release.ReleaseError):native._require_recovered_snapshot(original,snapshot,json.dumps(i).encode(),active if active is not None else (json.dumps(e)+"\n").encode(),json.dumps(o).encode())
+
+    def test_recovery_independent_verifier_rejects_wrong_types_duplicates_and_framing(self):
+        raw=b"original"
+        intent={"schema_version":1,"archive":"recovery-native.jsonl","original_sha256":release._sha(raw),"original_bytes":len(raw),"intent":"verified_snapshot_before_active_reset; completion_not_attested"}
+        output={"schema_version":1,"scope":"owner_audit_recovery","active_reset_recorded":True,"snapshot":intent}
+        for active in [b'{"timestamp_ms":"PRIVATE","operation":"audit_recover","outcome":"success","duration_ms":false}\n',b'{"timestamp_ms":1,"operation":"fake","operation":"audit_recover","outcome":"success","duration_ms":0}\n',b'{"timestamp_ms":1,"operation":"audit_recover","outcome":"success","duration_ms":0}']:
+            with self.subTest(active=active):
+                with self.assertRaises(release.ReleaseError):native._require_recovered_snapshot(raw,raw,json.dumps(intent).encode(),active,json.dumps(output).encode())
+
+    def test_recovery_requires_successful_actual_inspection_not_a_storage_error(self):
+        with tempfile.TemporaryDirectory() as d:
+            root=Path(d).resolve()
+            good={"result":{"isError":False,"structuredContent":{"root":str(root),"read_only":True,"technologies":["Rust"]}}}
+            native._require_recovery_inspection(good,root)
+            for bad in [{"result":{"isError":True,"structuredContent":{"error":{"code":"storage_error"}}}},{"result":{"isError":False,"structuredContent":{}}}]:
+                with self.assertRaises(release.ReleaseError):native._require_recovery_inspection(bad,root)
+
+    def test_recovery_privacy_checks_both_captured_channels(self):
+        with tempfile.TemporaryDirectory() as d:
+            root=Path(d).resolve();(root/"case.stdout").write_bytes(b"{}");(root/"case.stderr").write_bytes(b"NATIVE_RECOVERY_PRIVATE_CANARY")
+            with self.assertRaises(release.ReleaseError):native._require_recovery_channels(root,"case")
+
     def test_local_cannot_claim_github_execution(self):
         with self.assertRaises(release.ReleaseError) as e:
             native.runner_context("linux",environment={},host_platform="linux")
@@ -302,7 +344,7 @@ class NativeValidationTests(unittest.TestCase):
             self.assertEqual(value["execution_kind"],"local_calibration")
             self.assertFalse(value["native_github_execution"])
             self.assertEqual(value["checks"]["audit_permission_rejections"],{"status":"passed","case_count":2,"data_and_security_unchanged":True})
-            for name in ["cli_help","configuration_init","runtime_lifecycle","mcp_discovery","read_only_inspection","permission_denial","filesystem_confinement","portable_path_denials","audit","client_preview","guided_onboarding","task_context"]:
+            for name in ["cli_help","configuration_init","runtime_lifecycle","mcp_discovery","read_only_inspection","permission_denial","filesystem_confinement","portable_path_denials","audit","client_preview","guided_onboarding","task_context","audit_recovery"]:
                 self.assertEqual(value["checks"][name]["status"],"passed",name)
 
 if __name__=="__main__":unittest.main()

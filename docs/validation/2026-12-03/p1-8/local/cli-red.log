@@ -1,0 +1,45 @@
+
+running 3 tests
+test missing_health_does_not_create_audit_and_legacy_still_initializes ... FAILED
+test config_grants_and_unsafe_inputs_cannot_bypass_owner_boundary ... FAILED
+test corrupt_health_explicit_recovery_archive_check_and_runtime_resume ... FAILED
+
+failures:
+
+---- missing_health_does_not_create_audit_and_legacy_still_initializes stdout ----
+
+thread 'missing_health_does_not_create_audit_and_legacy_still_initializes' (3138687) panicked at crates/anvilyn-cli/tests/audit_owner.rs:8:65:
+assertion `left == right` failed
+  left: Some(2)
+ right: Some(1)
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+---- config_grants_and_unsafe_inputs_cannot_bypass_owner_boundary stdout ----
+
+thread 'config_grants_and_unsafe_inputs_cannot_bypass_owner_boundary' (3138685) panicked at crates/anvilyn-cli/tests/audit_owner.rs:22:136:
+assertion `left == right` failed
+  left: Some(2)
+ right: Some(1)
+
+---- corrupt_health_explicit_recovery_archive_check_and_runtime_resume stdout ----
+
+thread 'corrupt_health_explicit_recovery_archive_check_and_runtime_resume' (3138686) panicked at crates/anvilyn-cli/tests/audit_owner.rs:13:241:
+assertion `left == right` failed
+  left: Some(2)
+ right: Some(1)
+
+
+failures:
+    config_grants_and_unsafe_inputs_cannot_bypass_owner_boundary
+    corrupt_health_explicit_recovery_archive_check_and_runtime_resume
+    missing_health_does_not_create_audit_and_legacy_still_initializes
+
+test result: FAILED. 0 passed; 3 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.44s
+
+   Compiling anvilyn-storage v0.1.0 (/Users/a1234/Documents/Codex/2026-12-03/first-execution-sequence-1-initialize-repository/crates/anvilyn-storage)
+   Compiling anvilyn-audit v0.1.0 (/Users/a1234/Documents/Codex/2026-12-03/first-execution-sequence-1-initialize-repository/crates/anvilyn-audit)
+   Compiling anvilyn-mcp v0.1.0 (/Users/a1234/Documents/Codex/2026-12-03/first-execution-sequence-1-initialize-repository/crates/anvilyn-mcp)
+   Compiling anvilyn-cli v0.1.0 (/Users/a1234/Documents/Codex/2026-12-03/first-execution-sequence-1-initialize-repository/crates/anvilyn-cli)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 3.98s
+     Running tests/audit_owner.rs (target/debug/build/anvilyn-cli/fe3a094a2021d74b/out/audit_owner-fe3a094a2021d74b)
+error: test failed, to rerun pass `-p anvilyn-cli --test audit_owner`

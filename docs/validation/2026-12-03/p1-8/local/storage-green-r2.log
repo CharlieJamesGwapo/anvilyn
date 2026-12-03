@@ -1,0 +1,25 @@
+   Compiling anvilyn-storage v0.1.0 (/Users/a1234/Documents/Codex/2026-12-03/first-execution-sequence-1-initialize-repository/crates/anvilyn-storage)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.51s
+     Running unittests src/lib.rs (target/debug/build/anvilyn-storage/a5661b5fae87aaba/out/anvilyn_storage-a5661b5fae87aaba)
+
+running 7 tests
+test tests::truncated_tail_blocks_append_and_restart ... ok
+test tests::rejects_oversized_record_and_corrupt_tail ... ok
+test tests::roundtrip_newest_first_and_reopen ... ok
+test tests::private_permissions_and_no_symlink_storage ... ok
+test owner::tests::transaction_failure_boundaries_preserve_original_or_verified_snapshot ... ok
+test tests::concurrent_writers_keep_whole_records ... ok
+test tests::contended_audit_lock_fails_within_a_bounded_wait ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.52s
+
+     Running tests/owner.rs (target/debug/build/anvilyn-storage/8b9b7dad6e209975/out/owner-8b9b7dad6e209975)
+
+running 5 tests
+test inspection_and_recovery_never_create_missing_storage ... ok
+test stale_hash_readonly_mode_and_unsafe_labels_cannot_mutate ... ok
+test collision_or_tampered_archive_receipt_fails_closed ... ok
+test recovery_preserves_exact_corruption_and_existing_writer_can_resume ... ok
+test unix_maintenance_rejects_links_and_insecure_modes_and_creates_private_snapshots ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.06s

@@ -36,3 +36,7 @@ ANVILYN_OPEN_SOURCE_EXCELLENCE_ROADMAP.md and ANVILYN_NEXT_GENERATION_RELEASE_PL
 ## Selected increment: P1.7 task-focused context
 
 Implemented CLI plan/verify selects bounded literal excerpts with line attribution, reasons, explicit omissions and sanitized-view receipts. Native acceptance is source-bound in ANVILYN_P1_7_TASK_CONTEXT_ACCEPTANCE_REPORT.md; implementing a check does not mean it passed. Current policy and mandatory audit remain authoritative. Proposed P1.8: audit resilience design with explicit owner-approved retention/recovery, evidence preservation and fail-closed regression tests. No automatic history deletion, execution grant, background service or new MCP tool is authorized by this roadmap. Investigate the original unexplained P1.6 Windows help capture before public release; human/client release gates remain separate.
+
+## Selected increment: P1.8 audit resilience
+
+Owner-only audit health and hash/consent-bound snapshot-before-reset recovery are implemented and under source-specific acceptance. History is preserved in private create-only evidence; no automatic deletion, retention purge, permission repair or generic write capability. Next proposed increment P1.9: an offline audit-evidence viewer/verification workflow across specifically selected snapshots and active history, preserving raw-data privacy and explicit authenticity limits. Human release/contact/client/license/publisher decisions remain separate.

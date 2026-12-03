@@ -1,0 +1,12 @@
+{
+  "command": [
+    "work/cargo",
+    "test",
+    "--locked",
+    "-p",
+    "anvilyn-storage",
+    "--test",
+    "owner"
+  ],
+  "exit_code": 101
+}

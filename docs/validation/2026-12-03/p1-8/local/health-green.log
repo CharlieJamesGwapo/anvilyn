@@ -1,0 +1,10 @@
+   Compiling anvilyn-audit v0.1.0 (/Users/a1234/Documents/Codex/2026-12-03/first-execution-sequence-1-initialize-repository/crates/anvilyn-audit)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.54s
+     Running tests/health.rs (target/debug/build/anvilyn-audit/a54f229172af16d5/out/health-a54f229172af16d5)
+
+running 3 tests
+test health_is_existing_only_and_scans_all_records_without_echo ... ok
+test duplicates_unknown_operations_extra_fields_and_incomplete_lines_are_invalid ... ok
+test recovery_receipt_proves_snapshot_not_historical_authenticity_and_runtime_resumes ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s

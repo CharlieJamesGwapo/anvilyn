@@ -68,3 +68,7 @@ Milestone8B ran real Linux/Windows downloaded-artifact execution and source/secu
 ### Bounded audit concurrency test contract
 
 Production audit lock acquisition fails closed after one second; hot competing durable writers can legitimately time out. The whole-record concurrency test retains four writers and80exact once-only records, using only bounded test-driver retries for the specific pre-write lock-acquisition timeout. Other I/O/ACL/errors or exhausted deadlines fail; the separate forced-contention test requires timeout with no record, then successful resume. No runtime retry, longer production deadline or weaker ACL is introduced. Native P1.7 failure and resolution evidence is retained in its source-bound report.
+
+## P1.8 owner recovery verification
+
+The CLI_REFERENCE.md P1.8 section is the operational guide. Never exercise recovery against maintainer history during validation; create a credential-free synthetic project. Native extracted candidates must prove no-create/no-append health, full corrupt diagnostic/redaction, blocked normal startup, consent/hash denials preserving bytes, exact private raw snapshot/intent and one new metadata event, independent snapshot/receipt ACLs, archive hash validation, resumed MCP/EOF and no MCP recovery exposure. Every failure remains failed; no retry-until-green or security relaxation. Archive members stay64 by extending existing guides. Raw recovery snapshots are not release artifacts.

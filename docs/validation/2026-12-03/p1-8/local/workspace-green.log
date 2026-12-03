@@ -1,0 +1,2 @@
+error: cannot update the lock file /Users/a1234/Documents/Codex/2026-12-03/first-execution-sequence-1-initialize-repository/Cargo.lock because --locked was passed to prevent this
+help: to generate the lock file without accessing the network, remove the --locked flag and use --offline instead.

@@ -1,0 +1,324 @@
+[
+  {
+    "source": "work/p1-8/validation-r2/local/checks.json",
+    "curated": "local-checks.json",
+    "raw_sha256": "ee2811bf03d68f0a72ee9054d9936898791d03b9aa3a58f4ad1a32a383012ae2",
+    "curated_sha256": "ee2811bf03d68f0a72ee9054d9936898791d03b9aa3a58f4ad1a32a383012ae2",
+    "normalization": "none"
+  },
+  {
+    "source": "work/p1-8/validation-r2/commands.json",
+    "curated": "local-additional-checks.json",
+    "raw_sha256": "21c0e9d013294616f22cdcfd7f2f15e15b1ce47985156e724298d73cc7f1e638",
+    "curated_sha256": "21c0e9d013294616f22cdcfd7f2f15e15b1ce47985156e724298d73cc7f1e638",
+    "normalization": "none"
+  },
+  {
+    "source": "work/p1-8/security/commands.json",
+    "curated": "security-commands.json",
+    "raw_sha256": "6bb98a21a0e7d2c300f81aecf1b576315c6588a5768466ee0efd891303a52cd2",
+    "curated_sha256": "6bb98a21a0e7d2c300f81aecf1b576315c6588a5768466ee0efd891303a52cd2",
+    "normalization": "none"
+  },
+  {
+    "source": "work/p1-8/security/audit.json",
+    "curated": "security-audit.json",
+    "raw_sha256": "dd5a53f2369e4acdb442badddfd6a0ae37046349fa236e958e490a62de52f65d",
+    "curated_sha256": "dd5a53f2369e4acdb442badddfd6a0ae37046349fa236e958e490a62de52f65d",
+    "normalization": "none"
+  },
+  {
+    "source": "work/p1-8/security/audit-identity.json",
+    "curated": "security-audit-identity.json",
+    "raw_sha256": "4ec955b6fef9d66011de18b3475287542d927b67bd4d0c57901cb3969c2456f1",
+    "curated_sha256": "4ec955b6fef9d66011de18b3475287542d927b67bd4d0c57901cb3969c2456f1",
+    "normalization": "none"
+  },
+  {
+    "source": "work/p1-8/security/notices.json",
+    "curated": "security-notices.json",
+    "raw_sha256": "49e7b04ae5a6addcef3001aad637b0bd7f6a5c422f30da49a0ad4d90e13d4c19",
+    "curated_sha256": "49e7b04ae5a6addcef3001aad637b0bd7f6a5c422f30da49a0ad4d90e13d4c19",
+    "normalization": "none"
+  },
+  {
+    "source": "work/p1-8/security/maintainer-readiness.json",
+    "curated": "security-maintainer-readiness.json",
+    "raw_sha256": "139c34c295246fd98578a1bfe1d223e0d5d198f40d3538b4eab6ff89015422e0",
+    "curated_sha256": "139c34c295246fd98578a1bfe1d223e0d5d198f40d3538b4eab6ff89015422e0",
+    "normalization": "none"
+  },
+  {
+    "source": "work/p1-8/cli-green.log",
+    "curated": "cli-green.log",
+    "raw_sha256": "2c5e2fe7f0abc0a422679f622af5282d22e877673ac8685e07f172ebc36dfcf7",
+    "curated_sha256": "1960cbed37eb6c56625c9755030459a90d05a998ecc306bd339fd3d6803f12fc",
+    "normalization": "trailing whitespace/terminal empty lines only"
+  },
+  {
+    "source": "work/p1-8/cli-red.log",
+    "curated": "cli-red.log",
+    "raw_sha256": "ed07fef2aa863931841781e1c5adaed78c3f2164dd26c7a43057263a4081b8cc",
+    "curated_sha256": "ed07fef2aa863931841781e1c5adaed78c3f2164dd26c7a43057263a4081b8cc",
+    "normalization": "none"
+  },
+  {
+    "source": "work/p1-8/health-green.log",
+    "curated": "health-green.log",
+    "raw_sha256": "bec858664807c84d50737517bfb2b8bc7cf86ac9bf166c3b219ce392c3fe7fe8",
+    "curated_sha256": "2e239abfb125cbb90acb0c14a0ba2545e350747c181efc01501842fec9f1954f",
+    "normalization": "trailing whitespace/terminal empty lines only"
+  },
+  {
+    "source": "work/p1-8/health-red.log",
+    "curated": "health-red.log",
+    "raw_sha256": "7c76e17cb05d2129eb5c17caa1418943bc0b6af03d7ad0d9db7d6d06e90532bc",
+    "curated_sha256": "7c76e17cb05d2129eb5c17caa1418943bc0b6af03d7ad0d9db7d6d06e90532bc",
+    "normalization": "none"
+  },
+  {
+    "source": "work/p1-8/native-green.log",
+    "curated": "native-green.log",
+    "raw_sha256": "b3bad86654fae472c5a33e8a7067cb992988d12afb6b00761ad6b0abe5691783",
+    "curated_sha256": "b3bad86654fae472c5a33e8a7067cb992988d12afb6b00761ad6b0abe5691783",
+    "normalization": "none"
+  },
+  {
+    "source": "work/p1-8/native-red.log",
+    "curated": "native-red.log",
+    "raw_sha256": "d8fcb63dae78a6333c35f4fdab382fd77a75a046a0bc51879695fa3b5831a6d6",
+    "curated_sha256": "d8fcb63dae78a6333c35f4fdab382fd77a75a046a0bc51879695fa3b5831a6d6",
+    "normalization": "none"
+  },
+  {
+    "source": "work/p1-8/review-audit-red.log",
+    "curated": "review-audit-red.log",
+    "raw_sha256": "110fa7ac71637e481807c1ad8099ada1d1853e5fdfb6911986450681b5e4125c",
+    "curated_sha256": "110fa7ac71637e481807c1ad8099ada1d1853e5fdfb6911986450681b5e4125c",
+    "normalization": "none"
+  },
+  {
+    "source": "work/p1-8/review-cli-red.log",
+    "curated": "review-cli-red.log",
+    "raw_sha256": "8ef97c41b2733ad9f1bb5edba27e7bcf07852b63360053bcab1ce65a3408f0c5",
+    "curated_sha256": "8ef97c41b2733ad9f1bb5edba27e7bcf07852b63360053bcab1ce65a3408f0c5",
+    "normalization": "none"
+  },
+  {
+    "source": "work/p1-8/review-final-receipt-red.log",
+    "curated": "review-final-receipt-red.log",
+    "raw_sha256": "fc2ba79fa099977c52d43ebf62508e13f1da53ad248f3e9928fe2a3244b991d3",
+    "curated_sha256": "fc2ba79fa099977c52d43ebf62508e13f1da53ad248f3e9928fe2a3244b991d3",
+    "normalization": "none"
+  },
+  {
+    "source": "work/p1-8/review-native-green.log",
+    "curated": "review-native-green.log",
+    "raw_sha256": "1472d833a82f4cde6986b3be0ad278070316ddb2207e4ad3f0825a69b6084a97",
+    "curated_sha256": "1472d833a82f4cde6986b3be0ad278070316ddb2207e4ad3f0825a69b6084a97",
+    "normalization": "none"
+  },
+  {
+    "source": "work/p1-8/review-native-red.log",
+    "curated": "review-native-red.log",
+    "raw_sha256": "cf3353295cc3c319634f8581061773eecfa54b5604d5611942b9d9b9f4caec8b",
+    "curated_sha256": "cf3353295cc3c319634f8581061773eecfa54b5604d5611942b9d9b9f4caec8b",
+    "normalization": "none"
+  },
+  {
+    "source": "work/p1-8/review-rust-green.log",
+    "curated": "review-rust-green.log",
+    "raw_sha256": "5e989cd822ea3dc331b109faf4446ab5b59649c07552a49b6ac14b09aa733272",
+    "curated_sha256": "5e989cd822ea3dc331b109faf4446ab5b59649c07552a49b6ac14b09aa733272",
+    "normalization": "none"
+  },
+  {
+    "source": "work/p1-8/review-rust-red.log",
+    "curated": "review-rust-red.log",
+    "raw_sha256": "164e4c6a9392786f403c456660c3602d5c27983ddb9df257873ff9078ebcf394",
+    "curated_sha256": "164e4c6a9392786f403c456660c3602d5c27983ddb9df257873ff9078ebcf394",
+    "normalization": "none"
+  },
+  {
+    "source": "work/p1-8/review-storage-red.log",
+    "curated": "review-storage-red.log",
+    "raw_sha256": "b5265ca576bb2ab5221ae218a44645e7afbac210a40e8b1a9323e18bd34ee3cf",
+    "curated_sha256": "b5265ca576bb2ab5221ae218a44645e7afbac210a40e8b1a9323e18bd34ee3cf",
+    "normalization": "none"
+  },
+  {
+    "source": "work/p1-8/review-windows-check.log",
+    "curated": "review-windows-check.log",
+    "raw_sha256": "f6eca9b002c3e9635d9dfcb9e1b1e4a8621b3ee21cf55bedc0104ceaafee247c",
+    "curated_sha256": "f6eca9b002c3e9635d9dfcb9e1b1e4a8621b3ee21cf55bedc0104ceaafee247c",
+    "normalization": "none"
+  },
+  {
+    "source": "work/p1-8/snapshot-recheck-green.log",
+    "curated": "snapshot-recheck-green.log",
+    "raw_sha256": "7d93f7becc850ce6a73c81ef20993303795f3e553618977583179cd8028949b0",
+    "curated_sha256": "7d93f7becc850ce6a73c81ef20993303795f3e553618977583179cd8028949b0",
+    "normalization": "none"
+  },
+  {
+    "source": "work/p1-8/snapshot-recheck-red.log",
+    "curated": "snapshot-recheck-red.log",
+    "raw_sha256": "b14ec88c9948555fd71038088f190de873996724ee76dfe1acfdcf5cecbb6e86",
+    "curated_sha256": "b14ec88c9948555fd71038088f190de873996724ee76dfe1acfdcf5cecbb6e86",
+    "normalization": "none"
+  },
+  {
+    "source": "work/p1-8/storage-green-r2.log",
+    "curated": "storage-green-r2.log",
+    "raw_sha256": "f8f0010d9274f540a740347645cd0e82d8dac8b555939678200c9b1d97733c83",
+    "curated_sha256": "248357bf2c255ea3c538a351f6bfa590e0b92448c4e9f2eb43c31cd37c3a7f0d",
+    "normalization": "trailing whitespace/terminal empty lines only"
+  },
+  {
+    "source": "work/p1-8/storage-green.log",
+    "curated": "storage-green.log",
+    "raw_sha256": "e835b9f5ae67c2870bfeb573de9382c235971062afc4d9e0d0e57d24968be408",
+    "curated_sha256": "e835b9f5ae67c2870bfeb573de9382c235971062afc4d9e0d0e57d24968be408",
+    "normalization": "none"
+  },
+  {
+    "source": "work/p1-8/storage-red.log",
+    "curated": "storage-red.log",
+    "raw_sha256": "10fc0040b99f79861a698ec89ed702804b87a749a6357aaac2577c19cb9119c0",
+    "curated_sha256": "10fc0040b99f79861a698ec89ed702804b87a749a6357aaac2577c19cb9119c0",
+    "normalization": "none"
+  },
+  {
+    "source": "work/p1-8/windows-cross.log",
+    "curated": "windows-cross.log",
+    "raw_sha256": "58e04e024ead1121bbf75b6237549ea2e13be780a86d4f87e4e45e0d3c001f9b",
+    "curated_sha256": "58e04e024ead1121bbf75b6237549ea2e13be780a86d4f87e4e45e0d3c001f9b",
+    "normalization": "none"
+  },
+  {
+    "source": "work/p1-8/windows-r2.log",
+    "curated": "windows-r2.log",
+    "raw_sha256": "a097dd6e3f1275639ca3777ef54b745498119b3dd7455b20c6c47acf146c1774",
+    "curated_sha256": "a097dd6e3f1275639ca3777ef54b745498119b3dd7455b20c6c47acf146c1774",
+    "normalization": "none"
+  },
+  {
+    "source": "work/p1-8/windows-r3.log",
+    "curated": "windows-r3.log",
+    "raw_sha256": "0b3622eba4c70c9c205c7a02c3239ef30127910ad48c7a580ddb8ee033b469d2",
+    "curated_sha256": "0b3622eba4c70c9c205c7a02c3239ef30127910ad48c7a580ddb8ee033b469d2",
+    "normalization": "none"
+  },
+  {
+    "source": "work/p1-8/workspace-green.log",
+    "curated": "workspace-green.log",
+    "raw_sha256": "a097dd6e3f1275639ca3777ef54b745498119b3dd7455b20c6c47acf146c1774",
+    "curated_sha256": "a097dd6e3f1275639ca3777ef54b745498119b3dd7455b20c6c47acf146c1774",
+    "normalization": "none"
+  },
+  {
+    "source": "work/p1-8/workspace-r2.log",
+    "curated": "workspace-r2.log",
+    "raw_sha256": "a097dd6e3f1275639ca3777ef54b745498119b3dd7455b20c6c47acf146c1774",
+    "curated_sha256": "a097dd6e3f1275639ca3777ef54b745498119b3dd7455b20c6c47acf146c1774",
+    "normalization": "none"
+  },
+  {
+    "source": "work/p1-8/workspace-r3.log",
+    "curated": "workspace-r3.log",
+    "raw_sha256": "40ad6b05963648cc43bc2ffa5b9fc68a54ced6401c09cfaf6acdf01df400b813",
+    "curated_sha256": "40ad6b05963648cc43bc2ffa5b9fc68a54ced6401c09cfaf6acdf01df400b813",
+    "normalization": "none"
+  },
+  {
+    "source": "work/p1-8/cli-red.json",
+    "curated": "cli-red.json",
+    "raw_sha256": "55d04a4222f78c6b3f3205e6cb8c3a1a49a994104be13e23b8e305f8421aa3d0",
+    "curated_sha256": "55d04a4222f78c6b3f3205e6cb8c3a1a49a994104be13e23b8e305f8421aa3d0",
+    "normalization": "none"
+  },
+  {
+    "source": "work/p1-8/health-red.json",
+    "curated": "health-red.json",
+    "raw_sha256": "7ce815a701b57e6baf4d0bb2cf62aad2099e88a6dcd7386be51b210493347969",
+    "curated_sha256": "7ce815a701b57e6baf4d0bb2cf62aad2099e88a6dcd7386be51b210493347969",
+    "normalization": "none"
+  },
+  {
+    "source": "work/p1-8/review-audit-red.json",
+    "curated": "review-audit-red.json",
+    "raw_sha256": "7ce815a701b57e6baf4d0bb2cf62aad2099e88a6dcd7386be51b210493347969",
+    "curated_sha256": "7ce815a701b57e6baf4d0bb2cf62aad2099e88a6dcd7386be51b210493347969",
+    "normalization": "none"
+  },
+  {
+    "source": "work/p1-8/review-cli-red.json",
+    "curated": "review-cli-red.json",
+    "raw_sha256": "b4ef5bca4dc39929d78c1aefddb7dfb5f75de50fc066826fd8c61603bf217e6e",
+    "curated_sha256": "b4ef5bca4dc39929d78c1aefddb7dfb5f75de50fc066826fd8c61603bf217e6e",
+    "normalization": "none"
+  },
+  {
+    "source": "work/p1-8/review-final-receipt-red.json",
+    "curated": "review-final-receipt-red.json",
+    "raw_sha256": "5a84c8aa1658a206c8e1140d7f0c9b7a2434ea0b1c7411573b78e345f04b9672",
+    "curated_sha256": "5a84c8aa1658a206c8e1140d7f0c9b7a2434ea0b1c7411573b78e345f04b9672",
+    "normalization": "none"
+  },
+  {
+    "source": "work/p1-8/review-native-red.json",
+    "curated": "review-native-red.json",
+    "raw_sha256": "3ac8cdc241ce5bf704327a57fe97887f5466913afe4db0100d28eb5b53bed451",
+    "curated_sha256": "3ac8cdc241ce5bf704327a57fe97887f5466913afe4db0100d28eb5b53bed451",
+    "normalization": "none"
+  },
+  {
+    "source": "work/p1-8/review-rust-red.json",
+    "curated": "review-rust-red.json",
+    "raw_sha256": "d4857172b761c100b136c4ffb2f9fe5a3aad1098c4db5bdaa88d8151ba1c901b",
+    "curated_sha256": "d4857172b761c100b136c4ffb2f9fe5a3aad1098c4db5bdaa88d8151ba1c901b",
+    "normalization": "none"
+  },
+  {
+    "source": "work/p1-8/review-storage-red.json",
+    "curated": "review-storage-red.json",
+    "raw_sha256": "5218a7b5afb63e26c24dbbe075a40a7ab53cf90c92d0b0a4788e2472011606a4",
+    "curated_sha256": "5218a7b5afb63e26c24dbbe075a40a7ab53cf90c92d0b0a4788e2472011606a4",
+    "normalization": "none"
+  },
+  {
+    "source": "work/p1-8/snapshot-recheck-red.json",
+    "curated": "snapshot-recheck-red.json",
+    "raw_sha256": "ba8c5b08bdc4355eb3677e18bf6d47d91a7cb83b2c59b1032f4cd42433fae0c3",
+    "curated_sha256": "ba8c5b08bdc4355eb3677e18bf6d47d91a7cb83b2c59b1032f4cd42433fae0c3",
+    "normalization": "none"
+  },
+  {
+    "source": "work/p1-8/storage-red.json",
+    "curated": "storage-red.json",
+    "raw_sha256": "48de6f32235d44e096cfca9ba69fb2cb0470275a78232c324f562166c0ecdcaa",
+    "curated_sha256": "48de6f32235d44e096cfca9ba69fb2cb0470275a78232c324f562166c0ecdcaa",
+    "normalization": "none"
+  },
+  {
+    "source": "work/p1-8/validation-r2/local/rust-tests.log",
+    "curated": "rust-tests.log",
+    "raw_sha256": "7552fc3d42d03055dcc0844101dd3e9186238d2616964ff982eae653d9c8f690",
+    "curated_sha256": "83ebc635f301225fc2fc27e3d9f9290ffb1f46c10550e31f5e3e5cd8f8804798",
+    "normalization": "trailing whitespace/terminal empty lines only"
+  },
+  {
+    "source": "work/p1-8/validation-r2/local/release-tests.log",
+    "curated": "tooling-tests.log",
+    "raw_sha256": "f9ce538802e941c0f39956320a2ff4ec97467965ed4cb02cf4639a73c5039411",
+    "curated_sha256": "f9ce538802e941c0f39956320a2ff4ec97467965ed4cb02cf4639a73c5039411",
+    "normalization": "none"
+  },
+  {
+    "source": "work/p1-8/validation-r2/msrv-tests.stdout",
+    "curated": "msrv-tests.log",
+    "raw_sha256": "f075796c3588be3a72e6d84bcc13d45cef7ce3b22ecc497fb813bf2b28cdb9d4",
+    "curated_sha256": "0174007dbf18bb4f95ae1edf78011709b3244a2101fa9526021398b50f47c491",
+    "normalization": "trailing whitespace/terminal empty lines only"
+  }
+]

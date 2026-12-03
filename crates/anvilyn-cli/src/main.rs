@@ -1,4 +1,5 @@
 //! Owner CLI. MCP never exposes installation or permission-changing commands.
+mod audit_owner;
 mod client_preview;
 mod context_planning;
 mod doctor;
@@ -60,10 +61,13 @@ enum Commands {
     },
     #[command(subcommand)]
     Skills(Skills),
-    /// Query recent local metadata-only audit records.
+    /// Query audit metadata, inspect health, or explicitly preserve history and reset.
+    #[command(args_conflicts_with_subcommands = true)]
     Audit {
         #[arg(long, default_value_t = 20)]
         limit: usize,
+        #[command(subcommand)]
+        command: Option<AuditCommand>,
     },
     /// Inspect configured capability policy without starting a runtime or writing audit state.
     #[command(subcommand)]
@@ -73,6 +77,24 @@ enum Commands {
     Policy(PolicyCommand),
     #[command(subcommand)]
     Config(ConfigCommand),
+}
+#[derive(Subcommand)]
+enum AuditCommand {
+    /// Inspect existing private audit bytes without creating storage or appending events.
+    Health {
+        #[arg(long, allow_hyphen_values = true)]
+        archive: Option<String>,
+    },
+    /// Preserve raw history in a new private snapshot before resetting the active log.
+    Recover {
+        #[arg(long, allow_hyphen_values = true)]
+        archive: String,
+        #[arg(long, allow_hyphen_values = true)]
+        expect_sha256: String,
+        /// Explicit owner consent; never available through MCP.
+        #[arg(long)]
+        allow_write: bool,
+    },
 }
 #[derive(Subcommand)]
 enum SecurityCommand {
@@ -165,7 +187,9 @@ fn main() {
         Err(_) => Err(anyhow::anyhow!("runtime initialization failed")),
     };
     if let Err(error) = result {
-        if error.is::<context_planning::SourcesNotFresh>() {
+        if error.is::<context_planning::SourcesNotFresh>()
+            || error.is::<audit_owner::HealthFailed>()
+        {
             std::process::exit(1);
         }
         let (code, message) = if let Some(e) = error.downcast_ref::<Error>() {
@@ -184,6 +208,19 @@ fn main() {
     }
 }
 async fn run(cli: Cli) -> anyhow::Result<()> {
+    if let Commands::Audit {
+        command: Some(command),
+        ..
+    } = &cli.command
+    {
+        let (report, ready) = audit_owner::run(cli.config.as_deref(), command)?;
+        print(report, cli.json)?;
+        return if ready {
+            Ok(())
+        } else {
+            Err(audit_owner::HealthFailed.into())
+        };
+    }
     if matches!(cli.command, Commands::Onboard) {
         let diagnosis = onboarding::diagnose(cli.config.as_deref());
         print(diagnosis.report, cli.json)?;
@@ -277,7 +314,10 @@ async fn run(cli: Cli) -> anyhow::Result<()> {
         } => owner_operation(&runtime, "project_context", || {
             context_planning::run(&runtime.policy, &command)
         }),
-        Commands::Audit { limit } => runtime.invoke("audit_recent", json!({"limit":limit})),
+        Commands::Audit {
+            limit,
+            command: None,
+        } => runtime.invoke("audit_recent", json!({"limit":limit})),
         Commands::Skills(Skills::List) => runtime.invoke("skills_list", json!({})),
         Commands::Skills(Skills::Validate) => runtime.invoke("skills_validate", json!({})),
         Commands::Skills(Skills::Inspect { name }) => {

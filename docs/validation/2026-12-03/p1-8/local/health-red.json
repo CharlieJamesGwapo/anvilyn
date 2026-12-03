@@ -1,0 +1,12 @@
+{
+  "command": [
+    "work/cargo",
+    "test",
+    "--locked",
+    "-p",
+    "anvilyn-audit",
+    "--test",
+    "health"
+  ],
+  "exit_code": 101
+}

@@ -1,0 +1,9 @@
+{
+  "command": [
+    "work/cargo",
+    "test",
+    "--workspace",
+    "--locked"
+  ],
+  "exit_code": 101
+}

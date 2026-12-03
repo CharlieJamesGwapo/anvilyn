@@ -1,0 +1,22 @@
+
+running 1 test
+test owner::tests::positional_receipt_cannot_pass_final_reset_validation ... FAILED
+
+failures:
+
+---- owner::tests::positional_receipt_cannot_pass_final_reset_validation stdout ----
+
+thread 'owner::tests::positional_receipt_cannot_pass_final_reset_validation' (3175684) panicked at crates/anvilyn-storage/src/owner.rs:331:396:
+assertion failed: result.is_err()
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    owner::tests::positional_receipt_cannot_pass_final_reset_validation
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 8 filtered out; finished in 0.03s
+
+   Compiling anvilyn-storage v0.1.0 (/Users/a1234/Documents/Codex/2026-12-03/first-execution-sequence-1-initialize-repository/crates/anvilyn-storage)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.36s
+     Running unittests src/lib.rs (target/debug/build/anvilyn-storage/a5661b5fae87aaba/out/anvilyn_storage-a5661b5fae87aaba)
+error: test failed, to rerun pass `-p anvilyn-storage --lib`

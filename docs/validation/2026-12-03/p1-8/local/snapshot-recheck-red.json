@@ -1,0 +1,12 @@
+{
+  "command": [
+    "work/cargo",
+    "test",
+    "--offline",
+    "-p",
+    "anvilyn-storage",
+    "--lib",
+    "owner::tests::altered_snapshot"
+  ],
+  "exit_code": 101
+}

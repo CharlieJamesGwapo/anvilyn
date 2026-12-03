@@ -1,10 +1,12 @@
 //! Metadata-only invocation audit. Arguments, content and environment are never accepted.
+mod health;
 use anvilyn_core::{Error, Result};
+pub use health::{HealthReport, health, recover};
 use serde::{Deserialize, Serialize};
 use serde_json::Value;
 use std::path::Path;
 
-#[derive(Debug, Clone, Copy, Serialize, Deserialize, PartialEq)]
+#[derive(Debug, Clone, Copy, Serialize, PartialEq)]
 #[serde(rename_all = "snake_case")]
 pub enum Outcome {
     Started,
@@ -13,13 +15,58 @@ pub enum Outcome {
     Invalid,
     Error,
 }
-#[derive(Debug, Clone, Serialize, Deserialize)]
-#[serde(deny_unknown_fields)]
+#[derive(Debug, Clone, Serialize)]
 pub struct Record {
     pub timestamp_ms: u64,
     pub operation: String,
     pub outcome: Outcome,
     pub duration_ms: u64,
+}
+// Decode the declared JSON shapes only; derived enum/struct decoding also accepts
+// object-valued unit variants and positional arrays, which are not this wire format.
+impl<'de> Deserialize<'de> for Outcome {
+    fn deserialize<D: serde::Deserializer<'de>>(d: D) -> std::result::Result<Self, D::Error> {
+        match String::deserialize(d)?.as_str() {
+            "started" => Ok(Self::Started),
+            "success" => Ok(Self::Success),
+            "denied" => Ok(Self::Denied),
+            "invalid" => Ok(Self::Invalid),
+            "error" => Ok(Self::Error),
+            _ => Err(serde::de::Error::custom("invalid audit outcome")),
+        }
+    }
+}
+impl<'de> Deserialize<'de> for Record {
+    fn deserialize<D: serde::Deserializer<'de>>(d: D) -> std::result::Result<Self, D::Error> {
+        #[derive(Deserialize)]
+        #[serde(deny_unknown_fields)]
+        struct Fields {
+            timestamp_ms: u64,
+            operation: String,
+            outcome: Outcome,
+            duration_ms: u64,
+        }
+        struct Object;
+        impl<'de> serde::de::Visitor<'de> for Object {
+            type Value = Record;
+            fn expecting(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+                f.write_str("a metadata record object")
+            }
+            fn visit_map<A: serde::de::MapAccess<'de>>(
+                self,
+                map: A,
+            ) -> std::result::Result<Record, A::Error> {
+                let f = Fields::deserialize(serde::de::value::MapAccessDeserializer::new(map))?;
+                Ok(Record {
+                    timestamp_ms: f.timestamp_ms,
+                    operation: f.operation,
+                    outcome: f.outcome,
+                    duration_ms: f.duration_ms,
+                })
+            }
+        }
+        d.deserialize_map(Object)
+    }
 }
 #[derive(Clone)]
 pub struct Audit {
@@ -35,7 +82,7 @@ impl Audit {
         Ok(audit)
     }
     pub fn record(&self, operation: &str, outcome: Outcome, duration_ms: u64) -> Result<()> {
-        let operation = if known(operation) {
+        let operation = if known(operation) && operation != "audit_recover" {
             operation
         } else {
             "unknown"
@@ -85,6 +132,7 @@ fn known(name: &str) -> bool {
         || [
             "runtime_start",
             "runtime_stop",
+            "audit_recover",
             "unknown",
             "skills_install",
             "skills_inspect",

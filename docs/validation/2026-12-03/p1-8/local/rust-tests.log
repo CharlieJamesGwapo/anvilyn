@@ -1,0 +1,403 @@
+   Compiling anvilyn-storage v0.1.0 (/Users/a1234/Documents/Codex/2026-12-03/first-execution-sequence-1-initialize-repository/crates/anvilyn-storage)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.86s
+     Running unittests src/lib.rs (target/debug/build/anvilyn-audit/a8cb72fdc7358dd6/out/anvilyn_audit-a8cb72fdc7358dd6)
+
+running 2 tests
+test tests::tampered_records_cannot_echo_secret_fields ... ok
+test tests::invocation_outcomes_survive_restart_without_secrets ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running tests/health.rs (target/debug/build/anvilyn-audit/b4d315b5982c69a4/out/health-b4d315b5982c69a4)
+
+running 8 tests
+test recovery_request_is_validated_before_opening_a_missing_store ... ok
+test metadata_requires_named_object_and_string_outcome_and_inputs_validate_before_open ... ok
+test health_is_existing_only_and_scans_all_records_without_echo ... ok
+test normal_invocation_writer_cannot_impersonate_recovery_event ... ok
+test duplicates_unknown_operations_extra_fields_and_incomplete_lines_are_invalid ... ok
+test recovery_receipt_proves_snapshot_not_historical_authenticity_and_runtime_resumes ... ok
+test capacity_boundary_and_oversized_storage_are_distinct ... ok
+test busy_health_does_not_create_recovery_evidence_or_append ... ok
+
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.01s
+
+     Running unittests src/main.rs (target/debug/build/anvilyn-cli/134e92b58778ccab/out/anvilyn-134e92b58778ccab)
+
+running 2 tests
+test doctor::tests::optional_warning_has_warning_severity_and_does_not_become_a_required_failure ... ok
+test doctor::tests::an_error_forces_failure_even_without_a_failed_finding_and_cannot_echo_details ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/audit_owner.rs (target/debug/build/anvilyn-cli/fe3a094a2021d74b/out/audit_owner-fe3a094a2021d74b)
+
+running 4 tests
+test missing_health_does_not_create_audit_and_legacy_still_initializes ... ok
+test config_grants_and_unsafe_inputs_cannot_bypass_owner_boundary ... ok
+test hyphenated_owner_values_are_validated_without_echoing_private_input ... ok
+test corrupt_health_explicit_recovery_archive_check_and_runtime_resume ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.60s
+
+     Running tests/cli.rs (target/debug/build/anvilyn-cli/e0343e0d7f6f87ac/out/cli-e0343e0d7f6f87ac)
+
+running 14 tests
+test invalid_configuration_fails_without_echoing_values ... ok
+test oversized_and_malformed_frames_do_not_corrupt_following_requests ... ok
+test current_protocol_supports_request_metadata_without_legacy_handshake ... ok
+test security_explainer_denies_unknown_without_echoing_sensitive_input ... ok
+test security_inspector_and_explainer_are_read_only_and_policy_derived ... ok
+test cli_detects_new_local_source_without_modifying_installed_skill ... ok
+test security_tutorial_configuration_matches_documented_decisions ... ok
+test guided_project_walkthrough_runs_real_stdio_inspection_denial_redaction_audit_and_eof ... ok
+test real_stdio_initialization_tools_resources_prompts_and_eof ... ok
+test cli_local_install_requires_opt_in_and_never_executes_scripts ... ok
+test cli_help_version_and_init_never_overwrites ... ok
+test project_local_git_is_never_selected_from_path ... ok
+test interrupt_after_initialization_shuts_down_with_open_stdin ... ok
+test termination_signal_before_mcp_handshake_does_not_hang ... ok
+
+test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.29s
+
+     Running tests/context_planning.rs (target/debug/build/anvilyn-cli/d006884e9dea5185/out/context_planning-d006884e9dea5185)
+
+running 8 tests
+test receipt_text_never_enters_verification_output_or_audit ... ok
+test real_selected_config_and_narrowed_root_work_outside_the_project_cwd ... ok
+test plan_and_verify_are_real_audited_commands_and_legacy_context_keeps_its_shape ... ok
+test default_results_respect_owner_limits_and_input_file_limit_remains_enforced ... ok
+test edited_and_missing_sources_print_index_only_stale_reports_and_exit_one ... ok
+test malformed_and_oversized_receipts_and_tasks_do_not_echo_inputs ... ok
+test blocked_receipt_paths_and_corrupt_audit_fail_closed_without_repair ... ok
+test new_modes_require_real_config_and_current_context_and_search_grants ... ok
+
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.45s
+
+     Running tests/doctor.rs (target/debug/build/anvilyn-cli/0b4c50f85af55292/out/doctor-0b4c50f85af55292)
+
+running 11 tests
+test doctor_reports_invalid_config_without_echoing_input_or_initializing_audit ... ok
+test doctor_does_not_grant_tools_when_the_allowlist_is_empty ... ok
+test doctor_explains_real_initialization_and_preserves_success_fields ... ok
+test invalid_policy_stops_before_audit_and_explains_the_failure ... ok
+test git_candidate_discovery_does_not_execute_it_or_echo_environment_values ... ok
+test corrupt_audit_history_is_preserved_and_reported_without_echoing_it ... ok
+test insecure_audit_mode_is_refused_without_permission_repair ... ok
+test symbolic_config_is_refused_before_audit_initialization ... ok
+test documented_offline_example_uses_real_diagnostics_without_changing_config ... ok
+test shutdown_audit_failure_cannot_report_ready_or_discard_existing_history ... ok
+test diagnostics_cannot_accept_escalated_or_unbounded_configuration ... ok
+
+test result: ok. 11 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.10s
+
+     Running tests/onboarding.rs (target/debug/build/anvilyn-cli/38a691fb05d4672f/out/onboarding-38a691fb05d4672f)
+
+running 15 tests
+test failed_onboard_cannot_claim_persisted_lifecycle_records ... ok
+test onboard_combines_real_readiness_decisions_and_config_bound_next_steps ... ok
+test onboard_keeps_empty_grants_as_warning_and_does_not_suggest_enabling_them ... ok
+test onboard_reports_missing_invalid_configuration_and_policy_without_audit_or_echo ... ok
+test onboard_preserves_corrupt_audit_and_cannot_produce_healthy_next_steps ... ok
+test preview_requires_a_real_configuration_even_when_runtime_defaults_would_work ... ok
+test preview_rejects_bad_config_policy_and_unknown_client_without_echo_or_audit ... ok
+test preview_rejects_linked_config_control_and_non_utf8_paths_without_writing ... ok
+test previews_roundtrip_quote_and_backslash_paths_without_shell_interpolation ... ok
+test onboard_audit_suggestion_respects_the_selected_result_budget ... ok
+test opencode_preview_refuses_env_and_file_interpolation_but_keeps_literal_dollars ... ok
+test preview_uses_explicit_configuration_outside_cwd_and_preserves_existing_audit ... ok
+test emitted_steps_use_the_narrowed_project_from_a_foreign_working_directory ... ok
+test previews_serialize_six_native_schemas_without_changing_project_or_settings ... ok
+test preview_rejects_client_interpolation_in_config_and_executable_paths ... ok
+
+test result: ok. 15 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.60s
+
+     Running tests/simulation.rs (target/debug/build/anvilyn-cli/6f2e8ed7f3a447aa/out/simulation-6f2e8ed7f3a447aa)
+
+running 16 tests
+test actual_documented_example_has_two_allows_and_preserves_all_inputs ... ok
+test denied_and_unknown_requests_fail_closed_without_echoing_input_or_claiming_approval ... ok
+test existing_corrupt_audit_and_unrelated_files_remain_untouched ... ok
+test missing_cli_arguments_keep_usage_exit_two ... ok
+test fifo_workflow_is_rejected_without_waiting_for_a_writer ... ok
+test allowed_simulation_is_structured_repeatable_and_does_not_initialize_audit ... ok
+test positional_array_cannot_replace_a_step_object ... ok
+test positional_array_cannot_replace_the_request_object ... ok
+test missing_configuration_does_not_fall_back_to_implicit_defaults ... ok
+test symlinked_request_cannot_read_external_contents ... ok
+test input_byte_and_step_boundaries_are_accepted_without_truncation ... ok
+test stdin_can_diagnose_disabled_reads_without_opening_the_workflow_file ... ok
+test simulation_succeeds_when_os_denies_network_writes_and_other_program_execution ... ok
+test malformed_and_conflicting_policy_is_never_repaired_or_simulated ... ok
+test traversal_exclusions_and_configured_read_limits_still_apply_to_request_files ... ok
+test malformed_and_unbounded_workflows_fail_with_safe_errors_before_evaluation ... ok
+
+test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.10s
+
+     Running unittests src/lib.rs (target/debug/build/anvilyn-context/14acad0b4b36f253/out/anvilyn_context-14acad0b4b36f253)
+
+running 2 tests
+test git::tests::detects_dangerous_section_variants_without_echoing_values ... ok
+test git::tests::inherited_stdout_cannot_hold_reader_past_timeout ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.08s
+
+     Running tests/context.rs (target/debug/build/anvilyn-context/f6f91a81706a1d27/out/context-f6f91a81706a1d27)
+
+running 17 tests
+test explicit_tool_denial_is_enforced ... ok
+test git_rejects_external_metadata_symlinks ... ok
+test context_has_manifest_and_tree_information ... ok
+test bounded_tree_omits_sensitive_files ... ok
+test git_rejects_configuration_includes ... ok
+test git_inspection_supports_spaces_and_unicode_in_project_root ... ok
+test literal_search_is_bounded_and_redacts_secret_lines ... ok
+test recognizes_manifests_without_exposing_values ... ok
+test tree_and_search_never_follow_symlinks ... ok
+test tree_marks_budget_exhaustion ... ok
+test git_disables_project_fsmonitor_commands ... ok
+test git_cannot_redirect_to_other_worktree ... ok
+test git_reports_visible_untracked_files_in_directories ... ok
+test git_rejects_clean_filters_before_they_can_execute ... ok
+test git_rejects_valid_legacy_case_and_whitespace_filter_sections ... ok
+test git_rejects_symlinked_reference_leaves ... ok
+test git_reports_clean_and_dirty_without_secret_paths ... ok
+
+test result: ok. 17 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.18s
+
+     Running tests/planning.rs (target/debug/build/anvilyn-context/fa916c2f387d6c96/out/planning-fa916c2f387d6c96)
+
+running 16 tests
+test invalid_tasks_and_limits_fail_instead_of_expanding_budgets ... ok
+test binary_and_oversized_sources_are_unavailable_and_do_not_enter_receipts ... ok
+test context_and_search_grants_and_file_read_are_all_required ... ok
+test excludes_sensitive_content_before_matching_and_hashing_even_with_control_characters ... ok
+test inconsistent_numeric_receipt_counters_cannot_claim_freshness ... ok
+test path_only_matches_take_shareable_context_without_claiming_content_matches ... ok
+test clips_utf8_and_respects_result_and_text_budgets_with_stable_observed_ties ... ok
+test receipt_decoder_is_bounded_and_rejects_duplicate_unknown_and_array_objects ... ok
+test receipts_report_changed_unavailable_and_reject_wrong_root_or_tampered_text ... ok
+test ranks_literal_path_and_content_matches_and_preserves_real_line_ranges ... ok
+test source_symlinks_are_never_followed_during_planning_or_verification ... ok
+test current_exclusions_and_depth_limits_are_reapplied_to_receipts ... ok
+test file_scan_budget_stops_before_an_unexamined_matching_file ... ok
+test long_paths_cannot_exceed_the_complete_json_report_bound ... ok
+test non_exact_scan_exhaustion_reports_why_a_larger_matching_source_was_unread ... ok
+test physical_entry_and_scan_byte_limits_are_explicit_without_disclosing_excluded_names ... ok
+
+test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.08s
+
+     Running unittests src/lib.rs (target/debug/build/anvilyn-core/00a57a6958cebdd3/out/anvilyn_core-00a57a6958cebdd3)
+
+running 2 tests
+test executables::tests::resolves_only_absolute_external_executables ... ok
+test executables::tests::rejects_symlink_targets_inside_project_and_nonexecutables ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/configuration.rs (target/debug/build/anvilyn-core/788bf3e91f139fd6/out/configuration-788bf3e91f139fd6)
+
+running 7 tests
+test lifecycle_is_explicit_and_cannot_restart_after_shutdown ... ok
+test configuration_symlinks_are_rejected ... ok
+test parse_errors_do_not_disclose_secret_values ... ok
+test defaults_are_read_only_and_bounded ... ok
+test configuration_can_only_reduce_capabilities ... ok
+test root_is_relative_to_configuration_not_process_directory ... ok
+test malformed_unknown_and_privileged_configuration_are_rejected ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running unittests src/lib.rs (target/debug/build/anvilyn-mcp/2f020cc17b007167/out/anvilyn_mcp-2f020cc17b007167)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/runtime.rs (target/debug/build/anvilyn-mcp/7e6abbbd7a444e02/out/runtime-7e6abbbd7a444e02)
+
+running 4 tests
+test schemas_are_typed_and_read_only ... ok
+test audit_failure_prevents_invocation_output ... ok
+test typed_validation_denial_and_shutdown_are_enforced ... ok
+test dispatcher_implements_and_audits_every_initial_tool ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.36s
+
+     Running unittests src/lib.rs (target/debug/build/anvilyn-policy/5279319406a2a417/out/anvilyn_policy-5279319406a2a417)
+
+running 2 tests
+test context_budget_tests::listing_errors_carry_examined_counts_into_a_pending_sibling_budget ... ok
+test context_budget_tests::partial_errors_and_growth_probes_charge_the_shared_byte_budget ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/confinement.rs (target/debug/build/anvilyn-policy/a80a1ed5363cf75f/out/confinement-a80a1ed5363cf75f)
+
+running 13 tests
+test disabling_file_read_applies_at_every_access_boundary ... ok
+test denies_traversal_absolute_and_portability_ambiguities ... ok
+test missing_paths_are_visible_only_when_lexically_safe ... ok
+test bounded_binary_reads_are_available_without_weakening_text_validation ... ok
+test invalid_globs_and_duplicate_capabilities_are_rejected ... ok
+test denies_external_internal_and_sensitive_symlink_aliases ... ok
+test bounded_listing_reports_truncation_instead_of_silent_omission ... ok
+test reads_public_files_and_lists_safe_entries ... ok
+test owner_config_cannot_enable_mutations_and_allowlist_is_enforced ... ok
+test nonregular_files_are_rejected_before_reading ... ok
+test sensitive_components_are_hidden_and_unreadable ... ok
+test file_size_and_configured_exclusions_are_enforced ... ok
+test exclusion_globs_cover_case_aliases_and_all_ancestors ... ok
+
+test result: ok. 13 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s
+
+     Running tests/context_limits.rs (target/debug/build/anvilyn-policy/b7003ca8b2e0de9a/out/context_limits-b7003ca8b2e0de9a)
+
+running 2 tests
+test limited_read_refuses_oversized_sources_without_truncating_or_expanding_owner_bounds ... ok
+test limited_listing_counts_excluded_physical_entries_and_applies_the_tighter_limit ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+
+     Running tests/explanations.rs (target/debug/build/anvilyn-policy/b81fabe50f114796/out/explanations-b81fabe50f114796)
+
+running 1 test
+test explanation_matches_authorization_for_every_capability_and_restriction ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running tests/simulation.rs (target/debug/build/anvilyn-policy/0e2498268ccf0cc5/out/simulation-0e2498268ccf0cc5)
+
+running 4 tests
+test simulation_preserves_order_and_distinguishes_grants_from_unknown_operations ... ok
+test unsupported_execution_is_denied_without_inventing_an_approval ... ok
+test simulation_rejects_unsupported_versions_invalid_names_and_step_budgets ... ok
+test simulation_reuses_actual_authorization_and_restrictions_for_every_tool ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running unittests src/lib.rs (target/debug/build/anvilyn-skills/03cbae699828078f/out/anvilyn_skills-03cbae699828078f)
+
+running 3 tests
+test git::executable_tests::project_local_git_on_absolute_path_never_executes ... ok
+test git::tests::reads_pinned_git_objects_without_checkout_or_filters ... ok
+test git::tests::rejects_git_symlinks_before_installing ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.23s
+
+     Running tests/skills.rs (target/debug/build/anvilyn-skills/1af3f9fa68e033d5/out/skills-1af3f9fa68e033d5)
+
+running 21 tests
+test capability_denial_prevents_skill_discovery ... ok
+test fifo_source_is_rejected_without_creating_destination ... ok
+test git_install_denies_without_both_consents_and_immutable_revision ... ok
+test discovers_valid_skill_and_does_not_return_body ... ok
+test installer_enforces_configured_exclusions_before_creating_destination ... ok
+test duplicate_names_and_dangerous_instructions_are_flagged ... ok
+test local_source_updates_reject_corrupt_receipts_and_policy_denial ... ok
+test binary_assets_and_new_visible_files_are_included_in_update_detection ... ok
+test installs_only_after_explicit_write_consent_and_never_executes_scripts ... ok
+test local_source_updates_reject_forbidden_files ... ok
+test local_source_updates_detect_changed_added_removed_without_mutation ... ok
+test local_source_updates_require_installed_receipt_and_valid_metadata ... ok
+test name_must_match_directory_and_follow_portable_constraints ... ok
+test rejects_secret_files_and_invalid_skill_before_writing_destination ... ok
+test source_secret_configuration_files_are_rejected ... ok
+test rejects_source_symlinks_and_destination_symlink_ancestors ... ok
+test missing_and_malformed_frontmatter_are_reported ... ok
+test rejects_nested_symlinks_in_skill_source ... ok
+test local_source_update_paths_are_bounded_and_counts_remain_complete ... ok
+test yaml_frontmatter_preserves_folded_descriptions_and_rejects_ambiguous_metadata ... ok
+test local_source_updates_reject_symlink_and_fifo_sources ... ok
+
+test result: ok. 21 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.28s
+
+     Running unittests src/lib.rs (target/debug/build/anvilyn-storage/fb6444db29c08552/out/anvilyn_storage-fb6444db29c08552)
+
+running 9 tests
+test tests::rejects_oversized_record_and_corrupt_tail ... ok
+test tests::roundtrip_newest_first_and_reopen ... ok
+test tests::truncated_tail_blocks_append_and_restart ... ok
+test tests::private_permissions_and_no_symlink_storage ... ok
+test owner::tests::positional_receipt_cannot_pass_final_reset_validation ... ok
+test owner::tests::altered_snapshot_or_intent_before_reset_never_discards_original ... ok
+test owner::tests::transaction_failure_boundaries_preserve_original_or_verified_snapshot ... ok
+test tests::concurrent_writers_keep_whole_records ... ok
+test tests::contended_audit_lock_fails_within_a_bounded_wait ... ok
+
+test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.52s
+
+     Running tests/owner.rs (target/debug/build/anvilyn-storage/1c6584336f3b85df/out/owner-1c6584336f3b85df)
+
+running 9 tests
+test inspection_and_recovery_never_create_missing_storage ... ok
+test stale_hash_readonly_mode_and_unsafe_labels_cannot_mutate ... ok
+test archive_receipts_must_be_objects_with_unique_named_fields ... ok
+test collision_or_tampered_archive_receipt_fails_closed ... ok
+test recovery_preserves_exact_corruption_and_existing_writer_can_resume ... ok
+test competing_recoveries_cannot_both_use_the_same_old_digest ... ok
+test unix_maintenance_rejects_links_and_insecure_modes_and_creates_private_snapshots ... ok
+test archive_and_intent_final_symlinks_are_rejected_without_touching_targets ... ok
+test maintenance_refuses_active_and_evidence_hardlinks_or_final_symlinks ... ok
+
+test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.13s
+
+     Running tests/windows_acl.rs (target/debug/build/anvilyn-storage/447cc09c8aa8ccd9/out/windows_acl-447cc09c8aa8ccd9)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/lib.rs (target/debug/build/anvilyn-windows-security/5ea757b135c0fc79/out/anvilyn_windows_security-5ea757b135c0fc79)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests anvilyn_audit
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests anvilyn_context
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests anvilyn_core
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests anvilyn_mcp
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests anvilyn_policy
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests anvilyn_skills
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests anvilyn_storage
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests anvilyn_windows_security
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s

@@ -296,3 +296,16 @@ P1.7 initial3840826 native Windows FAILED mandatory full-help capture at round26
 P1.7 native5490b3a Windows FAILED existing concurrent writer unconditional-success test on the enforced1second acquisition timeout; failure preserved. Test-only contract correction retains deadline/ACL/fail-closed production code, bounds retry to exact pre-write timeout and requires80exact unique records plus no record on forced timeout. Full local168Rust/116tooling/MSRV/allgates0. Windows controlled capture reproduced legacy corruption4/4 while metadata controls4/4were exact; corrected-source native acceptance pending.
 
 P1.7 accepted source `f87f2c457eb320ea2ed8e216c4a770e549a51ec2`: CI 47080133519 success, Security 47080133543 success, Native downloaded-artifact verification 47080143858 success. Independent downloaded-candidate hashes, fresh/changed/missing/denied sources, seven-operation28-record audit deltas and source/config preservation passed. Native acceptance is separate from historical clients and pending human release gates.
+
+## P1.8 — audit health and owner-controlled recovery
+
+- [x] Inspect clean aa16900 baseline, prior acceptance and current locks/ACL/runtime architecture; document design/plan and workflow map first.
+- [x] Implement existing-only private maintenance handles, bounded snapshots, create-only verified/flushed raw evidence+intent, same-lock in-place owner reset and metadata recovery event.
+- [x] Add read-only full-schema health, capacity warnings, archive checksum verification, real Config/audit_recent/explicit write consent and stable safe output/exits; preserve legacy audit/MCP.
+- [x] Add real filesystem/CLI/schema/capacity/contention/stale/collision/concurrent/failure-boundary tests and Windows access-mode/archive-ACL tests.
+- [x] Extend actual downloaded-binary native checks for raw preservation, independent hashes/private permissions, blocked corrupt runtime, resumed MCP and recovery non-exposure; retain original RED/fault evidence.
+- [x] Complete local192Rust/120tooling,0ignored/skips; full Cargo/MSRV/release/lint/strict audit/notices and one independent review/fixes.
+- [ ] Push exact source and accept native Linux/Windows plus hosted macOS/MSRV/security.
+- [ ] Version results/evidence, verify final pushed main and export report/quickstart/inventory.
+
+Guide: docs/CLI_REFERENCE.md P1.8; design/plan: docs/superpowers/{specs/2026-12-03-p1-8-audit-design.md,plans/2026-12-03-p1-8-audit.md}. Report: ANVILYN_P1_8_AUDIT_RESILIENCE_ACCEPTANCE_REPORT.md (local PASS; exact-source native pending). No automatic cleanup/rollback/ACL repair; post-reset failures can leave active empty/partial with original snapshot retained. No universal power-loss/authenticity guarantee. Human/client/release gates remain pending; no publishing/signing/tags/deploy/settings changes.

@@ -1,0 +1,35 @@
+   Compiling proc-macro2 v1.0.107
+   Compiling quote v1.0.47
+   Compiling serde_core v1.0.229
+   Compiling syn v3.0.10
+   Compiling serde_derive v1.0.229
+   Compiling serde_json v1.0.154
+   Compiling serde v1.0.229
+   Compiling anvilyn-storage v0.1.0 (/Users/a1234/Documents/Codex/2026-12-03/first-execution-sequence-1-initialize-repository/crates/anvilyn-storage)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 5.06s
+     Running unittests src/lib.rs (target/debug/build/anvilyn-storage/a5661b5fae87aaba/out/anvilyn_storage-a5661b5fae87aaba)
+
+running 7 tests
+test owner::tests::transaction_failure_boundaries_preserve_original_or_verified_snapshot ... FAILED
+test tests::truncated_tail_blocks_append_and_restart ... ok
+test tests::rejects_oversized_record_and_corrupt_tail ... ok
+test tests::roundtrip_newest_first_and_reopen ... ok
+test tests::private_permissions_and_no_symlink_storage ... ok
+test tests::concurrent_writers_keep_whole_records ... ok
+test tests::contended_audit_lock_fails_within_a_bounded_wait ... ok
+
+failures:
+
+---- owner::tests::transaction_failure_boundaries_preserve_original_or_verified_snapshot stdout ----
+
+thread 'owner::tests::transaction_failure_boundaries_preserve_original_or_verified_snapshot' (3135855) panicked at crates/anvilyn-storage/src/owner.rs:141:50:
+called `Result::unwrap()` on an `Err` value: Custom { kind: PermissionDenied, error: "private audit maintenance refused" }
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    owner::tests::transaction_failure_boundaries_preserve_original_or_verified_snapshot
+
+test result: FAILED. 6 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.52s
+
+error: test failed, to rerun pass `-p anvilyn-storage --lib`

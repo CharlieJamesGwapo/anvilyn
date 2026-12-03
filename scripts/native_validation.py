@@ -146,8 +146,8 @@ def _validate_windows_acl(value):
         raise release.ReleaseError("execution_failed","Windows audit ACE does not meet the owner-only policy")
 
 
-def _permissions(project,env):
-    directory=project/".anvilyn";file=directory/"audit.jsonl"
+def _permissions(project,env,file_name="audit.jsonl"):
+    directory=project/".anvilyn";file=directory/file_name
     if os.name!="nt":
         modes={"directory":stat.S_IMODE(directory.stat().st_mode),"file":stat.S_IMODE(file.stat().st_mode)}
         if modes!={"directory":0o700,"file":0o600}:raise release.ReleaseError("execution_failed","Audit file/directory modes are not private")
@@ -461,6 +461,151 @@ def _native_cases(binary,root,context,checks,commands):
     checks["filesystem_permissions"]=_permissions(project,env)
     checks["audit_permission_rejections"]=_audit_permission_rejections(binary,root,env,logs,commands)
     checks["task_context"]=_context_planning_cases(binary,project,config,restricted,env,logs,commands)
+    checks["audit_recovery"]=_audit_recovery_cases(binary,project,config,env,logs,commands)
+
+
+
+def _strict_recovery_json(raw):
+    def unique(pairs):
+        result = {}
+        for key, value in pairs:
+            if key in result:
+                raise release.ReleaseError("execution_failed", "Duplicate recovery evidence field")
+            result[key] = value
+        return result
+    def invalid_constant(_):
+        raise release.ReleaseError("execution_failed", "Invalid recovery evidence number")
+    try:
+        value = json.loads(raw, object_pairs_hook=unique, parse_constant=invalid_constant)
+        if not isinstance(value, dict):
+            raise ValueError("object required")
+        return value
+    except (ValueError, TypeError, UnicodeError):
+        raise release.ReleaseError("execution_failed", "Malformed recovery evidence object") from None
+
+
+def _require_recovery_channels(logs, label):
+    for suffix in ["stdout", "stderr"]:
+        if b"NATIVE_RECOVERY_PRIVATE_CANARY" in release._read(logs / (label + "." + suffix), release.MAX_DOCUMENT_BYTES):
+            raise release.ReleaseError("execution_failed", "Recovery data entered a captured output channel")
+
+
+def _require_recovered_snapshot(original, snapshot, intent_raw, active, output_raw):
+    intent = _strict_recovery_json(intent_raw)
+    output = _strict_recovery_json(output_raw)
+    expected = {"schema_version":1,"archive":"recovery-native.jsonl","original_sha256":release._sha(original),
+                "original_bytes":len(original),"intent":"verified_snapshot_before_active_reset; completion_not_attested"}
+    if (not active.endswith(b"\n") or b"\n" in active[:-1] or len(active) > 4096):
+        raise release.ReleaseError("execution_failed", "Recovery record framing is invalid")
+    row = _strict_recovery_json(active)
+    if (snapshot != original or intent != expected or type(intent.get("schema_version")) is not int
+            or type(intent.get("original_bytes")) is not int or type(output.get("schema_version")) is not int
+            or output.get("schema_version") != 1 or output.get("scope") != "owner_audit_recovery"
+            or output.get("active_reset_recorded") is not True or output.get("snapshot") != intent
+            or type(output.get("snapshot",{}).get("schema_version")) is not int
+            or type(output.get("snapshot",{}).get("original_bytes")) is not int
+            or set(row) != {"timestamp_ms","operation","outcome","duration_ms"}
+            or any(type(row[k]) is not int or not 0 <= row[k] < 2**64 for k in ["timestamp_ms","duration_ms"])
+            or row["operation"] != "audit_recover" or row["outcome"] != "success"):
+        raise release.ReleaseError("execution_failed", "Recovery snapshot/intent/new metadata record is inconsistent")
+
+
+def _require_recovery_inspection(reply, project):
+    try:
+        result = reply["result"]
+        data = result["structuredContent"]
+        valid = (result.get("isError") is False and data.get("read_only") is True
+                 and "Rust" in data.get("technologies",[]) and Path(data["root"]).samefile(project))
+    except (KeyError, TypeError, OSError):
+        valid = False
+    if not valid:
+        raise release.ReleaseError("execution_failed", "Post-recovery MCP inspection did not return expected successful project data")
+
+
+def _audit_recovery_cases(binary, project, config, env, logs, commands):
+    def execute(args, label, success=True, error_code=None, clean_stderr=False):
+        raw = _execute(binary,args,project,env,logs,label,commands,success)
+        _require_recovery_channels(logs,label)
+        error = release._read(logs / (label + ".stderr"), release.MAX_DOCUMENT_BYTES)
+        if commands[-1]["exit_code"] != (0 if success else 1) or ((success or clean_stderr) and error):
+            raise release.ReleaseError("execution_failed", "Recovery command status/channel semantics differ")
+        if error_code and _strict_recovery_json(error).get("error",{}).get("code") != error_code:
+            raise release.ReleaseError("execution_failed", "Recovery command did not return the expected refusal code")
+        return raw
+    prefix = ["--json","--config",str(config),"audit"]
+    configuration = release._read(config,65536)
+    missing = project.parent / "audit-health-missing"
+    missing.mkdir()
+    missing_config = missing / "anvilyn.toml"
+    missing_config.write_text("[permissions]\ngit_inspect=false\n",encoding="utf-8")
+    absent = _strict_recovery_json(execute(["--json","--config",str(missing_config),"audit","health"],"audit-health-missing",False,clean_stderr=True))
+    if absent.get("status") != "missing" or absent.get("ready") is not False or os.path.lexists(missing / ".anvilyn"):
+        raise release.ReleaseError("execution_failed", "Health created missing audit storage")
+    missing_config.write_text("[permissions]\ncapabilities=[]\n",encoding="utf-8")
+    denied = execute(["--json","--config",str(missing_config),"audit","recover","--archive","denied","--expect-sha256","0"*64,"--allow-write"],"audit-recovery-grant-denied",False,"permission_denied")
+    if denied or os.path.lexists(missing / ".anvilyn"):
+        raise release.ReleaseError("execution_failed", "Owner recovery bypassed configured audit access")
+    active = project / ".anvilyn/audit.jsonl"
+    before = release._read(active,release.MAX_DOCUMENT_BYTES)
+    health = _strict_recovery_json(execute(prefix+["health"],"audit-health-before"))
+    if (health.get("status") != "healthy" or health.get("ready") is not True or health.get("sha256") != release._sha(before)
+            or health.get("valid_records") != len(before.splitlines()) or type(health.get("valid_records")) is not int
+            or health.get("mutation_performed") is not False or release._read(active,release.MAX_DOCUMENT_BYTES) != before):
+        raise release.ReleaseError("execution_failed", "Audit health mutated evidence or skipped full inspection")
+    original = before + b"NATIVE_RECOVERY_PRIVATE_CANARY{partial\xff"
+    active.write_bytes(original)
+    parsed = _strict_recovery_json(execute(prefix+["health"],"audit-health-corrupt",False,clean_stderr=True))
+    if parsed.get("status") != "invalid_records" or parsed.get("ready") is not False or parsed.get("sha256") != release._sha(original):
+        raise release.ReleaseError("execution_failed", "Corrupt audit diagnostic failed")
+    blocked = _strict_recovery_json(execute(["--json","--config",str(config),"doctor"],"audit-corrupt-runtime-blocked",False,"storage_error"))
+    if blocked.get("health",{}).get("ready") is not False or release._read(active,release.MAX_DOCUMENT_BYTES) != original:
+        raise release.ReleaseError("execution_failed", "Corrupt audit did not block ordinary startup")
+    recovery = prefix + ["recover","--archive","native","--expect-sha256",release._sha(original)]
+    execute(recovery,"audit-recovery-no-consent",False,"permission_denied")
+    execute(prefix+["recover","--archive","native","--expect-sha256","0"*64,"--allow-write"],"audit-recovery-stale",False,"storage_error")
+    if release._read(active,release.MAX_DOCUMENT_BYTES) != original or list((project/".anvilyn").glob("recovery-*")):
+        raise release.ReleaseError("execution_failed", "Denied recovery modified audit evidence")
+    output = execute(recovery+["--allow-write"],"audit-recovery")
+    snapshot = project / ".anvilyn/recovery-native.jsonl"
+    intent = project / ".anvilyn/recovery-native.receipt.json"
+    new_active = release._read(active,release.MAX_DOCUMENT_BYTES)
+    _require_recovered_snapshot(original,release._read(snapshot,release.MAX_DOCUMENT_BYTES),release._read(intent,4096),new_active,output)
+    archived = _strict_recovery_json(execute(prefix+["health","--archive","native"],"audit-health-snapshot"))
+    fresh = _strict_recovery_json(execute(prefix+["health"],"audit-health-after"))
+    if (archived.get("status") != "preserved_snapshot" or archived.get("snapshot_integrity") is not True
+            or archived.get("invalid_records") != 1 or type(archived.get("invalid_records")) is not int
+            or fresh.get("status") != "healthy" or fresh.get("ready") is not True or type(fresh.get("valid_records")) is not int
+            or fresh.get("valid_records") != 1 or release._read(active,release.MAX_DOCUMENT_BYTES) != new_active):
+        raise release.ReleaseError("execution_failed", "Health confused preservation with valid active history")
+    permissions = {name:_permissions(project,env,file_name=name) for name in [snapshot.name,intent.name]}
+    session = Session(binary,project,config,env,logs,"post-recovery-mcp")
+    try:
+        session.initialize()
+        listed = session.request("tools/list",{})["result"]["tools"]
+        if {t["name"] for t in listed} != EXPECTED_TOOLS:
+            raise release.ReleaseError("execution_failed", "Post-recovery MCP ceiling changed")
+        _require_recovery_inspection(session.request("tools/call",{"name":"project_inspect","arguments":{}}),project)
+        refused = session.request("tools/call",{"name":"audit_recover","arguments":{"archive":"untrusted"}})
+        if "error" not in refused and refused.get("result",{}).get("isError") is not True:
+            raise release.ReleaseError("execution_failed", "Owner recovery became callable through MCP")
+        session.close(True)
+    finally:
+        session.close()
+    _require_recovery_channels(logs,"post-recovery-mcp")
+    audit = [_strict_recovery_json(line) for line in release._read(active,release.MAX_DOCUMENT_BYTES).splitlines()]
+    operations = [(r.get("operation"),r.get("outcome")) for r in audit]
+    if (operations[0] != ("audit_recover","success") or operations[-1] != ("runtime_stop","success")
+            or sum(r.get("operation") == "audit_recover" for r in audit) != 1
+            or any(pair not in operations for pair in [("runtime_start","success"),("project_inspect","started"),("project_inspect","success")])
+            or any(set(r) != {"timestamp_ms","operation","outcome","duration_ms"} for r in audit)
+            or release._read(snapshot,release.MAX_DOCUMENT_BYTES) != original or release._read(config,65536) != configuration
+            or os.path.lexists(project / ".anvilyn/recovery-untrusted.jsonl")):
+        raise release.ReleaseError("execution_failed", "Resumed runtime audit/provenance/preservation is inconsistent")
+    return {"status":"passed","missing_store_no_creation":True,"configured_grant_denied":True,"health_no_mutation":True,
+            "corrupt_diagnostic_redacted":True,"both_output_channels_checked":True,"consent_and_stale_hash_denied":True,
+            "original_bytes":len(original),"original_sha256":release._sha(original),"private_snapshots":permissions,
+            "exact_raw_snapshot_and_intent":True,"new_active_record_only":True,"mcp_resumed":True,
+            "resumed_inspection_and_audit_verified":True,"owner_recovery_not_exposed_to_mcp":True,"archive_preserved_after_runtime":True}
 
 
 def run_validation(directory,expected_os,expected_sha256,expected_source_sha,evidence,allow_local=False,artifact_id=None):

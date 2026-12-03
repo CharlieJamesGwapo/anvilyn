@@ -1,0 +1,48 @@
+
+running 2 tests
+test tests::tampered_records_cannot_echo_secret_fields ... ok
+test tests::invocation_outcomes_survive_restart_without_secrets ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+
+
+running 7 tests
+test metadata_requires_named_object_and_string_outcome_and_inputs_validate_before_open ... FAILED
+test normal_invocation_writer_cannot_impersonate_recovery_event ... FAILED
+test health_is_existing_only_and_scans_all_records_without_echo ... ok
+test duplicates_unknown_operations_extra_fields_and_incomplete_lines_are_invalid ... ok
+test recovery_receipt_proves_snapshot_not_historical_authenticity_and_runtime_resumes ... ok
+test capacity_boundary_and_oversized_storage_are_distinct ... ok
+test busy_health_does_not_create_recovery_evidence_or_append ... ok
+
+failures:
+
+---- metadata_requires_named_object_and_string_outcome_and_inputs_validate_before_open stdout ----
+
+thread 'metadata_requires_named_object_and_string_outcome_and_inputs_validate_before_open' (3174030) panicked at crates/anvilyn-audit/tests/health.rs:124:232:
+assertion `left == right` failed
+  left: "healthy"
+ right: "invalid_records"
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+---- normal_invocation_writer_cannot_impersonate_recovery_event stdout ----
+
+thread 'normal_invocation_writer_cannot_impersonate_recovery_event' (3174031) panicked at crates/anvilyn-audit/tests/health.rs:129:275:
+assertion failed: rows["records"].as_array().unwrap().iter().all(|r|
+        r["operation"] == "unknown")
+
+
+failures:
+    metadata_requires_named_object_and_string_outcome_and_inputs_validate_before_open
+    normal_invocation_writer_cannot_impersonate_recovery_event
+
+test result: FAILED. 5 passed; 2 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.01s
+
+   Compiling anvilyn-storage v0.1.0 (/Users/a1234/Documents/Codex/2026-12-03/first-execution-sequence-1-initialize-repository/crates/anvilyn-storage)
+   Compiling anvilyn-audit v0.1.0 (/Users/a1234/Documents/Codex/2026-12-03/first-execution-sequence-1-initialize-repository/crates/anvilyn-audit)
+   Compiling anvilyn-mcp v0.1.0 (/Users/a1234/Documents/Codex/2026-12-03/first-execution-sequence-1-initialize-repository/crates/anvilyn-mcp)
+   Compiling anvilyn-cli v0.1.0 (/Users/a1234/Documents/Codex/2026-12-03/first-execution-sequence-1-initialize-repository/crates/anvilyn-cli)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 3.09s
+     Running unittests src/lib.rs (target/debug/build/anvilyn-audit/a8cb72fdc7358dd6/out/anvilyn_audit-a8cb72fdc7358dd6)
+     Running tests/health.rs (target/debug/build/anvilyn-audit/b4d315b5982c69a4/out/health-b4d315b5982c69a4)
+error: test failed, to rerun pass `-p anvilyn-audit --test health`

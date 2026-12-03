@@ -62,3 +62,7 @@ Operational configuration/policy/storage/selector errors use safe messages witho
 ## Continue with a bounded task view (P1.7)
 
 After reviewing onboard findings, try `anvilyn --config examples/project-understanding/anvilyn.toml context plan --task greeting --json` from the checkout. It uses the same synthetic project with no model or Node process. Review selection reasons, original line ranges, sanitized hashes and any limits. Save a report only via an owner-reviewed redirect, and use context verify on that confined relative report or bounded stdin. Receipt files contain excerpts; protect them and avoid feeding old reports back into later selection. Completed changed/unavailable verification exits1 without an invalid-input stderr. The [context guide](CONTEXT_PLANNING.md) explains budgets, current-policy enforcement and freshness limits. No new named-client qualification or human usability-time result is implied; see the P1.7 source-bound report.
+
+## When audit storage blocks work
+
+Use audit health --json with the reviewed real configuration; it neither creates nor repairs audit storage. Preserve all history and follow CLI_REFERENCE.md before any explicit owner recovery. Recovery requires new private snapshot/intent evidence, exact digest and --allow-write; an error after reset can leave active incomplete, so reassess health and retain every artifact. Do not delete history, relax ACLs or enable new capabilities as a workaround. Existing Doctor/onboard keep their actual lifecycle side effects.

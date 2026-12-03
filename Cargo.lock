@@ -84,6 +84,7 @@ version = "0.1.0"
 dependencies = [
  "anvilyn-core",
  "anvilyn-storage",
+ "fs2",
  "serde",
  "serde_json",
  "tempfile",
@@ -191,7 +192,9 @@ dependencies = [
  "cap-fs-ext",
  "cap-std",
  "fs2",
+ "serde",
  "serde_json",
+ "sha2",
  "tempfile",
 ]
 

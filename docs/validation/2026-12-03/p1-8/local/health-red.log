@@ -1,0 +1,13 @@
+   Compiling anvilyn-core v0.1.0 (/Users/a1234/Documents/Codex/2026-12-03/first-execution-sequence-1-initialize-repository/crates/anvilyn-core)
+   Compiling anvilyn-storage v0.1.0 (/Users/a1234/Documents/Codex/2026-12-03/first-execution-sequence-1-initialize-repository/crates/anvilyn-storage)
+   Compiling anvilyn-audit v0.1.0 (/Users/a1234/Documents/Codex/2026-12-03/first-execution-sequence-1-initialize-repository/crates/anvilyn-audit)
+error[E0432]: unresolved imports `anvilyn_audit::health`, `anvilyn_audit::recover`
+ --> crates/anvilyn-audit/tests/health.rs:1:27
+  |
+1 | use anvilyn_audit::{Audit,health,recover};
+  |                           ^^^^^^ ^^^^^^^ no `recover` in the root
+  |                           |
+  |                           no `health` in the root
+
+For more information about this error, try `rustc --explain E0432`.
+error: could not compile `anvilyn-audit` (test "health") due to 1 previous error

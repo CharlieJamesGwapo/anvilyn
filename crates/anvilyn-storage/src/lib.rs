@@ -1,9 +1,11 @@
 //! Private, bounded, process-safe append-only JSONL storage.
+mod owner;
 #[cfg(not(windows))]
 use cap_fs_ext::{DirExt, FollowSymlinks, OpenOptionsFollowExt};
 #[cfg(not(windows))]
 use cap_std::fs::{Dir, DirBuilder, OpenOptions};
 use fs2::FileExt;
+pub use owner::{OwnerStore, RecoveryReceipt, Snapshot};
 use serde_json::Value;
 use std::{
     fs::File,

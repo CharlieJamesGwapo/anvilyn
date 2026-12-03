@@ -1,0 +1,9 @@
+   Compiling anvilyn-storage v0.1.0 (/Users/a1234/Documents/Codex/2026-12-03/first-execution-sequence-1-initialize-repository/crates/anvilyn-storage)
+error[E0432]: unresolved import `anvilyn_storage::OwnerStore`
+ --> crates/anvilyn-storage/tests/owner.rs:1:23
+  |
+1 | use anvilyn_storage::{OwnerStore, Store};
+  |                       ^^^^^^^^^^ no `OwnerStore` in the root
+
+For more information about this error, try `rustc --explain E0432`.
+error: could not compile `anvilyn-storage` (test "owner") due to 1 previous error
