@@ -64,3 +64,7 @@ The local macOS results do not complete hosted Linux/macOS/Windows CI or maintai
 ## Native hosted acceptance
 
 Milestone8B ran real Linux/Windows downloaded-artifact execution and source/security gates. See the [source-bound native report](https://github.com/CharlieJamesGwapo/anvilyn/blob/main/ANVILYN_NATIVE_PLATFORM_VALIDATION_REPORT.md) and durable JSON records under docs/validation/2026-12-03/ in the source repository. Native hosted candidates must match the workflow SHA and have source_dirty:false; `.gitattributes` preserves raw committed bytes across platforms. Local calibration remains explicitly labelled. Runtime-client and Windows DACL limitations remain separate acceptance gates.
+
+### Bounded audit concurrency test contract
+
+Production audit lock acquisition fails closed after one second; hot competing durable writers can legitimately time out. The whole-record concurrency test retains four writers and80exact once-only records, using only bounded test-driver retries for the specific pre-write lock-acquisition timeout. Other I/O/ACL/errors or exhausted deadlines fail; the separate forced-contention test requires timeout with no record, then successful resume. No runtime retry, longer production deadline or weaker ACL is introduced. Native P1.7 failure and resolution evidence is retained in its source-bound report.

@@ -1,0 +1,476 @@
+﻿2026-12-03T09:44:26.8178662Z Current runner version: '2.338.2'
+2026-12-03T09:44:26.8200171Z ##[group]Runner Image Provisioner
+2026-12-03T09:44:26.8200869Z Hosted Compute Agent
+2026-12-03T09:44:26.8201321Z Version: 20261111.635
+2026-12-03T09:44:26.8201782Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-03T09:44:26.8202398Z Build Date: 2026-11-11T01:49:01Z
+2026-12-03T09:44:26.8202921Z Worker ID: {7cae2071-783c-4ec3-bcf3-2c8607d0ef93}
+2026-12-03T09:44:26.8203433Z Region: westus3
+2026-12-03T09:44:26.8203893Z Cloud: Azure
+2026-12-03T09:44:26.8204317Z ##[endgroup]
+2026-12-03T09:44:26.8205665Z ##[group]Operating System
+2026-12-03T09:44:26.8206157Z Microsoft Windows Server 2025
+2026-12-03T09:44:26.8206643Z 10.0.26100
+2026-12-03T09:44:26.8207048Z Datacenter
+2026-12-03T09:44:26.8207494Z ##[endgroup]
+2026-12-03T09:44:26.8207928Z ##[group]Runner Image
+2026-12-03T09:44:26.8208384Z Image: windows-2025-vs2026
+2026-12-03T09:44:26.8208835Z Version: 20261123.321.1
+2026-12-03T09:44:26.8210342Z Included Software: https://github.com/actions/runner-images/blob/win25-vs2026/20261123.321/images/windows/Windows2025-VS2026-Readme.md
+2026-12-03T09:44:26.8211648Z Image Release: https://github.com/actions/runner-images/releases/tag/win25-vs2026%2F20261123.321
+2026-12-03T09:44:26.8212401Z ##[endgroup]
+2026-12-03T09:44:26.8213325Z ##[group]GITHUB_TOKEN Permissions
+2026-12-03T09:44:26.8214942Z Actions: read
+2026-12-03T09:44:26.8215360Z Contents: read
+2026-12-03T09:44:26.8215842Z Metadata: read
+2026-12-03T09:44:26.8216240Z ##[endgroup]
+2026-12-03T09:44:26.8217960Z Secret source: Actions
+2026-12-03T09:44:26.8218654Z Cache mode: write
+2026-12-03T09:44:26.8219184Z Prepare workflow directory
+2026-12-03T09:44:26.8693995Z Prepare all required actions
+2026-12-03T09:44:26.8753162Z Getting action download info
+2026-12-03T09:44:27.2649366Z Download action repository 'actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1' (SHA:3d3c42e5aac5ba805825da76410c181273ba90b1)
+2026-12-03T09:44:27.3712527Z Download action repository 'actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9' (SHA:cf430e030ddbb5b0abf93d22962f4752f3646cd9)
+2026-12-03T09:44:27.6319820Z Complete job name: Native execution (windows-latest)
+2026-12-03T09:44:27.8080646Z ##[group]Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+2026-12-03T09:44:27.8081726Z with:
+2026-12-03T09:44:27.8082118Z   persist-credentials: false
+2026-12-03T09:44:27.8082681Z   repository: CharlieJamesGwapo/anvilyn
+2026-12-03T09:44:27.8086133Z   token: ***
+2026-12-03T09:44:27.8086467Z   ssh-strict: true
+2026-12-03T09:44:27.8086813Z   ssh-user: git
+2026-12-03T09:44:27.8087143Z   clean: true
+2026-12-03T09:44:27.8087487Z   sparse-checkout-cone-mode: true
+2026-12-03T09:44:27.8087901Z   fetch-depth: 1
+2026-12-03T09:44:27.8088234Z   fetch-tags: false
+2026-12-03T09:44:27.8088587Z   show-progress: true
+2026-12-03T09:44:27.8088945Z   lfs: false
+2026-12-03T09:44:27.8089269Z   submodules: false
+2026-12-03T09:44:27.8089620Z   set-safe-directory: true
+2026-12-03T09:44:27.8090024Z   allow-unsafe-pr-checkout: false
+2026-12-03T09:44:27.8090661Z env:
+2026-12-03T09:44:27.8090976Z   CARGO_TERM_COLOR: never
+2026-12-03T09:44:27.8091335Z   RUST_BACKTRACE: 1
+2026-12-03T09:44:27.8091704Z   PYTHONUTF8: 1
+2026-12-03T09:44:27.8092221Z   ANVILYN_RELEASE_TEST_BINARY: D:\a\anvilyn\anvilyn/target/release/anvilyn.exe
+2026-12-03T09:44:27.8092833Z ##[endgroup]
+2026-12-03T09:44:27.9396205Z Syncing repository: CharlieJamesGwapo/anvilyn
+2026-12-03T09:44:27.9397735Z ##[group]Getting Git version info
+2026-12-03T09:44:27.9398218Z Working directory is 'D:\a\anvilyn\anvilyn'
+2026-12-03T09:44:27.9983591Z [command]"C:\Program Files\Git\bin\git.exe" version
+2026-12-03T09:44:28.6609813Z git version 2.56.1.windows.1
+2026-12-03T09:44:28.6651239Z ##[endgroup]
+2026-12-03T09:44:28.6664200Z Temporarily overriding HOME='D:\a\_temp\f78c6d78-2045-427d-b1ac-aaee866a509d' before making global git config changes
+2026-12-03T09:44:28.6665609Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-03T09:44:28.6672378Z [command]"C:\Program Files\Git\bin\git.exe" config --global --add safe.directory D:\a\anvilyn\anvilyn
+2026-12-03T09:44:28.7308199Z Deleting the contents of 'D:\a\anvilyn\anvilyn'
+2026-12-03T09:44:28.7312248Z ##[group]Determining repository object format
+2026-12-03T09:44:28.7314169Z ##[endgroup]
+2026-12-03T09:44:28.7315558Z ##[group]Initializing the repository
+2026-12-03T09:44:28.7321509Z [command]"C:\Program Files\Git\bin\git.exe" init D:\a\anvilyn\anvilyn
+2026-12-03T09:44:28.8048746Z Initialized empty Git repository in D:/a/anvilyn/anvilyn/.git/
+2026-12-03T09:44:28.8091013Z [command]"C:\Program Files\Git\bin\git.exe" remote add origin https://github.com/CharlieJamesGwapo/anvilyn
+2026-12-03T09:44:28.8838019Z ##[endgroup]
+2026-12-03T09:44:28.8839646Z ##[group]Disabling automatic garbage collection
+2026-12-03T09:44:28.8848971Z [command]"C:\Program Files\Git\bin\git.exe" config --local gc.auto 0
+2026-12-03T09:44:28.9263231Z ##[endgroup]
+2026-12-03T09:44:28.9265174Z ##[group]Setting up auth
+2026-12-03T09:44:28.9266728Z Removing SSH command configuration
+2026-12-03T09:44:28.9273623Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp core\.sshCommand
+2026-12-03T09:44:28.9598614Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :\""
+2026-12-03T09:44:31.1470210Z Removing HTTP extra header
+2026-12-03T09:44:31.1477408Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-03T09:44:31.1773531Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :\""
+2026-12-03T09:44:31.6329861Z Removing includeIf entries pointing to credentials config files
+2026-12-03T09:44:31.6342110Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-03T09:44:31.6723699Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "git config --local --show-origin --name-only --get-regexp remote.origin.url"
+2026-12-03T09:44:32.1239559Z [command]"C:\Program Files\Git\bin\git.exe" config --file D:\a\_temp\git-credentials-531454eb-7cb9-4fec-b951-efee017ffed3.config http.https://github.com/.extraheader "AUTHORIZATION: basic ***"
+2026-12-03T09:44:32.1554092Z [command]"C:\Program Files\Git\bin\git.exe" config --local includeIf.gitdir:D:/a/anvilyn/anvilyn/.git.path D:\a\_temp\git-credentials-531454eb-7cb9-4fec-b951-efee017ffed3.config
+2026-12-03T09:44:32.1865082Z [command]"C:\Program Files\Git\bin\git.exe" config --local includeIf.gitdir:D:/a/anvilyn/anvilyn/.git/worktrees/*.path D:\a\_temp\git-credentials-531454eb-7cb9-4fec-b951-efee017ffed3.config
+2026-12-03T09:44:32.2273004Z [command]"C:\Program Files\Git\bin\git.exe" config --local includeIf.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-531454eb-7cb9-4fec-b951-efee017ffed3.config
+2026-12-03T09:44:32.2596232Z [command]"C:\Program Files\Git\bin\git.exe" config --local includeIf.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-531454eb-7cb9-4fec-b951-efee017ffed3.config
+2026-12-03T09:44:32.2911099Z ##[endgroup]
+2026-12-03T09:44:32.2911573Z ##[group]Fetching the repository
+2026-12-03T09:44:32.2921770Z [command]"C:\Program Files\Git\bin\git.exe" -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +5490b3af32f195a0e4d5332ab1e374c4064e8119:refs/remotes/origin/main
+2026-12-03T09:44:34.9972925Z From https://github.com/CharlieJamesGwapo/anvilyn
+2026-12-03T09:44:34.9974367Z  * [new ref]         5490b3af32f195a0e4d5332ab1e374c4064e8119 -> origin/main
+2026-12-03T09:44:35.0020538Z [command]"C:\Program Files\Git\bin\git.exe" branch --list --remote origin/main
+2026-12-03T09:44:35.0425213Z   origin/main
+2026-12-03T09:44:35.0461507Z [command]"C:\Program Files\Git\bin\git.exe" rev-parse refs/remotes/origin/main
+2026-12-03T09:44:35.0817076Z 5490b3af32f195a0e4d5332ab1e374c4064e8119
+2026-12-03T09:44:35.0843752Z ##[endgroup]
+2026-12-03T09:44:35.0844078Z ##[group]Determining the checkout info
+2026-12-03T09:44:35.0844936Z ##[endgroup]
+2026-12-03T09:44:35.0852337Z [command]"C:\Program Files\Git\bin\git.exe" sparse-checkout disable
+2026-12-03T09:44:35.1331128Z [command]"C:\Program Files\Git\bin\git.exe" config --local --unset-all extensions.worktreeConfig
+2026-12-03T09:44:35.1629483Z ##[group]Checking out the ref
+2026-12-03T09:44:35.1636854Z [command]"C:\Program Files\Git\bin\git.exe" checkout --progress --force -B main refs/remotes/origin/main
+2026-12-03T09:44:35.3375041Z Switched to a new branch 'main'
+2026-12-03T09:44:35.3439925Z branch 'main' set up to track 'origin/main'.
+2026-12-03T09:44:35.3484523Z ##[endgroup]
+2026-12-03T09:44:35.3954265Z [command]"C:\Program Files\Git\bin\git.exe" log -1 --format=%H
+2026-12-03T09:44:35.4240677Z 5490b3af32f195a0e4d5332ab1e374c4064e8119
+2026-12-03T09:44:35.4277279Z ##[group]Removing auth
+2026-12-03T09:44:35.4277622Z Removing SSH command configuration
+2026-12-03T09:44:35.4284879Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp core\.sshCommand
+2026-12-03T09:44:35.4599046Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :\""
+2026-12-03T09:44:35.9470406Z Removing HTTP extra header
+2026-12-03T09:44:35.9479010Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-03T09:44:35.9784767Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :\""
+2026-12-03T09:44:36.4792933Z Removing includeIf entries pointing to credentials config files
+2026-12-03T09:44:36.4799467Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-03T09:44:36.5074931Z includeif.gitdir:D:/a/anvilyn/anvilyn/.git.path
+2026-12-03T09:44:36.5075726Z includeif.gitdir:D:/a/anvilyn/anvilyn/.git/worktrees/*.path
+2026-12-03T09:44:36.5076203Z includeif.gitdir:/github/workspace/.git.path
+2026-12-03T09:44:36.5076647Z includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-12-03T09:44:36.5110391Z [command]"C:\Program Files\Git\bin\git.exe" config --local --get-all includeif.gitdir:D:/a/anvilyn/anvilyn/.git.path
+2026-12-03T09:44:36.5391214Z D:\a\_temp\git-credentials-531454eb-7cb9-4fec-b951-efee017ffed3.config
+2026-12-03T09:44:36.5428373Z [command]"C:\Program Files\Git\bin\git.exe" config --local --unset includeif.gitdir:D:/a/anvilyn/anvilyn/.git.path D\:\\a\\_temp\\git\-credentials\-531454eb\-7cb9\-4fec\-b951\-efee017ffed3\.config
+2026-12-03T09:44:36.5739174Z [command]"C:\Program Files\Git\bin\git.exe" config --local --get-all includeif.gitdir:D:/a/anvilyn/anvilyn/.git/worktrees/*.path
+2026-12-03T09:44:36.6018894Z D:\a\_temp\git-credentials-531454eb-7cb9-4fec-b951-efee017ffed3.config
+2026-12-03T09:44:36.6063640Z [command]"C:\Program Files\Git\bin\git.exe" config --local --unset includeif.gitdir:D:/a/anvilyn/anvilyn/.git/worktrees/*.path D\:\\a\\_temp\\git\-credentials\-531454eb\-7cb9\-4fec\-b951\-efee017ffed3\.config
+2026-12-03T09:44:36.6439836Z [command]"C:\Program Files\Git\bin\git.exe" config --local --get-all includeif.gitdir:/github/workspace/.git.path
+2026-12-03T09:44:36.6712846Z /github/runner_temp/git-credentials-531454eb-7cb9-4fec-b951-efee017ffed3.config
+2026-12-03T09:44:36.6748799Z [command]"C:\Program Files\Git\bin\git.exe" config --local --unset includeif.gitdir:/github/workspace/.git.path \/github\/runner_temp\/git\-credentials\-531454eb\-7cb9\-4fec\-b951\-efee017ffed3\.config
+2026-12-03T09:44:36.7059902Z [command]"C:\Program Files\Git\bin\git.exe" config --local --get-all includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-12-03T09:44:36.7330821Z /github/runner_temp/git-credentials-531454eb-7cb9-4fec-b951-efee017ffed3.config
+2026-12-03T09:44:36.7366862Z [command]"C:\Program Files\Git\bin\git.exe" config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path \/github\/runner_temp\/git\-credentials\-531454eb\-7cb9\-4fec\-b951\-efee017ffed3\.config
+2026-12-03T09:44:36.7685277Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "git config --local --show-origin --name-only --get-regexp remote.origin.url"
+2026-12-03T09:44:37.2275000Z Removing credentials config 'D:\a\_temp\git-credentials-531454eb-7cb9-4fec-b951-efee017ffed3.config'
+2026-12-03T09:44:37.2285659Z ##[endgroup]
+2026-12-03T09:44:37.2581330Z ##[group]Run rustup toolchain install --no-self-update --profile minimal --component rustfmt,clippy
+2026-12-03T09:44:37.2581981Z [36;1mrustup toolchain install --no-self-update --profile minimal --component rustfmt,clippy[0m
+2026-12-03T09:44:37.2582351Z [36;1mrustup show[0m
+2026-12-03T09:44:37.4594300Z shell: C:\Program Files\PowerShell\7\pwsh.EXE -command ". '{0}'"
+2026-12-03T09:44:37.4594597Z env:
+2026-12-03T09:44:37.4594761Z   CARGO_TERM_COLOR: never
+2026-12-03T09:44:37.4594934Z   RUST_BACKTRACE: 1
+2026-12-03T09:44:37.4595159Z   PYTHONUTF8: 1
+2026-12-03T09:44:37.4595513Z   ANVILYN_RELEASE_TEST_BINARY: D:\a\anvilyn\anvilyn/target/release/anvilyn.exe
+2026-12-03T09:44:37.4595832Z ##[endgroup]
+2026-12-03T09:44:38.7467866Z info: syncing channel updates for 1.100.1-x86_64-pc-windows-msvc
+2026-12-03T09:44:39.7198197Z info: latest update on 2026-11-27 for version 1.100.1 (20ddd0171 2026-11-25)
+2026-12-03T09:44:39.8167284Z info: downloading 5 components
+2026-12-03T09:44:48.0247816Z info: the active toolchain `1.100.1-x86_64-pc-windows-msvc` has been installed
+2026-12-03T09:44:48.0248426Z info: it's active because: overridden by 'D:\a\anvilyn\anvilyn\rust-toolchain.toml'
+2026-12-03T09:44:48.0504726Z Default host: x86_64-pc-windows-msvc
+2026-12-03T09:44:48.0505029Z rustup home:  C:\Users\runneradmin\.rustup
+2026-12-03T09:44:48.0511204Z
+2026-12-03T09:44:48.0721690Z installed toolchains
+2026-12-03T09:44:48.0722554Z --------------------
+2026-12-03T09:44:48.0722902Z stable-x86_64-pc-windows-msvc (default)
+2026-12-03T09:44:48.0723287Z 1.100.1-x86_64-pc-windows-msvc (active)
+2026-12-03T09:44:48.0723534Z
+2026-12-03T09:44:48.0723644Z active toolchain
+2026-12-03T09:44:48.0723888Z ----------------
+2026-12-03T09:44:48.0724157Z name: 1.100.1-x86_64-pc-windows-msvc
+2026-12-03T09:44:48.0724628Z active because: overridden by 'D:\a\anvilyn\anvilyn\rust-toolchain.toml'
+2026-12-03T09:44:48.0725112Z installed targets:
+2026-12-03T09:44:48.0882190Z   x86_64-pc-windows-msvc
+2026-12-03T09:44:48.2187090Z ##[group]Run python scripts/capture_probe.py --evidence-directory work/native-validation/capture-comparison
+2026-12-03T09:44:48.2187787Z [36;1mpython scripts/capture_probe.py --evidence-directory work/native-validation/capture-comparison[0m
+2026-12-03T09:44:48.2242191Z shell: C:\Program Files\PowerShell\7\pwsh.EXE -command ". '{0}'"
+2026-12-03T09:44:48.2242471Z env:
+2026-12-03T09:44:48.2242627Z   CARGO_TERM_COLOR: never
+2026-12-03T09:44:48.2242803Z   RUST_BACKTRACE: 1
+2026-12-03T09:44:48.2242954Z   PYTHONUTF8: 1
+2026-12-03T09:44:48.2243201Z   ANVILYN_RELEASE_TEST_BINARY: D:\a\anvilyn\anvilyn/target/release/anvilyn.exe
+2026-12-03T09:44:48.2243508Z ##[endgroup]
+2026-12-03T09:44:55.0768976Z {"scope": "synthetic capture comparison; legacy is diagnostic, not accepted execution", "platform": "Windows-2025Server-10.0.26100-SP0", "python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]", "expected_bytes": 65536, "expected_sha256": "2a7b6338832842d5034bc83850f83b1608990204adf4e99264eb458f21e5d4d2", "metadata_controls_passed": true, "legacy_corruption_observed": true, "results": [{"method": "legacy_tell", "round": 0, "exit_code": 0, "polls": 1058, "bytes": [63808, 65536], "sha256": ["7a5fb2baefbd35337d4047ab4460c796f75a343db277719e24db7c53ac98ff95", "2a7b6338832842d5034bc83850f83b1608990204adf4e99264eb458f21e5d4d2"], "matches": false}, {"method": "legacy_tell", "round": 1, "exit_code": 0, "polls": 1057, "bytes": [65280, 65536], "sha256": ["eb31385cddec1664be3284ffc9d1715dcdc43274aeee0bc1472e463f573e13e1", "2a7b6338832842d5034bc83850f83b1608990204adf4e99264eb458f21e5d4d2"], "matches": false}, {"method": "legacy_tell", "round": 2, "exit_code": 0, "polls": 1058, "bytes": [61184, 65536], "sha256": ["7cf14bbe07a416d88d8a276f6e802ca7c2edaf366341cde88c90eb7ffc22cb35", "2a7b6338832842d5034bc83850f83b1608990204adf4e99264eb458f21e5d4d2"], "matches": false}, {"method": "legacy_tell", "round": 3, "exit_code": 0, "polls": 1062, "bytes": [65344, 65536], "sha256": ["285d5c3479c0d964f9568f1d3db8b5400c6d8b5d7b911ec1c4cd58f3ef205735", "2a7b6338832842d5034bc83850f83b1608990204adf4e99264eb458f21e5d4d2"], "matches": false}, {"method": "handle_metadata", "round": 0, "exit_code": 0, "polls": 1054, "bytes": [65536, 65536], "sha256": ["2a7b6338832842d5034bc83850f83b1608990204adf4e99264eb458f21e5d4d2", "2a7b6338832842d5034bc83850f83b1608990204adf4e99264eb458f21e5d4d2"], "matches": true}, {"method": "handle_metadata", "round": 1, "exit_code": 0, "polls": 1057, "bytes": [65536, 65536], "sha256": ["2a7b6338832842d5034bc83850f83b1608990204adf4e99264eb458f21e5d4d2", "2a7b6338832842d5034bc83850f83b1608990204adf4e99264eb458f21e5d4d2"], "matches": true}, {"method": "handle_metadata", "round": 2, "exit_code": 0, "polls": 1057, "bytes": [65536, 65536], "sha256": ["2a7b6338832842d5034bc83850f83b1608990204adf4e99264eb458f21e5d4d2", "2a7b6338832842d5034bc83850f83b1608990204adf4e99264eb458f21e5d4d2"], "matches": true}, {"method": "handle_metadata", "round": 3, "exit_code": 0, "polls": 1058, "bytes": [65536, 65536], "sha256": ["2a7b6338832842d5034bc83850f83b1608990204adf4e99264eb458f21e5d4d2", "2a7b6338832842d5034bc83850f83b1608990204adf4e99264eb458f21e5d4d2"], "matches": true}]}
+2026-12-03T09:44:55.1860247Z ##[group]Run python - <<'PY_ACL'
+2026-12-03T09:44:55.1860555Z [36;1mpython - <<'PY_ACL'[0m
+2026-12-03T09:44:55.1860756Z [36;1mfrom pathlib import Path[0m
+2026-12-03T09:44:55.1860960Z [36;1mimport sys[0m
+2026-12-03T09:44:55.1861137Z [36;1msys.path.insert(0, "scripts")[0m
+2026-12-03T09:44:55.1861362Z [36;1mfrom ci_checks import run_commands[0m
+2026-12-03T09:44:55.1861980Z [36;1mrecords = run_commands([("rust-tests", ["cargo", "test", "--locked", "-p", "anvilyn-windows-security", "--lib"])], Path.cwd(), Path("work/native-validation/windows-acl-preflight/checks.json"))[0m
+2026-12-03T09:44:55.1862661Z [36;1mraise SystemExit(0 if all(record["exit_code"] == 0 for record in records) else 1)[0m
+2026-12-03T09:44:55.1862966Z [36;1mPY_ACL[0m
+2026-12-03T09:44:55.1875156Z shell: C:\Program Files\Git\bin\bash.EXE --noprofile --norc -e -o pipefail {0}
+2026-12-03T09:44:55.1875474Z env:
+2026-12-03T09:44:55.1875627Z   CARGO_TERM_COLOR: never
+2026-12-03T09:44:55.1875832Z   RUST_BACKTRACE: 1
+2026-12-03T09:44:55.1875998Z   PYTHONUTF8: 1
+2026-12-03T09:44:55.1876264Z   ANVILYN_RELEASE_TEST_BINARY: D:\a\anvilyn\anvilyn/target/release/anvilyn.exe
+2026-12-03T09:44:55.1876559Z ##[endgroup]
+2026-12-03T09:45:03.2694244Z {"check": "rust-tests", "command": ["cargo", "test", "--locked", "-p", "anvilyn-windows-security", "--lib"], "exit_code": 0, "seconds": 7.69, "passed": 13, "ignored": 0, "doctests_included": true}
+2026-12-03T09:45:03.2994395Z ##[group]Run python scripts/ci_checks.py --profile native --evidence work/native-validation/checks.json
+2026-12-03T09:45:03.2995623Z [36;1mpython scripts/ci_checks.py --profile native --evidence work/native-validation/checks.json[0m
+2026-12-03T09:45:03.3055788Z shell: C:\Program Files\PowerShell\7\pwsh.EXE -command ". '{0}'"
+2026-12-03T09:45:03.3056070Z env:
+2026-12-03T09:45:03.3056231Z   CARGO_TERM_COLOR: never
+2026-12-03T09:45:03.3056419Z   RUST_BACKTRACE: 1
+2026-12-03T09:45:03.3057206Z   PYTHONUTF8: 1
+2026-12-03T09:45:03.3057463Z   ANVILYN_RELEASE_TEST_BINARY: D:\a\anvilyn\anvilyn/target/release/anvilyn.exe
+2026-12-03T09:45:03.3057905Z ##[endgroup]
+2026-12-03T09:45:04.4974786Z {"check": "format", "command": ["C:\\Users\\runneradmin\\.cargo\\bin\\cargo.exe", "fmt", "--all", "--", "--check"], "exit_code": 0, "seconds": 0.89}
+2026-12-03T09:45:45.9907428Z {"check": "check", "command": ["C:\\Users\\runneradmin\\.cargo\\bin\\cargo.exe", "check", "--workspace", "--locked"], "exit_code": 0, "seconds": 41.49}
+2026-12-03T09:45:58.5932505Z {"check": "all-target-check", "command": ["C:\\Users\\runneradmin\\.cargo\\bin\\cargo.exe", "check", "--workspace", "--all-targets", "--all-features", "--locked"], "exit_code": 0, "seconds": 12.61}
+2026-12-03T09:46:01.9911989Z {"check": "clippy", "command": ["C:\\Users\\runneradmin\\.cargo\\bin\\cargo.exe", "clippy", "--workspace", "--all-targets", "--all-features", "--locked", "--", "-D", "warnings"], "exit_code": 0, "seconds": 3.39}
+2026-12-03T09:46:57.6049576Z t malformed_and_unbounded_workflows_fail_with_safe_errors_before_evaluation ... ok
+2026-12-03T09:46:57.6050313Z
+2026-12-03T09:46:57.6050671Z test result: ok. 13 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.17s
+2026-12-03T09:46:57.6051179Z
+2026-12-03T09:46:57.6051663Z      Running unittests src\lib.rs (target\debug\build\anvilyn-context/97c52864c6447d26\out\anvilyn_context-97c52864c6447d26.exe)
+2026-12-03T09:46:57.6052266Z
+2026-12-03T09:46:57.6052441Z running 1 test
+2026-12-03T09:46:57.6057650Z test git::tests::detects_dangerous_section_variants_without_echoing_values ... ok
+2026-12-03T09:46:57.6057971Z
+2026-12-03T09:46:57.6058188Z test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+2026-12-03T09:46:57.6058505Z
+2026-12-03T09:46:57.6058790Z      Running tests\context.rs (target\debug\build\anvilyn-context/25830e50a305d26a\out\context-25830e50a305d26a.exe)
+2026-12-03T09:46:57.6059194Z
+2026-12-03T09:46:57.6059275Z running 12 tests
+2026-12-03T09:46:57.6059552Z test explicit_tool_denial_is_enforced ... ok
+2026-12-03T09:46:57.6059879Z test context_has_manifest_and_tree_information ... ok
+2026-12-03T09:46:57.6060194Z test bounded_tree_omits_sensitive_files ... ok
+2026-12-03T09:46:57.6060487Z test git_rejects_configuration_includes ... ok
+2026-12-03T09:46:57.6060846Z test git_inspection_supports_spaces_and_unicode_in_project_root ... ok
+2026-12-03T09:46:57.6061224Z test git_cannot_redirect_to_other_worktree ... ok
+2026-12-03T09:46:57.6061566Z test literal_search_is_bounded_and_redacts_secret_lines ... ok
+2026-12-03T09:46:57.6061929Z test recognizes_manifests_without_exposing_values ... ok
+2026-12-03T09:46:57.6062241Z test tree_marks_budget_exhaustion ... ok
+2026-12-03T09:46:57.6062750Z test git_rejects_valid_legacy_case_and_whitespace_filter_sections ... ok
+2026-12-03T09:46:57.6063232Z test git_reports_visible_untracked_files_in_directories ... ok
+2026-12-03T09:46:57.6063599Z test git_reports_clean_and_dirty_without_secret_paths ... ok
+2026-12-03T09:46:57.6063802Z
+2026-12-03T09:46:57.6064249Z test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.40s
+2026-12-03T09:46:57.6064622Z
+2026-12-03T09:46:57.6064920Z      Running tests\planning.rs (target\debug\build\anvilyn-context/32c855ad06408664\out\planning-32c855ad06408664.exe)
+2026-12-03T09:46:57.6065302Z
+2026-12-03T09:46:57.6065387Z running 15 tests
+2026-12-03T09:46:57.6067866Z {"check": "rust-tests", "command": ["C:\\Users\\runneradmin\\.cargo\\bin\\cargo.exe", "test", "--workspace", "--locked"], "exit_code": 101, "seconds": 55.61, "passed": 134, "ignored": 0, "doctests_included": true}
+2026-12-03T09:46:57.6068793Z test binary_and_oversized_sources_are_unavailable_and_do_not_enter_receipts ... ok
+2026-12-03T09:46:57.6069248Z test context_and_search_grants_and_file_read_are_all_required ... ok
+2026-12-03T09:46:57.6069693Z test clips_utf8_and_respects_result_and_text_budgets_with_stable_observed_ties ... ok
+2026-12-03T09:46:57.6070368Z test current_exclusions_and_depth_limits_are_reapplied_to_receipts ... ok
+2026-12-03T09:46:57.6070801Z test inconsistent_numeric_receipt_counters_cannot_claim_freshness ... ok
+2026-12-03T09:46:57.6071299Z test excludes_sensitive_content_before_matching_and_hashing_even_with_control_characters ... ok
+2026-12-03T09:46:57.6071791Z test invalid_tasks_and_limits_fail_instead_of_expanding_budgets ... ok
+2026-12-03T09:46:57.6072250Z test path_only_matches_take_shareable_context_without_claiming_content_matches ... ok
+2026-12-03T09:46:57.6072708Z test file_scan_budget_stops_before_an_unexamined_matching_file ... ok
+2026-12-03T09:46:57.6073165Z test long_paths_cannot_exceed_the_complete_json_report_bound ... ok
+2026-12-03T09:46:57.6073664Z test receipt_decoder_is_bounded_and_rejects_duplicate_unknown_and_array_objects ... ok
+2026-12-03T09:46:57.6074154Z test ranks_literal_path_and_content_matches_and_preserves_real_line_ranges ... ok
+2026-12-03T09:46:57.6074645Z test receipts_report_changed_unavailable_and_reject_wrong_root_or_tampered_text ... ok
+2026-12-03T09:46:57.6075140Z test non_exact_scan_exhaustion_reports_why_a_larger_matching_source_was_unread ... ok
+2026-12-03T09:46:57.6075651Z test physical_entry_and_scan_byte_limits_are_explicit_without_disclosing_excluded_names ... ok
+2026-12-03T09:46:57.6075954Z
+2026-12-03T09:46:57.6076156Z test result: ok. 15 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.21s
+2026-12-03T09:46:57.6076420Z
+2026-12-03T09:46:57.6076705Z      Running unittests src\lib.rs (target\debug\build\anvilyn-core/e02a147bd4bc4254\out\anvilyn_core-e02a147bd4bc4254.exe)
+2026-12-03T09:46:57.6077062Z
+2026-12-03T09:46:57.6077127Z running 1 test
+2026-12-03T09:46:57.6077396Z test executables::tests::resolves_only_absolute_external_executables ... ok
+2026-12-03T09:46:57.6077633Z
+2026-12-03T09:46:57.6077825Z test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+2026-12-03T09:46:57.6078076Z
+2026-12-03T09:46:57.6078367Z      Running tests\configuration.rs (target\debug\build\anvilyn-core/1c5a17d98257540c\out\configuration-1c5a17d98257540c.exe)
+2026-12-03T09:46:57.6078714Z
+2026-12-03T09:46:57.6078784Z running 6 tests
+2026-12-03T09:46:57.6079019Z test lifecycle_is_explicit_and_cannot_restart_after_shutdown ... ok
+2026-12-03T09:46:57.6079319Z test defaults_are_read_only_and_bounded ... ok
+2026-12-03T09:46:57.6079599Z test parse_errors_do_not_disclose_secret_values ... ok
+2026-12-03T09:46:57.6079879Z test configuration_can_only_reduce_capabilities ... ok
+2026-12-03T09:46:57.6080181Z test root_is_relative_to_configuration_not_process_directory ... ok
+2026-12-03T09:46:57.6080543Z test malformed_unknown_and_privileged_configuration_are_rejected ... ok
+2026-12-03T09:46:57.6080761Z
+2026-12-03T09:46:57.6080942Z test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+2026-12-03T09:46:57.6081187Z
+2026-12-03T09:46:57.6081457Z      Running unittests src\lib.rs (target\debug\build\anvilyn-mcp/319744b317e7a0b4\out\anvilyn_mcp-319744b317e7a0b4.exe)
+2026-12-03T09:46:57.6081794Z
+2026-12-03T09:46:57.6081853Z running 0 tests
+2026-12-03T09:46:57.6081945Z
+2026-12-03T09:46:57.6082112Z test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+2026-12-03T09:46:57.6082358Z
+2026-12-03T09:46:57.6082596Z      Running tests\runtime.rs (target\debug\build\anvilyn-mcp/5b6638fa42cfc9fb\out\runtime-5b6638fa42cfc9fb.exe)
+2026-12-03T09:46:57.6083282Z
+2026-12-03T09:46:57.6083352Z running 4 tests
+2026-12-03T09:46:57.6083525Z test schemas_are_typed_and_read_only ... ok
+2026-12-03T09:46:57.6083780Z test audit_failure_prevents_invocation_output ... ok
+2026-12-03T09:46:57.6084080Z test typed_validation_denial_and_shutdown_are_enforced ... ok
+2026-12-03T09:46:57.6084733Z test dispatcher_implements_and_audits_every_initial_tool ... ok
+2026-12-03T09:46:57.6084936Z
+2026-12-03T09:46:57.6085104Z test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.40s
+2026-12-03T09:46:57.6085445Z
+2026-12-03T09:46:57.6085724Z      Running unittests src\lib.rs (target\debug\build\anvilyn-policy/a4de4e0029def028\out\anvilyn_policy-a4de4e0029def028.exe)
+2026-12-03T09:46:57.6086077Z
+2026-12-03T09:46:57.6086137Z running 2 tests
+2026-12-03T09:46:57.6086460Z test context_budget_tests::listing_errors_carry_examined_counts_into_a_pending_sibling_budget ... ok
+2026-12-03T09:46:57.6086963Z test context_budget_tests::partial_errors_and_growth_probes_charge_the_shared_byte_budget ... ok
+2026-12-03T09:46:57.6087235Z
+2026-12-03T09:46:57.6087411Z test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+2026-12-03T09:46:57.6087662Z
+2026-12-03T09:46:57.6087937Z      Running tests\confinement.rs (target\debug\build\anvilyn-policy/88dc443f4085a78e\out\confinement-88dc443f4085a78e.exe)
+2026-12-03T09:46:57.6088282Z
+2026-12-03T09:46:57.6088343Z running 11 tests
+2026-12-03T09:46:57.6088575Z test denies_traversal_absolute_and_portability_ambiguities ... ok
+2026-12-03T09:46:57.6088911Z test disabling_file_read_applies_at_every_access_boundary ... ok
+2026-12-03T09:46:57.6089289Z test bounded_binary_reads_are_available_without_weakening_text_validation ... ok
+2026-12-03T09:46:57.6089655Z test invalid_globs_and_duplicate_capabilities_are_rejected ... ok
+2026-12-03T09:46:57.6089977Z test file_size_and_configured_exclusions_are_enforced ... ok
+2026-12-03T09:46:57.6090287Z test exclusion_globs_cover_case_aliases_and_all_ancestors ... ok
+2026-12-03T09:46:57.6090601Z test missing_paths_are_visible_only_when_lexically_safe ... ok
+2026-12-03T09:46:57.6090948Z test bounded_listing_reports_truncation_instead_of_silent_omission ... ok
+2026-12-03T09:46:57.6091326Z test owner_config_cannot_enable_mutations_and_allowlist_is_enforced ... ok
+2026-12-03T09:46:57.6091654Z test reads_public_files_and_lists_safe_entries ... ok
+2026-12-03T09:46:57.6091956Z test sensitive_components_are_hidden_and_unreadable ... ok
+2026-12-03T09:46:57.6092143Z
+2026-12-03T09:46:57.6092329Z test result: ok. 11 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+2026-12-03T09:46:57.6092578Z
+2026-12-03T09:46:57.6092879Z      Running tests\context_limits.rs (target\debug\build\anvilyn-policy/ce27b555192851b3\out\context_limits-ce27b555192851b3.exe)
+2026-12-03T09:46:57.6093239Z
+2026-12-03T09:46:57.6093299Z running 2 tests
+2026-12-03T09:46:57.6093607Z test limited_read_refuses_oversized_sources_without_truncating_or_expanding_owner_bounds ... ok
+2026-12-03T09:46:57.6094084Z test limited_listing_counts_excluded_physical_entries_and_applies_the_tighter_limit ... ok
+2026-12-03T09:46:57.6094362Z
+2026-12-03T09:46:57.6094534Z test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+2026-12-03T09:46:57.6094789Z
+2026-12-03T09:46:57.6095071Z      Running tests\explanations.rs (target\debug\build\anvilyn-policy/ce804545f679e84c\out\explanations-ce804545f679e84c.exe)
+2026-12-03T09:46:57.6095419Z
+2026-12-03T09:46:57.6095488Z running 1 test
+2026-12-03T09:46:57.6095760Z test explanation_matches_authorization_for_every_capability_and_restriction ... ok
+2026-12-03T09:46:57.6096018Z
+2026-12-03T09:46:57.6096183Z test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+2026-12-03T09:46:57.6096432Z
+2026-12-03T09:46:57.6096694Z      Running tests\simulation.rs (target\debug\build\anvilyn-policy/17114dc7f26934f5\out\simulation-17114dc7f26934f5.exe)
+2026-12-03T09:46:57.6097113Z
+2026-12-03T09:46:57.6097175Z running 4 tests
+2026-12-03T09:46:57.6097429Z test unsupported_execution_is_denied_without_inventing_an_approval ... ok
+2026-12-03T09:46:57.6097844Z test simulation_preserves_order_and_distinguishes_grants_from_unknown_operations ... ok
+2026-12-03T09:46:57.6098280Z test simulation_rejects_unsupported_versions_invalid_names_and_step_budgets ... ok
+2026-12-03T09:46:57.6098690Z test simulation_reuses_actual_authorization_and_restrictions_for_every_tool ... ok
+2026-12-03T09:46:57.6099025Z
+2026-12-03T09:46:57.6099198Z test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+2026-12-03T09:46:57.6099449Z
+2026-12-03T09:46:57.6099760Z      Running unittests src\lib.rs (target\debug\build\anvilyn-skills/9bd50f38675c9919\out\anvilyn_skills-9bd50f38675c9919.exe)
+2026-12-03T09:46:57.6100243Z
+2026-12-03T09:46:57.6100308Z running 1 test
+2026-12-03T09:46:57.6100561Z test git::tests::reads_pinned_git_objects_without_checkout_or_filters ... ok
+2026-12-03T09:46:57.6100783Z
+2026-12-03T09:46:57.6100960Z test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.33s
+2026-12-03T09:46:57.6101210Z
+2026-12-03T09:46:57.6101453Z      Running tests\skills.rs (target\debug\build\anvilyn-skills/a1ca8e68f9da2a65\out\skills-a1ca8e68f9da2a65.exe)
+2026-12-03T09:46:57.6101775Z
+2026-12-03T09:46:57.6102223Z running 17 tests
+2026-12-03T09:46:57.6102433Z test capability_denial_prevents_skill_discovery ... ok
+2026-12-03T09:46:57.6102778Z test git_install_denies_without_both_consents_and_immutable_revision ... ok
+2026-12-03T09:46:57.6103122Z test discovers_valid_skill_and_does_not_return_body ... ok
+2026-12-03T09:46:57.6103441Z test duplicate_names_and_dangerous_instructions_are_flagged ... ok
+2026-12-03T09:46:57.6103825Z test installer_enforces_configured_exclusions_before_creating_destination ... ok
+2026-12-03T09:46:57.6104227Z test binary_assets_and_new_visible_files_are_included_in_update_detection ... ok
+2026-12-03T09:46:57.6104625Z test installs_only_after_explicit_write_consent_and_never_executes_scripts ... ok
+2026-12-03T09:46:57.6105019Z test local_source_updates_reject_corrupt_receipts_and_policy_denial ... ok
+2026-12-03T09:46:57.6105356Z test local_source_updates_reject_forbidden_files ... ok
+2026-12-03T09:46:57.6105698Z test local_source_updates_detect_changed_added_removed_without_mutation ... ok
+2026-12-03T09:46:57.6106044Z test missing_and_malformed_frontmatter_are_reported ... ok
+2026-12-03T09:46:57.6106388Z test local_source_updates_require_installed_receipt_and_valid_metadata ... ok
+2026-12-03T09:46:57.6106761Z test name_must_match_directory_and_follow_portable_constraints ... ok
+2026-12-03T09:46:57.6107126Z test rejects_secret_files_and_invalid_skill_before_writing_destination ... ok
+2026-12-03T09:46:57.6107505Z test local_source_update_paths_are_bounded_and_counts_remain_complete ... ok
+2026-12-03T09:46:57.6107837Z test source_secret_configuration_files_are_rejected ... ok
+2026-12-03T09:46:57.6108215Z test yaml_frontmatter_preserves_folded_descriptions_and_rejects_ambiguous_metadata ... ok
+2026-12-03T09:46:57.6108489Z
+2026-12-03T09:46:57.6108673Z test result: ok. 17 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.30s
+2026-12-03T09:46:57.6108919Z
+2026-12-03T09:46:57.6109217Z      Running unittests src\lib.rs (target\debug\build\anvilyn-storage/3dce0b2dca564a76\out\anvilyn_storage-3dce0b2dca564a76.exe)
+2026-12-03T09:46:57.6109579Z
+2026-12-03T09:46:57.6109652Z running 5 tests
+2026-12-03T09:46:57.6109868Z test tests::rejects_oversized_record_and_corrupt_tail ... ok
+2026-12-03T09:46:57.6110159Z test tests::roundtrip_newest_first_and_reopen ... ok
+2026-12-03T09:46:57.6110443Z test tests::truncated_tail_blocks_append_and_restart ... ok
+2026-12-03T09:46:57.6110744Z test tests::concurrent_writers_keep_whole_records ... FAILED
+2026-12-03T09:46:57.6111064Z test tests::contended_audit_lock_fails_within_a_bounded_wait ... ok
+2026-12-03T09:46:57.6111265Z
+2026-12-03T09:46:57.6111440Z failures:
+2026-12-03T09:46:57.6111523Z
+2026-12-03T09:46:57.6111657Z ---- tests::concurrent_writers_keep_whole_records stdout ----
+2026-12-03T09:46:57.6111843Z
+2026-12-03T09:46:57.6112082Z thread '<unnamed>' (5992) panicked at crates\anvilyn-storage\src\lib.rs:310:57:
+2026-12-03T09:46:57.6112584Z called `Result::unwrap()` on an `Err` value: Custom { kind: TimedOut, error: "audit lock wait exceeded one second" }
+2026-12-03T09:46:57.6112959Z stack backtrace:
+2026-12-03T09:46:57.6113613Z    0: std::panicking::panic_handler
+2026-12-03T09:46:57.6113950Z              at /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/std\src\panicking.rs:676
+2026-12-03T09:46:57.6114306Z    1: core::panicking::panic_fmt
+2026-12-03T09:46:57.6114621Z              at /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/core\src\panicking.rs:80
+2026-12-03T09:46:57.6114959Z    2: core::result::unwrap_failed
+2026-12-03T09:46:57.6115275Z              at /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/core\src\result.rs:1870
+2026-12-03T09:46:57.6115683Z    3: enum2$<core::result::Result<tuple$<>,core::io::error::Error> >::unwrap
+2026-12-03T09:46:57.6116075Z              at /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/core\src\result.rs:1232
+2026-12-03T09:46:57.6116514Z    4: anvilyn_storage::tests::concurrent_writers_keep_whole_records::closure$0::closure$0
+2026-12-03T09:46:57.6116835Z              at .\src\lib.rs:310
+2026-12-03T09:46:57.6117134Z note: Some details are omitted, run with `RUST_BACKTRACE=full` for a verbose backtrace.
+2026-12-03T09:46:57.6117380Z
+2026-12-03T09:46:57.6118054Z thread 'tests::concurrent_writers_keep_whole_records' (10232) panicked at crates\anvilyn-storage\src\lib.rs:304:9:
+2026-12-03T09:46:57.6118784Z a scoped thread panicked
+2026-12-03T09:46:57.6119077Z stack backtrace:
+2026-12-03T09:46:57.6119345Z    0: std::panicking::panic_handler
+2026-12-03T09:46:57.6120108Z              at /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/std\src\panicking.rs:676
+2026-12-03T09:46:57.6120662Z    1: core::panicking::panic_fmt
+2026-12-03T09:46:57.6121123Z              at /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/core\src\panicking.rs:80
+2026-12-03T09:46:57.6121948Z    2: std::thread::scoped::scope<anvilyn_storage::tests::concurrent_writers_keep_whole_records::closure_env$0,tuple$<> >
+2026-12-03T09:46:57.6122752Z              at /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/std\src\thread\scoped.rs:170
+2026-12-03T09:46:57.6123404Z    3: anvilyn_storage::tests::concurrent_writers_keep_whole_records
+2026-12-03T09:46:57.6123793Z              at .\src\lib.rs:304
+2026-12-03T09:46:57.6124177Z    4: anvilyn_storage::tests::concurrent_writers_keep_whole_records::closure$0
+2026-12-03T09:46:57.6124620Z              at .\src\lib.rs:302
+2026-12-03T09:46:57.6125207Z    5: core::ops::function::FnOnce::call_once<anvilyn_storage::tests::concurrent_writers_keep_whole_records::closure_env$0,tuple$<> >
+2026-12-03T09:46:57.6126160Z              at /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/core\src\ops\function.rs:250
+2026-12-03T09:46:57.6126720Z    6: core::ops::function::FnOnce::call_once
+2026-12-03T09:46:57.6127287Z              at /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/core\src\ops\function.rs:250
+2026-12-03T09:46:57.6128001Z note: Some details are omitted, run with `RUST_BACKTRACE=full` for a verbose backtrace.
+2026-12-03T09:46:57.6128408Z
+2026-12-03T09:46:57.6128417Z
+2026-12-03T09:46:57.6128503Z failures:
+2026-12-03T09:46:57.6128736Z     tests::concurrent_writers_keep_whole_records
+2026-12-03T09:46:57.6128960Z
+2026-12-03T09:46:57.6129252Z test result: FAILED. 4 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.51s
+2026-12-03T09:46:57.6129700Z
+2026-12-03T09:46:57.6129923Z error: test failed, to rerun pass `-p anvilyn-storage --lib`
+2026-12-03T09:46:57.6130236Z
+2026-12-03T09:46:57.6882567Z ##[error]Process completed with exit code 1.
+2026-12-03T09:46:57.7106466Z ##[group]Run actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+2026-12-03T09:46:57.7106923Z with:
+2026-12-03T09:46:57.7107198Z   name: anvilyn-native-evidence-windows-47079003925-1
+2026-12-03T09:46:57.7107531Z   path: work/native-validation/
+2026-12-03T09:46:57.7107804Z   if-no-files-found: warn
+2026-12-03T09:46:57.7108042Z   retention-days: 14
+2026-12-03T09:46:57.7108295Z   compression-level: 6
+2026-12-03T09:46:57.7108510Z   overwrite: false
+2026-12-03T09:46:57.7108899Z   include-hidden-files: false
+2026-12-03T09:46:57.7109135Z   archive: true
+2026-12-03T09:46:57.7109335Z env:
+2026-12-03T09:46:57.7109536Z   CARGO_TERM_COLOR: never
+2026-12-03T09:46:57.7109758Z   RUST_BACKTRACE: 1
+2026-12-03T09:46:57.7109969Z   PYTHONUTF8: 1
+2026-12-03T09:46:57.7110274Z   ANVILYN_RELEASE_TEST_BINARY: D:\a\anvilyn\anvilyn/target/release/anvilyn.exe
+2026-12-03T09:46:57.7110629Z ##[endgroup]
+2026-12-03T09:46:57.8627914Z With the provided path, there will be 25 files uploaded
+2026-12-03T09:46:57.8631911Z Artifact name is valid!
+2026-12-03T09:46:57.8632758Z Root directory input is valid!
+2026-12-03T09:46:58.2225337Z Uploading artifact: anvilyn-native-evidence-windows-47079003925-1.zip
+2026-12-03T09:46:58.2259543Z Beginning upload of artifact content to blob storage
+2026-12-03T09:46:58.5858524Z Uploaded bytes 56631
+2026-12-03T09:46:58.6414944Z Finished uploading artifact content to blob storage!
+2026-12-03T09:46:58.6415769Z SHA256 digest of uploaded artifact is cb983bc9bc69739fd381b6a05a3bba68978d86ad065256c32b1ee844dc6161e0
+2026-12-03T09:46:58.6416510Z Finalizing artifact upload
+2026-12-03T09:46:59.1808254Z Artifact anvilyn-native-evidence-windows-47079003925-1 successfully finalized. Artifact ID 15705137460
+2026-12-03T09:46:59.1809370Z Artifact anvilyn-native-evidence-windows-47079003925-1 has been successfully uploaded! Final size is 56631 bytes. Artifact ID is 15705137460
+2026-12-03T09:46:59.1815641Z Artifact download URL: https://github.com/CharlieJamesGwapo/anvilyn/actions/runs/47079003925/artifacts/15705137460
+2026-12-03T09:46:59.2126751Z Post job cleanup.
+2026-12-03T09:46:59.3509575Z [command]"C:\Program Files\Git\bin\git.exe" version
+2026-12-03T09:46:59.3801089Z git version 2.56.1.windows.1
+2026-12-03T09:46:59.3856047Z Temporarily overriding HOME='D:\a\_temp\a0923592-e0ba-4082-b0c3-68fdcd730f2d' before making global git config changes
+2026-12-03T09:46:59.3856758Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-03T09:46:59.3864446Z [command]"C:\Program Files\Git\bin\git.exe" config --global --add safe.directory D:\a\anvilyn\anvilyn
+2026-12-03T09:46:59.4176860Z Removing SSH command configuration
+2026-12-03T09:46:59.4187193Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp core\.sshCommand
+2026-12-03T09:46:59.4526539Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :\""
+2026-12-03T09:46:59.9319831Z Removing HTTP extra header
+2026-12-03T09:46:59.9328606Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-03T09:46:59.9633915Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :\""
+2026-12-03T09:47:00.4543786Z Removing includeIf entries pointing to credentials config files
+2026-12-03T09:47:00.4553304Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-03T09:47:00.4855307Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "git config --local --show-origin --name-only --get-regexp remote.origin.url"
+2026-12-03T09:47:00.9615200Z Cleaning up orphan processes
+2026-12-03T09:47:00.9837762Z Terminate orphan process: pid (8808) (vctip)

@@ -1,0 +1,7 @@
+{
+  "base_revision": "5490b3af32f195a0e4d5332ab1e374c4064e8119",
+  "source_dirty": true,
+  "storage_production_prefix_identical_to_p1_6": true,
+  "storage_production_prefix_sha256": "6eee2df2662af8b8e9c6797791a8b443e26e7797e7ea66e204fcd37cc312ce33",
+  "scope": "test-only contract correction; bounded production lock, ACL and storage behavior unchanged"
+}

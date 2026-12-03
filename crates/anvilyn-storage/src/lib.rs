@@ -296,7 +296,10 @@ mod tests {
             "contended operation must time out rather than append after lock release"
         );
         assert!(start.elapsed() < std::time::Duration::from_secs(3));
+        // Timeout occurs before writing; an owner may retry only that failure safely.
+        assert!(s.recent(10).unwrap().is_empty());
         s.append(&json!({"resumed":true})).unwrap();
+        assert_eq!(s.recent(10).unwrap(), vec![json!({"resumed":true})]);
     }
     #[test]
     fn concurrent_writers_keep_whole_records() {
@@ -307,15 +310,38 @@ mod tests {
                 scope.spawn(move || {
                     let s = Store::open(root).unwrap();
                     for j in 0..20 {
-                        s.append(&json!({"i":i,"j":j})).unwrap();
+                        // Independent hot writers can legitimately exhaust the one-second
+                        // OS-lock budget on a loaded runner. Only TimedOut is retryable:
+                        // acquisition failed before mutation; every other error stays fatal.
+                        let deadline =
+                            std::time::Instant::now() + std::time::Duration::from_secs(10);
+                        loop {
+                            match s.append(&json!({"i":i,"j":j})) {
+                                Ok(()) => break,
+                                Err(error)
+                                    if error.kind() == io::ErrorKind::TimedOut
+                                        && error.to_string()
+                                            == "audit lock wait exceeded one second"
+                                        && std::time::Instant::now() < deadline => {}
+                                Err(error) => panic!("audit append failed: {error}"),
+                            }
+                        }
                     }
                 });
             }
         });
-        assert_eq!(
-            Store::open(root.path()).unwrap().recent(100).unwrap().len(),
-            80
-        );
+        let records = Store::open(root.path()).unwrap().recent(100).unwrap();
+        assert_eq!(records.len(), 80);
+        // Require every exact record once, not just 80 syntactically valid lines.
+        for i in 0..4 {
+            for j in 0..20 {
+                let expected = json!({"i":i,"j":j});
+                assert_eq!(
+                    records.iter().filter(|record| **record == expected).count(),
+                    1
+                );
+            }
+        }
     }
     #[cfg(unix)]
     #[test]

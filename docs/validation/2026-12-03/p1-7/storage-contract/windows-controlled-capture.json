@@ -1,0 +1,131 @@
+{
+  "scope": "synthetic capture comparison; legacy is diagnostic, not accepted execution",
+  "platform": "Windows-2025Server-10.0.26100-SP0",
+  "python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+  "expected_bytes": 65536,
+  "expected_sha256": "2a7b6338832842d5034bc83850f83b1608990204adf4e99264eb458f21e5d4d2",
+  "metadata_controls_passed": true,
+  "legacy_corruption_observed": true,
+  "results": [
+    {
+      "method": "legacy_tell",
+      "round": 0,
+      "exit_code": 0,
+      "polls": 1058,
+      "bytes": [
+        63808,
+        65536
+      ],
+      "sha256": [
+        "7a5fb2baefbd35337d4047ab4460c796f75a343db277719e24db7c53ac98ff95",
+        "2a7b6338832842d5034bc83850f83b1608990204adf4e99264eb458f21e5d4d2"
+      ],
+      "matches": false
+    },
+    {
+      "method": "legacy_tell",
+      "round": 1,
+      "exit_code": 0,
+      "polls": 1057,
+      "bytes": [
+        65280,
+        65536
+      ],
+      "sha256": [
+        "eb31385cddec1664be3284ffc9d1715dcdc43274aeee0bc1472e463f573e13e1",
+        "2a7b6338832842d5034bc83850f83b1608990204adf4e99264eb458f21e5d4d2"
+      ],
+      "matches": false
+    },
+    {
+      "method": "legacy_tell",
+      "round": 2,
+      "exit_code": 0,
+      "polls": 1058,
+      "bytes": [
+        61184,
+        65536
+      ],
+      "sha256": [
+        "7cf14bbe07a416d88d8a276f6e802ca7c2edaf366341cde88c90eb7ffc22cb35",
+        "2a7b6338832842d5034bc83850f83b1608990204adf4e99264eb458f21e5d4d2"
+      ],
+      "matches": false
+    },
+    {
+      "method": "legacy_tell",
+      "round": 3,
+      "exit_code": 0,
+      "polls": 1062,
+      "bytes": [
+        65344,
+        65536
+      ],
+      "sha256": [
+        "285d5c3479c0d964f9568f1d3db8b5400c6d8b5d7b911ec1c4cd58f3ef205735",
+        "2a7b6338832842d5034bc83850f83b1608990204adf4e99264eb458f21e5d4d2"
+      ],
+      "matches": false
+    },
+    {
+      "method": "handle_metadata",
+      "round": 0,
+      "exit_code": 0,
+      "polls": 1054,
+      "bytes": [
+        65536,
+        65536
+      ],
+      "sha256": [
+        "2a7b6338832842d5034bc83850f83b1608990204adf4e99264eb458f21e5d4d2",
+        "2a7b6338832842d5034bc83850f83b1608990204adf4e99264eb458f21e5d4d2"
+      ],
+      "matches": true
+    },
+    {
+      "method": "handle_metadata",
+      "round": 1,
+      "exit_code": 0,
+      "polls": 1057,
+      "bytes": [
+        65536,
+        65536
+      ],
+      "sha256": [
+        "2a7b6338832842d5034bc83850f83b1608990204adf4e99264eb458f21e5d4d2",
+        "2a7b6338832842d5034bc83850f83b1608990204adf4e99264eb458f21e5d4d2"
+      ],
+      "matches": true
+    },
+    {
+      "method": "handle_metadata",
+      "round": 2,
+      "exit_code": 0,
+      "polls": 1057,
+      "bytes": [
+        65536,
+        65536
+      ],
+      "sha256": [
+        "2a7b6338832842d5034bc83850f83b1608990204adf4e99264eb458f21e5d4d2",
+        "2a7b6338832842d5034bc83850f83b1608990204adf4e99264eb458f21e5d4d2"
+      ],
+      "matches": true
+    },
+    {
+      "method": "handle_metadata",
+      "round": 3,
+      "exit_code": 0,
+      "polls": 1058,
+      "bytes": [
+        65536,
+        65536
+      ],
+      "sha256": [
+        "2a7b6338832842d5034bc83850f83b1608990204adf4e99264eb458f21e5d4d2",
+        "2a7b6338832842d5034bc83850f83b1608990204adf4e99264eb458f21e5d4d2"
+      ],
+      "matches": true
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+[
+  {
+    "source": "work/p1-7/capture-windows-failed-job.log",
+    "curated": "failed-windows-job.log",
+    "raw_sha256": "819a698d19fcc979bf467801ff26b3d7e90540d1b068ca5b53448012cdeb39b3",
+    "curated_sha256": "0bb0844f17b3d1fcf112c8eeb17c0b14083b173f33ebe8b6e57e31dcbd5239e3"
+  },
+  {
+    "source": "work/p1-7/windows-controlled-capture.json",
+    "curated": "windows-controlled-capture.json",
+    "raw_sha256": "ed3e7eb796a0baa783cf99dfbc611732edf2f41386bc55ecf0ef9eab63624951",
+    "curated_sha256": "ed3e7eb796a0baa783cf99dfbc611732edf2f41386bc55ecf0ef9eab63624951"
+  },
+  {
+    "source": "work/p1-7/validation-r6/local/checks.json",
+    "curated": "local-checks.json",
+    "raw_sha256": "86d5d7a70e4a6dbc8ade40282122dd403b3bcc3f84ba0198ac15b1ecac456989",
+    "curated_sha256": "86d5d7a70e4a6dbc8ade40282122dd403b3bcc3f84ba0198ac15b1ecac456989"
+  },
+  {
+    "source": "work/p1-7/validation-r6/commands.json",
+    "curated": "local-commands.json",
+    "raw_sha256": "e36514b138fef013b32c09727c6fc09e9e203ee2ab16466724e38c82d6e77e18",
+    "curated_sha256": "e36514b138fef013b32c09727c6fc09e9e203ee2ab16466724e38c82d6e77e18"
+  },
+  {
+    "source": "work/p1-7/validation-r6/local/rust-tests.log",
+    "curated": "local-rust-tests.log",
+    "raw_sha256": "02a1678c7f52814f6f3f75e17eabb20a44eebdf9c738db8ecb48d10fe1965b85",
+    "curated_sha256": "588235fb0c6bb1230d2be723ae5968b758da6a1e01ffffc3865667249a44c02e"
+  },
+  {
+    "source": "work/p1-7/validation-r6/local/release-tests.log",
+    "curated": "local-tooling-tests.log",
+    "raw_sha256": "0ab503ae0708986a5c4de2a0f5e146d15a3a6f74a815c0a7528f420e6b9c1dbf",
+    "curated_sha256": "0ab503ae0708986a5c4de2a0f5e146d15a3a6f74a815c0a7528f420e6b9c1dbf"
+  }
+]
