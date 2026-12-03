@@ -1,0 +1,20 @@
+{
+  "network": {
+    "exit_code": 0,
+    "observation": {
+      "denied_errno": 1
+    }
+  },
+  "file": {
+    "exit_code": 0,
+    "observation": {
+      "denied_errno": 1
+    }
+  },
+  "write": {
+    "exit_code": 0,
+    "observation": {
+      "denied_errno": 1
+    }
+  }
+}

@@ -84,6 +84,31 @@ class ClientProtocolTests(unittest.TestCase):
    self.assertEqual({s:self.m.signal.getsignal(s) for s in prior},prior)
    self.assertEqual(len(children),1);self.assertIsNotNone(children[0].returncode)
    self.assertTrue(children[0].stdin.closed);self.assertTrue(children[0].stdout.closed)
+ def test_session_log_directory_keeps_each_transport_exclusive(self):
+  with tempfile.TemporaryDirectory() as d:
+   folder=Path(d).resolve()/'transports';folder.mkdir();prior=folder/'prior.jsonl';prior.write_bytes(b'prior evidence\n')
+   with self.m.open_session_log(folder) as a:a.write(b'first transport\n')
+   with self.m.open_session_log(folder) as b:b.write(b'second transport\n')
+   created=[p for p in folder.iterdir() if p!=prior]
+   self.assertEqual(len(created),2);self.assertEqual(prior.read_bytes(),b'prior evidence\n')
+   self.assertEqual({p.read_bytes() for p in created},{b'first transport\n',b'second transport\n'})
+   for p in created:self.assertRegex(p.name,r'^session-[0-9a-f]{32}\.jsonl$')
+   if os.name=='posix':
+    alias=folder.parent/'alias';alias.symlink_to(folder,target_is_directory=True)
+    with self.assertRaises(self.m.release.ReleaseError):self.m.open_session_log(alias)
+ def test_real_multiple_transport_launches_use_independent_logs(self):
+  binary=Path(os.environ.get('ANVILYN_RELEASE_TEST_BINARY',SCRIPT.parents[1]/'target/debug'/('anvilyn.exe' if os.name=='nt' else 'anvilyn')))
+  if not binary.is_file():
+   if os.environ.get('CI'):self.fail('Built native binary is required')
+   self.skipTest('Build native ANVILYN before proxy execution')
+  with tempfile.TemporaryDirectory() as d:
+   root=Path(d).resolve();config=root/'anvilyn.toml';config.write_bytes(b'[filesystem]\nroot="."\n');logs=root/'sessions'
+   init=request('initialize',{'protocolVersion':'2025-11-25','capabilities':{},'clientInfo':{'name':'synthetic-multiple-transports','version':'1'}})+wire({'jsonrpc':'2.0','method':'notifications/initialized'})
+   for _ in range(2):
+    r=subprocess.run([sys.executable,str(SCRIPT),'--binary',str(binary.resolve()),'--config',str(config),'--log-directory',str(logs)],input=init,capture_output=True,timeout=30)
+    self.assertEqual(r.returncode,0,r.stderr.decode(errors='replace'));self.assertIn('result',json.loads(r.stdout))
+   files=list(logs.glob('session-*.jsonl'));self.assertEqual(len(files),2)
+   for p in files:self.assertEqual(json.loads(p.read_text().splitlines()[-1]),{'event':'server_exited','returncode':0})
  def test_proxy_forwards_real_server_protocol_and_records_only_metadata(self):
   binary=Path(os.environ.get('ANVILYN_RELEASE_TEST_BINARY',SCRIPT.parents[1]/'target/debug'/('anvilyn.exe' if os.name=='nt' else 'anvilyn')))
   if not binary.is_file():

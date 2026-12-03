@@ -1,0 +1,53 @@
+{
+  "client": "Codex CLI",
+  "session": 4,
+  "command": [
+    "/opt/homebrew/bin/codex",
+    "app-server",
+    "--stdio"
+  ],
+  "status": "FAIL",
+  "source_revision": "2fe6843335a725af18d6a0fc1d1dd826ccc7e0e8",
+  "cases": [
+    {
+      "case": "discovery_exact_inventory",
+      "passed": true
+    }
+  ],
+  "events": [
+    {
+      "method": "initialize",
+      "has_result": true,
+      "has_error": false
+    },
+    {
+      "method": "mcpServerStatus/list",
+      "has_result": true,
+      "has_error": false
+    },
+    {
+      "method": "mcpServer/resource/read",
+      "has_result": false,
+      "has_error": true
+    }
+  ],
+  "client_exit_code": 0,
+  "client_stop": "stdin_eof",
+  "initialization_observed": true,
+  "exact_read_only_discovery_observed": true,
+  "server_exit0_observed": true,
+  "observation_complete": true,
+  "synthetic_secret_absent_from_protocol_and_audit": true,
+  "error": {
+    "stage": "mcpServer/resource/read",
+    "category": "AssertionError"
+  },
+  "counts": {
+    "stderr_lines": 0,
+    "notifications": 1
+  },
+  "model_requests": false,
+  "provider_credentials_forwarded": false,
+  "network": "OS denied",
+  "profile_sha256": "b469346750a485cf5547029628d1552bed6754bc7ba541b65a1f711d13217fe6"
+}

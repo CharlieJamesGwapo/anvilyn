@@ -7,6 +7,7 @@ import signal
 import subprocess
 import sys
 import threading
+import uuid
 import release
 
 MAX_LINE_BYTES = 1024 * 1024
@@ -132,6 +133,13 @@ def open_log(path):
     return release._exclusive(release._no_links(path))
 
 
+def open_session_log(directory):
+    directory = release._no_links(directory)
+    directory.mkdir(mode=0o700, parents=True, exist_ok=True)
+    # Each transport creates an exclusive file; collisions fail without overwrite.
+    return open_log(directory / ('session-' + uuid.uuid4().hex + '.jsonl'))
+
+
 def relay(binary, config, log):
     observer = Observer()
     child = subprocess.Popen([str(binary), '--config', str(config), 'mcp'], stdin=subprocess.PIPE,
@@ -225,14 +233,16 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--binary', type=Path, required=True)
     parser.add_argument('--config', type=Path, required=True)
-    parser.add_argument('--log', type=Path, required=True)
+    logs = parser.add_mutually_exclusive_group(required=True)
+    logs.add_argument('--log', type=Path)
+    logs.add_argument('--log-directory', type=Path)
     args = parser.parse_args()
     try:
         binary = release._no_links(args.binary)
         release._read(args.config, release.MAX_DOCUMENT_BYTES)
         if not binary.is_file() or not binary.is_absolute():
             raise ValueError('Explicit binary required')
-        with open_log(args.log) as log:
+        with (open_session_log(args.log_directory) if args.log_directory is not None else open_log(args.log)) as log:
             return relay(binary, args.config, log)
     except (OSError, ValueError, release.ReleaseError):
         print('Client protocol observation failed; no compatibility conclusion is possible', file=sys.stderr)

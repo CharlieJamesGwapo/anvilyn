@@ -1,0 +1,7 @@
+{"event":"server_started"}
+{"direction":"request","method":"initialize","protocol_version":"2025-11-25"}
+{"direction":"response","has_error":false,"has_result":true,"method":"initialize","protocol_version":"2025-11-25"}
+{"direction":"request","method":"notifications/initialized"}
+{"direction":"request","method":"tools/list"}
+{"all_read_only":true,"direction":"response","expected_inventory":true,"has_error":false,"has_result":true,"method":"tools/list","tool_count":10,"tools":["audit_recent","capabilities_inspect","capabilities_list","git_inspect","project_context","project_inspect","project_search","project_tree","skills_list","skills_validate"]}
+{"event":"server_exited","returncode":0}

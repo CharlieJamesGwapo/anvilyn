@@ -1,0 +1,16 @@
+test_discovery_requires_exact_read_only_inventory_not_just_count (test_client_protocol.ClientProtocolTests) ... ok
+test_log_creation_is_exclusive_and_link_paths_are_rejected (test_client_protocol.ClientProtocolTests) ... ok
+test_log_failure_before_forwarding_starts_reaps_the_real_server (test_client_protocol.ClientProtocolTests) ... ok
+test_malformed_duplicate_json_and_oversized_records_fail_closed (test_client_protocol.ClientProtocolTests) ... ok
+test_metadata_redacts_all_arbitrary_request_and_response_values (test_client_protocol.ClientProtocolTests) ... ok
+test_nonstandard_json_and_contradictory_responses_are_rejected (test_client_protocol.ClientProtocolTests) ... ok
+test_proxy_forwards_real_server_protocol_and_records_only_metadata (test_client_protocol.ClientProtocolTests) ... ok
+test_server_notifications_do_not_consume_pending_client_requests (test_client_protocol.ClientProtocolTests) ... ok
+test_unanswered_requests_prevent_successful_session_completion (test_client_protocol.ClientProtocolTests) ... ok
+test_unknown_method_tool_version_and_error_never_escape_allowlists (test_client_protocol.ClientProtocolTests) ... ok
+test_unmatched_duplicate_and_overflowing_request_ids_fail_closed (test_client_protocol.ClientProtocolTests) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 0.089s
+
+OK

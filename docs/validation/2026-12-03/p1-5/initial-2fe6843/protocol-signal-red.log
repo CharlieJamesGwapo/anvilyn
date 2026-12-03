@@ -1,0 +1,28 @@
+test_discovery_requires_exact_read_only_inventory_not_just_count (test_client_protocol.ClientProtocolTests) ... ok
+test_log_creation_is_exclusive_and_link_paths_are_rejected (test_client_protocol.ClientProtocolTests) ... ok
+test_log_failure_before_forwarding_starts_reaps_the_real_server (test_client_protocol.ClientProtocolTests) ... FAIL
+test_malformed_duplicate_json_and_oversized_records_fail_closed (test_client_protocol.ClientProtocolTests) ... ok
+test_metadata_redacts_all_arbitrary_request_and_response_values (test_client_protocol.ClientProtocolTests) ... ok
+test_nonstandard_json_and_contradictory_responses_are_rejected (test_client_protocol.ClientProtocolTests) ... ok
+test_proxy_forwards_real_server_protocol_and_records_only_metadata (test_client_protocol.ClientProtocolTests) ... ok
+test_server_notifications_do_not_consume_pending_client_requests (test_client_protocol.ClientProtocolTests) ... ok
+test_unanswered_requests_prevent_successful_session_completion (test_client_protocol.ClientProtocolTests) ... ok
+test_unknown_method_tool_version_and_error_never_escape_allowlists (test_client_protocol.ClientProtocolTests) ... ok
+test_unmatched_duplicate_and_overflowing_request_ids_fail_closed (test_client_protocol.ClientProtocolTests) ... ok
+
+======================================================================
+FAIL: test_log_failure_before_forwarding_starts_reaps_the_real_server (test_client_protocol.ClientProtocolTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/a1234/Documents/Codex/2026-12-03/first-execution-sequence-1-initialize-repository/scripts/tests/test_client_protocol.py", line 81, in test_log_failure_before_forwarding_starts_reaps_the_real_server
+    self.assertEqual({s:self.m.signal.getsignal(s) for s in prior},prior)
+AssertionError: {<Sig[13 chars]2>: <function relay.<locals>.stop at 0x1055786[69 chars]670>} != {<Sig[13 chars]2>: <built-in function default_int_handler>, <[39 chars]: 0>}
+- {<Signals.SIGINT: 2>: <function relay.<locals>.stop at 0x105578670>,
+-  <Signals.SIGTERM: 15>: <function relay.<locals>.stop at 0x105578670>}
++ {<Signals.SIGINT: 2>: <built-in function default_int_handler>,
++  <Signals.SIGTERM: 15>: <Handlers.SIG_DFL: 0>}
+
+----------------------------------------------------------------------
+Ran 11 tests in 0.102s
+
+FAILED (failures=1)
