@@ -1,0 +1,320 @@
+{
+  "conclusion": "success",
+  "databaseId": 47006819728,
+  "headSha": "efc69c2233057a1e60cdd304412550ce9bb8d33d",
+  "jobs": [
+    {
+      "completedAt": "2026-12-03T00:53:51Z",
+      "conclusion": "success",
+      "databaseId": 143914063754,
+      "name": "Rust 1.89 minimum (ubuntu-latest)",
+      "startedAt": "2026-12-03T00:52:20Z",
+      "status": "completed",
+      "steps": [
+        {
+          "completedAt": "2026-12-03T00:52:22Z",
+          "conclusion": "success",
+          "name": "Set up job",
+          "number": 1,
+          "startedAt": "2026-12-03T00:52:21Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-03T00:52:23Z",
+          "conclusion": "success",
+          "name": "Check out source",
+          "number": 2,
+          "startedAt": "2026-12-03T00:52:22Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-03T00:52:32Z",
+          "conclusion": "success",
+          "name": "Install the declared minimum Rust compiler",
+          "number": 3,
+          "startedAt": "2026-12-03T00:52:23Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-03T00:53:49Z",
+          "conclusion": "success",
+          "name": "Run minimum-compiler workspace, all-target and Rust tests",
+          "number": 4,
+          "startedAt": "2026-12-03T00:52:32Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-03T00:53:49Z",
+          "conclusion": "success",
+          "name": "Retain minimum-compiler results",
+          "number": 5,
+          "startedAt": "2026-12-03T00:53:49Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-03T00:53:50Z",
+          "conclusion": "success",
+          "name": "Post Check out source",
+          "number": 10,
+          "startedAt": "2026-12-03T00:53:49Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-03T00:53:50Z",
+          "conclusion": "success",
+          "name": "Complete job",
+          "number": 11,
+          "startedAt": "2026-12-03T00:53:50Z",
+          "status": "completed"
+        }
+      ],
+      "url": "https://github.com/CharlieJamesGwapo/anvilyn/actions/runs/47006819728/job/143914063754"
+    },
+    {
+      "completedAt": "2026-12-03T00:54:01Z",
+      "conclusion": "success",
+      "databaseId": 143914063977,
+      "name": "Native checks (ubuntu-latest)",
+      "startedAt": "2026-12-03T00:52:21Z",
+      "status": "completed",
+      "steps": [
+        {
+          "completedAt": "2026-12-03T00:52:22Z",
+          "conclusion": "success",
+          "name": "Set up job",
+          "number": 1,
+          "startedAt": "2026-12-03T00:52:22Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-03T00:52:23Z",
+          "conclusion": "success",
+          "name": "Check out source",
+          "number": 2,
+          "startedAt": "2026-12-03T00:52:22Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-03T00:52:32Z",
+          "conclusion": "success",
+          "name": "Install pinned toolchain components",
+          "number": 3,
+          "startedAt": "2026-12-03T00:52:23Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-03T00:53:58Z",
+          "conclusion": "success",
+          "name": "Run shared source and executable checks",
+          "number": 4,
+          "startedAt": "2026-12-03T00:52:32Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-03T00:53:58Z",
+          "conclusion": "success",
+          "name": "Post Check out source",
+          "number": 8,
+          "startedAt": "2026-12-03T00:53:58Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-03T00:53:58Z",
+          "conclusion": "success",
+          "name": "Complete job",
+          "number": 9,
+          "startedAt": "2026-12-03T00:53:58Z",
+          "status": "completed"
+        }
+      ],
+      "url": "https://github.com/CharlieJamesGwapo/anvilyn/actions/runs/47006819728/job/143914063977"
+    },
+    {
+      "completedAt": "2026-12-03T00:56:26Z",
+      "conclusion": "success",
+      "databaseId": 143914064139,
+      "name": "Rust 1.89 minimum (windows-latest)",
+      "startedAt": "2026-12-03T00:52:20Z",
+      "status": "completed",
+      "steps": [
+        {
+          "completedAt": "2026-12-03T00:52:22Z",
+          "conclusion": "success",
+          "name": "Set up job",
+          "number": 1,
+          "startedAt": "2026-12-03T00:52:21Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-03T00:52:28Z",
+          "conclusion": "success",
+          "name": "Check out source",
+          "number": 2,
+          "startedAt": "2026-12-03T00:52:22Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-03T00:52:38Z",
+          "conclusion": "success",
+          "name": "Install the declared minimum Rust compiler",
+          "number": 3,
+          "startedAt": "2026-12-03T00:52:28Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-03T00:56:21Z",
+          "conclusion": "success",
+          "name": "Run minimum-compiler workspace, all-target and Rust tests",
+          "number": 4,
+          "startedAt": "2026-12-03T00:52:38Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-03T00:56:23Z",
+          "conclusion": "success",
+          "name": "Retain minimum-compiler results",
+          "number": 5,
+          "startedAt": "2026-12-03T00:56:21Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-03T00:56:24Z",
+          "conclusion": "success",
+          "name": "Post Check out source",
+          "number": 10,
+          "startedAt": "2026-12-03T00:56:23Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-03T00:56:25Z",
+          "conclusion": "success",
+          "name": "Complete job",
+          "number": 11,
+          "startedAt": "2026-12-03T00:56:24Z",
+          "status": "completed"
+        }
+      ],
+      "url": "https://github.com/CharlieJamesGwapo/anvilyn/actions/runs/47006819728/job/143914064139"
+    },
+    {
+      "completedAt": "2026-12-03T00:59:50Z",
+      "conclusion": "success",
+      "databaseId": 143914064150,
+      "name": "Native checks (windows-latest)",
+      "startedAt": "2026-12-03T00:52:20Z",
+      "status": "completed",
+      "steps": [
+        {
+          "completedAt": "2026-12-03T00:52:21Z",
+          "conclusion": "success",
+          "name": "Set up job",
+          "number": 1,
+          "startedAt": "2026-12-03T00:52:21Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-03T00:52:31Z",
+          "conclusion": "success",
+          "name": "Check out source",
+          "number": 2,
+          "startedAt": "2026-12-03T00:52:21Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-03T00:52:43Z",
+          "conclusion": "success",
+          "name": "Install pinned toolchain components",
+          "number": 3,
+          "startedAt": "2026-12-03T00:52:31Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-03T00:59:46Z",
+          "conclusion": "success",
+          "name": "Run shared source and executable checks",
+          "number": 4,
+          "startedAt": "2026-12-03T00:52:43Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-03T00:59:49Z",
+          "conclusion": "success",
+          "name": "Post Check out source",
+          "number": 8,
+          "startedAt": "2026-12-03T00:59:46Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-03T00:59:49Z",
+          "conclusion": "success",
+          "name": "Complete job",
+          "number": 9,
+          "startedAt": "2026-12-03T00:59:49Z",
+          "status": "completed"
+        }
+      ],
+      "url": "https://github.com/CharlieJamesGwapo/anvilyn/actions/runs/47006819728/job/143914064150"
+    },
+    {
+      "completedAt": "2026-12-03T00:54:25Z",
+      "conclusion": "success",
+      "databaseId": 143914064255,
+      "name": "Native checks (macos-latest)",
+      "startedAt": "2026-12-03T00:52:21Z",
+      "status": "completed",
+      "steps": [
+        {
+          "completedAt": "2026-12-03T00:52:22Z",
+          "conclusion": "success",
+          "name": "Set up job",
+          "number": 1,
+          "startedAt": "2026-12-03T00:52:21Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-03T00:52:25Z",
+          "conclusion": "success",
+          "name": "Check out source",
+          "number": 2,
+          "startedAt": "2026-12-03T00:52:22Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-03T00:52:34Z",
+          "conclusion": "success",
+          "name": "Install pinned toolchain components",
+          "number": 3,
+          "startedAt": "2026-12-03T00:52:25Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-03T00:54:20Z",
+          "conclusion": "success",
+          "name": "Run shared source and executable checks",
+          "number": 4,
+          "startedAt": "2026-12-03T00:52:34Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-03T00:54:22Z",
+          "conclusion": "success",
+          "name": "Post Check out source",
+          "number": 8,
+          "startedAt": "2026-12-03T00:54:20Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-03T00:54:22Z",
+          "conclusion": "success",
+          "name": "Complete job",
+          "number": 9,
+          "startedAt": "2026-12-03T00:54:22Z",
+          "status": "completed"
+        }
+      ],
+      "url": "https://github.com/CharlieJamesGwapo/anvilyn/actions/runs/47006819728/job/143914064255"
+    }
+  ],
+  "status": "completed",
+  "url": "https://github.com/CharlieJamesGwapo/anvilyn/actions/runs/47006819728"
+}

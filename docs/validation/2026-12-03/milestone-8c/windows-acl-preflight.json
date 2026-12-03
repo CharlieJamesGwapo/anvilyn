@@ -1,0 +1,18 @@
+[
+  {
+    "check": "rust-tests",
+    "command": [
+      "cargo",
+      "test",
+      "--locked",
+      "-p",
+      "anvilyn-windows-security",
+      "--lib"
+    ],
+    "exit_code": 0,
+    "seconds": 6.2,
+    "passed": 13,
+    "ignored": 0,
+    "doctests_included": true
+  }
+]

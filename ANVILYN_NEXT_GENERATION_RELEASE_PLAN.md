@@ -163,8 +163,8 @@ P0 means security/correctness; P1 core UX; P2 developer productivity; P3 ecosyst
 
 | Stage/status | User problem → implementation | Architecture/security/dependencies | Tests/docs/acceptance |
 | --- | --- | --- | --- |
-| N0 P0 in progress until final native acceptance | Trust Windows audit privacy and exact artifact execution | Finish8C helper/native evidence, report original failures and remaining human gates | All native ACL/storage/extracted cases pass on same source; strict audit; no weakened findings |
-| N1 P1 local implementation | Understand current decisions without execution | Shared pure evaluator, security CLI, tested tutorial/Rust example, baseline; no new runtime authority | Matrix/process/no-write/secret-safe tests and native/MCP regressions; this plan and CLI guide |
+| N0 P0 native engineering accepted | Trust Windows audit privacy and exact artifact execution | Finish8C helper/native evidence, report original failures and remaining human gates | All native ACL/storage/extracted cases pass on same source; strict audit; no weakened findings |
+| N1 P1 implemented and native-tested | Understand current decisions without execution | Shared pure evaluator, security CLI, tested tutorial/Rust example, baseline; no new runtime authority | Matrix/process/no-write/secret-safe tests and native/MCP regressions; this plan and CLI guide |
 | N2 P1 planned | Diagnose setup problems and bootstrap safely | Structured doctor findings and documented source/offline install; no silent repair/network probes | Synthetic broken states, stable severity/codes, no config/audit history changes outside approved initialization |
 | N3 P0/P1 planned | Safely introduce stronger operations | Versioned identity/resource/grant/budget/approval envelope and explicit state machine before writes/process/network | Abuse-case/expiry/revocation/replay tests; threat/design review and migration notes |
 | N4 P2 planned | Productive reproducible contribution | Completion/help/schema docs, source examples, policy diff/simulation and supported-platform matrix | Compile and execute every claimed example; no fake workflow/plugin tutorial |
@@ -189,3 +189,8 @@ Rust floor1.89 and primary1.100.1 have distinct evidence. Native latest runners 
 - [ ] Separate explicit authorization exists before any signing, tag, public release artifact, publication or deployment. Current authorization covers source pushes and validation only.
 
 Checklist items are gates, not assertions that they passed. Actual results, failure resolutions and remaining blockers belong in the validation report/TASKS, with retained raw evidence.
+
+
+## Accepted increment evidence
+
+Native acceptance passed at `efc69c2233057a1e60cdd304412550ce9bb8d33d`: CI47006819728 (Linux/macOS/Windows plus Ubuntu/Windows Rust1.89), native47006836058 (downloaded Linux/Windows binaries) and Security47006819678. See ANVILYN_MILESTONE_8C_VALIDATION_REPORT.md for exact evidence. Public-release human gates remain open. Counts:91 Rust tests on Linux/macOS,87 on Windows;77 tooling tests, five explicit POSIX-only skips on Windows. Native Windows helper13 plus storage3 are included in those totals. The remaining checklist is for future public release readiness, not a claim that this development source is released.

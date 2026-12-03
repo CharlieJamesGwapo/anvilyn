@@ -63,20 +63,23 @@ This is a preparation checklist. Unchecked items are intentional release gates, 
 
 See RELEASE_VALIDATION.md for exact commands and CLIENT_VALIDATION.md for client scope. The Milestone8A local continuation originally recorded a dirty working tree/base revision. Milestone8B subsequently committed/pushed source with owner approval and validated clean-source Linux/Windows candidates. See the repository native validation report and validation/2026-12-03/ for exact source/run evidence. These preparation results do not authorize public release or deployment.
 
-## Milestone 8C gates — current source, incomplete
+## Milestone 8C engineering gates — accepted source; public release pending
 
 Historical checked items above do not accept this local implementation.
 
 - [x] Implement protected Windows owner-only creation, retained-handle validation and unchanged insecure-store rejection locally.
 - [x] Compile Windows ACL suites and check both Windows target families; this is compilation only.
-- [x] Local pinned-toolchain format/check/all-target/strict Clippy, 87 Rust tests, optimized build and 68 tooling tests passed.
+- [x] Local pinned-toolchain format/check/all-target/strict Clippy, 91 Rust tests, optimized build and77 tooling tests passed.
 - [x] Actual Rust 1.89.0 macOS checks/87 tests and Windows MSVC cross-check passed; hosted MSRV matrix prepared.
 - [x] Fresh strict RustSec audit passed with no advisories/warnings/ignores; record exact database in 8C report.
 - [x] Preserve existing notices and add two verified exact-source supplements without changing root MIT licensing.
-- [ ] Execute current-source Windows ACL tests and downloaded-binary enforcement on native Windows.
-- [ ] Execute current-source hosted Linux/macOS CI and native Linux candidate acceptance.
+- [x] Execute current-source Windows ACL tests and downloaded-binary enforcement on native Windows.
+- [x] Execute current-source hosted Linux/macOS CI and native Linux candidate acceptance.
 - [ ] Resolve two remaining winapi GNU notice gaps and obtain human distribution/license review.
 - [ ] Enable/test private reporting, assign responders/conduct contact and review branch controls under separate administrative authorization.
 - [ ] Choose signer/provenance identity, obtain independent assurance and review intended named-client claims.
 
 Source pushes and internal validation artifacts are authorized now. Signing, publication, tags, public artifacts and deployment remain prohibited. See the current [8C report](../ANVILYN_MILESTONE_8C_VALIDATION_REPORT.md) and [readiness guide](MAINTAINER_READINESS.md).
+
+
+Native acceptance passed at `efc69c2233057a1e60cdd304412550ce9bb8d33d`: CI47006819728 (Linux/macOS/Windows plus Ubuntu/Windows Rust1.89), native47006836058 (downloaded Linux/Windows binaries) and Security47006819678. See ANVILYN_MILESTONE_8C_VALIDATION_REPORT.md for exact evidence. Public-release human gates remain open. Final engineering counts91 Unix/87 Windows Rust,77 tooling with five Windows POSIX-only skips. No public release was created.

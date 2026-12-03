@@ -50,4 +50,4 @@ Start with [MAINTAINERS.md](../MAINTAINERS.md) and [GOVERNANCE.md](../GOVERNANCE
 
 Run `python3 scripts/maintainer_readiness.py --repository CharlieJamesGwapo/anvilyn --root .` using an existing authenticated `gh` session. It uses GET requests only, reports missing controls as blockers and never grants legal/release approval. See [MAINTAINER_READINESS.md](MAINTAINER_READINESS.md) for exit statuses and manual gates. The current snapshot has private reporting disabled, no observed branch protection/rules and two unresolved winapi GNU notice gaps. Secret scanning and push protection are enabled; optional funding remains inactive. No settings were changed.
 
-Local Rust 1.89 macOS workspace checks and 87 tests passed; the Windows MSRV target compiled. Prepared Ubuntu/Windows MSRV jobs and the new Windows ACL tests have not executed remotely for this local source.
+Actual hosted Ubuntu/Windows MSRV checks/tests and new Windows ACL enforcement suites passed at the source revision in the 8C report. Remaining settings/contacts/legal/signing reviews are distinct human gates.

@@ -49,3 +49,7 @@ Added a bounded exact-artifact downloader with404-only retries, upload-ZIP/build
 - Owner `security inspect` and `security explain OPERATION` use the same capability evaluator as actual authorization; fixed reasons are secret-safe and no runtime/audit state is created.
 - Add a tested no-model tutorial, compile-tested Rust policy example, current CLI reference and staged next-generation release plan.
 - Add a synthetic local process-latency benchmark with raw samples, exact binary digest, no timing threshold and explicit unmeasured metrics. No new runtime dependency or authority.
+
+## Final Milestone8C and selected DX acceptance
+
+Native acceptance passed at `efc69c2233057a1e60cdd304412550ce9bb8d33d`: CI47006819728 (Linux/macOS/Windows plus Ubuntu/Windows Rust1.89), native47006836058 (downloaded Linux/Windows binaries) and Security47006819678. See ANVILYN_MILESTONE_8C_VALIDATION_REPORT.md for exact evidence. Public-release human gates remain open. Native Windows helper13/storage3 and downloaded-binary enforcement passed; no ACL requirement was relaxed. Full counts91 Unix/87 Windows Rust and77 tooling, with five Windows POSIX-only skips. Policy inspector/explainer, tested examples and measured local baseline are included. All original failures remain recorded; contacts/legal/settings/authenticity gates remain pending. No release/signing/tag/deployment.

@@ -22,4 +22,4 @@ Native platform validation and release identity are separate from an independent
 
 GitHub private vulnerability reporting is the intended reporting mechanism, but the read-only 2026-12-03 inspection found it disabled. Security responders, notification ownership, a private conduct contact and a sustainable response policy remain **pending human assignment**. This work changes no repository settings and invents no contact address. See [maintainer readiness](docs/MAINTAINER_READINESS.md), [responsibilities](MAINTAINERS.md) and the [threat model](THREAT_MODEL.md).
 
-The new Windows audit ACL implementation remains locally uncommitted and lacks native current-source acceptance. Follow [Windows audit security](docs/WINDOWS_AUDIT_SECURITY.md); do not treat its cross-compilation results as native security verification.
+The Windows audit ACL implementation passed source-bound native Windows acceptance; this is engineering evidence, not an independent security audit. Follow [Windows audit security](docs/WINDOWS_AUDIT_SECURITY.md); do not treat its cross-compilation results as native security verification.

@@ -29,7 +29,7 @@ Use the bug and feature templates for public issues once a repository is publish
 
 ## Platform and security checks
 
-Also run `cargo check --workspace --all-targets --all-features --locked`, the standard-library suite `python3 -m unittest discover -s scripts/tests -v`, and Actionlint when changing workflows. The declared Rust floor is 1.89: run `cargo +1.89.0 check --workspace --all-targets --all-features --locked` and `cargo +1.89.0 test --workspace --locked`. Local macOS MSRV acceptance passed; prepared hosted Ubuntu/Windows MSRV jobs are not yet execution evidence.
+Also run `cargo check --workspace --all-targets --all-features --locked`, the standard-library suite `python3 -m unittest discover -s scripts/tests -v`, and Actionlint when changing workflows. The declared Rust floor is 1.89: run `cargo +1.89.0 check --workspace --all-targets --all-features --locked` and `cargo +1.89.0 test --workspace --locked`. Local macOS and actual hosted Ubuntu/Windows MSRV checks/tests passed on the revision in the 8C report; rerun for subsequent source changes.
 
 Application crates forbid unsafe code. Only `anvilyn-windows-security` isolates documented Windows FFI, with owned handles/allocations and a safe facade. Changes require SDK contract review and native Windows adversarial tests, not just cross-compilation. Run `cargo test -p anvilyn-windows-security` and `cargo test -p anvilyn-storage --test windows_acl` on Windows. Privilege-unavailable fixture errors are explicit failures labeled `UNAVAILABLE`, never passed assertions. Do not weaken an ACL or remove a test to make CI green.
 

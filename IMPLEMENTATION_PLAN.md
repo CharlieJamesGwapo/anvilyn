@@ -77,10 +77,14 @@ Next: Milestone8C Windows audit DACL enforcement and maintainer readiness, then 
 
 Execute docs/superpowers/plans/2026-12-03-milestone-8c.md. Add atomic current-user-only Windows DACLs with handle-based revalidation and fail-closed legacy handling; preserve Unix behavior and the MCP capability ceiling. Prepare/test maintainer readiness with real settings and explicit human gates. The temporary local-only restriction has been superseded by owner approval to commit/push all changes and run native CI/fixes. Publication, signing and deployment remain prohibited.
 
-Historical temporary8C restriction superseded the preceding commit/push instruction; a later explicit approval resumed source uploads and native execution. No remote settings or source uploads. Baseline test-spec566ef52 was already pushed under prior authority; record its results separately. Native checks for the uncommitted implementation may remain blocked and must not be claimed from historical evidence.
+Historical temporary8C restriction superseded the preceding commit/push instruction; a later explicit approval resumed source uploads and native execution. No remote settings changes were made. Baseline test-spec566ef52 retains separate red evidence; renewed approval enabled current-source native acceptance recorded below.
 
 Local implementation, meaningful Windows/helper/storage/tool tests, MSRV checks and maintainer/roadmap documentation are prepared. Actual native acceptance status is recorded in the current 8C validation report. See ANVILYN_MILESTONE_8C_VALIDATION_REPORT.md and TASKS.md. The platform-expansion request is satisfied by the source-backed P0–P4 roadmap and this selected P0 foundation; advanced subsystems and license changes are proposals, not parallel implementations.
 
 ## Next-generation developer experience
 
 Execute docs/superpowers/plans/2026-12-03-nextgen-dx.md. The selected increment adds actual policy inspection/explanations, tested no-model onboarding, a compile-tested Rust example and measured local process baselines. Advanced feature proposals are staged in ANVILYN_NEXT_GENERATION_RELEASE_PLAN.md and do not replace the fixed runtime ceiling. Current owner approval covers source pushes and native CI; publishing/signing/tags/deployment remain prohibited.
+
+## Final Milestone8C and selected DX acceptance
+
+Native acceptance passed at `efc69c2233057a1e60cdd304412550ce9bb8d33d`: CI47006819728 (Linux/macOS/Windows plus Ubuntu/Windows Rust1.89), native47006836058 (downloaded Linux/Windows binaries) and Security47006819678. See ANVILYN_MILESTONE_8C_VALIDATION_REPORT.md for exact evidence. Public-release human gates remain open. Native Windows helper13/storage3 and downloaded-binary enforcement passed; no ACL requirement was relaxed. Full counts91 Unix/87 Windows Rust and77 tooling, with five Windows POSIX-only skips. Policy inspector/explainer, tested examples and measured local baseline are included. All original failures remain recorded; contacts/legal/settings/authenticity gates remain pending. No release/signing/tag/deployment.

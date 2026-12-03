@@ -1,6 +1,6 @@
 # ANVILYN threat model
 
-The detailed enforced controls and limits are in [docs/SECURITY.md](docs/SECURITY.md); the [roadmap](ANVILYN_OPEN_SOURCE_EXCELLENCE_ROADMAP.md) separates existing protections from future modules. The local Windows audit implementation is not yet native-accepted.
+The detailed enforced controls and limits are in [docs/SECURITY.md](docs/SECURITY.md); the [roadmap](ANVILYN_OPEN_SOURCE_EXCELLENCE_ROADMAP.md) separates existing protections from future modules. The Windows audit implementation passed the source-bound native acceptance recorded in the 8C report; same-SID/admin and broader-platform limits remain.
 
 | Asset / adversary | Current boundary | Remaining risk / acceptance gate |
 | --- | --- | --- |

@@ -1,0 +1,303 @@
+{
+  "actual_os": "windows",
+  "archive": "anvilyn-0.1.0-windows-x86_64.zip",
+  "archive_sha256": "25e54b6d6a513dd5c63e6cad26e299ba14e19758b42da3fe254998671e28f3ae",
+  "artifact_id": "15673741028",
+  "checks": {
+    "archive_integrity": {
+      "builder_hash_and_sidecar": true,
+      "payload_inventory": true,
+      "status": "passed"
+    },
+    "audit": {
+      "metadata_only": true,
+      "status": "passed",
+      "success_and_denial_records": true
+    },
+    "audit_permission_rejections": {
+      "case_count": 2,
+      "data_and_security_unchanged": true,
+      "status": "passed"
+    },
+    "cli_help": {
+      "status": "passed"
+    },
+    "configuration_init": {
+      "no_overwrite": true,
+      "status": "passed"
+    },
+    "configuration_path_handling": {
+      "absolute_native_config_path": true,
+      "spaces_and_unicode": true,
+      "status": "passed"
+    },
+    "extraction_and_startup": {
+      "doctor_ready": true,
+      "status": "passed",
+      "version": "anvilyn 0.1.0"
+    },
+    "filesystem_confinement": {
+      "existing_outside_directory_denied": true,
+      "status": "passed"
+    },
+    "filesystem_permissions": {
+      "limitation": "Does not isolate administrators, SYSTEM or malicious processes with the same SID; existing insecure stores are rejected, not repaired",
+      "policy": "protected-current-user-only",
+      "private_acl_enforced": true,
+      "status": "passed",
+      "windows_acls": {
+        "directory": {
+          "current_user_sid": "S-1-5-21-2315611937-1800655502-2561009274-500",
+          "owner": "runnervmop6rv\\runneradmin",
+          "owner_sid": "S-1-5-21-2315611937-1800655502-2561009274-500",
+          "protected": true,
+          "rules": [
+            {
+              "inheritance": 0,
+              "inherited": false,
+              "mask": 2032127,
+              "propagation": 0,
+              "sid": "S-1-5-21-2315611937-1800655502-2561009274-500",
+              "type": "Allow"
+            }
+          ]
+        },
+        "file": {
+          "current_user_sid": "S-1-5-21-2315611937-1800655502-2561009274-500",
+          "owner": "runnervmop6rv\\runneradmin",
+          "owner_sid": "S-1-5-21-2315611937-1800655502-2561009274-500",
+          "protected": true,
+          "rules": [
+            {
+              "inheritance": 0,
+              "inherited": false,
+              "mask": 2032127,
+              "propagation": 0,
+              "sid": "S-1-5-21-2315611937-1800655502-2561009274-500",
+              "type": "Allow"
+            }
+          ]
+        }
+      }
+    },
+    "mcp_discovery": {
+      "count": 10,
+      "status": "passed",
+      "tools": [
+        "audit_recent",
+        "capabilities_inspect",
+        "capabilities_list",
+        "git_inspect",
+        "project_context",
+        "project_inspect",
+        "project_search",
+        "project_tree",
+        "skills_list",
+        "skills_validate"
+      ]
+    },
+    "permission_denial": {
+      "read_disabled_hidden_and_denied": true,
+      "status": "passed"
+    },
+    "portable_path_denials": {
+      "case_count": 11,
+      "includes_windows_drive_unc_device_ads_trailing_names": true,
+      "status": "passed"
+    },
+    "read_only_inspection": {
+      "status": "passed"
+    },
+    "runtime_lifecycle": {
+      "eof_shutdown": true,
+      "health_commands": true,
+      "status": "passed"
+    },
+    "symlink": {
+      "external_directory_denied": true,
+      "status": "passed"
+    }
+  },
+  "commands": [
+    {
+      "arguments": [
+        "--help"
+      ],
+      "case": "help",
+      "exit_code": 0,
+      "stderr_log": "D:\\a\\anvilyn\\anvilyn\\work\\native-validation\\retained\\anvilyn-verify-vccthvil\\native-logs\\help.stderr",
+      "stdout_log": "D:\\a\\anvilyn\\anvilyn\\work\\native-validation\\retained\\anvilyn-verify-vccthvil\\native-logs\\help.stdout"
+    },
+    {
+      "arguments": [
+        "--json",
+        "init"
+      ],
+      "case": "init",
+      "exit_code": 0,
+      "stderr_log": "D:\\a\\anvilyn\\anvilyn\\work\\native-validation\\retained\\anvilyn-verify-vccthvil\\native-logs\\init.stderr",
+      "stdout_log": "D:\\a\\anvilyn\\anvilyn\\work\\native-validation\\retained\\anvilyn-verify-vccthvil\\native-logs\\init.stdout"
+    },
+    {
+      "arguments": [
+        "--json",
+        "init"
+      ],
+      "case": "init-no-overwrite",
+      "exit_code": 1,
+      "stderr_log": "D:\\a\\anvilyn\\anvilyn\\work\\native-validation\\retained\\anvilyn-verify-vccthvil\\native-logs\\init-no-overwrite.stderr",
+      "stdout_log": "D:\\a\\anvilyn\\anvilyn\\work\\native-validation\\retained\\anvilyn-verify-vccthvil\\native-logs\\init-no-overwrite.stdout"
+    },
+    {
+      "arguments": [
+        "--json",
+        "--config",
+        "D:\\a\\anvilyn\\anvilyn\\work\\native-validation\\retained\\anvilyn-verify-vccthvil\\project with spaces \u03a9\\anvilyn.toml",
+        "config",
+        "show"
+      ],
+      "case": "config-show",
+      "exit_code": 0,
+      "stderr_log": "D:\\a\\anvilyn\\anvilyn\\work\\native-validation\\retained\\anvilyn-verify-vccthvil\\native-logs\\config-show.stderr",
+      "stdout_log": "D:\\a\\anvilyn\\anvilyn\\work\\native-validation\\retained\\anvilyn-verify-vccthvil\\native-logs\\config-show.stdout"
+    },
+    {
+      "arguments": [
+        "--json",
+        "--config",
+        "D:\\a\\anvilyn\\anvilyn\\work\\native-validation\\retained\\anvilyn-verify-vccthvil\\project with spaces \u03a9\\anvilyn.toml",
+        "doctor"
+      ],
+      "case": "doctor",
+      "exit_code": 0,
+      "stderr_log": "D:\\a\\anvilyn\\anvilyn\\work\\native-validation\\retained\\anvilyn-verify-vccthvil\\native-logs\\doctor.stderr",
+      "stdout_log": "D:\\a\\anvilyn\\anvilyn\\work\\native-validation\\retained\\anvilyn-verify-vccthvil\\native-logs\\doctor.stdout"
+    },
+    {
+      "arguments": [
+        "--json",
+        "--config",
+        "D:\\a\\anvilyn\\anvilyn\\work\\native-validation\\retained\\anvilyn-verify-vccthvil\\project with spaces \u03a9\\anvilyn.toml",
+        "status"
+      ],
+      "case": "status",
+      "exit_code": 0,
+      "stderr_log": "D:\\a\\anvilyn\\anvilyn\\work\\native-validation\\retained\\anvilyn-verify-vccthvil\\native-logs\\status.stderr",
+      "stdout_log": "D:\\a\\anvilyn\\anvilyn\\work\\native-validation\\retained\\anvilyn-verify-vccthvil\\native-logs\\status.stdout"
+    },
+    {
+      "arguments": [
+        "--json",
+        "--config",
+        "D:\\a\\anvilyn\\anvilyn\\work\\native-validation\\retained\\anvilyn-verify-vccthvil\\project with spaces \u03a9\\anvilyn.toml",
+        "inspect"
+      ],
+      "case": "inspect",
+      "exit_code": 0,
+      "stderr_log": "D:\\a\\anvilyn\\anvilyn\\work\\native-validation\\retained\\anvilyn-verify-vccthvil\\native-logs\\inspect.stderr",
+      "stdout_log": "D:\\a\\anvilyn\\anvilyn\\work\\native-validation\\retained\\anvilyn-verify-vccthvil\\native-logs\\inspect.stdout"
+    },
+    {
+      "arguments": [
+        "--json",
+        "--config",
+        "D:\\a\\anvilyn\\anvilyn\\work\\native-validation\\retained\\anvilyn-verify-vccthvil\\project with spaces \u03a9\\anvilyn.toml",
+        "context"
+      ],
+      "case": "context",
+      "exit_code": 0,
+      "stderr_log": "D:\\a\\anvilyn\\anvilyn\\work\\native-validation\\retained\\anvilyn-verify-vccthvil\\native-logs\\context.stderr",
+      "stdout_log": "D:\\a\\anvilyn\\anvilyn\\work\\native-validation\\retained\\anvilyn-verify-vccthvil\\native-logs\\context.stdout"
+    },
+    {
+      "arguments": [
+        "--json",
+        "--config",
+        "D:\\a\\anvilyn\\anvilyn\\work\\native-validation\\retained\\anvilyn-verify-vccthvil\\project with spaces \u03a9\\anvilyn.toml",
+        "audit",
+        "--limit",
+        "100"
+      ],
+      "case": "audit",
+      "exit_code": 0,
+      "stderr_log": "D:\\a\\anvilyn\\anvilyn\\work\\native-validation\\retained\\anvilyn-verify-vccthvil\\native-logs\\audit.stderr",
+      "stdout_log": "D:\\a\\anvilyn\\anvilyn\\work\\native-validation\\retained\\anvilyn-verify-vccthvil\\native-logs\\audit.stdout"
+    },
+    {
+      "arguments": [
+        "--json",
+        "init"
+      ],
+      "case": "acl-directory-init",
+      "exit_code": 0,
+      "stderr_log": "D:\\a\\anvilyn\\anvilyn\\work\\native-validation\\retained\\anvilyn-verify-vccthvil\\native-logs\\acl-directory-init.stderr",
+      "stdout_log": "D:\\a\\anvilyn\\anvilyn\\work\\native-validation\\retained\\anvilyn-verify-vccthvil\\native-logs\\acl-directory-init.stdout"
+    },
+    {
+      "arguments": [
+        "--json",
+        "doctor"
+      ],
+      "case": "acl-directory-rejected",
+      "exit_code": 1,
+      "stderr_log": "D:\\a\\anvilyn\\anvilyn\\work\\native-validation\\retained\\anvilyn-verify-vccthvil\\native-logs\\acl-directory-rejected.stderr",
+      "stdout_log": "D:\\a\\anvilyn\\anvilyn\\work\\native-validation\\retained\\anvilyn-verify-vccthvil\\native-logs\\acl-directory-rejected.stdout"
+    },
+    {
+      "arguments": [
+        "--json",
+        "init"
+      ],
+      "case": "acl-file-init",
+      "exit_code": 0,
+      "stderr_log": "D:\\a\\anvilyn\\anvilyn\\work\\native-validation\\retained\\anvilyn-verify-vccthvil\\native-logs\\acl-file-init.stderr",
+      "stdout_log": "D:\\a\\anvilyn\\anvilyn\\work\\native-validation\\retained\\anvilyn-verify-vccthvil\\native-logs\\acl-file-init.stdout"
+    },
+    {
+      "arguments": [
+        "--json",
+        "doctor"
+      ],
+      "case": "acl-file-create-private",
+      "exit_code": 0,
+      "stderr_log": "D:\\a\\anvilyn\\anvilyn\\work\\native-validation\\retained\\anvilyn-verify-vccthvil\\native-logs\\acl-file-create-private.stderr",
+      "stdout_log": "D:\\a\\anvilyn\\anvilyn\\work\\native-validation\\retained\\anvilyn-verify-vccthvil\\native-logs\\acl-file-create-private.stdout"
+    },
+    {
+      "arguments": [
+        "--json",
+        "doctor"
+      ],
+      "case": "acl-file-rejected",
+      "exit_code": 1,
+      "stderr_log": "D:\\a\\anvilyn\\anvilyn\\work\\native-validation\\retained\\anvilyn-verify-vccthvil\\native-logs\\acl-file-rejected.stderr",
+      "stdout_log": "D:\\a\\anvilyn\\anvilyn\\work\\native-validation\\retained\\anvilyn-verify-vccthvil\\native-logs\\acl-file-rejected.stdout"
+    }
+  ],
+  "execution_kind": "github_hosted",
+  "github_hosted_context": true,
+  "image_os": "win25-vs2026",
+  "image_version": "20261123.321.1",
+  "job": "native",
+  "limitations": [
+    "Does not isolate administrators, SYSTEM or malicious processes with the same SID; existing insecure stores are rejected, not repaired"
+  ],
+  "machine": "AMD64",
+  "native_github_execution": true,
+  "platform_version": "2025Server",
+  "python": "3.12.10",
+  "repository": "CharlieJamesGwapo/anvilyn",
+  "requested_os": "windows",
+  "retained_fixture": "D:\\a\\anvilyn\\anvilyn\\work\\native-validation\\retained\\anvilyn-verify-vccthvil",
+  "run_attempt": "1",
+  "run_id": "47006836058",
+  "run_url": "https://github.com/CharlieJamesGwapo/anvilyn/actions/runs/47006836058",
+  "runner_arch": "X64",
+  "runner_name": "GitHub Actions 1000004256",
+  "runner_os": "Windows",
+  "schema_version": 1,
+  "source_dirty": false,
+  "source_revision": "efc69c2233057a1e60cdd304412550ce9bb8d33d",
+  "source_sha": "efc69c2233057a1e60cdd304412550ce9bb8d33d",
+  "status": "passed"
+}

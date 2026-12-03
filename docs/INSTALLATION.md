@@ -6,7 +6,7 @@
 - The source checkout, including `Cargo.lock`. The pinned build toolchain is in `rust-toolchain.toml`.
 - Git when using Git inspection or Git skill import. ANVILYN does not require an AI provider key.
 
-The workspace declares Rust 1.89 as its language/dependency floor and pins a newer tested stable toolchain for this checkout. Local macOS workspace/all-target checks and all 87 Rust tests passed on Rust 1.89.0. Windows MSVC cross-target compilation also passed on that compiler. Prepared hosted MSRV jobs have not executed for current source; consult the milestone report for scope.
+The workspace declares Rust 1.89 as its language/dependency floor and pins a newer tested stable toolchain for this checkout. Local macOS and hosted Ubuntu/Windows workspace/all-target checks and tests passed on Rust1.89.0. Native workspace counts are91 on Unix and87 on Windows for the accepted revision; consult the milestone report for exact scope.
 
 ## Build from the source checkout
 
@@ -32,7 +32,7 @@ anvilyn --config ./anvilyn.toml --json context
 
 Initialization must not overwrite an existing configuration. Inspect the generated file before connecting a client. Keep the configuration above or at the intended root because it cannot broaden authority outside its own directory.
 
-Runtime commands create/open private local audit state under `<project>/.anvilyn/`. On Unix, insecure existing audit permissions are refused; use an owner-approved permission correction or choose a correctly protected root. The local 8C Windows implementation supplies protected owner-only DACLs and refuses legacy/insecure stores without repair; its native acceptance remains pending. Read [Windows audit security](WINDOWS_AUDIT_SECURITY.md) before migration. Stop runtimes and preserve history; this milestone supplies no automatic repair or deletion command.
+Runtime commands create/open private local audit state under `<project>/.anvilyn/`. On Unix, insecure existing audit permissions are refused; use an owner-approved permission correction or choose a correctly protected root. The 8C Windows implementation supplies protected owner-only DACLs and refuses legacy/insecure stores without repair; the recorded native Windows runner passed enforcement tests. Read [Windows audit security](WINDOWS_AUDIT_SECURITY.md) before migration. Stop runtimes and preserve history; this milestone supplies no automatic repair or deletion command.
 
 ## Run
 

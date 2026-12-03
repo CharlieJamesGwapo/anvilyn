@@ -1,14 +1,10 @@
-# ANVILYN native platform validation — current status
+# ANVILYN native platform validation — current acceptance
 
-> Authorization update, 2026-12-03: the owner now authorizes committing/pushing all project changes to main and running native Linux/Windows CI, including fixes and validation evidence. This supersedes the local-only restriction described below. Publishing, signing, tagging and deployment remain prohibited. Native results for the new committed source are pending; earlier evidence retains its recorded scope.
+## Milestone8C and selected developer-experience increment: engineering acceptance passed
 
-## Milestone 8C update (2026-12-03): incomplete
+Native acceptance passed at `efc69c2233057a1e60cdd304412550ce9bb8d33d`: CI47006819728 (Linux/macOS/Windows plus Ubuntu/Windows Rust1.89), native47006836058 (downloaded Linux/Windows binaries) and Security47006819678. See ANVILYN_MILESTONE_8C_VALIDATION_REPORT.md for exact evidence. Public-release human gates remain open. Rust tests:91 Linux/macOS,87 Windows, zero ignored. Tooling:77 tests, five explicit POSIX-only Windows skips. The13 Windows helper tests and three storage ACL integrations passed; actual downloaded Linux/Windows binaries passed startup, MCP, permissions/confinement/audit/redaction/EOF and unchanged insecure-store rejection. Windows private_acl_enforced=true for current source.
 
-The local Windows implementation now creates protected current-user-only audit DACLs and revalidates retained handles before I/O. New Windows ACL/helper/storage tests compile; they have **not executed on native Windows**. Current Linux/macOS hosted CI also has not run this uncommitted source. Local macOS checks passed (87 Rust tests, 68 tooling tests), as did Linux/Windows cross-checks, strict audit and Actionlint; those are not native Windows security acceptance.
-
-The latest instruction prohibits commits, pushes and source uploads. The earlier test-specification commit566ef52 was already pushed under prior authority; Windows CI46995805571 failed because its old audit DACL still inherited access. That red test and historical results below cannot validate the replacement. All subsequent implementation remains local/uncommitted/unpushed.
-
-Read the [current 8C validation report](ANVILYN_MILESTONE_8C_VALIDATION_REPORT.md) for exact local commands/results, API policy, original failures, maintainer blockers and native acceptance requirements. Two verified notice supplements reduce current notice gaps to two winapi GNU packages; private reporting and branch controls remain unresolved. No legal/security certification or publication readiness is claimed.
+The [current 8C validation report](ANVILYN_MILESTONE_8C_VALIDATION_REPORT.md) records exact source, runs, job/runner images, hashes, commands/exits/counts, original failures and limitations. Public release remains blocked by reporting/contacts, branch policy, two notice gaps/legal review, publisher identity and independent assurance. No signing, tag, release or deployment.
 
 ---
 

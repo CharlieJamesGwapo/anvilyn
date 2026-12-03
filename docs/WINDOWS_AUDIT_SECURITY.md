@@ -1,6 +1,6 @@
 # Windows audit storage security
 
-Milestone 8C adds local implementation of Windows audit DACL enforcement. It is **not yet accepted on native Windows**: the new source is uncommitted, and the current authorization prohibits uploading it to a runner. Cross-target checks establish compilation only. See the current milestone validation report for evidence and the remaining gate.
+Milestone 8C Windows enforcement passed actual native Windows helper/storage tests and downloaded-binary acceptance at efc69c2233057a1e60cdd304412550ce9bb8d33d. The [validation report](../ANVILYN_MILESTONE_8C_VALIDATION_REPORT.md) records exact runs, commands, counts and limitations. Cross-compilation remains a separate, narrower result.
 
 ## Policy and object creation
 
@@ -37,13 +37,13 @@ A prior v0.1 checkout may have created inherited ACLs. Such a store is not autom
 
 Retained handles and omitted delete sharing pin the objects used for I/O. File locks coordinate cooperating writers; they do not serialize Windows ACL changes. Security validation plus data I/O is not an atomic Windows transaction. An owner/admin can change a DACL between checks, and rights on previously opened handles are not revoked by a later ACL change. Same-SID attackers, elevated administrators, SYSTEM, compromised kernels/binaries and hostile filesystem servers are outside this privacy claim.
 
-The owner must control the selected project/configuration and its trusted ancestors. A filesystem or security API that cannot establish the required descriptor causes refusal, not a weaker fallback. NTFS on supported Windows still requires native acceptance; other filesystems, Windows versions, remote shares and unusual token contexts need independent testing. This is audit-object privacy, not an OS sandbox for agents or the entire process.
+The owner must control the selected project/configuration and its trusted ancestors. A filesystem or security API that cannot establish the required descriptor causes refusal, not a weaker fallback. The recorded Windows Server2025/NTFS runner passed; other filesystems, Windows versions, remote shares and unusual token contexts need independent testing. This is audit-object privacy, not an OS sandbox for agents or the entire process.
 
 ## Verification
 
 The Windows helper tests exercise real SDK descriptors, owner/ACE mutations, null/broad/inherited DACLs, hardlinks, reparse points, namespace pinning, token failure, append-only handles and file locks. Storage integration tests independently inspect ACLs through PowerShell and verify that post-open changes block both reads and writes without repair. Privilege-restricted fixture setup fails explicitly as `UNAVAILABLE`; it is not counted as a passed security assertion.
 
-The extracted-binary harness independently inspects owner SID, protected state and every ACE; merely observing inherited permissions no longer passes. It also invokes the binary against insecure directory/file fixtures and checks that data and security are unchanged. These native Windows cases are prepared and compiled but have not executed for the local implementation. The earlier baseline failure is a red test, not proof of the replacement.
+The extracted-binary harness independently inspects owner SID, protected state and every ACE; merely observing inherited permissions no longer passes. It also invokes the binary against insecure directory/file fixtures and checks that data and security are unchanged. The13 helper tests and three storage integrations executed successfully, and the real downloaded binary passed independent ACL/negative-fixture acceptance. Original failures and kernel-normalization fixture corrections are preserved in the report; no nonzero ACE flag was allowed by the runtime.
 
 API contracts: [NtCreateFile](https://learn.microsoft.com/en-us/windows/win32/api/winternl/nf-winternl-ntcreatefile), [OBJECT_ATTRIBUTES](https://learn.microsoft.com/en-us/windows-hardware/drivers/ddi/wudfwdm/ns-wudfwdm-_object_attributes), [GetSecurityInfo](https://learn.microsoft.com/en-us/windows/win32/api/aclapi/nf-aclapi-getsecurityinfo), [DACL inspection](https://learn.microsoft.com/en-us/windows/win32/api/securitybaseapi/nf-securitybaseapi-getsecuritydescriptordacl), [CreateFile sharing](https://learn.microsoft.com/en-us/windows/win32/api/fileapi/nf-fileapi-createfilew).
 

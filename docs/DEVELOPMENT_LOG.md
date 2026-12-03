@@ -136,3 +136,7 @@ The effective-user lookup explicitly rejects the well-known Anonymous Logon SID 
 
 
 Atb988dc4, the invalid-object matrix, anonymous refusal and all other helper tests passed; the extended normalization observer encountered an empty DACL after an inapplicable ACE was removed. It now explicitly requires denial for absent/unexpected allow entries while preserving all SDK flag rejection and unchanged-object assertions. Added a separate fast native Windows helper preflight before the full workspace suite for earlier SDK feedback; full tests remain required. Original CI47006087479/job143911621982 log retained.
+
+## Final Milestone8C and selected DX acceptance
+
+Native acceptance passed at `efc69c2233057a1e60cdd304412550ce9bb8d33d`: CI47006819728 (Linux/macOS/Windows plus Ubuntu/Windows Rust1.89), native47006836058 (downloaded Linux/Windows binaries) and Security47006819678. See ANVILYN_MILESTONE_8C_VALIDATION_REPORT.md for exact evidence. Public-release human gates remain open. Native Windows helper13/storage3 and downloaded-binary enforcement passed; no ACL requirement was relaxed. Full counts91 Unix/87 Windows Rust and77 tooling, with five Windows POSIX-only skips. Policy inspector/explainer, tested examples and measured local baseline are included. All original failures remain recorded; contacts/legal/settings/authenticity gates remain pending. No release/signing/tag/deployment.

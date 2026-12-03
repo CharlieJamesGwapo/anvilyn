@@ -1,0 +1,40 @@
+[
+  {
+    "check": "check",
+    "command": [
+      "/home/runner/.cargo/bin/cargo",
+      "check",
+      "--workspace",
+      "--locked"
+    ],
+    "exit_code": 0,
+    "seconds": 31.07
+  },
+  {
+    "check": "all-target-check",
+    "command": [
+      "/home/runner/.cargo/bin/cargo",
+      "check",
+      "--workspace",
+      "--all-targets",
+      "--all-features",
+      "--locked"
+    ],
+    "exit_code": 0,
+    "seconds": 1.02
+  },
+  {
+    "check": "rust-tests",
+    "command": [
+      "/home/runner/.cargo/bin/cargo",
+      "test",
+      "--workspace",
+      "--locked"
+    ],
+    "exit_code": 0,
+    "seconds": 44.45,
+    "passed": 91,
+    "ignored": 0,
+    "doctests_included": true
+  }
+]

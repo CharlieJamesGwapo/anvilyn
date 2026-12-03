@@ -1,0 +1,40 @@
+[
+  {
+    "check": "check",
+    "command": [
+      "C:\\Users\\runneradmin\\.cargo\\bin\\cargo.exe",
+      "check",
+      "--workspace",
+      "--locked"
+    ],
+    "exit_code": 0,
+    "seconds": 45.16
+  },
+  {
+    "check": "all-target-check",
+    "command": [
+      "C:\\Users\\runneradmin\\.cargo\\bin\\cargo.exe",
+      "check",
+      "--workspace",
+      "--all-targets",
+      "--all-features",
+      "--locked"
+    ],
+    "exit_code": 0,
+    "seconds": 12.92
+  },
+  {
+    "check": "rust-tests",
+    "command": [
+      "C:\\Users\\runneradmin\\.cargo\\bin\\cargo.exe",
+      "test",
+      "--workspace",
+      "--locked"
+    ],
+    "exit_code": 0,
+    "seconds": 163.53,
+    "passed": 87,
+    "ignored": 0,
+    "doctests_included": true
+  }
+]
