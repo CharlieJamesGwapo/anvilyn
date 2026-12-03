@@ -1,0 +1,97 @@
+[
+  {
+    "check": "format",
+    "command": [
+      "/Users/a1234/Documents/Codex/2026-12-03/first-execution-sequence-1-initialize-repository/work/cargo",
+      "fmt",
+      "--all",
+      "--",
+      "--check"
+    ],
+    "exit_code": 0,
+    "seconds": 0.29
+  },
+  {
+    "check": "check",
+    "command": [
+      "/Users/a1234/Documents/Codex/2026-12-03/first-execution-sequence-1-initialize-repository/work/cargo",
+      "check",
+      "--workspace",
+      "--locked"
+    ],
+    "exit_code": 0,
+    "seconds": 0.46
+  },
+  {
+    "check": "all-target-check",
+    "command": [
+      "/Users/a1234/Documents/Codex/2026-12-03/first-execution-sequence-1-initialize-repository/work/cargo",
+      "check",
+      "--workspace",
+      "--all-targets",
+      "--all-features",
+      "--locked"
+    ],
+    "exit_code": 0,
+    "seconds": 0.13
+  },
+  {
+    "check": "clippy",
+    "command": [
+      "/Users/a1234/Documents/Codex/2026-12-03/first-execution-sequence-1-initialize-repository/work/cargo",
+      "clippy",
+      "--workspace",
+      "--all-targets",
+      "--all-features",
+      "--locked",
+      "--",
+      "-D",
+      "warnings"
+    ],
+    "exit_code": 0,
+    "seconds": 0.24
+  },
+  {
+    "check": "rust-tests",
+    "command": [
+      "/Users/a1234/Documents/Codex/2026-12-03/first-execution-sequence-1-initialize-repository/work/cargo",
+      "test",
+      "--workspace",
+      "--locked"
+    ],
+    "exit_code": 0,
+    "seconds": 5.07,
+    "passed": 124,
+    "ignored": 0,
+    "doctests_included": true
+  },
+  {
+    "check": "release-build",
+    "command": [
+      "/Users/a1234/Documents/Codex/2026-12-03/first-execution-sequence-1-initialize-repository/work/cargo",
+      "build",
+      "--release",
+      "--locked",
+      "-p",
+      "anvilyn-cli"
+    ],
+    "exit_code": 0,
+    "seconds": 0.3
+  },
+  {
+    "check": "release-tests",
+    "command": [
+      "/Library/Developer/CommandLineTools/usr/bin/python3",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "scripts/tests",
+      "-v"
+    ],
+    "exit_code": 0,
+    "seconds": 5.78,
+    "tests_run": 91,
+    "skipped": 0
+  }
+]

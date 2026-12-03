@@ -2,6 +2,8 @@
 
 ## 0.1.0 — unreleased
 
+P1.4 native acceptance passed at644f157 (CI47039767291, Security47039767263, native47039768850): Linux123/Windows115/macOS124 Rust,91 tooling with five explicit Windows POSIX skips; strict audit clean, notice gaps0. Human release gates remain open.
+
 P1.4: close two winapi GNU0.4.0 technical notice-text gaps with checksum-matched published archives, complete original-member source equivalence and verbatim pinned upstream licenses. Preserve all95 prior raw blocks; strict notice validation rejects forged/dangling/corrupt text, preserves CRLF and fails on any remaining gap. Add an offline provenance verifier, adversarial tests, concrete pending maintainer decision worksheet and candidate payload provenance. Root MIT, runtime behavior and lockfile unchanged; human legal/reporting/branch/publisher/client gates remain open. Exact checks/native evidence: ANVILYN_P1_4_MAINTAINER_READINESS_REPORT.md.
 
 P1.3 hosted acceptance completed atc38cb76: Linux123/Windows115/Mac124 Rust tests, zero ignored;77 tooling run with five explicit POSIX-only skips on Windows. Native Windows helper13/storage3, downloaded Linux/Windows integrity/execution/MCP/audit enforcement and strict advisory checks passed. Versioned runner/source/command/artifact evidence and the acceptance report are included. Maintainer/legal/notice/client/signing gates remain open; no release or settings change.
@@ -86,4 +88,4 @@ Native acceptance passed at `efc69c2233057a1e60cdd304412550ce9bb8d33d`: CI470068
 
 The owner now authorizes source commits/pushes to main, native Linux/Windows CI and failure fixes. This supersedes earlier local-only restrictions. Existing source is preserved. Publication, signing, tags, deployment and security-setting changes remain prohibited. Native acceptance is pending actual exact-source CI/security/downloaded-binary results in ANVILYN_P1_3_NATIVE_SECURITY_ACCEPTANCE_REPORT.md. No earlier blocked status is silently presented as a pass.
 
-P1.4 native Windows fixture correction: replace unnecessary synthetic offline lock generation after its20-second setup timeout with a fixed dependency-free LF lockfile; retain real locked/offline metadata and every source-security assertion. Add a failing-then-passing fixture regression. Original Windows failure remains recorded, acceptance pending rerun.
+P1.4 native Windows fixture correction: replace unnecessary synthetic offline lock generation after its20-second setup timeout with a fixed dependency-free LF lockfile; retain real locked/offline metadata and every source-security assertion. Add a failing-then-passing fixture regression. Original Windows failure remains recorded; corrected-source native acceptance is recorded above.
