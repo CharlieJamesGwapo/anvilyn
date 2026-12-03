@@ -1,0 +1,62 @@
+   Compiling anvilyn-cli v0.1.0 (/Users/a1234/Documents/Codex/2026-12-03/first-execution-sequence-1-initialize-repository/crates/anvilyn-cli)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.30s
+     Running tests/onboarding.rs (target/debug/build/anvilyn-cli/a621fba79a9c4b7b/out/onboarding-a621fba79a9c4b7b)
+
+running 9 tests
+test onboard_combines_real_readiness_decisions_and_config_bound_next_steps ... FAILED
+test onboard_keeps_empty_grants_as_warning_and_does_not_suggest_enabling_them ... FAILED
+test preview_requires_a_real_configuration_even_when_runtime_defaults_would_work ... ok
+test onboard_reports_missing_invalid_configuration_and_policy_without_audit_or_echo ... FAILED
+test onboard_preserves_corrupt_audit_and_cannot_produce_healthy_next_steps ... FAILED
+test preview_rejects_linked_config_control_and_non_utf8_paths_without_writing ... ok
+test preview_uses_explicit_configuration_outside_cwd_and_preserves_existing_audit ... ok
+test preview_rejects_bad_config_policy_and_unknown_client_without_echo_or_audit ... ok
+test previews_serialize_six_native_schemas_without_changing_project_or_settings ... ok
+
+failures:
+
+---- onboard_combines_real_readiness_decisions_and_config_bound_next_steps stdout ----
+
+thread 'onboard_combines_real_readiness_decisions_and_config_bound_next_steps' (2865326) panicked at crates/anvilyn-cli/tests/onboarding.rs:8:5:
+error: unrecognized subcommand 'onboard'
+
+Usage: anvilyn [OPTIONS] <COMMAND>
+
+For more information, try '--help'.
+
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+---- onboard_keeps_empty_grants_as_warning_and_does_not_suggest_enabling_them stdout ----
+
+thread 'onboard_keeps_empty_grants_as_warning_and_does_not_suggest_enabling_them' (2865327) panicked at crates/anvilyn-cli/tests/onboarding.rs:8:5:
+error: unrecognized subcommand 'onboard'
+
+Usage: anvilyn [OPTIONS] <COMMAND>
+
+For more information, try '--help'.
+
+
+---- onboard_reports_missing_invalid_configuration_and_policy_without_audit_or_echo stdout ----
+
+thread 'onboard_reports_missing_invalid_configuration_and_policy_without_audit_or_echo' (2865329) panicked at crates/anvilyn-cli/tests/onboarding.rs:181:9:
+assertion `left == right` failed
+  left: Some(2)
+ right: Some(1)
+
+---- onboard_preserves_corrupt_audit_and_cannot_produce_healthy_next_steps stdout ----
+
+thread 'onboard_preserves_corrupt_audit_and_cannot_produce_healthy_next_steps' (2865328) panicked at crates/anvilyn-cli/tests/onboarding.rs:201:5:
+assertion `left == right` failed
+  left: Some(2)
+ right: Some(1)
+
+
+failures:
+    onboard_combines_real_readiness_decisions_and_config_bound_next_steps
+    onboard_keeps_empty_grants_as_warning_and_does_not_suggest_enabling_them
+    onboard_preserves_corrupt_audit_and_cannot_produce_healthy_next_steps
+    onboard_reports_missing_invalid_configuration_and_policy_without_audit_or_echo
+
+test result: FAILED. 5 passed; 4 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.44s
+
+error: test failed, to rerun pass `-p anvilyn-cli --test onboarding`

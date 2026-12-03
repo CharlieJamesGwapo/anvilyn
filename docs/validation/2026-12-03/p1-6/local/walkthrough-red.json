@@ -1,0 +1,13 @@
+{
+  "command": [
+    "work/cargo",
+    "test",
+    "-p",
+    "anvilyn-cli",
+    "--test",
+    "cli",
+    "guided_project_walkthrough",
+    "--locked"
+  ],
+  "exit_code": 101
+}

@@ -65,7 +65,7 @@ The [threat model](THREAT_MODEL.md) remains authoritative about same-user/admin 
 | Priority/status | Problem and solution | Security/dependencies | Tests and acceptance |
 | --- | --- | --- | --- |
 | P0 implemented | Inspector/explainer clarify real configured capability decisions | Pure evaluator; no mutation or new dependency | Matrix/process/no-write/unknown-input tests pass; native acceptance required |
-| P1 planned | Structured doctor findings: severity, fixed issue code, importance, actionable resolution and user-action flag | Diagnose only; no automatic repair, network probe or dependency-audit claim without actually running it | Broken config, unavailable audit, unsupported filesystem, optional integrations and sanitized errors; unchanged old fields or documented schema transition |
+| P1 implemented (P1.1/P1.3) | Structured doctor findings: severity, fixed issue code, importance, actionable resolution and user-action flag | Diagnose only; no automatic repair, network probe or dependency-audit claim without actually running it | Broken config, unavailable audit, unsupported filesystem, optional integrations and sanitized errors; unchanged old fields or documented schema transition |
 | P1 planned | Document CLI/output/error schemas and examples consistently | Keep stdout protocol-only in MCP; stderr diagnostics; no secret echoes | Snapshot semantic fields rather than cosmetic output; stable exit contract0/1/2 |
 | P2 planned | Shell completion and clear help examples | Owner output generation only; justify optional clap completion dependency/features | Generated completion syntax and command-tree consistency on intended shells |
 | P2 planned | Quiet mode and explicit noninteractive behavior | Never hide errors, required approval or security warnings | Redirected streams, no ANSI/TTY dependence, stdout/stderr separation |
@@ -209,3 +209,7 @@ The later P1.2 brief adds bounded nonexecuting capability-request simulation loc
 ## P1.3 hosted acceptance
 
 At c38cb76c4b63ac017c1bb345848b1b13fd337b35, actual Linux/Windows/Mac source checks and native Linux/Windows downloaded-binary/ACL/security execution passed. Earlier local-only/blocked statements above describe historical checkpoints and were superseded by explicit owner upload/native-CI approval. No execution/approval/provider scope widened. Exact evidence: ANVILYN_P1_3_NATIVE_SECURITY_ACCEPTANCE_REPORT.md. Human release and intended-client gates remain open; no signing/publication/tag/deployment/settings change.
+
+## P1.6 guided project understanding
+
+ONBOARDING.md documents actual onboard/readiness and nonexecuting client preview commands plus a real synthetic-project MCP walkthrough. These extend the existing CLI/Doctor/Policy without a new runtime capability or dependency. Current product sequencing is ROADMAP.md; older inventories/measurements above remain dated evidence, not automatic acceptance of later source. Task-focused context, audit resilience, diff review, SDK/dashboard/execution remain proposals.

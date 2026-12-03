@@ -1,0 +1,26 @@
+   Compiling anvilyn-cli v0.1.0 (/Users/a1234/Documents/Codex/2026-12-03/first-execution-sequence-1-initialize-repository/crates/anvilyn-cli)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 2.60s
+     Running tests/onboarding.rs (target/debug/build/anvilyn-cli/a621fba79a9c4b7b/out/onboarding-a621fba79a9c4b7b)
+
+running 5 tests
+test preview_requires_a_real_configuration_even_when_runtime_defaults_would_work ... ok
+test preview_rejects_linked_config_control_and_non_utf8_paths_without_writing ... FAILED
+test preview_rejects_bad_config_policy_and_unknown_client_without_echo_or_audit ... ok
+test preview_uses_explicit_configuration_outside_cwd_and_preserves_existing_audit ... ok
+test previews_serialize_six_native_schemas_without_changing_project_or_settings ... ok
+
+failures:
+
+---- preview_rejects_linked_config_control_and_non_utf8_paths_without_writing stdout ----
+
+thread 'preview_rejects_linked_config_control_and_non_utf8_paths_without_writing' (2861773) panicked at crates/anvilyn-cli/tests/onboarding.rs:115:36:
+called `Result::unwrap()` on an `Err` value: Os { code: 92, kind: Uncategorized, message: "Illegal byte sequence" }
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    preview_rejects_linked_config_control_and_non_utf8_paths_without_writing
+
+test result: FAILED. 4 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.45s
+
+error: test failed, to rerun pass `-p anvilyn-cli --test onboarding`

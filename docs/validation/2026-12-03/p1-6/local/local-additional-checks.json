@@ -1,0 +1,95 @@
+[
+  {
+    "check": "full-local",
+    "command": [
+      "/Library/Developer/CommandLineTools/usr/bin/python3",
+      "scripts/ci_checks.py",
+      "--profile",
+      "native",
+      "--cargo",
+      "/Users/a1234/Documents/Codex/2026-12-03/first-execution-sequence-1-initialize-repository/work/cargo",
+      "--evidence",
+      "/Users/a1234/Documents/Codex/2026-12-03/first-execution-sequence-1-initialize-repository/work/p1-6/validation-r2/local/checks.json"
+    ],
+    "exit_code": 0,
+    "seconds": 22.66
+  },
+  {
+    "check": "msrv-check",
+    "command": [
+      "/Users/a1234/Documents/Codex/2026-12-03/first-execution-sequence-1-initialize-repository/work/cargo",
+      "+1.89.0",
+      "check",
+      "--workspace",
+      "--all-targets",
+      "--all-features",
+      "--locked"
+    ],
+    "exit_code": 0,
+    "seconds": 1.27
+  },
+  {
+    "check": "msrv-tests",
+    "command": [
+      "/Users/a1234/Documents/Codex/2026-12-03/first-execution-sequence-1-initialize-repository/work/cargo",
+      "+1.89.0",
+      "test",
+      "--workspace",
+      "--locked"
+    ],
+    "exit_code": 0,
+    "seconds": 8.94
+  },
+  {
+    "check": "actionlint",
+    "command": [
+      "work/release-tools/actionlint",
+      "-color"
+    ],
+    "exit_code": 0,
+    "seconds": 0.03
+  },
+  {
+    "check": "linux-cross-check",
+    "command": [
+      "/Users/a1234/Documents/Codex/2026-12-03/first-execution-sequence-1-initialize-repository/work/cargo",
+      "check",
+      "--workspace",
+      "--all-targets",
+      "--all-features",
+      "--locked",
+      "--target",
+      "x86_64-unknown-linux-gnu"
+    ],
+    "exit_code": 0,
+    "seconds": 1.13
+  },
+  {
+    "check": "windows-msvc-clippy",
+    "command": [
+      "/Users/a1234/Documents/Codex/2026-12-03/first-execution-sequence-1-initialize-repository/work/cargo",
+      "clippy",
+      "--workspace",
+      "--all-targets",
+      "--all-features",
+      "--locked",
+      "--target",
+      "x86_64-pc-windows-msvc",
+      "--",
+      "-D",
+      "warnings"
+    ],
+    "exit_code": 0,
+    "seconds": 1.07
+  },
+  {
+    "check": "git-diff-check",
+    "command": [
+      "git",
+      "diff",
+      "--check"
+    ],
+    "exit_code": 0,
+    "seconds": 0.02
+  }
+]

@@ -8,6 +8,10 @@ Core functionality is free under the [MIT license](LICENSE). ANVILYN needs no AI
 
 This checkout is a v0.1.0 release candidate for community development. A prepared release workflow is not evidence of a published release or completed native client validation. See the [release checklist](docs/RELEASE_CHECKLIST.md).
 
+## Guided project understanding
+
+Run `anvilyn onboard --json` after selecting a real owner configuration, then `anvilyn client preview codex --json` for a mergeable entry. Onboard performs actual Doctor lifecycle/audit checks; preview validates configuration/policy without runtime startup or settings/audit writes. Other selectors cover Claude Code, Cursor, Gemini CLI and separate OpenCode V1/V2 schemas. Preview is not client connection evidence. Start with the [guided walkthrough](docs/ONBOARDING.md) and [synthetic project](examples/project-understanding/README.md); local commands and real protocol tests need no model account. Your chosen client controls provider data transfer.
+
 ## Build and try it
 
 Install Rust through [rustup](https://rust-lang.org/tools/install/), then run from this source checkout:
@@ -24,6 +28,8 @@ In a project directory you own:
 ```sh
 anvilyn init
 anvilyn doctor
+anvilyn onboard --json
+anvilyn client preview codex --json
 anvilyn --json inspect
 anvilyn --json context
 anvilyn skills list

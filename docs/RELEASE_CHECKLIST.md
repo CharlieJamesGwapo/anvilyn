@@ -98,3 +98,10 @@ Follow MAINTAINER_DECISIONS.md; current source-specific results belong in the P1
 - [ ] Human acceptance of reporting/conduct/branch/legal/publisher/independent-assurance/intended-client decisions remains pending; use MAINTAINER_HANDOFF.md.
 - [ ] Review current version/OS-scoped named-client results and missing flows; never substitute native server tests or health/discovery for actual client invocation.
 - [ ] Obtain separate authorization for settings, real private notification tests, signing/tags/publication/deployment. None is granted by this checklist.
+
+## P1.6 onboarding acceptance
+
+- Require native Rust preview/onboarding and actual MCP project-understanding tests.
+- Require downloaded binary client_preview (six schemas, unchanged project) and guided_onboarding (actual lifecycle/decisions, preserved configuration) observations.
+- Verify packaged ONBOARDING.md and project-understanding README/config/package/source hashes against the accepted source.
+- Preserve P1.5 client scope/teardown/trust blocks separately; preview cannot close intended-client or human release gates.

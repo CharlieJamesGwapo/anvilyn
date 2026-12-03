@@ -1,0 +1,10 @@
+{
+  "base_revision": "fec83ef2d67156e20a3158b81f0c14f9d631c229",
+  "source_dirty": true,
+  "scope": "local implementation snapshot before source commit; code/examples hash excludes report/evidence docs",
+  "code_examples_sha256": "1044245b1008849e8fef53a87594340b5a0f784562f7eeec9ca3711c5982fdcb",
+  "binary_sha256": "3bbc051cf23e25367ee49ca4285d009541488e8642bb6d2b89a122a87bcfa876",
+  "platform": "Darwin arm64",
+  "cargo": "cargo 1.100.1 (3acc79c0c 2026-11-05)",
+  "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)"
+}

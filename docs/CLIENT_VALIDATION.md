@@ -104,3 +104,7 @@ The resolved configuration contained one local ANVILYN entry and an empty extern
 Native Linux and Windows client execution, Cursor, Gemini CLI, model-selected calls, full interactive conversations, client-side approval UI and long-running/reconnect behavior remain unverified. Rust cross-target checks and server protocol tests are separate evidence and cannot fill those gaps.
 
 Earlier command-line parsing attempts and over-restrictive sandbox profiles are retained in the local evidence. The final successful profile permits the directory traversal ANVILYN needs without permitting personal file contents. Those calibration failures must not be mistaken for successful client checks or silently discarded from a reproduction.
+
+## P1.6 schema previews are separate from installed-client results
+
+The P1.6 CLI emits native snippets for six named schemas without executing clients. Native tests validate serialization/path binding, trust defaults and no audit/settings writes. These checks do not extend the version/OS/operation-specific P1.5 observations above. Cursor availability/current documentation, Gemini workspace trust, broader invocation/UI/reconnect flows and incomplete relay teardown scopes remain unverified or blocked as recorded. See ONBOARDING.md and the P1.6 report for source-bound server/CLI execution only.

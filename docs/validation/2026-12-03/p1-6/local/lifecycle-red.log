@@ -1,0 +1,34 @@
+   Compiling anvilyn-cli v0.1.0 (/Users/a1234/Documents/Codex/2026-12-03/first-execution-sequence-1-initialize-repository/crates/anvilyn-cli)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.34s
+     Running tests/onboarding.rs (target/debug/build/anvilyn-cli/a621fba79a9c4b7b/out/onboarding-a621fba79a9c4b7b)
+
+running 11 tests
+test preview_requires_a_real_configuration_even_when_runtime_defaults_would_work ... ok
+test failed_onboard_cannot_claim_persisted_lifecycle_records ... FAILED
+test onboard_keeps_empty_grants_as_warning_and_does_not_suggest_enabling_them ... ok
+test onboard_combines_real_readiness_decisions_and_config_bound_next_steps ... ok
+test preview_rejects_linked_config_control_and_non_utf8_paths_without_writing ... ok
+test preview_rejects_bad_config_policy_and_unknown_client_without_echo_or_audit ... ok
+test previews_roundtrip_quote_and_backslash_paths_without_shell_interpolation ... ok
+test onboard_reports_missing_invalid_configuration_and_policy_without_audit_or_echo ... ok
+test onboard_preserves_corrupt_audit_and_cannot_produce_healthy_next_steps ... ok
+test preview_uses_explicit_configuration_outside_cwd_and_preserves_existing_audit ... ok
+test previews_serialize_six_native_schemas_without_changing_project_or_settings ... ok
+
+failures:
+
+---- failed_onboard_cannot_claim_persisted_lifecycle_records stdout ----
+
+thread 'failed_onboard_cannot_claim_persisted_lifecycle_records' (2868266) panicked at crates/anvilyn-cli/tests/onboarding.rs:216:5:
+assertion `left == right` failed
+  left: Bool(true)
+ right: false
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    failed_onboard_cannot_claim_persisted_lifecycle_records
+
+test result: FAILED. 10 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.48s
+
+error: test failed, to rerun pass `-p anvilyn-cli --test onboarding`

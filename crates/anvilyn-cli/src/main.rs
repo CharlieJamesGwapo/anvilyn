@@ -1,5 +1,7 @@
 //! Owner CLI. MCP never exposes installation or permission-changing commands.
+mod client_preview;
 mod doctor;
+mod onboarding;
 mod simulation;
 use anvilyn_core::{Config, Error};
 use anvilyn_mcp::{AnvilynServer, Runtime};
@@ -41,6 +43,11 @@ enum Commands {
     Mcp,
     /// Diagnose local readiness with PASS/WARN/FAIL findings; initializes private audit state.
     Doctor,
+    /// Guide project setup with actual Doctor checks; writes private lifecycle audit records.
+    Onboard,
+    /// Preview a client entry without launching a client or changing settings/audit state.
+    #[command(subcommand)]
+    Client(ClientCommand),
     /// Report the health of a newly initialized local runtime; no daemon is queried.
     Status,
     /// Inspect recognized manifests and technologies.
@@ -78,6 +85,11 @@ enum PolicyCommand {
 #[derive(Subcommand)]
 enum ConfigCommand {
     Show,
+}
+#[derive(Subcommand)]
+enum ClientCommand {
+    /// Emit a mergeable entry: codex, claude-code, cursor, gemini-cli, opencode-v1, opencode-v2.
+    Preview { client: String },
 }
 #[derive(Subcommand)]
 enum Skills {
@@ -149,6 +161,20 @@ fn main() {
     }
 }
 async fn run(cli: Cli) -> anyhow::Result<()> {
+    if matches!(cli.command, Commands::Onboard) {
+        let diagnosis = onboarding::diagnose(cli.config.as_deref());
+        print(diagnosis.report, cli.json)?;
+        return match diagnosis.failure {
+            Some(error) => Err(error.into()),
+            None => Ok(()),
+        };
+    }
+    if let Commands::Client(ClientCommand::Preview { client }) = &cli.command {
+        return print(
+            client_preview::preview(cli.config.as_deref(), client)?,
+            cli.json,
+        );
+    }
     if matches!(cli.command, Commands::Init) {
         let target = cli.config.unwrap_or_else(|| PathBuf::from("anvilyn.toml"));
         initialize(&target)?;

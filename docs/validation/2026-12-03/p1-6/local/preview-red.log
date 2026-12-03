@@ -1,0 +1,66 @@
+   Compiling anvilyn-cli v0.1.0 (/Users/a1234/Documents/Codex/2026-12-03/first-execution-sequence-1-initialize-repository/crates/anvilyn-cli)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 1.65s
+     Running tests/onboarding.rs (target/debug/build/anvilyn-cli/a621fba79a9c4b7b/out/onboarding-a621fba79a9c4b7b)
+
+running 5 tests
+test preview_requires_a_real_configuration_even_when_runtime_defaults_would_work ... FAILED
+test preview_rejects_linked_config_control_and_non_utf8_paths_without_writing ... FAILED
+test preview_rejects_bad_config_policy_and_unknown_client_without_echo_or_audit ... FAILED
+test previews_serialize_six_native_schemas_without_changing_project_or_settings ... FAILED
+test preview_uses_explicit_configuration_outside_cwd_and_preserves_existing_audit ... FAILED
+
+failures:
+
+---- preview_requires_a_real_configuration_even_when_runtime_defaults_would_work stdout ----
+
+thread 'preview_requires_a_real_configuration_even_when_runtime_defaults_would_work' (2861040) panicked at crates/anvilyn-cli/tests/onboarding.rs:60:5:
+assertion `left == right` failed
+  left: Some(2)
+ right: Some(1)
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+---- preview_rejects_linked_config_control_and_non_utf8_paths_without_writing stdout ----
+
+thread 'preview_rejects_linked_config_control_and_non_utf8_paths_without_writing' (2861039) panicked at crates/anvilyn-cli/tests/onboarding.rs:112:5:
+assertion `left == right` failed
+  left: Some(2)
+ right: Some(1)
+
+---- preview_rejects_bad_config_policy_and_unknown_client_without_echo_or_audit stdout ----
+
+thread 'preview_rejects_bad_config_policy_and_unknown_client_without_echo_or_audit' (2861038) panicked at crates/anvilyn-cli/tests/onboarding.rs:78:9:
+assertion `left == right` failed
+  left: Some(2)
+ right: Some(1)
+
+---- previews_serialize_six_native_schemas_without_changing_project_or_settings stdout ----
+
+thread 'previews_serialize_six_native_schemas_without_changing_project_or_settings' (2861042) panicked at crates/anvilyn-cli/tests/onboarding.rs:8:5:
+error: unrecognized subcommand 'client'
+
+Usage: anvilyn [OPTIONS] <COMMAND>
+
+For more information, try '--help'.
+
+
+---- preview_uses_explicit_configuration_outside_cwd_and_preserves_existing_audit stdout ----
+
+thread 'preview_uses_explicit_configuration_outside_cwd_and_preserves_existing_audit' (2861041) panicked at crates/anvilyn-cli/tests/onboarding.rs:8:5:
+error: unrecognized subcommand 'client'
+
+Usage: anvilyn [OPTIONS] <COMMAND>
+
+For more information, try '--help'.
+
+
+
+failures:
+    preview_rejects_bad_config_policy_and_unknown_client_without_echo_or_audit
+    preview_rejects_linked_config_control_and_non_utf8_paths_without_writing
+    preview_requires_a_real_configuration_even_when_runtime_defaults_would_work
+    preview_uses_explicit_configuration_outside_cwd_and_preserves_existing_audit
+    previews_serialize_six_native_schemas_without_changing_project_or_settings
+
+test result: FAILED. 0 passed; 5 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.43s
+
+error: test failed, to rerun pass `-p anvilyn-cli --test onboarding`

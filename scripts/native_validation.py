@@ -12,6 +12,11 @@ import subprocess
 import sys
 import time
 
+try:
+    import tomllib
+except ImportError:
+    tomllib = None  # Python3.9/3.10: native syntax check explicitly unavailable.
+
 import release
 
 
@@ -199,6 +204,93 @@ def _audit_permission_rejections(binary,root,env,logs,commands):
     return {"status":"passed","case_count":2,"data_and_security_unchanged":True}
 
 
+def _preview_snapshot(project):
+    # This dedicated pre-startup fixture must contain only a bounded set of files.
+    # Reject links/directories rather than following a candidate-created subtree.
+    snapshot = {}
+    for index, path in enumerate(project.iterdir()):
+        if index >= 64:
+            raise release.ReleaseError("execution_failed", "Preview project exceeded entry bounds")
+        snapshot[path.name] = release._sha(release._read(path, release.MAX_DOCUMENT_BYTES))
+    return snapshot
+
+
+def _require_preview_unchanged(project, before):
+    if _preview_snapshot(project) != before:
+        raise release.ReleaseError("execution_failed", "Client preview modified the synthetic project")
+
+
+def _preview_launch_matches(command, args, binary, config):
+    try:
+        return (isinstance(command, str) and isinstance(args, list) and len(args) == 3
+                and args[0] == "--config" and args[2] == "mcp" and isinstance(args[1], str)
+                and Path(command).is_absolute() and Path(command).samefile(binary)
+                and Path(args[1]).is_absolute() and Path(args[1]).samefile(config)
+                and Path(args[1]).parent.samefile(config.parent))
+    except (OSError, TypeError, ValueError):
+        return False
+
+
+def _validate_onboarding_evidence(onboard, project):
+    diagnostic = onboard["diagnostics"]
+    if (onboard.get("schema_version") != 1 or onboard.get("scope") != "guided_local_project_readiness"
+            or onboard.get("automatic_changes") is not False
+            or diagnostic["health"]["ready"] is not True
+            or onboard["summary"]["status"] not in {"PASS", "WARN"}
+            or onboard["summary"] != diagnostic["summary"]
+            or diagnostic["audit"] != "ready" or diagnostic["policy"] != "read_only"
+            or diagnostic["runtime_lifecycle"] != "stopped"
+            or onboard["audit_lifecycle_records"] is not True or onboard["client_connectivity"] != "not_assessed"):
+        raise release.ReleaseError("execution_failed", "Onboarding did not report actual runtime readiness")
+    decisions = diagnostic["capability_decisions"]
+    if (len(decisions) != 10 or {v["operation"] for v in decisions} != EXPECTED_TOOLS
+            or diagnostic["mcp_tools"] != 10
+            or any(v["authorization"]["allowed"] is not True or v["authorization"]["code"] != "allowed" for v in decisions)):
+        raise release.ReleaseError("execution_failed", "Onboarding capability decisions differ from fixture grants")
+    raw = release._read(project / ".anvilyn/audit.jsonl", release.MAX_DOCUMENT_BYTES)
+    records = [json.loads(line) for line in raw.splitlines()]
+    if ([(r.get("operation"), r.get("outcome")) for r in records] != [("runtime_start", "success"), ("runtime_stop", "success")]
+            or any(set(r) != {"timestamp_ms", "operation", "outcome", "duration_ms"} for r in records)):
+        raise release.ReleaseError("execution_failed", "Onboarding audit lifecycle is missing, incomplete or includes tool calls")
+
+
+def _onboarding_cases(binary, project, config, env, logs, commands):
+    execute = lambda args, label: _execute(binary, args, project, env, logs, label, commands)
+    before = _preview_snapshot(project)
+    for client in ["codex", "claude-code", "cursor", "gemini-cli", "opencode-v1", "opencode-v2"]:
+        value = json.loads(execute(["--json", "--config", str(config), "client", "preview", client], "preview-" + client))
+        _require_preview_unchanged(project, before)
+        if value.get("preview_only") is not True or value.get("client_executed") is not False or value.get("client") != client:
+            raise release.ReleaseError("execution_failed", "Preview scope did not match requested client")
+        obj = value["configuration"]
+        if client == "codex":
+            entry = obj["mcp_servers"]["anvilyn"]
+        elif client == "opencode-v1":
+            entry = obj["mcp"]["anvilyn"]
+        elif client == "opencode-v2":
+            entry = obj["mcp"]["servers"]["anvilyn"]
+        else:
+            entry = obj["mcpServers"]["anvilyn"]
+        command, args = (entry["command"][0], entry["command"][1:]) if client.startswith("opencode-") else (entry["command"], entry["args"])
+        if not _preview_launch_matches(command, args, binary, config):
+            raise release.ReleaseError("execution_failed", "Preview command/configuration identity differs")
+        if client == "gemini-cli" and entry.get("trust") is not False:
+            raise release.ReleaseError("execution_failed", "Preview changes client trust behavior")
+        if client == "codex" and tomllib is not None and tomllib.loads(value["snippet"]) != obj:
+            raise release.ReleaseError("execution_failed", "Preview native TOML snippet differs")
+        if client != "codex" and json.loads(value["snippet"]) != obj:
+            raise release.ReleaseError("execution_failed", "Preview native JSON snippet differs")
+        if not isinstance(value["snippet"], str) or not value["snippet"]:
+            raise release.ReleaseError("execution_failed", "Preview native snippet is absent")
+    onboard = json.loads(execute(["--json", "--config", str(config), "onboard"], "onboard"))
+    _validate_onboarding_evidence(onboard, project)
+    for name, content in before.items():
+        if release._sha(release._read(project / name, release.MAX_DOCUMENT_BYTES)) != content:
+            raise release.ReleaseError("execution_failed", "Onboarding changed configuration or project data")
+    return {"client_preview": {"status": "passed", "schemas": 6, "no_project_changes": True, "client_executed": False, "native_toml_syntax": "passed" if tomllib is not None else "unavailable", **({} if tomllib is not None else {"limitation": "Python3.9/3.10 has no stdlib TOML parser; native Codex syntax not assessed here. Source Rust roundtrip is separate."})},
+            "guided_onboarding": {"status": "passed", "capability_decisions": 10, "lifecycle_recorded": True, "actual_audit_records": 2, "fixture_grants_verified": True, "configuration_preserved": True}}
+
+
 def _native_cases(binary,root,context,checks,commands):
     project=root/"project with spaces Ω";project.mkdir()
     logs=root/"native-logs";logs.mkdir()
@@ -215,6 +307,7 @@ def _native_cases(binary,root,context,checks,commands):
     (project/"Cargo.toml").write_text('[package]\nname="native-fixture"\nversion="0.1.0"\n')
     shown=json.loads(execute(["--json","--config",str(config),"config","show"],"config-show"))
     if not Path(shown["filesystem"]["root"]).samefile(project):raise release.ReleaseError("execution_failed","Configuration root did not resolve correctly")
+    checks.update(_onboarding_cases(binary,project,config,env,logs,commands))
     for name in ["doctor","status","inspect","context"]:
         result=json.loads(execute(["--json","--config",str(config),name],name))
         if not isinstance(result,dict):raise release.ReleaseError("execution_failed","Native CLI did not return structured output")

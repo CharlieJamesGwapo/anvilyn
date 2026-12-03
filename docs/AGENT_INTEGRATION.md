@@ -6,6 +6,12 @@ These are configuration examples checked against official documentation during d
 
 Replace `/absolute/path/to/anvilyn` and `/absolute/project/anvilyn.toml` with real absolute paths. On Windows use `C:/absolute/path/anvilyn.exe` or correctly escaped backslashes. Merge only the relevant entry into existing client settings; do not overwrite unrelated settings. Do not add secrets to these examples.
 
+## Preview before editing settings
+
+Use `anvilyn --config ABSOLUTE_CONFIG client preview CLIENT --json` for codex, claude-code, cursor, gemini-cli, opencode-v1 or opencode-v2. The response is a JSON envelope: merge only the decoded native snippet/relevant configuration entry after reviewing scope and installed-version syntax. Preserve unrelated entries and trust/approval controls. Preview uses the running executable and selected real configuration, validates current config/policy, and never reads/writes personal settings, initializes audit or starts clients. Successful output intentionally includes local paths. See [guided onboarding](ONBOARDING.md). `onboard` performs actual Doctor startup/shutdown and private audit writes; it does not certify connectivity.
+
+Official schema references were reviewed again for P1.6. The prior Cursor documentation URL redirected to a different product; its historical command/args example remains explicitly unverified. Gemini trust-policy blocking and OpenCode V2's untested installed-client status remain unchanged. No new named-client qualification is inferred from a generated snippet.
+
 ## OpenAI Codex
 
 Add an entry to the Codex `config.toml` selected by your installation:

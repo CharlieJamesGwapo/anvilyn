@@ -1,0 +1,12 @@
+{
+  "command": [
+    "work/cargo",
+    "test",
+    "-p",
+    "anvilyn-cli",
+    "--test",
+    "onboarding",
+    "--locked"
+  ],
+  "exit_code": 0
+}

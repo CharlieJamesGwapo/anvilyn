@@ -15,6 +15,86 @@ import native_validation as native
 import release
 
 class NativeValidationTests(unittest.TestCase):
+    def test_preview_mutations_are_rejected_without_discarding_evidence(self):
+        with tempfile.TemporaryDirectory() as d:
+            root = Path(d).resolve()
+            config = root / "anvilyn.toml"
+            config.write_text("original configuration")
+            before = native._preview_snapshot(root)
+            native._require_preview_unchanged(root, before)
+            config.write_text("changed configuration")
+            with self.assertRaises(release.ReleaseError):
+                native._require_preview_unchanged(root, before)
+            self.assertEqual(config.read_text(), "changed configuration")
+            config.write_text("original configuration")
+            (root / ".anvilyn").mkdir()
+            with self.assertRaises(release.ReleaseError):
+                native._require_preview_unchanged(root, before)
+            self.assertTrue((root / ".anvilyn").is_dir())
+
+    def test_preview_launch_matches_identity_and_rejects_relative_or_different_objects(self):
+        with tempfile.TemporaryDirectory() as d:
+            root = Path(d).resolve()
+            binary = root / "anvilyn.exe"
+            config = root / "anvilyn.toml"
+            other = root / "different.toml"
+            for file in [binary, config, other]:
+                file.write_text("fixture; never executed")
+            spellings = [str(config), str(root) + os.sep + "." + os.sep + config.name]
+            if os.name == "nt":
+                spellings.append("\\\\?\\" + str(config))
+            for spelling in spellings:
+                self.assertTrue(native._preview_launch_matches(str(binary), ["--config", spelling, "mcp"], binary, config))
+            elsewhere = root / "other-project"
+            elsewhere.mkdir()
+            linked = elsewhere / "anvilyn.toml"
+            os.link(config, linked)
+            for command, args in [
+                (str(binary), ["--config", str(linked), "mcp"]),
+                (str(binary), ["--config", str(other), "mcp"]),
+                (str(binary), ["--config", config.name, "mcp"]),
+                (binary.name, ["--config", str(config), "mcp"]),
+                (str(other), ["--config", str(config), "mcp"]),
+                (str(binary), ["--config", str(config), "mcp", "extra"]),
+                (str(binary), ["--wrong", str(config), "mcp"]),
+                (str(binary), ["--config", str(config), "start"]),
+            ]:
+                self.assertFalse(native._preview_launch_matches(command, args, binary, config))
+
+    def test_onboarding_requires_actual_complete_lifecycle_and_fixture_policy(self):
+        import copy
+        names = ["project_inspect", "project_tree", "project_search", "project_context", "capabilities_list", "capabilities_inspect", "skills_list", "skills_validate", "git_inspect", "audit_recent"]
+        report = {"schema_version":1, "scope":"guided_local_project_readiness", "summary":{"status":"PASS"},
+                  "automatic_changes":False, "audit_lifecycle_records":True, "client_connectivity":"not_assessed",
+                  "diagnostics":{"summary":{"status":"PASS"}, "health":{"ready":True}, "audit":"ready", "policy":"read_only", "runtime_lifecycle":"stopped", "mcp_tools":10,
+                      "capability_decisions":[{"operation":n,"authorization":{"allowed":True,"code":"allowed"}} for n in names]}}
+        def record(operation, outcome="success"):
+            return {"timestamp_ms":0,"operation":operation,"outcome":outcome,"duration_ms":0}
+        with tempfile.TemporaryDirectory() as d:
+            project = Path(d).resolve()
+            with self.assertRaises(release.ReleaseError):
+                native._validate_onboarding_evidence(report, project)
+            (project / ".anvilyn").mkdir()
+            audit = project / ".anvilyn/audit.jsonl"
+            for records in [[record("runtime_start")], [record("runtime_stop"),record("runtime_start")],
+                            [record("runtime_start"),record("runtime_stop","error")],
+                            [record("runtime_start"),record("project_inspect"),record("runtime_stop")]]:
+                audit.write_text("".join(json.dumps(r)+"\n" for r in records))
+                with self.assertRaises(release.ReleaseError):
+                    native._validate_onboarding_evidence(report, project)
+            audit.write_text("".join(json.dumps(record(n))+"\n" for n in ["runtime_start","runtime_stop"]))
+            native._validate_onboarding_evidence(report, project)
+            wrong = copy.deepcopy(report)
+            for decision in wrong["diagnostics"]["capability_decisions"]:
+                decision["authorization"]["allowed"] = False
+            wrong["diagnostics"]["mcp_tools"] = 0
+            with self.assertRaises(release.ReleaseError):
+                native._validate_onboarding_evidence(wrong, project)
+            wrong = copy.deepcopy(report)
+            wrong["diagnostics"]["capability_decisions"][0]["operation"] = "different"
+            with self.assertRaises(release.ReleaseError):
+                native._validate_onboarding_evidence(wrong, project)
+
     def private_acl(self):
         sid="S-1-5-21-1-2-3-1000"
         return {"owner_sid":sid,"current_user_sid":sid,"protected":True,"rules":[{"sid":sid,"mask":0x001f01ff,"type":"Allow","inherited":False,"inheritance":0,"propagation":0}]}
@@ -142,10 +222,12 @@ class NativeValidationTests(unittest.TestCase):
             completed=subprocess.run([sys.executable,str(SCRIPTS/"native_validation.py"),"--candidate-directory",str(base/"download"),"--expected-os",os_name,"--expected-sha256",result["sha256"],"--expected-source-sha","1"*40,"--evidence",str(evidence),"--allow-local"],capture_output=True,text=True,timeout=600 if os.name=="nt" else 180)
             self.assertEqual(completed.returncode,0,completed.stderr + (evidence.read_text() if evidence.exists() else "no retained evidence"))
             value=json.loads(evidence.read_text());self.assertEqual(value["status"],"passed")
+            self.assertEqual(value["checks"]["client_preview"]["native_toml_syntax"], "passed" if native.tomllib is not None else "unavailable")
+            self.assertEqual(value["checks"]["guided_onboarding"]["actual_audit_records"], 2)
             self.assertEqual(value["execution_kind"],"local_calibration")
             self.assertFalse(value["native_github_execution"])
             self.assertEqual(value["checks"]["audit_permission_rejections"],{"status":"passed","case_count":2,"data_and_security_unchanged":True})
-            for name in ["cli_help","configuration_init","runtime_lifecycle","mcp_discovery","read_only_inspection","permission_denial","filesystem_confinement","portable_path_denials","audit"]:
+            for name in ["cli_help","configuration_init","runtime_lifecycle","mcp_discovery","read_only_inspection","permission_denial","filesystem_confinement","portable_path_denials","audit","client_preview","guided_onboarding"]:
                 self.assertEqual(value["checks"][name]["status"],"passed",name)
 
 if __name__=="__main__":unittest.main()

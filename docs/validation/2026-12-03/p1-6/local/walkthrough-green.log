@@ -1,0 +1,9 @@
+   Compiling anvilyn-cli v0.1.0 (/Users/a1234/Documents/Codex/2026-12-03/first-execution-sequence-1-initialize-repository/crates/anvilyn-cli)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.80s
+     Running tests/cli.rs (target/debug/build/anvilyn-cli/d127c62295cde91f/out/cli-d127c62295cde91f)
+
+running 1 test
+test guided_project_walkthrough_runs_real_stdio_inspection_denial_redaction_audit_and_eof ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 13 filtered out; finished in 0.49s
+

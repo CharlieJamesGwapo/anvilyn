@@ -1,0 +1,19 @@
+# P1.6 guided project understanding — approved direction
+
+The owner approved the proposed P1.6 direction with “GO”: configuration previews, a readiness summary, an executable project walkthrough and an accurate roadmap. Existing authorization covers source commits/pushes to main and native CI; no publishing, signing, tags, deployment or security-setting changes.
+
+## Approach and outcome
+
+Extend the existing Rust CLI, Doctor and central policy, with no dependencies or new MCP authority. A dashboard and execution engine remain later proposals. A developer can assess the project, preview a client entry, inspect a synthetic project through MCP and inspect metadata-only audit events.
+
+`anvilyn client preview CLIENT` requires an existing selected configuration (`--config` or ./anvilyn.toml), validates configuration and policy, and emits a JSON envelope containing a native TOML/JSON snippet and parsed configuration object. Supported schema selectors: codex, claude-code, cursor, gemini-cli, opencode-v1, opencode-v2. Use the running executable and absolute configuration path as separate command/arguments. No shell command strings, client launch, personal settings lookup/write, audit initialization, network, trust overrides or approval grants. Reject non-UTF8/control-containing/oversized paths rather than emit misleading settings. Paths intentionally appear in the successful owner-facing preview; operational configuration/policy/storage/selector errors never echo values; clap usage errors may echo supplied argv, which must not contain secrets. Preview is a validated snapshot, not connection evidence or a guarantee about a later launch. Client controls and provider data transfer remain external.
+
+`anvilyn onboard` requires the same real configuration. Reuse Doctor's actual startup/shutdown and findings. Add an optional capability-decision array to Doctor's version-1 report (null before policy validation); derive it from the existing policy evaluator. Onboard wraps that report with stable next-step IDs, merge-preview instructions and explicit not-assessed scopes. Configuration/policy/audit failures stay nonzero and structured; warnings stay warnings; do not automatically enable empty grants or repair corrupt storage. Doctor/onboard write private lifecycle audit records, unlike preview/security/simulation.
+
+## Walkthrough and acceptance
+
+Ship a dependency-free synthetic Node.js-shaped project (no package installation/execution) with Git disabled, demonstrating nine allowed tools out of the ten-tool ceiling. Native tests exercise readiness, all six preview schemas, actual CLI inspection/context and real MCP discovery/invocation, traversal denial, redaction, audit and EOF. Tests reject malformed/unknown selections, invalid config/policy, absent config, linked config and invalid paths; verify existing configs/settings/audit history remain unchanged during previews, and corrupt audit history is preserved on failure.
+
+All Cargo fmt/check/all-target/strict Clippy/tests/release, tooling, Rust1.89, Actionlint, current advisory audit and notice inventory must run. Retain original failure outputs/exits. Native Linux/Windows downloaded candidates and hosted macOS CI are source-bound; named-client P1.5 results remain historical and scoped. Reconcile ROADMAP.md and link current acceptance instead of rewriting old evidence. Release remains blocked on human/admin/legal/publisher/client decisions.
+
+Review refinement: reject selected-client interpolation syntax in both emitted paths, retain ordinary literal dollars where supported, bind suggested audit limit to min(20,max_results), and validate native onboard against immediate actual lifecycle records/default grants. Verify equivalent Windows path identity including config parent, not spelling. Human docs explicitly distinguish OS filesystem I/O and client policy/version limits.

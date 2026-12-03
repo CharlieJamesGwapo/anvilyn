@@ -144,3 +144,17 @@ Current report: ANVILYN_P1_5_CLIENT_MAINTAINER_ACCEPTANCE_REPORT.md. No publicat
 P1.5 accepted engineering source `c0388d9e627abf8d7287a9c9bbca5bc0b1fd61e0`: CI47050670433, Security47050670709, native47050706003, allsuccess. Actual Rust123Linux/115Windows/124macOS,104 tooling per platform with five explicit Windows POSIX skips. Named-client acceptance remains PARTIAL: Codex functional cases2/2, relay closing incomplete in one; Claude discovery/runtime audit passed but invocation/relay exit unverified; OpenCode discovery/shutdown passed, invocation untested; Cursor absent/Gemini default trust blocked. Maintainer/public-release readiness remains FAIL, all human reviews unreviewed, no settings/prohibited release action. See P1.5 report.
 
 Additional P1.5 availability check: workspace-only pinned Gemini0.72.0 installation (scripts disabled), version/help0, two health commands0 but STDIO suppressed by default untrusted-folder policy, no MCP initialization. No trust override/settings change/auth/model call. Documentation checkpoint dirty; observer/binary hashes match accepted components. Test-tool npm audit0, declared vulnerabilities0; optional keytar deprecation remains documented/unresolved. Gemini remains BLOCKED; production dependency graph unchanged.
+
+## P1.6 — guided project understanding
+
+- [x] Preserve clean fec83ef baseline and source inventory; inspect current CLI/Doctor/policy/context and historical client evidence.
+- [x] Implement real owner-only client previews for six native schemas, strict real-config/policy validation and safe absolute argument serialization, without client/settings/runtime/audit changes.
+- [x] Implement guided onboard via actual Doctor checks and additive capability decisions, truthful lifecycle persistence, config-bound next steps and fail-closed/no-repair behavior.
+- [x] Add meaningful RED/GREEN CLI/path/config/policy/audit tests and real nine-tool MCP walkthrough; preserve failure evidence.
+- [x] Prepare guide/fixture, reconcile current roadmap, update security/architecture/client/workflow docs and require exact guide/fixture candidate payloads.
+- [x] Finish local Cargo/tooling/MSRV/security/notice/lint checks and independent review/fixes:140 Rust/108 tooling, all applicable checks0.
+- [ ] Complete clean exact-source native Linux/Windows downloaded-binary and hosted macOS/MSRV acceptance.
+- [ ] Record actual results/hashes/limits, push report/evidence and verify final main.
+- [ ] Human/admin/legal/publisher/intended-client qualification remains separately pending; P1.5 results remain historical, preview is not connection evidence.
+
+Plan: docs/superpowers/plans/2026-12-03-p1-6-onboarding.md. Report: ANVILYN_P1_6_GUIDED_ONBOARDING_ACCEPTANCE_REPORT.md (local PASS, new-source native pending). Proposed next product increment: P1.7 task-focused bounded context and receipts. No publishing/signing/tags/deployment/settings change.

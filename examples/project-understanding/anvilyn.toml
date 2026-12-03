@@ -1,0 +1,9 @@
+[project]
+name = "project-understanding-example"
+
+[filesystem]
+root = "."
+read_only = true
+
+[permissions]
+git_inspect = false

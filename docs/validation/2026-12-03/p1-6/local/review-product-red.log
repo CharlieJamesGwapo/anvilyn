@@ -1,0 +1,52 @@
+   Compiling anvilyn-cli v0.1.0 (/Users/a1234/Documents/Codex/2026-12-03/first-execution-sequence-1-initialize-repository/crates/anvilyn-cli)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 2.89s
+     Running tests/onboarding.rs (target/debug/build/anvilyn-cli/a621fba79a9c4b7b/out/onboarding-a621fba79a9c4b7b)
+
+running 14 tests
+test failed_onboard_cannot_claim_persisted_lifecycle_records ... ok
+test opencode_preview_refuses_env_and_file_interpolation_but_keeps_literal_dollars ... FAILED
+test preview_rejects_client_interpolation_in_config_and_executable_paths ... FAILED
+test onboard_combines_real_readiness_decisions_and_config_bound_next_steps ... ok
+test onboard_keeps_empty_grants_as_warning_and_does_not_suggest_enabling_them ... ok
+test preview_requires_a_real_configuration_even_when_runtime_defaults_would_work ... ok
+test onboard_preserves_corrupt_audit_and_cannot_produce_healthy_next_steps ... ok
+test onboard_reports_missing_invalid_configuration_and_policy_without_audit_or_echo ... ok
+test onboard_audit_suggestion_respects_the_selected_result_budget ... FAILED
+test previews_roundtrip_quote_and_backslash_paths_without_shell_interpolation ... ok
+test preview_rejects_bad_config_policy_and_unknown_client_without_echo_or_audit ... ok
+test preview_rejects_linked_config_control_and_non_utf8_paths_without_writing ... ok
+test preview_uses_explicit_configuration_outside_cwd_and_preserves_existing_audit ... ok
+test previews_serialize_six_native_schemas_without_changing_project_or_settings ... ok
+
+failures:
+
+---- opencode_preview_refuses_env_and_file_interpolation_but_keeps_literal_dollars stdout ----
+
+thread 'opencode_preview_refuses_env_and_file_interpolation_but_keeps_literal_dollars' (2879980) panicked at crates/anvilyn-cli/tests/onboarding.rs:429:13:
+assertion `left == right` failed
+  left: Some(0)
+ right: Some(1)
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+---- preview_rejects_client_interpolation_in_config_and_executable_paths stdout ----
+
+thread 'preview_rejects_client_interpolation_in_config_and_executable_paths' (2880062) panicked at crates/anvilyn-cli/tests/onboarding.rs:406:9:
+assertion `left == right` failed: claude-code
+  left: Some(0)
+ right: Some(1)
+
+---- onboard_audit_suggestion_respects_the_selected_result_budget stdout ----
+
+thread 'onboard_audit_suggestion_respects_the_selected_result_budget' (2879975) panicked at crates/anvilyn-cli/tests/onboarding.rs:15:5:
+anvilyn: Invalid operation parameters (invalid_input). Check --config, project permissions, configured limits and command --help.
+
+
+
+failures:
+    onboard_audit_suggestion_respects_the_selected_result_budget
+    opencode_preview_refuses_env_and_file_interpolation_but_keeps_literal_dollars
+    preview_rejects_client_interpolation_in_config_and_executable_paths
+
+test result: FAILED. 11 passed; 3 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.53s
+
+error: test failed, to rerun pass `-p anvilyn-cli --test onboarding`

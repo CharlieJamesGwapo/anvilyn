@@ -1,0 +1,59 @@
+    Checking anvilyn-cli v0.1.0 (/Users/a1234/Documents/Codex/2026-12-03/first-execution-sequence-1-initialize-repository/crates/anvilyn-cli)
+error: for loop over a single element
+   --> crates/anvilyn-cli/tests/onboarding.rs:198:5
+    |
+198 | /     for name in [OsString::from("private-token-fixture\nfolder")] {
+199 | |         let root = temp.path().join(name);
+200 | |         std::fs::create_dir(&root).unwrap();
+201 | |         config(&root, "");
+...   |
+206 | |         assert!(!root.join(".anvilyn").exists());
+207 | |     }
+    | |_____^
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.100.0/index.html#single_element_loop
+    = note: `-D clippy::single-element-loop` implied by `-D warnings`
+    = help: to override `-D warnings` add `#[allow(clippy::single_element_loop)]`
+help: try
+    |
+198 ~     {
+199 +         let name = OsString::from("private-token-fixture\nfolder");
+200 +         let root = temp.path().join(name);
+201 +         std::fs::create_dir(&root).unwrap();
+202 +         config(&root, "");
+203 +         let out = run(&root, &["--json", "client", "preview", "codex"]);
+204 +         assert_eq!(out.status.code(), Some(1));
+205 +         assert!(out.stdout.is_empty());
+206 +         assert!(!String::from_utf8_lossy(&out.stderr).contains("private-token-fixture"));
+207 +         assert!(!root.join(".anvilyn").exists());
+208 +     }
+    |
+
+error: could not compile `anvilyn-cli` (test "onboarding") due to 1 previous error
+warning: build failed, waiting for other jobs to finish...
+error: this `if` statement can be collapsed
+  --> crates/anvilyn-cli/src/onboarding.rs:21:5
+   |
+21 | /     if diagnosis.failure.is_none() {
+22 | |         if let Some((path, executable)) = command {
+23 | |             let step = |id: &str, args: &[&str], action: &str| {
+24 | |                 let mut command = vec![json!(executable), json!("--config"), json!(path)];
+...  |
+62 | |     }
+   | |_____^
+   |
+   = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.100.0/index.html#collapsible_if
+   = note: `-D clippy::collapsible-if` implied by `-D warnings`
+   = help: to override `-D warnings` add `#[allow(clippy::collapsible_if)]`
+help: collapse nested if block
+   |
+21 ~     if diagnosis.failure.is_none()
+22 ~         && let Some((path, executable)) = command {
+23 |             let step = |id: &str, args: &[&str], action: &str| {
+...
+60 |             steps.push(step("preview_client", &["client", "preview", "codex"], "Preview a client entry; replace codex with the schema for your installed client. Review and merge manually, preserving unrelated settings and client trust/approval controls."));
+61 ~         }
+   |
+
+error: could not compile `anvilyn-cli` (bin "anvilyn" test) due to 1 previous error
+error: could not compile `anvilyn-cli` (bin "anvilyn") due to 1 previous error

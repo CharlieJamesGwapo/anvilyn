@@ -62,3 +62,7 @@ Implementationc38cb76 passed actual Linux/Windows/Mac source checks, Windows ACL
 ## P1.5 verification path
 
 The optional source-only client_protocol relay sits between an owner-controlled synthetic client configuration and the unchanged real MCP executable. It observes bounded allowlisted metadata and retains exclusive per-transport evidence; it is not part of normal runtime assembly, authorization or audit storage. Real installed-client results are version/OS/scenario scoped. Native CI exercises the server/relay on its actual host, while external-client trust/authentication and human release decisions remain separate. No new runtime capability, permission or registry dependency is added to the Cargo graph.
+
+## P1.6 owner onboarding path
+
+CLI-only client_preview validates a real selected Config/Policy and serializes a native entry using the actual executable and absolute config arguments. It returns before Runtime/client/server assembly. CLI-only onboarding wraps Doctor's actual local lifecycle and additive effective capability decisions, with config-bound argument arrays and explicit unassessed scopes. No new MCP tool, provider, execution authority, dependency, unsafe code or personal-settings adapter is added. The synthetic project is exercised through the real STDIO runtime; native candidate verification independently exercises previews/onboard from the downloaded binary. See ONBOARDING.md.

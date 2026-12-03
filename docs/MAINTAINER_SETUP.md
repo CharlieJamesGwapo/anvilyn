@@ -59,3 +59,7 @@ Use [MAINTAINER_DECISIONS.md](MAINTAINER_DECISIONS.md) for accountable people, r
 ## P1.5 onboarding and client evidence
 
 The [handoff procedure](MAINTAINER_HANDOFF.md) provides a concrete review packet and offline tabletop without sending reports or changing controls. [Client acceptance](CLIENT_TESTING.md) separates real installed-client discovery/invocation/denial/audit from server-only native tests. No missing contact, legal decision or publisher identity is invented; use the current P1.5 report and read-only snapshot.
+
+## Guided onboarding exercise
+
+Follow ONBOARDING.md with the synthetic project before using sensitive work. Record source/OS/client version, commands, elapsed time and first blocker in a human trial. Automated checks are not proof of human usability, responder acceptance, private notifications or legal review. Client previews do not modify personal settings or trust. Current source pushes/native verification remain separately authorized from any prohibited publication/signing/settings operation.

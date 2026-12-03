@@ -49,3 +49,7 @@ The application performs no explicit network requests. Configuration/root/PATH c
 ## P1.3 native acceptance scope
 
 Atc38cb76, actual Linux/Windows workspace and extracted-binary checks passed. Native process/API cases cover structured codes/severity, safe failure/remediation, unchanged configuration, audit corruption/permission refusal and shutdown capacity. Windows missing optional Git WARN/exit0 was actually executed. Unsupported-backend execution remains unverified, and not_assessed integrations remain unclaimed. Normal lifecycle audit writes are intentional; no repairs/grants were added. Exact source/runner/counts: ../ANVILYN_P1_3_NATIVE_SECURITY_ACCEPTANCE_REPORT.md.
+
+## Guided onboarding consumer
+
+P1.6 adds capability_decisions (null before policy validation, otherwise ten fixed operation names and the existing evaluator's allowed/code/explanation fields). This is an additive schema_version1 field; previous diagnostic fields and exit semantics remain. The count and decisions describe capability gates, not assessed resource access. `onboard` uses this same Doctor implementation for its guided summary and actionable steps, including actual lifecycle/audit behavior; `client preview CLIENT` does not initialize audit. See ONBOARDING.md.

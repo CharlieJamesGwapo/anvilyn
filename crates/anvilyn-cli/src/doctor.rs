@@ -99,7 +99,7 @@ pub(crate) fn diagnose(configuration: Result<Config>) -> Diagnosis {
     let mut report = json!({
         "schema_version":1,"scope":"local_runtime_initialization",
         "health":{"state":"unavailable","ready":false,"read_only":true,"version":env!("CARGO_PKG_VERSION"),"transport":"stdio"},
-        "configuration":"not_checked","policy":"not_checked","audit":"not_checked","mcp_tools":null,
+        "configuration":"not_checked","policy":"not_checked","audit":"not_checked","mcp_tools":null,"capability_decisions":null,
         "git_inspection":"available when git is installed and metadata is supported","git_candidate":"not_checked",
         "runtime_lifecycle":"not_started",
         "platform":{"os":std::env::consts::OS,"architecture":std::env::consts::ARCH,"audit_backend":backend},
@@ -172,6 +172,10 @@ pub(crate) fn diagnose(configuration: Result<Config>) -> Diagnosis {
         .filter(|name| policy.authorize(name).is_ok())
         .count();
     report["mcp_tools"] = json!(tools);
+    report["capability_decisions"] =
+        json!(TOOLS.iter().map(|operation| {
+        json!({"operation":operation,"authorization":policy.explain_capability(operation)})
+    }).collect::<Vec<_>>());
     findings.push(finding("capabilities", if tools == 0 { Status::Warn } else { Status::Pass },
         if tools == 0 { "No MCP tools are permitted by this configuration." } else { "The permitted MCP tool count was derived from the actual policy." },
         "Discovery filters the fixed read-only ceiling using these same authorization decisions.",

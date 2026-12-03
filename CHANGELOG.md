@@ -2,6 +2,13 @@
 
 ## 0.1.0 — unreleased
 
+### P1.6 guided project understanding
+
+- Add owner-only client preview for six TOML/JSON schemas with absolute executable/config argument binding, safe serialization and no runtime/audit/settings/client execution.
+- Add onboard with actual Doctor lifecycle, effective capability decisions, safe findings and config-bound next steps; preserve empty restrictions, failure exit codes and audit history.
+- Add a dependency-free project-understanding fixture, real MCP walkthrough and native downloaded-binary preview/readiness acceptance with mutation rejection.
+- Reconcile current roadmap and onboarding/CLI/security/architecture/client docs; native/client/release claims remain evidence-scoped and human decisions pending.
+
 P1.5 corrected-source native engineering accepted atc0388d9: Linux123/Windows115/macOS124 Rust,104 tooling (Windows5 POSIX skips), Windows ACL and downloaded-binary checks, strict advisory/notice gates passed. Scoped named-client evidence is partial; original failures/missing teardown records and blocked Cursor/Gemini are explicit. Maintainer/public-release human/admin/legal gates remain open.
 
 P1.5: add a verification-only bounded allowlisted MCP metadata relay, real-server forwarding/cleanup and adversarial privacy regressions, current-client acceptance procedure and concrete maintainer handoff/tabletop. Candidate payloads include the two new guides. No runtime/permission/dependency change; human/admin/legal/publisher decisions remain pending. Current source/client/native results are recorded in ANVILYN_P1_5_CLIENT_MAINTAINER_ACCEPTANCE_REPORT.md.

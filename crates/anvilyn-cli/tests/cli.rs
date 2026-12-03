@@ -522,3 +522,108 @@ fn security_tutorial_configuration_matches_documented_decisions() {
     assert!(!example.parent().unwrap().join(".anvilyn").exists());
     assert!(!root.path().join(".anvilyn").exists());
 }
+
+#[test]
+fn guided_project_walkthrough_runs_real_stdio_inspection_denial_redaction_audit_and_eof() {
+    let root = tempfile::tempdir().unwrap();
+    let fixture = std::path::Path::new(env!("CARGO_MANIFEST_DIR"))
+        .join("../../examples/project-understanding");
+    std::fs::create_dir(root.path().join("src")).unwrap();
+    for path in ["anvilyn.toml", "package.json", "src/index.js"] {
+        std::fs::copy(fixture.join(path), root.path().join(path)).unwrap();
+    }
+    std::fs::write(
+        root.path().join(".env"),
+        "TOKEN=walkthrough-secret-fixture\n",
+    )
+    .unwrap();
+    std::fs::write(
+        root.path().join("src/private.js"),
+        "const api_key = 'walkthrough-secret-fixture';\n",
+    )
+    .unwrap();
+    let original = std::fs::read(root.path().join("anvilyn.toml")).unwrap();
+    let onboarding = run(root.path(), &["onboard", "--json"]);
+    assert!(
+        onboarding.status.success(),
+        "{}",
+        String::from_utf8_lossy(&onboarding.stderr)
+    );
+    let report: Value = serde_json::from_slice(&onboarding.stdout).unwrap();
+    assert_eq!(report["diagnostics"]["mcp_tools"], 9);
+    let mut client = Client::new(root.path());
+    client.initialize();
+    let tools = client.request("tools/list", json!({}));
+    let tools = tools["result"]["tools"].as_array().unwrap();
+    assert_eq!(tools.len(), 9);
+    let names = tools
+        .iter()
+        .map(|t| t["name"].as_str().unwrap())
+        .collect::<std::collections::BTreeSet<_>>();
+    let expected = [
+        "project_inspect",
+        "project_tree",
+        "project_search",
+        "project_context",
+        "capabilities_list",
+        "capabilities_inspect",
+        "skills_list",
+        "skills_validate",
+        "audit_recent",
+    ]
+    .into_iter()
+    .collect::<std::collections::BTreeSet<_>>();
+    assert_eq!(names, expected);
+    assert!(
+        tools
+            .iter()
+            .all(|t| t["annotations"]["readOnlyHint"] == true)
+    );
+    assert!(!tools.iter().any(|t| t["name"] == "git_inspect"));
+    let inspected = client.request(
+        "tools/call",
+        json!({"name":"project_inspect","arguments":{}}),
+    );
+    assert_eq!(inspected["result"]["isError"], false);
+    assert!(inspected.to_string().contains("Node.js"));
+    let context = client.request(
+        "tools/call",
+        json!({"name":"project_context","arguments":{}}),
+    );
+    assert_eq!(context["result"]["isError"], false);
+    assert!(context.to_string().contains("src/index.js"));
+    let denied = client.request(
+        "tools/call",
+        json!({"name":"project_tree","arguments":{"path":"../walkthrough-secret-fixture"}}),
+    );
+    assert_eq!(denied["result"]["isError"], true);
+    assert!(!denied.to_string().contains("walkthrough-secret-fixture"));
+    let search = client.request(
+        "tools/call",
+        json!({"name":"project_search","arguments":{"query":"walkthrough-secret-fixture"}}),
+    );
+    assert_eq!(search["result"]["isError"], false);
+    assert!(!search.to_string().contains("walkthrough-secret-fixture"));
+    let audit = client.request(
+        "tools/call",
+        json!({"name":"audit_recent","arguments":{"limit":20}}),
+    );
+    assert_eq!(audit["result"]["isError"], false);
+    client.eof();
+    let log = std::fs::read_to_string(root.path().join(".anvilyn/audit.jsonl")).unwrap();
+    for operation in [
+        "project_inspect",
+        "project_context",
+        "runtime_start",
+        "runtime_stop",
+    ] {
+        assert!(log.contains(operation));
+    }
+    assert!(log.contains("denied"));
+    assert!(!log.contains("walkthrough-secret-fixture"));
+    assert!(!log.contains("src/index.js"));
+    assert_eq!(
+        std::fs::read(root.path().join("anvilyn.toml")).unwrap(),
+        original
+    );
+}

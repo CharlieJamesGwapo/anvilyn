@@ -59,6 +59,15 @@ class ReleaseTests(unittest.TestCase):
         info = release.verify(Path(result['archive']), Path(result['checksum']))
         self.assertTrue(required.issubset(info['payload_sha256']))
 
+    def test_guided_onboarding_and_project_fixture_are_required_candidate_payloads(self):
+        required = {"docs/ONBOARDING.md", "examples/project-understanding/README.md",
+                    "examples/project-understanding/anvilyn.toml", "examples/project-understanding/package.json",
+                    "examples/project-understanding/src/index.js"}
+        result = self.build()
+        info = release.verify(Path(result["archive"]), Path(result["checksum"]))
+        self.assertTrue(required.issubset(info["payload_sha256"]))
+        self.assertLessEqual(len(info["payload_sha256"]) + 1, 64)
+
     def test_existing_output_is_preserved(self):
         result = self.build()
         archive = Path(result["archive"]); before = archive.read_bytes()

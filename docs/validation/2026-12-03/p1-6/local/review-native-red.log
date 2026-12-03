@@ -1,0 +1,38 @@
+test_available_host_runs_downloaded_artifact_without_native_claim (test_native_validation.NativeValidationTests) ... ok
+test_candidate_directory_must_contain_exactly_one_archive_pair (test_native_validation.NativeValidationTests) ... ok
+test_downloaded_pair_is_bound_to_external_hash_and_source_revision (test_native_validation.NativeValidationTests) ... ok
+test_existing_evidence_is_preserved_before_any_validation (test_native_validation.NativeValidationTests) ... ok
+test_hosted_dirty_candidate_is_rejected_before_execution (test_native_validation.NativeValidationTests) ... ok
+test_hosted_metadata_retains_actual_image_and_run_fields (test_native_validation.NativeValidationTests) ... ok
+test_local_cannot_claim_github_execution (test_native_validation.NativeValidationTests) ... ok
+test_local_mode_is_labelled_local_even_with_ci_variables (test_native_validation.NativeValidationTests) ... ok
+test_metadata_parser_requires_run_identity_and_hosted_runner (test_native_validation.NativeValidationTests) ... ok
+test_missing_hosted_context_writes_failed_evidence_without_execution (test_native_validation.NativeValidationTests) ... ok
+test_onboarding_requires_actual_complete_lifecycle_and_fixture_policy (test_native_validation.NativeValidationTests) ... ERROR
+test_preview_launch_matches_identity_and_rejects_relative_or_different_objects (test_native_validation.NativeValidationTests) ... ERROR
+test_preview_mutations_are_rejected_without_discarding_evidence (test_native_validation.NativeValidationTests) ... ok
+test_windows_acl_acceptance_rejects_every_unexpected_security_property (test_native_validation.NativeValidationTests) ... ok
+test_windows_acl_acceptance_requires_protected_exact_current_user_policy (test_native_validation.NativeValidationTests) ... ok
+test_windows_acl_observation_errors_never_count_as_enforcement (test_native_validation.NativeValidationTests) ... ok
+test_wrong_host_cannot_claim_linux (test_native_validation.NativeValidationTests) ... ok
+
+======================================================================
+ERROR: test_onboarding_requires_actual_complete_lifecycle_and_fixture_policy (test_native_validation.NativeValidationTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/a1234/Documents/Codex/2026-12-03/first-execution-sequence-1-initialize-repository/scripts/tests/test_native_validation.py", line 76, in test_onboarding_requires_actual_complete_lifecycle_and_fixture_policy
+    native._validate_onboarding_evidence(report, project)
+AttributeError: module 'native_validation' has no attribute '_validate_onboarding_evidence'
+
+======================================================================
+ERROR: test_preview_launch_matches_identity_and_rejects_relative_or_different_objects (test_native_validation.NativeValidationTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/a1234/Documents/Codex/2026-12-03/first-execution-sequence-1-initialize-repository/scripts/tests/test_native_validation.py", line 47, in test_preview_launch_matches_identity_and_rejects_relative_or_different_objects
+    self.assertTrue(native._preview_launch_matches(str(binary), ["--config", spelling, "mcp"], binary, config))
+AttributeError: module 'native_validation' has no attribute '_preview_launch_matches'
+
+----------------------------------------------------------------------
+Ran 17 tests in 4.702s
+
+FAILED (errors=2)

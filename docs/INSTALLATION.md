@@ -89,3 +89,7 @@ After init → doctor → the read-only example → security inspection, use the
 ## P1.3 native onboarding validation status
 
 Real Doctor/simulation examples passed on native Linux/Windows/Mac atc38cb76. Hosted Linux/Windows additionally downloaded exact validation artifacts and verified extracted startup/config/MCP/privacy/denials/shutdown. These are CI candidate observations, not a public release or signing claim. Publisher authenticity and human release gates remain separate from source/hash integrity. See ../ANVILYN_P1_3_NATIVE_SECURITY_ACCEPTANCE_REPORT.md.
+
+## First useful session
+
+After building/installing, select a real configuration (`init` refuses overwrite), run `anvilyn onboard --json`, inspect the findings, then `anvilyn client preview CLIENT --json`. Merge only the native entry after owner review; nothing edits client settings automatically. Onboard needs writable private audit storage; preview writes no audit. Try the dependency-free examples/project-understanding fixture using ONBOARDING.md. No Node/model/provider installation is required for local walkthrough checks; actual client requirements are separate.
