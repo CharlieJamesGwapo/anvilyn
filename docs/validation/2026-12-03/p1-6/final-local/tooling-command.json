@@ -1,0 +1,13 @@
+{
+  "command": [
+    "python3",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "scripts/tests",
+    "-v"
+  ],
+  "exit_code": 0,
+  "binary": "/Users/a1234/Documents/Codex/2026-12-03/first-execution-sequence-1-initialize-repository/target/release/anvilyn"
+}

@@ -48,9 +48,9 @@
 
 **Files:** docs/ONBOARDING.md, README.md, ROADMAP.md, TASKS.md, IMPLEMENTATION_PLAN.md, CHANGELOG.md, relevant CLI/Doctor/security/architecture/client/workflow/install docs; scripts/release.py, scripts/native_validation.py, tooling tests; P1.6 report.
 **Interfaces:** Candidate payload includes the guide/four fixture files within unchanged64-member bound. Native acceptance executes extracted-binary onboard/preview, retains observations, rejects a preview that mutates its project state.
-- [ ] Add and run failing packaging/native acceptance regressions, then implement bounded acceptance/payload additions.
-- [ ] Update current docs/roadmap and scope historical clients honestly; no invented human approval.
-- [ ] Run Cargo fmt/check/all-target/strict Clippy/tests/release, tooling, Rust1.89, Actionlint, strict current audit/notice checks. Preserve commands/exits/counts.
-- [ ] Obtain one fresh whole-change code review; reproduce/fix legitimate findings and rerun affected/full checks.
-- [ ] Commit unsigned/push main, dispatch native Linux/Windows, monitor CI/security/native, fix genuine failures and preserve their evidence.
-- [ ] Record source/hash/runner/command/count/skip/client/security/readiness gates in report; push docs/evidence and verify final main separately. Deliver final report under outputs with exact final-SHA proof and clean/synced Git status.
+- [x] Add and run failing packaging/native acceptance regressions, then implement bounded acceptance/payload additions.
+- [x] Update current docs/roadmap and scope historical clients honestly; no invented human approval.
+- [x] Run Cargo fmt/check/all-target/strict Clippy/tests/release, tooling, Rust1.89, Actionlint, strict current audit/notice checks. Preserve commands/exits/counts.
+- [x] Obtain one fresh whole-change code review; reproduce/fix legitimate findings and rerun affected/full checks.
+- [x] Commit unsigned/push main, dispatch native Linux/Windows, monitor CI/security/native, fix genuine failures and preserve their evidence.
+- [x] Record source/hash/runner/command/count/skip/client/security/readiness gates in report; push docs/evidence and verify final main separately. Deliver final report under outputs with exact final-SHA proof and clean/synced Git status.

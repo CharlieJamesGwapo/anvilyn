@@ -108,6 +108,33 @@ class NativeValidationTests(unittest.TestCase):
             self.assertEqual(commands[0]["exit_code"], 0)
             self.assertTrue(Path(commands[0]["stdout_log"]).is_file())
 
+    def test_repeated_cli_help_capture_matches_pipe_and_retains_complete_commands(self):
+        binary = Path(os.environ.get("ANVILYN_RELEASE_TEST_BINARY", SCRIPTS.parent / "target/debug" / ("anvilyn.exe" if os.name == "nt" else "anvilyn"))).resolve()
+        if not binary.is_file():
+            if os.environ.get("CI"):
+                self.fail("Native CLI missing in CI")
+            self.skipTest("Build anvilyn-cli for real help capture validation")
+        with tempfile.TemporaryDirectory() as d:
+            root = Path(d).resolve()
+            project = root / "project with spaces Ω"
+            logs = root / "logs"
+            project.mkdir()
+            logs.mkdir()
+            env = {key: os.environ[key] for key in ["PATH", "SystemRoot", "WINDIR", "TEMP", "TMP", "TMPDIR"] if key in os.environ}
+            commands = []
+            for index in range(32):
+                reference = subprocess.run([str(binary), "--help"], cwd=project, env=env, capture_output=True, timeout=15)
+                self.assertEqual(reference.returncode, 0, reference.stderr[:8192])
+                for command in [b"inspect", b"mcp", b"onboard", b"client"]:
+                    self.assertIn(command, reference.stdout, reference.stdout[:8192])
+                actual = native._execute(binary, ["--help"], project, env, logs, "repeat-" + str(index), commands)
+                self.assertEqual(actual, reference.stdout, "round=" + str(index) + " actual=" + repr(actual[:8192]) + " reference=" + repr(reference.stdout[:8192]))
+            self.assertEqual(len(commands), 32)
+            self.assertTrue(all(row["exit_code"] == 0 for row in commands))
+            print(json.dumps({"verification":"cli-help-capture-stress", "rounds":32, "invocations":64,
+                              "stdout_bytes":len(reference.stdout), "stdout_sha256":hashlib.sha256(reference.stdout).hexdigest(),
+                              "binary_sha256":hashlib.sha256(binary.read_bytes()).hexdigest()}))
+
     def private_acl(self):
         sid="S-1-5-21-1-2-3-1000"
         return {"owner_sid":sid,"current_user_sid":sid,"protected":True,"rules":[{"sid":sid,"mask":0x001f01ff,"type":"Allow","inherited":False,"inheritance":0,"propagation":0}]}

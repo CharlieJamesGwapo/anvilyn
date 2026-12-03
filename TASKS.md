@@ -267,8 +267,12 @@ Additional P1.5 availability check: workspace-only pinned Gemini0.72.0 installat
 - [x] Add meaningful RED/GREEN CLI/path/config/policy/audit tests and real nine-tool MCP walkthrough; preserve failure evidence.
 - [x] Prepare guide/fixture, reconcile current roadmap, update security/architecture/client/workflow docs and require exact guide/fixture candidate payloads.
 - [x] Finish local Cargo/tooling/MSRV/security/notice/lint checks and independent review/fixes:140 Rust/108 tooling, all applicable checks0.
-- [ ] Complete clean exact-source native Linux/Windows downloaded-binary and hosted macOS/MSRV acceptance.
-- [ ] Record actual results/hashes/limits, push report/evidence and verify final main.
+- [x] Complete clean exact-source native acceptance at 88662da1b9ae320cfd63dcadfdf72d823f79c1e3: Linux139 Rust, Windows128, macOS140;109 tooling/platform, five Windows POSIX skips; all Cargo/MSRV/CI/security/native gates0.
+- [x] Record accepted checkpoint results/hashes/limits and prepare the report/evidence follow-up; final-main completion proof is delivered separately under outputs and GitHub runs.
 - [ ] Human/admin/legal/publisher/intended-client qualification remains separately pending; P1.5 results remain historical, preview is not connection evidence.
 
-Plan: docs/superpowers/plans/2026-12-03-p1-6-onboarding.md. Report: ANVILYN_P1_6_GUIDED_ONBOARDING_ACCEPTANCE_REPORT.md (local PASS, new-source native pending). Proposed next product increment: P1.7 task-focused bounded context and receipts. No publishing/signing/tags/deployment/settings change.
+Plan: docs/superpowers/plans/2026-12-03-p1-6-onboarding.md. Report: ANVILYN_P1_6_GUIDED_ONBOARDING_ACCEPTANCE_REPORT.md (native engineering PASS at 88662da; final report follow-up verified separately). Proposed next product increment: P1.7 task-focused bounded context and receipts. No publishing/signing/tags/deployment/settings change.
+
+P1.6 accepted source `88662da1b9ae320cfd63dcadfdf72d823f79c1e3`: CI 47062892135 success, Security 47062891976 success, Native downloaded-artifact verification 47062892402 success. New guide/fixture hashes and actual onboard lifecycle/preview no-mutation checks passed downloaded native binaries. Historical clients and human release gates remain partial/pending.
+
+P1.6 final follow-up adds32paired help-capture rounds (64calls) to110tooling tests. Local full release-binary tooling passed; exact final-source native execution is required and recorded in the delivered report. Initial3be507a Windows help failure remains an open, non-reproduced release-quality investigation, not a claimed fix. Runtime/CLI/packaging unchanged from accepted88662da.

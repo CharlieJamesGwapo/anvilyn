@@ -4,7 +4,7 @@ Date:2026-12-03 (Asia/Manila).
 
 ## Decision
 
-**Local engineering checks: PASS. Native execution: FAIL on initial source3be507a Windows tooling; Linux passed. Diagnostic-source rerun pending. Intended-client acceptance: PARTIAL / historical P1.5 only. Public-release readiness: FAIL / human decisions pending.** No native success is inferred from compilation or prior milestones. Authorized: unsigned source commits/push to main and native CI. No publishing, signing, tags, deployment or security-setting changes.
+**Local and native engineering acceptance: PASS at `88662da1b9ae320cfd63dcadfdf72d823f79c1e3`. Intended-client acceptance: PARTIAL / historical P1.5 only. Public-release readiness: FAIL / human decisions pending.** Native results below are actual execution of the exact clean source; foreign-target compilation remains separate. Authorized: unsigned source commits/push to main and native CI. No publishing, signing, tags, deployment or security-setting changes.
 
 ## Source identity
 
@@ -65,3 +65,57 @@ Remaining: human security/contact/branch/license/contribution/publisher/provenan
 ## Initial native failure — still unresolved
 
 At source3be507ad040482b2f5a3a16748f76c493fba2de7, CI47061228490 and Security47061228539 passed; native47061229384 passed Linux and failed Windows inside the tooling suite, before hosted candidate acceptance. Windows Cargo/Rust/ACL checks passed; tooling ran108 with one failure and five explicit POSIX skips. test_available_host_runs_downloaded_artifact_without_native_claim reports “CLI help is incomplete” after --help exit0 in a release-binary calibration. The failure did not retain its actual help text. No root cause/fix is claimed yet. A test-first diagnostic change now preserves bounded static help stdout/hash in the failure evidence; acceptance is not weakened, and Windows must execute again. Original failed log/run/artifact evidence is retained.
+
+## Exact-source native acceptance — PASS
+
+Accepted source `88662da1b9ae320cfd63dcadfdf72d823f79c1e3`, Git tree `9db4c0508374c7277400e7d822bd2fd0044d76bd`, clean full source inventory aggregate `b496a54a216eb3db1484bd055ce8fefffdb240b3bf3f3c5325f3729b3ad9941c`, code/examples digest `fc31398d5997567d9ffcfc04d2cf4ed896fef823df5e3f4f4d422aca287b146f`. [Full source inventory](docs/validation/2026-12-03/p1-6/88662da/source-inventory.json) and [actual command/runner/artifact/security evidence](docs/validation/2026-12-03/p1-6/88662da/acceptance-summary.json) retain individual hashes/exits, not assumed equivalence with local work.
+
+- [CI 47062892135](https://github.com/CharlieJamesGwapo/anvilyn/actions/runs/47062892135): completed/success at `88662da1b9ae320cfd63dcadfdf72d823f79c1e3`.
+- [Security 47062891976](https://github.com/CharlieJamesGwapo/anvilyn/actions/runs/47062891976): completed/success at `88662da1b9ae320cfd63dcadfdf72d823f79c1e3`.
+- [Native downloaded-artifact verification 47062892402](https://github.com/CharlieJamesGwapo/anvilyn/actions/runs/47062892402): completed/success at `88662da1b9ae320cfd63dcadfdf72d823f79c1e3`.
+
+| Native host | Image / version / architecture | Rust passed / ignored | Tooling run / passed / skipped | Artifact ID | Archive SHA256 |
+| --- | --- | --- | --- | --- | --- |
+| linux | ubuntu26 / 20261122.9.1 / X64 | 139 / 0 | 109 / 109 / 0 | 15699195111 | `7cd130f35f27d208ef1271d90cbceac99f9c7b088e1554879540ed33bd2868c0` |
+| windows | win25-vs2026 / 20261123.321.1 / X64 | 128 / 0 | 109 / 104 / 5 | 15699456196 | `8f7fa88d9164b01ac54adae166532e5342f82c50bb04b01f14f212d566ca4cfb` |
+
+Native compiler 1.100.1 (20ddd0171 2026-11-25). Counts are per invocation, not sums across repeats. Windows helper13/storage3 passed, included/repeated rather than extra unique workspace tests. Five Windows POSIX-only tooling cases remain explicitly skipped; new P1.6 cases execute on their applicable platforms. No administrator/multi-account security or named-client execution is inferred.
+
+- Native checks (macos-latest): 140 Rust/0 ignored; 109 tooling/0 skipped; every command exit0.
+- Native checks (ubuntu-latest): 139 Rust/0 ignored; 109 tooling/0 skipped; every command exit0.
+- Native checks (windows-latest): 128 Rust/0 ignored; 109 tooling/5 skipped; every command exit0.
+- Rust 1.89 minimum (ubuntu-latest): 139 Rust/0 ignored; every command exit0.
+- Rust 1.89 minimum (windows-latest): 128 Rust/0 ignored; every command exit0.
+
+| Native host | Actual command | Exit |
+| --- | --- | --- |
+| linux | `/home/runner/.cargo/bin/cargo fmt --all -- --check` | 0 |
+| linux | `/home/runner/.cargo/bin/cargo check --workspace --locked` | 0 |
+| linux | `/home/runner/.cargo/bin/cargo check --workspace --all-targets --all-features --locked` | 0 |
+| linux | `/home/runner/.cargo/bin/cargo clippy --workspace --all-targets --all-features --locked -- -D warnings` | 0 |
+| linux | `/home/runner/.cargo/bin/cargo test --workspace --locked` | 0 |
+| linux | `/home/runner/.cargo/bin/cargo build --release --locked -p anvilyn-cli` | 0 |
+| linux | `/usr/bin/python -m unittest discover -s scripts/tests -v` | 0 |
+| windows | `C:\Users\runneradmin\.cargo\bin\cargo.exe fmt --all -- --check` | 0 |
+| windows | `C:\Users\runneradmin\.cargo\bin\cargo.exe check --workspace --locked` | 0 |
+| windows | `C:\Users\runneradmin\.cargo\bin\cargo.exe check --workspace --all-targets --all-features --locked` | 0 |
+| windows | `C:\Users\runneradmin\.cargo\bin\cargo.exe clippy --workspace --all-targets --all-features --locked -- -D warnings` | 0 |
+| windows | `C:\Users\runneradmin\.cargo\bin\cargo.exe test --workspace --locked` | 0 |
+| windows | `C:\Users\runneradmin\.cargo\bin\cargo.exe build --release --locked -p anvilyn-cli` | 0 |
+| windows | `C:\hostedtoolcache\windows\Python\3.12.10\x64\python.exe -m unittest discover -s scripts/tests -v` | 0 |
+
+Both downloaded extracted binaries passed archive/checksum/payload/source identity, executable startup/version/help, configuration/Unicode-space paths, lifecycle, MCP discovery/invocation/denial/confinement/audit/redaction/EOF and native audit permissions. New onboarding and six-schema preview checks verify unchanged synthetic project state, real current executable/config/parent identity, native TOML/JSON syntax, immediate successful ordered lifecycle audit records and actual ten default grants. Every guide/fixture/notice provenance payload hash matches committed bytes.
+
+linux extracted binary SHA256 `bbf63167eded8a0b73a27c0b631ad5e804ab493dca0bb26ffc52a0bf49ab1ebd`; preview `{"client_executed": false, "native_toml_syntax": "passed", "no_project_changes": true, "schemas": 6, "status": "passed"}`; onboarding `{"actual_audit_records": 2, "capability_decisions": 10, "configuration_preserved": true, "fixture_grants_verified": true, "lifecycle_recorded": true, "status": "passed"}`; symlink `{"external_directory_denied": true, "status": "passed"}`; platform limitations `[]`.
+
+windows extracted binary SHA256 `285edb77f275f7781dfd4fa5c8eb5b570422256d922a9a4e2d362c6bf4e8eaa2`; preview `{"client_executed": false, "native_toml_syntax": "passed", "no_project_changes": true, "schemas": 6, "status": "passed"}`; onboarding `{"actual_audit_records": 2, "capability_decisions": 10, "configuration_preserved": true, "fixture_grants_verified": true, "lifecycle_recorded": true, "status": "passed"}`; symlink `{"external_directory_denied": true, "status": "passed"}`; platform limitations `["Does not isolate administrators, SYSTEM or malicious processes with the same SID; existing insecure stores are rejected, not repaired"]`.
+
+Hosted strict audit cargo-audit 0.23.0, current DB `95ffa3a6ea9f8b8b614bc6c85eff2937f9cc758b`, exit0; no advisories/warnings/ignores. Notices158packages/96blocks/0gaps, completeness/integrity true, legal approvalfalse. PR-only dependency review is skipped on push; strict audit actually ran. GET-only maintainer snapshot exit1 remains: private reporting/branch controls absent and all seven human reviews unreviewed. Source gate exit0 grants no publication authority. No security settings changed.
+
+Evidence-copy whitespace issue: the initial source commit retained extra terminal empty lines from raw command logs, which git show --check flagged. Versioned curation now normalizes only those terminal lines and retains raw/curated hashes in local/log-curation.json; original working outputs remain unchanged. No failure/result/content was removed or relabeled.
+
+This report follow-up adds a repeated help-capture observational regression; runtime/CLI/packaging/workflow code remains unchanged. Its final source must pass native CI independently, rather than infer equivalence with the accepted109-test checkpoint. Final pushed main is verified separately in the delivered outputs report to avoid claiming unexecuted future commits. P1.6 engineering acceptance PASS; intended-client acceptance remains PARTIAL; public-release readiness remains FAIL pending human decisions.
+
+## Final verification enhancement and open investigation
+
+After accepted source88662da, added one real-binary tooling regression with32 paired pipe/file --help rounds (64invocations), comparing complete output and required command names while retaining bounded actual/reference output on failure. Local full tooling110 passed against the release binary. This adds observability/reproduction coverage; it is not a root-cause fix. The accepted109-test native checkpoint's Windows help output was complete (1531bytes, executable usage suffix .exe); Linux1527bytes, otherwise identical. The initial3be507a incomplete-help observation remains unexplained and an open release-quality investigation. No failed run is relabeled, no retry is hidden and no security assertion is relaxed. Final110-test source native results are recorded separately in the delivered report.

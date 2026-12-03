@@ -10,7 +10,7 @@ P1.5 engineering acceptance passed at fec83ef2d67156e20a3158b81f0c14f9d631c229. 
 
 ## Selected increment: P1.6 guided project understanding
 
-Implementing/validating safe client configuration previews, actionable onboard summaries backed by actual Doctor/policy checks, and a real no-model MCP project walkthrough. Existing source/runtime boundaries remain. See docs/ONBOARDING.md, examples/project-understanding/README.md and the P1.6 acceptance report for actual execution status; a planned test is not a passed check.
+Implemented with source-bound native acceptance at 88662da: safe client configuration previews, actionable onboard summaries backed by actual Doctor/policy checks, and a real no-model MCP project walkthrough. Existing source/runtime boundaries remain. See docs/ONBOARDING.md, examples/project-understanding/README.md and the P1.6 acceptance report for actual execution status; a planned test is not a passed check.
 
 ## Proposed product sequence
 

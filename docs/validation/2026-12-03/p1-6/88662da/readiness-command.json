@@ -1,0 +1,10 @@
+{
+  "command": [
+    "python3",
+    "scripts/maintainer_readiness.py",
+    "--repository",
+    "CharlieJamesGwapo/anvilyn"
+  ],
+  "exit_code": 1,
+  "stderr": ""
+}
