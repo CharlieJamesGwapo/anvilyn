@@ -15,6 +15,35 @@ import native_validation as native
 import release
 
 class NativeValidationTests(unittest.TestCase):
+    def private_acl(self):
+        sid="S-1-5-21-1-2-3-1000"
+        return {"owner_sid":sid,"current_user_sid":sid,"protected":True,"rules":[{"sid":sid,"mask":0x001f01ff,"type":"Allow","inherited":False,"inheritance":0,"propagation":0}]}
+
+    def test_windows_acl_acceptance_requires_protected_exact_current_user_policy(self):
+        native._validate_windows_acl(self.private_acl())
+
+    def test_windows_acl_acceptance_rejects_every_unexpected_security_property(self):
+        import copy
+        for mutation in ["owner","null","extra","principal","inherited","protection","mask","deny","inheritance","propagation"]:
+            with self.subTest(mutation=mutation):
+                value=copy.deepcopy(self.private_acl())
+                if mutation=="owner":value["owner_sid"]="S-1-5-18"
+                elif mutation=="null":value["rules"]=None
+                elif mutation=="extra":value["rules"].append(dict(value["rules"][0],sid="S-1-1-0"))
+                elif mutation=="principal":value["rules"][0]["sid"]="S-1-5-32-544"
+                elif mutation=="inherited":value["rules"][0]["inherited"]=True
+                elif mutation=="protection":value["protected"]=False
+                elif mutation=="mask":value["rules"][0]["mask"]=0x00120089
+                elif mutation=="deny":value["rules"][0]["type"]="Deny"
+                elif mutation=="inheritance":value["rules"][0]["inheritance"]=3
+                else:value["rules"][0]["propagation"]=1
+                with self.assertRaises(release.ReleaseError):native._validate_windows_acl(value)
+
+    def test_windows_acl_observation_errors_never_count_as_enforcement(self):
+        for value in [None,{},True,{"owner_sid":"S-1-5-21-1","current_user_sid":"S-1-5-21-1","protected":True,"rules":[]}]:
+            with self.subTest(value=value):
+                with self.assertRaises(release.ReleaseError):native._validate_windows_acl(value)
+
     def test_local_cannot_claim_github_execution(self):
         with self.assertRaises(release.ReleaseError) as e:
             native.runner_context("linux",environment={},host_platform="linux")
@@ -110,11 +139,12 @@ class NativeValidationTests(unittest.TestCase):
             identity={"version":"0.1.0","source_revision":"1"*40,"source_dirty":True,"os":os_name,"architecture":{"AMD64":"x86_64","aarch64":"arm64"}.get(platform.machine(),platform.machine().lower()),"cargo":"fixture"}
             result=release.package(source,binary,base/"download",identity)
             evidence=base/"evidence.json"
-            completed=subprocess.run([sys.executable,str(SCRIPTS/"native_validation.py"),"--candidate-directory",str(base/"download"),"--expected-os",os_name,"--expected-sha256",result["sha256"],"--expected-source-sha","1"*40,"--evidence",str(evidence),"--allow-local"],capture_output=True,text=True,timeout=180)
+            completed=subprocess.run([sys.executable,str(SCRIPTS/"native_validation.py"),"--candidate-directory",str(base/"download"),"--expected-os",os_name,"--expected-sha256",result["sha256"],"--expected-source-sha","1"*40,"--evidence",str(evidence),"--allow-local"],capture_output=True,text=True,timeout=600 if os.name=="nt" else 180)
             self.assertEqual(completed.returncode,0,completed.stderr + (evidence.read_text() if evidence.exists() else "no retained evidence"))
             value=json.loads(evidence.read_text());self.assertEqual(value["status"],"passed")
             self.assertEqual(value["execution_kind"],"local_calibration")
             self.assertFalse(value["native_github_execution"])
+            self.assertEqual(value["checks"]["audit_permission_rejections"],{"status":"passed","case_count":2,"data_and_security_unchanged":True})
             for name in ["cli_help","configuration_init","runtime_lifecycle","mcp_discovery","read_only_inspection","permission_denial","filesystem_confinement","portable_path_denials","audit"]:
                 self.assertEqual(value["checks"][name]["status"],"passed",name)
 

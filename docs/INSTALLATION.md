@@ -6,7 +6,7 @@
 - The source checkout, including `Cargo.lock`. The pinned build toolchain is in `rust-toolchain.toml`.
 - Git when using Git inspection or Git skill import. ANVILYN does not require an AI provider key.
 
-The workspace declares Rust 1.89 as its language/dependency floor and pins a newer tested stable toolchain for this checkout. A declared floor is not a claim that the complete workspace was tested on that older compiler; consult the verification log.
+The workspace declares Rust 1.89 as its language/dependency floor and pins a newer tested stable toolchain for this checkout. Local macOS workspace/all-target checks and all 87 Rust tests passed on Rust 1.89.0. Windows MSVC cross-target compilation also passed on that compiler. Prepared hosted MSRV jobs have not executed for current source; consult the milestone report for scope.
 
 ## Build from the source checkout
 
@@ -17,7 +17,7 @@ cargo install --path crates/anvilyn-cli --locked
 
 The first command creates `target/release/anvilyn` on Unix-like platforms or `target/release/anvilyn.exe` on Windows. `cargo install` places the binary in Cargo's bin directory. Add that directory to PATH using rustup's platform instructions, or give the executable's absolute path to your MCP client.
 
-No public repository URL, package-registry publication or signed binary distribution is implied here. If you receive a future binary archive, verify its source revision and SHA-256 digest through the actual maintainer's distribution channel. Build-artifact checksums alone do not establish publisher authenticity.
+The source repository is [CharlieJamesGwapo/anvilyn](https://github.com/CharlieJamesGwapo/anvilyn). No package-registry publication or signed binary distribution is implied here. If you receive a future binary archive, verify its source revision and SHA-256 digest through the actual maintainer's distribution channel. Build-artifact checksums alone do not establish publisher authenticity.
 
 ## Initialize an owner-controlled project
 
@@ -32,7 +32,7 @@ anvilyn --config ./anvilyn.toml --json context
 
 Initialization must not overwrite an existing configuration. Inspect the generated file before connecting a client. Keep the configuration above or at the intended root because it cannot broaden authority outside its own directory.
 
-Runtime commands create/open private local audit state under `<project>/.anvilyn/`. On Unix, insecure existing audit permissions are refused; use an owner-approved permission correction or choose a correctly protected root. On Windows, provision a project directory with appropriate account ACLs.
+Runtime commands create/open private local audit state under `<project>/.anvilyn/`. On Unix, insecure existing audit permissions are refused; use an owner-approved permission correction or choose a correctly protected root. The local 8C Windows implementation supplies protected owner-only DACLs and refuses legacy/insecure stores without repair; its native acceptance remains pending. Read [Windows audit security](WINDOWS_AUDIT_SECURITY.md) before migration. Stop runtimes and preserve history; this milestone supplies no automatic repair or deletion command.
 
 ## Run
 

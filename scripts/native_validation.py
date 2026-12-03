@@ -124,6 +124,23 @@ def _denied(response):
     return result.get("isError") is True and result.get("structuredContent",{}).get("error",{}).get("code") in {"permission_denied","invalid_input"}
 
 
+def _validate_windows_acl(value):
+    """Independently check Get-Acl output against the runtime's exact policy."""
+    if not isinstance(value,dict):
+        raise release.ReleaseError("execution_failed","Windows audit ACL evidence is malformed")
+    sid=value.get("current_user_sid")
+    rules=value.get("rules")
+    if (not isinstance(sid,str) or not re.fullmatch(r"S-\d+(?:-\d+)+",sid)
+            or value.get("owner_sid")!=sid or value.get("protected") is not True
+            or not isinstance(rules,list) or len(rules)!=1):
+        raise release.ReleaseError("execution_failed","Windows audit owner/DACL protection does not meet policy")
+    ace=rules[0]
+    if (not isinstance(ace,dict) or ace.get("sid")!=sid or ace.get("mask")!=0x001f01ff
+            or ace.get("type")!="Allow" or ace.get("inherited") is not False
+            or ace.get("inheritance")!=0 or ace.get("propagation")!=0):
+        raise release.ReleaseError("execution_failed","Windows audit ACE does not meet the owner-only policy")
+
+
 def _permissions(project,env):
     directory=project/".anvilyn";file=directory/"audit.jsonl"
     if os.name!="nt":
@@ -131,7 +148,7 @@ def _permissions(project,env):
         if modes!={"directory":0o700,"file":0o600}:raise release.ReleaseError("execution_failed","Audit file/directory modes are not private")
         return {"status":"passed","unix_modes":{"directory":"0700","file":"0600"}}
     shell=Path(env["SystemRoot"])/"System32/WindowsPowerShell/v1.0/powershell.exe"
-    ps="[Console]::OutputEncoding=[System.Text.UTF8Encoding]::new($false);$a=Get-Acl -LiteralPath $env:ANVILYN_ACL_TARGET; [pscustomobject]@{owner=$a.Owner;protected=$a.AreAccessRulesProtected;rules=@($a.Access | ForEach-Object {[pscustomobject]@{identity=$_.IdentityReference.Value;rights=$_.FileSystemRights.ToString();type=$_.AccessControlType.ToString();inherited=$_.IsInherited}})} | ConvertTo-Json -Depth 5 -Compress"
+    ps="[Console]::OutputEncoding=[System.Text.UTF8Encoding]::new($false);$ErrorActionPreference='Stop';$a=Get-Acl -LiteralPath $env:ANVILYN_ACL_TARGET; [pscustomobject]@{owner=$a.Owner;owner_sid=$a.GetOwner([System.Security.Principal.SecurityIdentifier]).Value;current_user_sid=[System.Security.Principal.WindowsIdentity]::GetCurrent().User.Value;protected=$a.AreAccessRulesProtected;rules=@($a.GetAccessRules($true,$true,[System.Security.Principal.SecurityIdentifier]) | ForEach-Object {[pscustomobject]@{sid=$_.IdentityReference.Value;mask=[int]$_.FileSystemRights;type=$_.AccessControlType.ToString();inherited=$_.IsInherited;inheritance=[int]$_.InheritanceFlags;propagation=[int]$_.PropagationFlags}})} | ConvertTo-Json -Depth 5 -Compress"
     observations={}
     for label,path in [("directory",directory),("file",file)]:
         # Cold Windows PowerShell/module startup can exceed the short metadata
@@ -141,11 +158,45 @@ def _permissions(project,env):
         except release.ReleaseError:
             raise release.ReleaseError("execution_failed","Windows ACL observation failed within its 60-second bound") from None
         value=json.loads(raw.decode("utf-8-sig"))
-        if not value.get("owner") or not isinstance(value.get("rules"),list) or not value["rules"]:
-            raise release.ReleaseError("execution_failed","Windows audit ACL could not be observed")
+        _validate_windows_acl(value)
         observations[label]=value
-    return {"status":"observed","windows_acls":observations,"private_acl_enforced":False,
-            "limitation":"Windows audit privacy inherits owner-provisioned ACLs; observation is not hardening or multi-user proof"}
+    return {"status":"passed","windows_acls":observations,"private_acl_enforced":True,
+            "policy":"protected-current-user-only","limitation":"Does not isolate administrators, SYSTEM or malicious processes with the same SID; existing insecure stores are rejected, not repaired"}
+
+
+def _audit_security_snapshot(path,project,env):
+    if os.name!="nt":return stat.S_IMODE(path.stat().st_mode)
+    shell=Path(env["SystemRoot"])/"System32/WindowsPowerShell/v1.0/powershell.exe"
+    ps="[Console]::OutputEncoding=[System.Text.UTF8Encoding]::new($false);$ErrorActionPreference='Stop';(Get-Acl -LiteralPath $env:ANVILYN_ACL_TARGET).Sddl | ConvertTo-Json -Compress"
+    raw=release._run_metadata([str(shell),"-NoLogo","-NoProfile","-NonInteractive","-Command",ps],project,dict(env,ANVILYN_ACL_TARGET=str(path)),timeout=60)
+    return json.loads(raw.decode("utf-8-sig"))
+
+
+def _audit_permission_rejections(binary,root,env,logs,commands):
+    for target_kind in ["directory","file"]:
+        project=root/("insecure-audit-"+target_kind);project.mkdir()
+        _execute(binary,["--json","init"],project,env,logs,"acl-"+target_kind+"-init",commands)
+        directory=project/".anvilyn";audit=directory/"audit.jsonl"
+        if target_kind=="directory":
+            directory.mkdir()
+            audit.write_bytes(b'{"timestamp_ms":0,"operation":"runtime_start","outcome":"success","duration_ms":0}\n')
+        else:
+            _execute(binary,["--json","doctor"],project,env,logs,"acl-file-create-private",commands)
+        target=directory if target_kind=="directory" else audit
+        if os.name=="nt":
+            shell=Path(env["SystemRoot"])/"System32/WindowsPowerShell/v1.0/powershell.exe"
+            ps="$ErrorActionPreference='Stop';$a=Get-Acl -LiteralPath $env:ANVILYN_ACL_TARGET;$sid=[System.Security.Principal.SecurityIdentifier]::new('S-1-1-0');$r=[System.Security.AccessControl.FileSystemAccessRule]::new($sid,[System.Security.AccessControl.FileSystemRights]::ReadData,[System.Security.AccessControl.AccessControlType]::Allow);$a.AddAccessRule($r);Set-Acl -LiteralPath $env:ANVILYN_ACL_TARGET -AclObject $a"
+            release._run_metadata([str(shell),"-NoLogo","-NoProfile","-NonInteractive","-Command",ps],project,dict(env,ANVILYN_ACL_TARGET=str(target)),timeout=60)
+        else:target.chmod(0o777 if target_kind=="directory" else 0o666)
+        before_data=release._read(audit,release.MAX_DOCUMENT_BYTES)
+        before_security=_audit_security_snapshot(target,project,env)
+        label="acl-"+target_kind+"-rejected"
+        _execute(binary,["--json","doctor"],project,env,logs,label,commands,False)
+        error=json.loads(release._read(logs/(label+".stderr"),release.MAX_DOCUMENT_BYTES))
+        if error.get("error",{}).get("code")!="storage_error":raise release.ReleaseError("execution_failed","Insecure audit fixture failed for an unexpected reason")
+        if release._read(audit,release.MAX_DOCUMENT_BYTES)!=before_data or _audit_security_snapshot(target,project,env)!=before_security:
+            raise release.ReleaseError("execution_failed","Insecure audit fixture data/security was modified")
+    return {"status":"passed","case_count":2,"data_and_security_unchanged":True}
 
 
 def _native_cases(binary,root,context,checks,commands):
@@ -211,6 +262,7 @@ def _native_cases(binary,root,context,checks,commands):
     if not audit.get("records") or b"ANVILYN_NATIVE_OUTSIDE_SENTINEL" in raw or b'"arguments"' in raw:raise release.ReleaseError("execution_failed","Audit query or metadata redaction failed")
     checks["audit"]={"status":"passed","success_and_denial_records":True,"metadata_only":True}
     checks["filesystem_permissions"]=_permissions(project,env)
+    checks["audit_permission_rejections"]=_audit_permission_rejections(binary,root,env,logs,commands)
 
 
 def run_validation(directory,expected_os,expected_sha256,expected_source_sha,evidence,allow_local=False,artifact_id=None):
@@ -234,7 +286,7 @@ def run_validation(directory,expected_os,expected_sha256,expected_source_sha,evi
         report["retained_fixture"]=str(root)
         report["status"]="passed"
         report["native_github_execution"] = report["execution_kind"] == "github_hosted"
-        report["limitations"]=[v.get("limitation",v.get("reason")) for v in report["checks"].values() if v["status"] in {"observed","skipped"}]
+        report["limitations"]=[v.get("limitation",v.get("reason")) for v in report["checks"].values() if v.get("limitation") or v["status"] in {"observed","skipped"}]
         return report
     except release.ReleaseError as error:
         report["failure"]={"code":error.code,"message":error.message};raise

@@ -4,7 +4,8 @@ Generated from the locked Cargo dependency metadata on 2026-12-03.
 Includes platform-specific and development dependency packages as a conservative inventory;
 this list is not a claim that every package is linked into every executable.
 Dependency source is retrieved through Cargo from crates.io; dependencies retain their licenses.
-Only top-level regular license/licence/copying/copyright/notice files up to 256 KiB are collected.
+Baseline collection: top-level regular license/licence/copying/copyright/notice files up to 256 KiB.
+Verified supplements: published r-efi AUTHORS and exact-revision upstream valuable LICENSE; provenance: docs/LICENSE_REVIEW.md.
 License texts below are deduplicated by SHA-256 prefix (16 hexadecimal characters).
 Missing notice texts remain review gaps. This inventory is not legal approval.
 
@@ -97,7 +98,7 @@ portable-atomic 1.15.0 | Apache-2.0 OR MIT | LICENSE-APACHE [0d542e0c8804e39a]; 
 portable-atomic-util 0.2.8 | Apache-2.0 OR MIT | LICENSE-APACHE [0d542e0c8804e39a]; LICENSE-MIT [23f18e03dc49df91]
 proc-macro2 1.0.107 | MIT OR Apache-2.0 | LICENSE-APACHE [62c7a1e35f564068]; LICENSE-MIT [23f18e03dc49df91]
 quote 1.0.47 | MIT OR Apache-2.0 | LICENSE-APACHE [62c7a1e35f564068]; LICENSE-MIT [23f18e03dc49df91]
-r-efi 6.0.0 | MIT OR Apache-2.0 OR LGPL-2.1-or-later | no top-level notice file in crate archive
+r-efi 6.0.0 | MIT OR Apache-2.0 OR LGPL-2.1-or-later | AUTHORS (published crate; permissions and attribution text) [d027e91dbc9cdbb2]
 ref-cast 1.0.27 | MIT OR Apache-2.0 | LICENSE-APACHE [62c7a1e35f564068]; LICENSE-MIT [23f18e03dc49df91]
 ref-cast-impl 1.0.27 | MIT OR Apache-2.0 | LICENSE-APACHE [62c7a1e35f564068]; LICENSE-MIT [23f18e03dc49df91]
 regex-automata 0.4.19 | MIT OR Apache-2.0 | LICENSE-APACHE [a60eea8175145316]; LICENSE-MIT [6485b8ed310d3f03]
@@ -151,7 +152,7 @@ unicode-normalization 0.1.26 | (MIT OR Apache-2.0) AND Unicode-3.0 | COPYRIGHT [
 unicode-width 0.2.3 | MIT OR Apache-2.0 | COPYRIGHT [23860c2a7b5d96b2]; LICENSE-APACHE [a60eea8175145316]; LICENSE-MIT [7b63ecd5f1902af1]
 utf8parse 0.2.2 | Apache-2.0 OR MIT | LICENSE-APACHE [62c7a1e35f564068]; LICENSE-MIT [e4c9b06fa850cb9b]
 uuid 1.26.1 | Apache-2.0 OR MIT | LICENSE-APACHE [a60eea8175145316]; LICENSE-MIT [436bc5a105d8e57d]
-valuable 0.1.1 | MIT | no top-level notice file in crate archive
+valuable 0.1.1 | MIT | LICENSE (supplemental upstream repository root at 9efc29b6e58cef28f6566a47aa7e142a55fead77; absent from published crate) [ed60d479b8fd1f64]
 wasi 0.11.1+wasi-snapshot-preview1 | Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT | LICENSE-APACHE [a60eea8175145316]; LICENSE-Apache-2.0_WITH_LLVM-exception [268872b9816f90fd]; LICENSE-MIT [23f18e03dc49df91]
 wasm-bindgen 0.2.130 | MIT OR Apache-2.0 | LICENSE-APACHE [a60eea8175145316]; LICENSE-MIT [378f5840b258e277]
 wasm-bindgen-macro 0.2.130 | MIT OR Apache-2.0 | LICENSE-APACHE [a60eea8175145316]; LICENSE-MIT [378f5840b258e277]
@@ -5691,4 +5692,110 @@ NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE
 LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION
 OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION
 WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+
+===== d027e91dbc9cdbb2 =====
+LICENSE:
+        This project is triple-licensed under the MIT License, the Apache
+        License, Version 2.0, and the GNU Lesser General Public License,
+        Version 2.1+.
+
+AUTHORS-MIT:
+        Permission is hereby granted, free of charge, to any person obtaining a
+        copy of this software and associated documentation files (the
+        "Software"), to deal in the Software without restriction, including
+        without limitation the rights to use, copy, modify, merge, publish,
+        distribute, sublicense, and/or sell copies of the Software, and to
+        permit persons to whom the Software is furnished to do so, subject to
+        the following conditions:
+
+        The above copyright notice and this permission notice shall be included
+        in all copies or substantial portions of the Software.
+
+        THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS
+        OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
+        MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.
+        IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY
+        CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT,
+        TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE
+        SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+AUTHORS-ASL:
+        Licensed under the Apache License, Version 2.0 (the "License");
+        you may not use this file except in compliance with the License.
+        You may obtain a copy of the License at
+
+                http://www.apache.org/licenses/LICENSE-2.0
+
+        Unless required by applicable law or agreed to in writing, software
+        distributed under the License is distributed on an "AS IS" BASIS,
+        WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+        See the License for the specific language governing permissions and
+        limitations under the License.
+
+AUTHORS-LGPL:
+        This program is free software; you can redistribute it and/or modify it
+        under the terms of the GNU Lesser General Public License as published
+        by the Free Software Foundation; either version 2.1 of the License, or
+        (at your option) any later version.
+
+        This program is distributed in the hope that it will be useful, but
+        WITHOUT ANY WARRANTY; without even the implied warranty of
+        MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
+        Lesser General Public License for more details.
+
+        You should have received a copy of the GNU Lesser General Public License
+        along with this program; If not, see <http://www.gnu.org/licenses/>.
+
+COPYRIGHT: (ordered alphabetically)
+        Copyright (C) 2017-2023 Red Hat, Inc.
+        Copyright (C) 2019-2023 Microsoft Corporation
+        Copyright (C) 2022-2023 David Rheinsberg
+
+AUTHORS: (ordered alphabetically)
+        Alan Egerton <eggyal@gmail.com>
+        Alex James <theracermaster@gmail.com>
+        Ayush Singh <ayushsingh1325@gmail.com>
+        Boris-Chengbiao Zhou <bobo1239@web.de>
+        Bret Barkelew <bret@corthon.com>
+        Christopher Zurcher <christopher.zurcher@microsoft.com>
+        David Rheinsberg <david@readahead.eu>
+        Dmitry Mostovenko <trueberserker@gmail.com>
+        Hiroki Tokunaga <tokusan441@gmail.com>
+        Joe Richey <joerichey@google.com>
+        John Schock <joschock@microsoft.com>
+        Michael Kubacki <michael.kubacki@microsoft.com>
+        Oliver Smith-Denny <osde@microsoft.com>
+        Richard Wiedenhöft <richard@wiedenhoeft.xyz>
+        Rob Bradford <robert.bradford@intel.com>, <rbradford@rivosinc.com>
+        Tom Gundersen <teg@jklm.no>
+        Trevor Gross <tmgross@umich.edu>
+
+
+===== ed60d479b8fd1f64 =====
+Copyright (c) 2021 Valuable Contributors
+
+Permission is hereby granted, free of charge, to any
+person obtaining a copy of this software and associated
+documentation files (the "Software"), to deal in the
+Software without restriction, including without
+limitation the rights to use, copy, modify, merge,
+publish, distribute, sublicense, and/or sell copies of
+the Software, and to permit persons to whom the Software
+is furnished to do so, subject to the following
+conditions:
+
+The above copyright notice and this permission notice
+shall be included in all copies or substantial portions
+of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF
+ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED
+TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A
+PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT
+SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY
+CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION
+OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
+DEALINGS IN THE SOFTWARE.
 

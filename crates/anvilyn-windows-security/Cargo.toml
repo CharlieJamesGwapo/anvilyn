@@ -1,0 +1,21 @@
+[package]
+name = "anvilyn-windows-security"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish = false
+description = "Isolated Windows handle and protected-DACL boundary for private audit storage"
+
+# This crate is the sole local FFI boundary; application crates retain forbid.
+[lints.rust]
+unsafe_code = "deny"
+unsafe_op_in_unsafe_fn = "deny"
+
+[target.'cfg(windows)'.dependencies]
+windows-sys = { version = "0.61.2", features = ["Wdk_Foundation", "Wdk_Storage_FileSystem", "Win32_Foundation", "Win32_Security", "Win32_Security_Authorization", "Win32_Storage_FileSystem", "Win32_System_IO", "Win32_System_Threading", "Win32_System_SystemServices"] }
+
+[target.'cfg(windows)'.dev-dependencies]
+tempfile.workspace = true
+fs2.workspace = true
+windows-sys = { version = "0.61.2", features = ["Win32_System_Ioctl"] }

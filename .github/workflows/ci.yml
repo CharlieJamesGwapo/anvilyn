@@ -36,3 +36,35 @@ jobs:
           rustup show
       - name: Run shared source and executable checks
         run: python scripts/ci_checks.py --profile ci --evidence work/ci/checks.json
+
+  msrv:
+    name: Rust 1.89 minimum (${{ matrix.os }})
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    env:
+      RUSTUP_TOOLCHAIN: 1.89.0
+      CARGO_TERM_COLOR: never
+      RUST_BACKTRACE: "1"
+    steps:
+      - name: Check out source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install the declared minimum Rust compiler
+        run: |
+          rustup toolchain install 1.89.0 --no-self-update --profile minimal
+          rustup show
+      - name: Run minimum-compiler workspace, all-target and Rust tests
+        run: python scripts/ci_checks.py --profile msrv --evidence work/msrv/checks.json
+      - name: Retain minimum-compiler results
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: anvilyn-msrv-${{ matrix.os }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: work/msrv/
+          if-no-files-found: warn
+          retention-days: 14

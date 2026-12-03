@@ -32,6 +32,8 @@ MAX_MEMBERS = 64
 PAYLOAD_FILES = (
     "LICENSE", "THIRD_PARTY_NOTICES.txt", "README.md", "CHANGELOG.md", "SECURITY.md",
     "CONTRIBUTING.md", "CODE_OF_CONDUCT.md", "ROADMAP.md", "TASKS.md", "IMPLEMENTATION_PLAN.md",
+    "GOVERNANCE.md", "MAINTAINERS.md", "AUTHORS.md", "THIRD_PARTY_LICENSES.md", "THREAT_MODEL.md",
+    "ANVILYN_OPEN_SOURCE_EXCELLENCE_ROADMAP.md", "docs/WINDOWS_AUDIT_SECURITY.md", "docs/MAINTAINER_READINESS.md",
     "docs/ARCHITECTURE.md", "docs/SECURITY.md", "docs/INSTALLATION.md", "docs/CONFIGURATION.md",
     "docs/MCP.md", "docs/AGENT_INTEGRATION.md", "docs/RELEASE_CHECKLIST.md", "docs/RELEASE_VALIDATION.md",
     "examples/clients/codex.toml", "examples/clients/claude-code.json",

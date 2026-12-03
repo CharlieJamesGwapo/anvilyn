@@ -1,5 +1,7 @@
 # Roadmap
 
+The current [Open-Source Excellence Roadmap](ANVILYN_OPEN_SOURCE_EXCELLENCE_ROADMAP.md) inventories implemented and missing capabilities, threat boundaries, P0–P4 priorities and acceptance gates. Its next implementation step is P0 Milestone 8C: Windows private audit storage and maintainer readiness. New Windows code needs its own native acceptance; historical CI does not validate the local working tree. All current work remains local, uncommitted and unpushed.
+
 ## v0.1: local capability foundation
 
 The initial scope is a local Rust runtime, STDIO MCP, ten read-only tools, bounded project context, central policy, portable skill metadata and owner-only installation, and metadata-only local audit storage. Release preparation includes documentation, CI and a manual artifact build workflow. See `TASKS.md` for execution evidence and unresolved checks.

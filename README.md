@@ -99,3 +99,9 @@ cargo test --workspace --locked
 ## Community and funding
 
 See the [code of conduct](CODE_OF_CONDUCT.md), [security reporting policy](SECURITY.md), [roadmap](ROADMAP.md) and [changelog](CHANGELOG.md). Sponsorship is voluntary; all essential functionality remains free. Funding configuration stays inactive until a maintainer supplies a real account.
+
+## Current local continuation
+
+Milestone 8C adds protected Windows audit ACLs, retained-handle revalidation, adversarial tests, MSRV jobs and read-only maintainer readiness tooling. **Native acceptance of this new implementation is incomplete.** Earlier hosted results above apply only to their recorded revisions. Current changes remain local, uncommitted and unpushed.
+
+Read the [8C validation report](ANVILYN_MILESTONE_8C_VALIDATION_REPORT.md), [Windows security policy](docs/WINDOWS_AUDIT_SECURITY.md), [threat model](THREAT_MODEL.md), [maintainer responsibilities](MAINTAINERS.md) and [Open-Source Excellence Roadmap](ANVILYN_OPEN_SOURCE_EXCELLENCE_ROADMAP.md). The roadmap inventories existing capabilities and prioritizes P0–P4 proposals; advanced orchestration, network tools, plugins and licensing changes are not implemented by this continuation.

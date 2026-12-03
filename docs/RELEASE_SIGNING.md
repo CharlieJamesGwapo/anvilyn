@@ -1,5 +1,7 @@
 # Release authenticity and signing preparation
 
+> Authorization update, 2026-12-03: the owner now authorizes committing/pushing all project changes to main and running native Linux/Windows CI, including fixes and validation evidence. This supersedes the local-only restriction described below. Publishing, signing, tagging and deployment remain prohibited. Native results for the new committed source are pending; earlier evidence retains its recorded scope.
+
 The current candidate has hashes and package verification metadata. Those establish consistency with the recorded bytes; they do not establish who published them. No signing key, signing account, artifact attestation or release signature was created by this preparation work.
 
 ## Choose the trust claim first
@@ -45,3 +47,7 @@ cosign verify-blob PATH_TO_FINAL_ARCHIVE --bundle PATH_TO_BUNDLE --certificate-i
 Use the exact approved identity/issuer or the separately reviewed public-key verification procedure. Do not weaken identity checks to make a candidate pass. Retain the bundle and the expected trust policy with the release records.
 
 The remaining owner decisions are the method, signing authority, verifier identity, credential/key custody and recovery, publication channel, and explicit authorization for the actual signing/publication actions. None requires exposing a private key or credential in source, chat or logs.
+
+## Milestone 8C status
+
+No signer, publisher identity, credential custody, attestation policy or legal approval has been selected. The local dirty snapshot is a development candidate, not a signed release. Current authorization prohibits commits, pushes, tags, signing, public artifacts, publication and deployment. Maintainer readiness remains false until native current-source acceptance and the documented human gates are satisfied. Existing MIT licensing is unchanged; proposed dual licensing is a separate ownership/legal decision.

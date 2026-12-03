@@ -49,7 +49,7 @@ def run_commands(commands,cwd,evidence,environment=None):
 
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--profile",choices=["ci","native"],required=True)
+    parser.add_argument("--profile",choices=["ci","native","msrv"],required=True)
     parser.add_argument("--evidence",type=Path,required=True)
     parser.add_argument("--cargo",default="cargo")
     args=parser.parse_args();root=Path(__file__).resolve().parents[1]
@@ -58,10 +58,16 @@ def main():
         mode="release" if args.profile=="native" else "debug"
         build=[cargo,"build","--locked","-p","anvilyn-cli"]
         if mode=="release":build.insert(2,"--release")
-        commands=[("format",[cargo,"fmt","--all","--","--check"]),("check",[cargo,"check","--workspace","--locked"]),
-                  ("clippy",[cargo,"clippy","--workspace","--all-targets","--all-features","--locked","--","-D","warnings"]),
-                  ("rust-tests",[cargo,"test","--workspace","--locked"]),(mode+"-build",build),
-                  ("release-tests",[sys.executable,"-m","unittest","discover","-s","scripts/tests","-v"])]
+        compile_checks=[("check",[cargo,"check","--workspace","--locked"]),
+                        ("all-target-check",[cargo,"check","--workspace","--all-targets","--all-features","--locked"])]
+        rust_tests=("rust-tests",[cargo,"test","--workspace","--locked"])
+        if args.profile=="msrv":
+            commands=compile_checks+[rust_tests]
+        else:
+            commands=[("format",[cargo,"fmt","--all","--","--check"]),*compile_checks,
+                      ("clippy",[cargo,"clippy","--workspace","--all-targets","--all-features","--locked","--","-D","warnings"]),
+                      rust_tests,(mode+"-build",build),
+                      ("release-tests",[sys.executable,"-m","unittest","discover","-s","scripts/tests","-v"])]
         env=dict(os.environ,ANVILYN_RELEASE_TEST_BINARY=str(root/"target"/mode/("anvilyn.exe" if os.name=="nt" else "anvilyn")))
         records=run_commands(commands,root,args.evidence,env)
         return 0 if all(r["exit_code"]==0 for r in records) else 1

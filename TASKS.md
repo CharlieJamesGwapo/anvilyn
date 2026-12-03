@@ -1,5 +1,7 @@
 # ANVILYN build tasks
 
+> Authorization update, 2026-12-03: the owner now authorizes committing/pushing all project changes to main and running native Linux/Windows CI, including fixes and validation evidence. This supersedes the local-only restriction described below. Publishing, signing, tagging and deployment remain prohibited. Native results for the new committed source are pending; earlier evidence retains its recorded scope.
+
 - [x] M1 Foundation: workspace, CLI, strict configuration and tests
 - [x] M2 Runtime lifecycle and health
 - [x] M3 rmcp STDIO tools, resources, prompts and protocol tests
@@ -115,13 +117,26 @@ The Windows checkout regression itself exposed a checkout-index prefix portabili
 
 Milestone8C: Windows audit DACL enforcement and maintainer release readiness, followed by broader version-scoped client acceptance. Audit recovery remains later roadmap work.
 
-## Milestone 8C — Windows audit ACL enforcement and maintainer readiness (in progress)
+## Milestone 8C — Windows audit ACL enforcement and maintainer readiness (incomplete)
 
-- [x] Inspect clean baseline8e2d345, storage/audit code and native8B evidence.
-- [x] Record implementation/security policy and failure-focused plan.
-- [ ] Implement/test atomic protected current-user DACLs, owner/ACL/type/link validation and post-open revalidation.
-- [ ] Integrate storage without changing working Unix behavior; reject insecure existing audit data without mutation.
-- [ ] Require actual Windows enforcement/negative cases in downloaded-binary acceptance.
-- [ ] Add tested maintainer readiness checks and refresh disclosure/license/signing/funding documentation with actual facts.
-- [ ] Run local/full/native checks, strict audit and independent review; fix observed failures.
-- [ ] Push all project changes to main and retain final source-bound validation evidence/report.
+- [x] Inspect baseline, storage/audit code and historical native 8B evidence; preserve working components.
+- [x] Write workflow architecture before workflow changes and document the narrow Windows security boundary.
+- [x] Implement atomic protected effective-user-only DACLs in an isolated Windows helper; retain application unsafe-code prohibition.
+- [x] Validate owner/every ACE/protection/type/reparse/link count using retained handles, recheck under OS lock before reads/appends, reject insecure stores without repair.
+- [x] Add 11 helper Windows SDK tests and three Windows storage integration tests; compile both Windows target families. Native execution remains pending.
+- [x] Strengthen extracted-binary ACL inspection and unchanged insecure-directory/file rejection, with bounded subprocesses.
+- [x] Add 14 read-only maintainer-readiness tests, explicit human responsibilities, threat model and P0–P4 expansion roadmap.
+- [x] Preserve 93 existing raw notice blocks; add two verified exact-source supplements. Two winapi GNU notice gaps remain; no legal approval.
+- [x] Local pinned Rust 1.100.1 formatting/workspace/all-target/strict Clippy, 87 Rust tests (zero ignored), release build and 68 tooling tests (zero skipped) passed.
+- [x] Linux cross-check and Windows GNU/MSVC strict Clippy/all-target checks passed; these are compilation only.
+- [x] Actual Rust 1.89.0 macOS workspace/all-target checks and 87 tests passed; Windows MSVC cross-check passed. Prepared hosted MSRV jobs remain unexecuted.
+- [x] Fresh strict cargo-audit passed: zero vulnerabilities/warnings/ignores; database95ffa3a6. Actionlint passed; internal review is not external security assurance.
+- [ ] Execute current-source ACL/security suites and extracted candidate on native Windows; record exact source/runner/command/count evidence.
+- [ ] Execute current-source hosted Linux/macOS CI and downloaded native Linux candidate acceptance.
+- [ ] Resolve actual private-reporting/branch-control/notice blockers and pending human contacts/legal/signing decisions under separate authorization.
+
+### Authorization and evidence boundary
+
+The earlier test-specification commit `566ef5243ae439108c822ee6da0838b949dc87d5` was pushed under prior approval before the user prohibited further commits/pushes/source uploads. Its Windows CI test failed on inherited ACLs (`audit DACL must disable inheritance`), run46995805571/job143874762359; Ubuntu/macOS passed that older specification revision. It is red baseline evidence, not native proof for the replacement. All subsequent implementation remains local/uncommitted/unpushed. No settings changes, signing, tags, releases, public artifacts or deployment.
+
+Current-source native execution is blocked by unavailable local Linux/Windows environments and the source-upload prohibition. Do not claim 8C complete from cross-compilation, macOS or historical 8B results. See ANVILYN_MILESTONE_8C_VALIDATION_REPORT.md for commands, original failures, limits and evidence paths. Next recommended task: authorized native validation of this exact local implementation, followed by human maintainer/security/license gates. Advanced orchestration/network/plugin/secret/approval features remain proposals in ANVILYN_OPEN_SOURCE_EXCELLENCE_ROADMAP.md.

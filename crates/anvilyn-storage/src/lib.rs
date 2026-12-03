@@ -1,5 +1,7 @@
 //! Private, bounded, process-safe append-only JSONL storage.
+#[cfg(not(windows))]
 use cap_fs_ext::{DirExt, FollowSymlinks, OpenOptionsFollowExt};
+#[cfg(not(windows))]
 use cap_std::fs::{Dir, DirBuilder, OpenOptions};
 use fs2::FileExt;
 use serde_json::Value;
@@ -17,57 +19,17 @@ const TAIL_BYTES: u64 = 1024 * 1024;
 #[derive(Clone)]
 pub struct Store {
     file: Arc<Mutex<File>>,
+    #[cfg(windows)]
+    security: Arc<anvilyn_windows_security::PrivateAudit>,
 }
 impl Store {
     pub fn open(root: &Path) -> io::Result<Self> {
-        let root = Dir::open_ambient_dir(root, cap_std::ambient_authority())?;
-        let builder = {
-            #[cfg(unix)]
-            {
-                use cap_std::fs::DirBuilderExt;
-                let mut builder = DirBuilder::new();
-                builder.mode(0o700);
-                builder
-            }
-            #[cfg(not(unix))]
-            {
-                DirBuilder::new()
-            }
-        };
-        match root.create_dir_with(".anvilyn", &builder) {
-            Ok(()) => {}
-            Err(e) if e.kind() == io::ErrorKind::AlreadyExists => {}
-            Err(e) => return Err(e),
-        }
-        let dir = root.open_dir_nofollow(".anvilyn")?;
-        #[cfg(unix)]
-        {
-            use cap_std::fs::PermissionsExt;
-            if dir.dir_metadata()?.permissions().mode() & 0o077 != 0 {
-                return Err(io::Error::other("audit directory must be private (0700)"));
-            }
-        }
-        let mut options = OpenOptions::new();
-        options
-            .read(true)
-            .append(true)
-            .create_new(true)
-            .follow(FollowSymlinks::No);
-        #[cfg(unix)]
-        {
-            use cap_std::fs::OpenOptionsExt;
-            options.mode(0o600);
-        }
-        let file = match dir.open_with("audit.jsonl", &options) {
-            Ok(f) => f,
-            Err(e) if e.kind() == io::ErrorKind::AlreadyExists => {
-                let mut existing = OpenOptions::new();
-                existing.read(true).append(true).follow(FollowSymlinks::No);
-                dir.open_with("audit.jsonl", &existing)?
-            }
-            Err(e) => return Err(e),
-        }
-        .into_std();
+        #[cfg(windows)]
+        let security = Arc::new(anvilyn_windows_security::PrivateAudit::open(root)?);
+        #[cfg(windows)]
+        let file = security.file().try_clone()?;
+        #[cfg(not(windows))]
+        let file = open_capability_file(root)?;
         let meta = file.metadata()?;
         if !meta.is_file() || meta.len() > MAX_LOG_BYTES {
             return Err(io::Error::other("invalid audit file"));
@@ -83,6 +45,8 @@ impl Store {
         }
         let store = Self {
             file: Arc::new(Mutex::new(file)),
+            #[cfg(windows)]
+            security,
         };
         store.recent(1)?;
         Ok(store)
@@ -99,6 +63,8 @@ impl Store {
             .map_err(|_| io::Error::other("audit lock poisoned"))?;
         acquire_lock(&file, true)?;
         let result = (|| {
+            #[cfg(windows)]
+            self.security.verify()?;
             if file.metadata()?.len() + bytes.len() as u64 > MAX_LOG_BYTES {
                 return Err(io::Error::other("audit capacity reached"));
             }
@@ -119,6 +85,8 @@ impl Store {
             .map_err(|_| io::Error::other("audit lock poisoned"))?;
         acquire_lock(&file, false)?;
         let result = (|| {
+            #[cfg(windows)]
+            self.security.verify()?;
             let len = file.metadata()?.len();
             if len > MAX_LOG_BYTES {
                 return Err(io::Error::other("audit capacity exceeded"));
@@ -153,6 +121,59 @@ impl Store {
             (Err(e), _) | (_, Err(e)) => Err(e),
         }
     }
+}
+
+#[cfg(not(windows))]
+fn open_capability_file(root: &Path) -> io::Result<File> {
+    let root = Dir::open_ambient_dir(root, cap_std::ambient_authority())?;
+    let builder = {
+        #[cfg(unix)]
+        {
+            use cap_std::fs::DirBuilderExt;
+            let mut builder = DirBuilder::new();
+            builder.mode(0o700);
+            builder
+        }
+        #[cfg(not(unix))]
+        {
+            DirBuilder::new()
+        }
+    };
+    match root.create_dir_with(".anvilyn", &builder) {
+        Ok(()) => {}
+        Err(e) if e.kind() == io::ErrorKind::AlreadyExists => {}
+        Err(e) => return Err(e),
+    }
+    let dir = root.open_dir_nofollow(".anvilyn")?;
+    #[cfg(unix)]
+    {
+        use cap_std::fs::PermissionsExt;
+        if dir.dir_metadata()?.permissions().mode() & 0o077 != 0 {
+            return Err(io::Error::other("audit directory must be private (0700)"));
+        }
+    }
+    let mut options = OpenOptions::new();
+    options
+        .read(true)
+        .append(true)
+        .create_new(true)
+        .follow(FollowSymlinks::No);
+    #[cfg(unix)]
+    {
+        use cap_std::fs::OpenOptionsExt;
+        options.mode(0o600);
+    }
+    let file = match dir.open_with("audit.jsonl", &options) {
+        Ok(f) => f,
+        Err(e) if e.kind() == io::ErrorKind::AlreadyExists => {
+            let mut existing = OpenOptions::new();
+            existing.read(true).append(true).follow(FollowSymlinks::No);
+            dir.open_with("audit.jsonl", &existing)?
+        }
+        Err(e) => return Err(e),
+    }
+    .into_std();
+    Ok(file)
 }
 
 fn acquire_lock(file: &File, exclusive: bool) -> io::Result<()> {

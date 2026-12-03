@@ -17,3 +17,9 @@ There is no published support matrix yet. v0.1.0 is the initial release candidat
 ## Maintainer release preparation
 
 Native platform validation and release identity are separate from an independent security review. Follow [release signing preparation](docs/RELEASE_SIGNING.md) and [dependency notice review](docs/LICENSE_REVIEW.md) for their specific unresolved decisions. No signing identity or private reporting endpoint is asserted until the owner configures and verifies it.
+
+## Current readiness snapshot
+
+GitHub private vulnerability reporting is the intended reporting mechanism, but the read-only 2026-12-03 inspection found it disabled. Security responders, notification ownership, a private conduct contact and a sustainable response policy remain **pending human assignment**. This work changes no repository settings and invents no contact address. See [maintainer readiness](docs/MAINTAINER_READINESS.md), [responsibilities](MAINTAINERS.md) and the [threat model](THREAT_MODEL.md).
+
+The new Windows audit ACL implementation remains locally uncommitted and lacks native current-source acceptance. Follow [Windows audit security](docs/WINDOWS_AUDIT_SECURITY.md); do not treat its cross-compilation results as native security verification.

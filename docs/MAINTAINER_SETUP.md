@@ -1,12 +1,14 @@
 # Maintainer setup before public distribution
 
+> Authorization update, 2026-12-03: the owner now authorizes committing/pushing all project changes to main and running native Linux/Windows CI, including fixes and validation evidence. This supersedes the local-only restriction described below. Publishing, signing, tagging and deployment remain prohibited. Native results for the new committed source are pending; earlier evidence retains its recorded scope.
+
 Repository selection, private reporting contacts and release identity remain owner decisions. This guide prepares those decisions; no repository settings, sponsorship account or signing identity has been configured by writing it.
 
 The initial preparation check found no remote. The owner has since created [CharlieJamesGwapo/anvilyn](https://github.com/CharlieJamesGwapo/anvilyn), selected `main`, and explicitly authorized committing/pushing source and running verification workflows. Local source and macOS client evidence remain useful, but cannot establish that a GitHub-hosted job executed.
 
 ## Repository and hosted evidence
 
-The source repository is `CharlieJamesGwapo/anvilyn`, its default branch is `main`, and the owner explicitly authorized source commits/pushes and verification CI on 2026-12-03. That approval does not authorize public releases, tags, signing or deployment. Use the recorded source revision and actual run evidence when reviewing a candidate.
+The source repository is `CharlieJamesGwapo/anvilyn`, its default branch is `main`. Earlier source uploads and CI had owner approval. The latest instruction supersedes that authority: current work stays local, uncommitted and unpushed; no settings changes, source uploads, tags, signing, publication or deployment. Test-specification commit `566ef52` predates the restriction and does not contain the new implementation. Use source-bound evidence when reviewing a candidate.
 
 For the native-validation workflow, retain a run URL and the exact commit, workflow revision, runner OS/architecture, toolchain and conclusion. The Linux and Windows build jobs must complete their native checks, upload the candidate packages, and download the exact uploaded immutable artifact ID into a fresh directory and execute only its extracted binary. Review each result separately. A configured workflow, uploaded archive, cross-target `cargo check`, or successful macOS run is not a native Linux/Windows execution result.
 
@@ -36,8 +38,16 @@ To enable funding later, choose a real, owner-approved recipient and verify its 
 | Native Linux/Windows acceptance | Successful run/job URLs and downloaded-package execution evidence tied to that same revision |
 | Private security reporting | Working private route, named responders, tested notifications and updated `SECURITY.md` |
 | Conduct reporting | Real private contact and responsible recipient |
-| License review | Resolved four notice gaps and a recorded review of the final target distributions; see [LICENSE_REVIEW.md](LICENSE_REVIEW.md) |
+| License review | Resolved two remaining notice gaps and a recorded review of the final target distributions; see [LICENSE_REVIEW.md](LICENSE_REVIEW.md) |
 | Publisher identity | Chosen signing/provenance method, expected verifier identity and reviewed workflow/key custody; see [RELEASE_SIGNING.md](RELEASE_SIGNING.md) |
 | Funding | Recorded choice to remain inactive, or verified owner-approved recipient and working funding link |
 
 No security-audit conclusion, license clearance or native hosted-CI success is implied by these preparation documents. The current client evidence remains scoped to [CLIENT_VALIDATION.md](CLIENT_VALIDATION.md).
+
+## Onboarding and read-only readiness
+
+Start with [MAINTAINERS.md](../MAINTAINERS.md) and [GOVERNANCE.md](../GOVERNANCE.md). Named security/conduct/release responders remain pending. Grant contributors only the repository access their task needs; administration, publishing and signing require separate human decisions. Verify required-check names and bypass rules against actual runs before configuring protection. Test security notifications with benign synthetic reports after a real responder and private route exist.
+
+Run `python3 scripts/maintainer_readiness.py --repository CharlieJamesGwapo/anvilyn --root .` using an existing authenticated `gh` session. It uses GET requests only, reports missing controls as blockers and never grants legal/release approval. See [MAINTAINER_READINESS.md](MAINTAINER_READINESS.md) for exit statuses and manual gates. The current snapshot has private reporting disabled, no observed branch protection/rules and two unresolved winapi GNU notice gaps. Secret scanning and push protection are enabled; optional funding remains inactive. No settings were changed.
+
+Local Rust 1.89 macOS workspace checks and 87 tests passed; the Windows MSRV target compiled. Prepared Ubuntu/Windows MSRV jobs and the new Windows ACL tests have not executed remotely for this local source.

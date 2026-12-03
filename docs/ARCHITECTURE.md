@@ -10,7 +10,8 @@ ANVILYN is a local process, independent of any AI model provider. One MCP client
 | `anvilyn-policy` | Authorization, exclusions, capability-relative file reads/listing | core |
 | `anvilyn-context` | Manifests, bounded tree/search, restricted Git inspection | core, policy |
 | `anvilyn-skills` | Untrusted skill metadata, validation, owner installation, receipts | core, policy |
-| `anvilyn-storage` | Private bounded JSONL append/query and file locks | none |
+| `anvilyn-storage` | Private bounded JSONL append/query and file locks | windows-security on Windows |
+| `anvilyn-windows-security` | Isolated safe facade over Windows protected-DACL creation and retained-handle validation | none |
 | `anvilyn-audit` | Fixed metadata schema and known-operation filtering | core, storage |
 | `anvilyn-mcp` | Runtime assembly, central invocation dispatch, rmcp handler | core, policy, context, skills, audit |
 | `anvilyn-cli` | Command parsing, owner flags, signal/STDIO hosting, diagnostics | application modules |
@@ -35,3 +36,9 @@ Configuration bounds depth, examined entries, per-file bytes and result counts. 
 Git inspection uses a fixed internal Git invocation with bounded output and time. It does not expose a command runner. Repositories needing unsupported metadata layouts fail with a structured error. See the security guide for the trust boundary and current restrictions.
 
 Health describes this process's initialization state. `status` is not a discovery mechanism for another daemon. No socket, server port, background task scheduler or hosted service is introduced in v0.1.
+
+## Windows audit boundary (Milestone 8C, local implementation)
+
+The original eight application crates retain `unsafe_code = "forbid"`. A ninth workspace crate isolates Windows SDK calls behind `PrivateAudit::open`, `file` and `verify`; its documented FFI module is the only unsafe exception. Storage retains the validated root/directory/file handles and revalidates after acquiring its OS lock before reads and appends. No unrelated runtime or capability architecture changed.
+
+See [Windows audit security](WINDOWS_AUDIT_SECURITY.md) for the exact owner-only DACL, error paths, token handling and limits. This implementation has cross-target compilation evidence; native acceptance of the current uncommitted source remains pending. The [threat model](../THREAT_MODEL.md) distinguishes application authorization from OS isolation.

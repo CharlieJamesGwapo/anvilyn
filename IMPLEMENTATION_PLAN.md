@@ -1,5 +1,7 @@
 # ANVILYN v0.1.0 Implementation Plan
 
+> Authorization update, 2026-12-03: the owner now authorizes committing/pushing all project changes to main and running native Linux/Windows CI, including fixes and validation evidence. This supersedes the local-only restriction described below. Publishing, signing, tagging and deployment remain prohibited. Native results for the new committed source are pending; earlier evidence retains its recorded scope.
+
 **Goal:** Build a local, provider-independent, read-only MCP capability runtime.
 **Spec:** docs/MASTER_BUILD_INSTRUCTIONS.md (user supplied; execution authorized).
 **Architecture:** Eight acyclic workspace crates. Core owns configuration and lifecycle types; policy owns all project access; context and skills consume policy; storage persists audit metadata; audit redacts records; MCP composes services; CLI hosts lifecycle and owner-only installation. STDIO uses rmcp and diagnostics use stderr.
@@ -73,4 +75,8 @@ Next: Milestone8C Windows audit DACL enforcement and maintainer readiness, then 
 
 ## Milestone 8C — Windows audit enforcement and maintainer readiness (authorized)
 
-Execute docs/superpowers/plans/2026-12-03-milestone-8c.md. Add atomic current-user-only Windows DACLs with handle-based revalidation and fail-closed legacy handling; preserve Unix behavior and the MCP capability ceiling. Prepare/test maintainer readiness with real settings and explicit human gates. User authorizes commits/pushes to main and native CI/fixes; publication, signing and deployment remain prohibited.
+Execute docs/superpowers/plans/2026-12-03-milestone-8c.md. Add atomic current-user-only Windows DACLs with handle-based revalidation and fail-closed legacy handling; preserve Unix behavior and the MCP capability ceiling. Prepare/test maintainer readiness with real settings and explicit human gates. That earlier authorization has been superseded: implementation and validation now remain local/uncommitted/unpushed. Publication, signing and deployment remain prohibited.
+
+Latest8C authorization supersedes the preceding commit/push instruction: subsequent changes stay local/uncommitted/unpushed. No remote settings or source uploads. Baseline test-spec566ef52 was already pushed under prior authority; record its results separately. Native checks for the uncommitted implementation may remain blocked and must not be claimed from historical evidence.
+
+Local implementation, meaningful Windows/helper/storage/tool tests, MSRV checks and maintainer/roadmap documentation are prepared. Current native Windows/Linux acceptance is blocked, so 8C is incomplete. See ANVILYN_MILESTONE_8C_VALIDATION_REPORT.md and TASKS.md. The platform-expansion request is satisfied by the source-backed P0–P4 roadmap and this selected P0 foundation; advanced subsystems and license changes are proposals, not parallel implementations.

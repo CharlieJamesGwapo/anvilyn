@@ -12,10 +12,15 @@ publish = false
 workspace = true
 
 [dependencies]
-cap-std.workspace = true
-cap-fs-ext.workspace = true
 fs2.workspace = true
 serde_json.workspace = true
 
 [dev-dependencies]
 tempfile.workspace = true
+
+[target.'cfg(windows)'.dependencies]
+anvilyn-windows-security = { path = "../anvilyn-windows-security" }
+
+[target.'cfg(not(windows))'.dependencies]
+cap-std.workspace = true
+cap-fs-ext.workspace = true

@@ -1,5 +1,7 @@
 # v0.1.0 release checklist
 
+> Authorization update, 2026-12-03: the owner now authorizes committing/pushing all project changes to main and running native Linux/Windows CI, including fixes and validation evidence. This supersedes the local-only restriction described below. Publishing, signing, tagging and deployment remain prohibited. Native results for the new committed source are pending; earlier evidence retains its recorded scope.
+
 This is a preparation checklist. Unchecked items are intentional release gates, not claims of failed implementation. Actual local test results and build evidence belong in `TASKS.md` and `docs/DEVELOPMENT_LOG.md`.
 
 ## Source and verification
@@ -44,7 +46,7 @@ This is a preparation checklist. Unchecked items are intentional release gates, 
 - [x] Verify Linux/Windows candidate extraction/startup on their native hosted runners.
 - [ ] Review the final release-preparation macOS distribution and other intended targets.
 - [ ] Establish publisher authenticity/signing expectations; checksum files alone are not signatures.
-- [x] Owner explicitly approved source commits/pushes to main and verification artifacts.
+- [x] Historical source upload approval recorded; latest continuation prohibits further commits/pushes/source uploads.
 - [ ] Obtain separate explicit approval before tags, signing, public releases, package publication or deployment.
 - [ ] Publish only after approval, then record the actual source revision and artifact hashes.
 
@@ -60,3 +62,21 @@ This is a preparation checklist. Unchecked items are intentional release gates, 
 - [x] Workflow lint and full local Cargo validation; hosted acceptance is recorded separately in Milestone8B above.
 
 See RELEASE_VALIDATION.md for exact commands and CLIENT_VALIDATION.md for client scope. The Milestone8A local continuation originally recorded a dirty working tree/base revision. Milestone8B subsequently committed/pushed source with owner approval and validated clean-source Linux/Windows candidates. See the repository native validation report and validation/2026-12-03/ for exact source/run evidence. These preparation results do not authorize public release or deployment.
+
+## Milestone 8C gates — current source, incomplete
+
+Historical checked items above do not accept this local implementation.
+
+- [x] Implement protected Windows owner-only creation, retained-handle validation and unchanged insecure-store rejection locally.
+- [x] Compile Windows ACL suites and check both Windows target families; this is compilation only.
+- [x] Local pinned-toolchain format/check/all-target/strict Clippy, 87 Rust tests, optimized build and 68 tooling tests passed.
+- [x] Actual Rust 1.89.0 macOS checks/87 tests and Windows MSVC cross-check passed; hosted MSRV matrix prepared.
+- [x] Fresh strict RustSec audit passed with no advisories/warnings/ignores; record exact database in 8C report.
+- [x] Preserve existing notices and add two verified exact-source supplements without changing root MIT licensing.
+- [ ] Execute current-source Windows ACL tests and downloaded-binary enforcement on native Windows.
+- [ ] Execute current-source hosted Linux/macOS CI and native Linux candidate acceptance.
+- [ ] Resolve two remaining winapi GNU notice gaps and obtain human distribution/license review.
+- [ ] Enable/test private reporting, assign responders/conduct contact and review branch controls under separate administrative authorization.
+- [ ] Choose signer/provenance identity, obtain independent assurance and review intended named-client claims.
+
+No source upload is authorized now. Signing, publication, tags, public artifacts and deployment remain prohibited. See the current [8C report](../ANVILYN_MILESTONE_8C_VALIDATION_REPORT.md) and [readiness guide](MAINTAINER_READINESS.md).

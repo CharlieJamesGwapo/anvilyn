@@ -38,7 +38,7 @@ jobs:
         run: |
           rustup toolchain install --no-self-update --profile minimal --component rustfmt,clippy
           rustup show
-      - name: Run shared native checks with retained command/test results
+      - name: Run native workspace checks including Windows protected-DACL tests
         run: python scripts/ci_checks.py --profile native --evidence work/native-validation/checks.json
       - name: Package the native binary and capture its source-bound digest
         id: package
@@ -86,7 +86,7 @@ jobs:
           merge-multiple: true
       - name: Verify the downloaded archive and execute only its extracted binary
         run: python scripts/native_validation.py --candidate-directory "${{ runner.temp }}/anvilyn-downloaded-candidate" --expected-os "${{ matrix.platform }}" --expected-sha256 "${{ steps.package.outputs.archive_sha256 }}" --expected-source-sha "${{ github.sha }}" --artifact-id "${{ steps.candidate.outputs.artifact-id }}" --evidence work/native-validation/execution.json
-      - name: Retain command logs, test counts and actual runner observations
+      - name: Retain command logs, ACL test counts and actual runner observations
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:

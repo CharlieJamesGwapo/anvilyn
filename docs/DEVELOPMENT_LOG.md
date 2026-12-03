@@ -102,3 +102,18 @@ Hosted failures were retained and fixed: Python adversarial tar fixture construc
 The initial unsafe-libyaml maintenance advisory was resolved with deserialize-only serde-saphyr2.2.0; strict audit has zero advisories/warnings/ignores at recorded RustSec revision. Full narrative and unmodified runner/command/package/audit summaries: ../ANVILYN_NATIVE_PLATFORM_VALIDATION_REPORT.md and validation/2026-12-03/. Read-only independent review found no concrete Important/Critical source defect; no additional suite was run by that reviewer and no external security/legal approval is claimed.
 
 Windows DACL privacy is still inherited/owner-provisioned; contacts/private disclosure, notices/legal review, signing/provenance and broader interactive client acceptance remain open. No public release-preparation workflow was dispatched.
+
+## Milestone 8C — local implementation; native acceptance incomplete
+
+Implemented isolated Windows protected owner-only creation, retained-handle checks, explicit insecure-store rejection and per-operation revalidation. Added 11 helper and three storage Windows tests; strengthened real extracted-binary permission enforcement/negative fixtures. Prepared MSRV jobs, read-only readiness tooling (14 tests), verified notice supplements and substantive maintainer/security/governance/roadmap documentation. Existing Unix behavior and redaction remain intact.
+
+Actual local acceptance: pinned Rust1.100.1 format/check/all-target/strict Clippy, 87 Rust tests/zero ignored, optimized build and 68 Python tests/zero skipped passed. Rust1.89.0 macOS checks/87 tests and Windows MSVC compile-only checks passed. Linux all-target cross-check, Windows GNU/MSVC strict Clippy and Actionlint passed. Strict fresh RustSec audit0.23.0/database95ffa3a6 exited0, no findings/warnings/ignores. Notice inventory covers158 registry packages but two winapi GNU text gaps and human legal review remain.
+
+Original baseline Windows test failure at566ef52 was preserved (`audit DACL must disable inheritance`, CI46995805571). Local Windows Clippy initially failed on unnecessary stderr mutability and unused capability dependencies; corrected mutability and target-conditional dependencies, then strict target checks passed. New ACL validator/negative-case tooling assertions and readiness tests failed before implementation, then passed. Native Windows security tests for the replacement have not executed. The final report retains original logs and exact commands.
+
+The test-spec push predates the latest local-only restriction. No subsequent commits/pushes/source uploads or settings changes occurred. Current native Linux/Windows testing is blocked without an authorized native source-execution route. Readiness inspection remains failed for disabled private reporting, absent observed branch controls and two notice text gaps. Human contacts, legal review, independent assurance and signing/provenance remain pending. No tags, signing, publishing or deployment. Next: native acceptance of the exact implementation, then maintainer gates; 8C remains incomplete.
+
+
+### Native acceptance authorization resumed
+
+On 2026-12-03 the owner explicitly authorized committing/pushing all changes to main and running/fixing native Linux/Windows CI. This supersedes the preceding source-upload restriction. Publication, signing, tags and deployment remain prohibited. Current-source results will be recorded separately from the local snapshot and old baseline failure.

@@ -186,11 +186,21 @@ dependencies = [
 name = "anvilyn-storage"
 version = "0.1.0"
 dependencies = [
+ "anvilyn-windows-security",
  "cap-fs-ext",
  "cap-std",
  "fs2",
  "serde_json",
  "tempfile",
+]
+
+[[package]]
+name = "anvilyn-windows-security"
+version = "0.1.0"
+dependencies = [
+ "fs2",
+ "tempfile",
+ "windows-sys 0.61.2",
 ]
 
 [[package]]

@@ -2,6 +2,15 @@
 
 ## 0.1.0 — unreleased
 
+Milestone 8C local additions (native Windows acceptance incomplete):
+
+- Protected current-user-only Windows audit DACL creation, strict retained-handle validation and revalidation before reads/appends; insecure existing stores are rejected without repair.
+- Isolated Windows SDK helper, 14 Windows-only security/integration tests, stronger extracted-binary ACL and negative-store verification; application crates still forbid unsafe code.
+- Dedicated MSRV CI profile/matrix, actual local Rust 1.89 checks, read-only maintainer-readiness tooling and adversarial tests.
+- Windows security/migration documentation, threat model, governance/responsibility drafts and a source-backed P0–P4 Open-Source Excellence Roadmap.
+- Two verified dependency notice supplements; two winapi GNU notice gaps and human legal/security/signing decisions remain open. Root MIT licensing is unchanged.
+- Current source remains uncommitted/unpushed after the authorization change; current native Linux/Windows acceptance is not claimed.
+
 Initial local-runtime release candidate:
 
 - Verified native Linux/Windows downloaded-artifact execution, clean committed source, MCP/security/audit checks and hosted three-platform CI; source-bound evidence is in ANVILYN_NATIVE_PLATFORM_VALIDATION_REPORT.md.
@@ -26,4 +35,4 @@ Initial local-runtime release candidate:
 - Native GitHub Actions acceptance, source/security/release workflow architecture and exact-revision preparation gates.
 - Deserialize-only maintained safe-Rust YAML parser, removing the unmaintained unsafe-libyaml dependency; Rust minimum 1.89.
 
-Source commits/pushes to main and verification CI are authorized. No public software release or remote deployment is implied by this entry. Verification evidence belongs in `TASKS.md` and `docs/DEVELOPMENT_LOG.md`.
+Earlier source commits/pushes and verification CI were authorized; the latest instruction keeps subsequent work local, uncommitted and unpushed. No public software release or remote deployment is implied by this entry. Verification evidence belongs in `TASKS.md` and `docs/DEVELOPMENT_LOG.md`.

@@ -1,0 +1,48 @@
+# Windows audit storage security
+
+Milestone 8C adds local implementation of Windows audit DACL enforcement. It is **not yet accepted on native Windows**: the new source is uncommitted, and the current authorization prohibits uploading it to a runner. Cross-target checks establish compilation only. See the current milestone validation report for evidence and the remaining gate.
+
+## Policy and object creation
+
+The effective Windows `TokenUser` SID owns `.anvilyn` and `audit.jsonl`. Each new object receives `O:<SID>D:P(A;;FA;;;<SID>)`: a present, protected, non-null DACL with exactly one explicit, unflagged allow ACE granting the current user `FILE_ALL_ACCESS`. There are no additional SYSTEM, Administrators, Everyone, Users or inherited ACEs. If the runtime itself runs as SYSTEM, SYSTEM is that effective user, not an added exception.
+
+Full control lets the owning user administer their own audit objects. Runtime file handles request only generic read and append data; they omit `FILE_WRITE_DATA`. Directory handles request inspection, synchronization and traversal. Handles permit concurrent read/write sharing but omit delete sharing. Other ordinary users are denied by the DACL; this does not restrict an administrator, SYSTEM or a malicious process using the same SID.
+
+The safe capability filesystem API has no Windows creation-descriptor parameter. The isolated `anvilyn-windows-security` crate therefore uses the already locked `windows-sys 0.61.2` bindings. Application crates retain `unsafe_code = "forbid"`. The helper denies unsafe code except in its documented FFI module; no raw pointers/handles cross its public API.
+
+Creation uses `NtCreateFile` with a retained root directory handle, fixed single-component names, `FILE_CREATE`, and an explicit security descriptor. `OBJ_DONT_REPARSE` prevents name parsing from following a redirect during exclusive creation, including dangling directory links. Directory creation uses the documented compatible `FILE_DIRECTORY_FILE` options. On a collision, `FILE_OPEN_REPARSE_POINT` opens the final object itself for inspection, with no creation descriptor and no truncation/repair. Existing objects must satisfy the same policy.
+
+The owner-only descriptor is supplied to the kernel at creation; applying an ACL later would leave an inherited-access interval. No runtime PowerShell, shell, `icacls`, network call or privileged repair operation is used.
+
+## Handle validation and lifetime
+
+`PrivateAudit` owns root, directory and file handles. Storage retains it across clones, uses a clone of that same file object for its existing mutex/file locks, and revalidates security after acquiring the OS lock before either append or recent-record reads.
+
+Validation checks:
+
+- Effective thread token, falling back to the process token only for `ERROR_NO_TOKEN`; other token-query failures are errors. The effective user must still match the captured user.
+- Disk object and expected directory/file kind, no reparse attribute, and exactly one hard link for the audit file.
+- Owner equals the effective SID; security-descriptor/DACL queries all succeed.
+- DACL is present, protected, valid and non-null; exactly one ACE has the expected type, flags, access mask and bounded owner SID. Unexpected deny, inherited, object, callback or additional entries are rejected.
+
+The helper uses SDK-owned allocations with `LocalFree` guards and Rust-owned closeable handles. Token buffers and ACE/SID ranges are bounded and aligned before dereferencing. Every unsafe block records its safety contract. API failures return errors; the audit layer exposes a redacted `storage_error` rather than paths, SIDs, record contents or raw SDK diagnostics.
+
+## Existing stores and failure behavior
+
+Insecure legacy stores are rejected before record I/O. Startup does not change their ownership or DACL, truncate records, copy records elsewhere, or delete history. The same checks run on each read and append, so persistent post-open ACL changes fail closed. Existing size, encoding, JSONL-tail, capacity, redaction, file-lock and concurrency controls remain in place.
+
+A prior v0.1 checkout may have created inherited ACLs. Such a store is not automatically migrated. Stop its runtimes, preserve an owner-approved private backup, inspect the actual owner/DACL and obtain authorization for the exact migration targets. A maintainer must supply an audited migration procedure; this milestone adds no automatic permission-repair command. Do not delete audit history or run a broad recursive ACL reset to bypass the refusal.
+
+## Guarantees and limitations
+
+Retained handles and omitted delete sharing pin the objects used for I/O. File locks coordinate cooperating writers; they do not serialize Windows ACL changes. Security validation plus data I/O is not an atomic Windows transaction. An owner/admin can change a DACL between checks, and rights on previously opened handles are not revoked by a later ACL change. Same-SID attackers, elevated administrators, SYSTEM, compromised kernels/binaries and hostile filesystem servers are outside this privacy claim.
+
+The owner must control the selected project/configuration and its trusted ancestors. A filesystem or security API that cannot establish the required descriptor causes refusal, not a weaker fallback. NTFS on supported Windows still requires native acceptance; other filesystems, Windows versions, remote shares and unusual token contexts need independent testing. This is audit-object privacy, not an OS sandbox for agents or the entire process.
+
+## Verification
+
+The Windows helper tests exercise real SDK descriptors, owner/ACE mutations, null/broad/inherited DACLs, hardlinks, reparse points, namespace pinning, token failure, append-only handles and file locks. Storage integration tests independently inspect ACLs through PowerShell and verify that post-open changes block both reads and writes without repair. Privilege-restricted fixture setup fails explicitly as `UNAVAILABLE`; it is not counted as a passed security assertion.
+
+The extracted-binary harness independently inspects owner SID, protected state and every ACE; merely observing inherited permissions no longer passes. It also invokes the binary against insecure directory/file fixtures and checks that data and security are unchanged. These native Windows cases are prepared and compiled but have not executed for the local implementation. The earlier baseline failure is a red test, not proof of the replacement.
+
+API contracts: [NtCreateFile](https://learn.microsoft.com/en-us/windows/win32/api/winternl/nf-winternl-ntcreatefile), [OBJECT_ATTRIBUTES](https://learn.microsoft.com/en-us/windows-hardware/drivers/ddi/wudfwdm/ns-wudfwdm-_object_attributes), [GetSecurityInfo](https://learn.microsoft.com/en-us/windows/win32/api/aclapi/nf-aclapi-getsecurityinfo), [DACL inspection](https://learn.microsoft.com/en-us/windows/win32/api/securitybaseapi/nf-securitybaseapi-getsecuritydescriptordacl), [CreateFile sharing](https://learn.microsoft.com/en-us/windows/win32/api/fileapi/nf-fileapi-createfilew).
