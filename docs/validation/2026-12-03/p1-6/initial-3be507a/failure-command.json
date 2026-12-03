@@ -1,0 +1,13 @@
+{
+  "command": [
+    "gh",
+    "run",
+    "view",
+    "47061229384",
+    "--repo",
+    "CharlieJamesGwapo/anvilyn",
+    "--log-failed"
+  ],
+  "exit_code": 0,
+  "stderr": ""
+}

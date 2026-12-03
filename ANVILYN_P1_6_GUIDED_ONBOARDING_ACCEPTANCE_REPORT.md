@@ -4,7 +4,7 @@ Date:2026-12-03 (Asia/Manila).
 
 ## Decision
 
-**Local engineering checks: PASS. Native execution: PENDING for the new committed source. Intended-client acceptance: PARTIAL / historical P1.5 only. Public-release readiness: FAIL / human decisions pending.** No native success is inferred from compilation or prior milestones. Authorized: unsigned source commits/push to main and native CI. No publishing, signing, tags, deployment or security-setting changes.
+**Local engineering checks: PASS. Native execution: FAIL on initial source3be507a Windows tooling; Linux passed. Diagnostic-source rerun pending. Intended-client acceptance: PARTIAL / historical P1.5 only. Public-release readiness: FAIL / human decisions pending.** No native success is inferred from compilation or prior milestones. Authorized: unsigned source commits/push to main and native CI. No publishing, signing, tags, deployment or security-setting changes.
 
 ## Source identity
 
@@ -61,3 +61,7 @@ Native Codex TOML is parsed when stdlib tomllib exists (Python3.11+ hosted runne
 Current local cargo-audit0.23.0 DB `95ffa3a6ea9f8b8b614bc6c85eff2937f9cc758b` exited0:0advisories/warnings/ignores. Notices158 registry packages/96text blocks/0gaps, technical completeness/integrity true, legal approvalfalse. Production dependencies/lock and root MIT unchanged. GET-only readiness exits1 for disabled private reporting and absent effective branch controls; all seven human reviews unreviewed. No settings modified.
 
 Remaining: human security/contact/branch/license/contribution/publisher/provenance/assurance/intended-client decisions; unavailable client/trust scopes and incomplete relay teardown evidence. Proposed P1.7: measured task-focused bounded context, source attribution/receipts and safe omission/truncation handling, while preserving current enforcement. Execution, dashboard, SDK stabilization and audit recovery remain separately staged proposals.
+
+## Initial native failure — still unresolved
+
+At source3be507ad040482b2f5a3a16748f76c493fba2de7, CI47061228490 and Security47061228539 passed; native47061229384 passed Linux and failed Windows inside the tooling suite, before hosted candidate acceptance. Windows Cargo/Rust/ACL checks passed; tooling ran108 with one failure and five explicit POSIX skips. test_available_host_runs_downloaded_artifact_without_native_claim reports “CLI help is incomplete” after --help exit0 in a release-binary calibration. The failure did not retain its actual help text. No root cause/fix is claimed yet. A test-first diagnostic change now preserves bounded static help stdout/hash in the failure evidence; acceptance is not weakened, and Windows must execute again. Original failed log/run/artifact evidence is retained.

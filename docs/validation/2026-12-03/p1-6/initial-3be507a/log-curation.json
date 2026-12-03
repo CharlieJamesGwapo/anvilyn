@@ -1,0 +1,5 @@
+{
+  "raw_sha256": "8a8f0adb6322a3b9f88f566ef47d429e7b8f81c8a4ac3c76f979740bc54160ca",
+  "curated_sha256": "101947a901b2a6fb59d6a991abe6bbc5a061f1726fb5432894d8a0e023e94086",
+  "change": "trailing line whitespace/terminal empty lines normalized only; original raw working log retained"
+}

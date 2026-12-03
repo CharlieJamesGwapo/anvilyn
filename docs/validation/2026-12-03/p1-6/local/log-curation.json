@@ -1,0 +1,42 @@
+{
+  "source_revision": "3be507ad040482b2f5a3a16748f76c493fba2de7",
+  "original_git_show_check_exit": 2,
+  "normalizations": [
+    {
+      "path": "docs/validation/2026-12-03/p1-6/local/msrv-tests.log",
+      "raw_sha256": "7a00be544354c00b62f8341c13b2f7a02aba69a585de9dbefe98736fe1055217",
+      "curated_sha256": "2cf3057d99770c43a3e24cd88b62889c319cc764b010a5fae79b1f8486fc6a44",
+      "change": "remove extra terminal empty lines only; raw working logs retained"
+    },
+    {
+      "path": "docs/validation/2026-12-03/p1-6/local/walkthrough-green.log",
+      "raw_sha256": "c290091e198e8a2ec9355fb07754c9dfb26df29ee3e7b39410c94a31c2f36bfe",
+      "curated_sha256": "b49091f24b2ba338e01c7833651b62911d0e09305247d60125be8eee1bac3fd3",
+      "change": "remove extra terminal empty lines only; raw working logs retained"
+    },
+    {
+      "path": "docs/validation/2026-12-03/p1-6/local/preview-green-r2.log",
+      "raw_sha256": "b67273c7d5a14f3e17b0a7e6be07b9da82a4deae59a1c0bf5e1e6741ae5d4a9b",
+      "curated_sha256": "ef12283b98cf332a58f72d2885884c224baf698940fec49488491d2db4d726d3",
+      "change": "remove extra terminal empty lines only; raw working logs retained"
+    },
+    {
+      "path": "docs/validation/2026-12-03/p1-6/local/rust-tests.log",
+      "raw_sha256": "2e82aec3c8efddc0d2cc979504ba38b4220b419c9fd56d4036b2a686ba2fde2e",
+      "curated_sha256": "f79320aa16fdd5207775ea588886b8fe13862462a121d70a28485005b1ebb539",
+      "change": "remove extra terminal empty lines only; raw working logs retained"
+    },
+    {
+      "path": "docs/validation/2026-12-03/p1-6/local/review-product-green.log",
+      "raw_sha256": "545ec175fcc159e4eaecb13757d162e4c3cb36c7b5b3e8f67f14d1a060e0fbf8",
+      "curated_sha256": "672bd56a9ded84806165d150a8bda1508f2f3ed2dc1beddcc24c65cafe46ac30",
+      "change": "remove extra terminal empty lines only; raw working logs retained"
+    },
+    {
+      "path": "docs/validation/2026-12-03/p1-6/local/onboard-green.log",
+      "raw_sha256": "4342aa7888b1dcc70404a5a6cb45d1fc7301f5b7ce28d9482d03b2bca3770192",
+      "curated_sha256": "ad606176afbcf7e372f5fb3d0fc9d69e7bf9baeaa9356f2b80eef800b5bdce62",
+      "change": "remove extra terminal empty lines only; raw working logs retained"
+    }
+  ]
+}

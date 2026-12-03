@@ -1,0 +1,1 @@
+Diagnostic-only validation: Rust140/tooling109, all required local/Cargo/MSRV/strict lint checks exit0. A new failing-help evidence regression failed before bounded stdout retention and passed in the whole suite after. This is observability, not a claimed Windows help fix; initial failed native run remains retained.

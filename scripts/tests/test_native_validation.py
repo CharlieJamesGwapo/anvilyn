@@ -95,6 +95,19 @@ class NativeValidationTests(unittest.TestCase):
             with self.assertRaises(release.ReleaseError):
                 native._validate_onboarding_evidence(wrong, project)
 
+    def test_incomplete_cli_help_retains_actual_bounded_output_before_failure(self):
+        with tempfile.TemporaryDirectory() as d:
+            root = Path(d).resolve()
+            checks, commands = {}, []
+            with self.assertRaises(release.ReleaseError):
+                native._native_cases(Path(sys.executable), root, {}, checks, commands)
+            self.assertEqual(checks["cli_help"]["status"], "failed")
+            self.assertIn("usage", checks["cli_help"]["stdout"].lower())
+            self.assertLessEqual(len(checks["cli_help"]["stdout"]), 8192)
+            self.assertEqual(commands[0]["case"], "help")
+            self.assertEqual(commands[0]["exit_code"], 0)
+            self.assertTrue(Path(commands[0]["stdout_log"]).is_file())
+
     def private_acl(self):
         sid="S-1-5-21-1-2-3-1000"
         return {"owner_sid":sid,"current_user_sid":sid,"protected":True,"rules":[{"sid":sid,"mask":0x001f01ff,"type":"Allow","inherited":False,"inheritance":0,"propagation":0}]}

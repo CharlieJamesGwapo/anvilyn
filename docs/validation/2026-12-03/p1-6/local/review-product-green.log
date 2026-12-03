@@ -19,4 +19,3 @@ test previews_serialize_six_native_schemas_without_changing_project_or_settings 
 test preview_rejects_client_interpolation_in_config_and_executable_paths ... ok
 
 test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.89s
-

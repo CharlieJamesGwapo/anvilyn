@@ -297,8 +297,15 @@ def _native_cases(binary,root,context,checks,commands):
     env={key:os.environ[key] for key in ["PATH","SystemRoot","WINDIR","TEMP","TMP","TMPDIR"] if key in os.environ}
     execute=lambda args,label,success=True:_execute(binary,args,project,env,logs,label,commands,success)
     help_text=execute(["--help"],"help").decode()
-    if "inspect" not in help_text or "mcp" not in help_text:raise release.ReleaseError("execution_failed","CLI help is incomplete")
-    checks["cli_help"]={"status":"passed"}
+    if "inspect" not in help_text or "mcp" not in help_text:
+        # Help is static CLI metadata from a credential-free synthetic invocation.
+        # Retain bounded actual output so platform failures can be diagnosed even
+        # when a caller's temporary test fixture is later cleaned up.
+        checks["cli_help"] = {"status":"failed", "stdout":help_text[:8192],
+                              "stdout_truncated":len(help_text)>8192,
+                              "stdout_sha256":release._sha(help_text.encode())}
+        raise release.ReleaseError("execution_failed","CLI help is incomplete")
+    checks["cli_help"]={"status":"passed", "stdout_sha256":release._sha(help_text.encode())}
     execute(["--json","init"],"init")
     config=project/"anvilyn.toml";original=release._read(config,65536)
     execute(["--json","init"],"init-no-overwrite",False)
