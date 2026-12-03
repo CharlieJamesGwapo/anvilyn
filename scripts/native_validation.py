@@ -18,6 +18,7 @@ except ImportError:
     tomllib = None  # Python3.9/3.10: native syntax check explicitly unavailable.
 
 import release
+from audit_verification import require_report as _require_audit_verification
 
 
 OS_NAMES = {"linux": "linux", "win32": "windows", "darwin": "macos"}
@@ -462,6 +463,7 @@ def _native_cases(binary,root,context,checks,commands):
     checks["audit_permission_rejections"]=_audit_permission_rejections(binary,root,env,logs,commands)
     checks["task_context"]=_context_planning_cases(binary,project,config,restricted,env,logs,commands)
     checks["audit_recovery"]=_audit_recovery_cases(binary,project,config,env,logs,commands)
+    checks["audit_verification"]=_audit_verification_cases(binary,project,config,env,logs,commands)
 
 
 
@@ -490,10 +492,10 @@ def _require_recovery_channels(logs, label):
             raise release.ReleaseError("execution_failed", "Recovery data entered a captured output channel")
 
 
-def _require_recovered_snapshot(original, snapshot, intent_raw, active, output_raw):
+def _require_recovered_snapshot(original, snapshot, intent_raw, active, output_raw, archive_name="recovery-native.jsonl"):
     intent = _strict_recovery_json(intent_raw)
     output = _strict_recovery_json(output_raw)
-    expected = {"schema_version":1,"archive":"recovery-native.jsonl","original_sha256":release._sha(original),
+    expected = {"schema_version":1,"archive":archive_name,"original_sha256":release._sha(original),
                 "original_bytes":len(original),"intent":"verified_snapshot_before_active_reset; completion_not_attested"}
     if (not active.endswith(b"\n") or b"\n" in active[:-1] or len(active) > 4096):
         raise release.ReleaseError("execution_failed", "Recovery record framing is invalid")
@@ -520,6 +522,119 @@ def _require_recovery_inspection(reply, project):
         valid = False
     if not valid:
         raise release.ReleaseError("execution_failed", "Post-recovery MCP inspection did not return expected successful project data")
+
+
+def _verification_source_summary(raw, ordinal, kind):
+    valid = invalid = 0
+    lines = raw.split(b"\n")
+    for index, body in enumerate(lines):
+        if index == len(lines)-1 and not body:
+            break
+        line = body + (b"\n" if index < len(lines)-1 else b"")
+        try:
+            row = _strict_recovery_json(line.decode("utf-8"))
+            correct = (line.endswith(b"\n") and len(line)<=4096 and set(row)=={"timestamp_ms","operation","outcome","duration_ms"}
+                       and all(type(row[k]) is int and 0<=row[k]<2**64 for k in ["timestamp_ms","duration_ms"])
+                       and isinstance(row["operation"],str) and row["operation"] in EXPECTED_TOOLS | {"runtime_start","runtime_stop","audit_recover","unknown","skills_install","skills_inspect","skills_updates"}
+                       and row["outcome"] in ["started","success","denied","invalid","error"])
+        except (release.ReleaseError, UnicodeError):
+            correct = False
+        if correct: valid += 1
+        else: invalid += 1
+    return {"ordinal":ordinal,"kind":kind,"bytes":len(raw),"valid_records":valid,"invalid_records":invalid,"snapshot_integrity":True if kind=="recovery_snapshot" else None}
+
+def _audit_verification_cases(binary, project, config, env, logs, commands):
+    prefix = ["--json", "--config", str(config), "audit", "verify"]
+    directory = project / ".anvilyn"
+    def retained():
+        return {p.name:release._sha(release._read(p,release.MAX_DOCUMENT_BYTES)) for p in directory.iterdir()}
+    def fixture_snapshot(label):
+        original=release._read(directory/"audit.jsonl",release.MAX_DOCUMENT_BYTES)
+        raw=_execute(binary,["--json","--config",str(config),"audit","recover","--archive",label,"--expect-sha256",release._sha(original),"--allow-write"],project,env,logs,"verify-fixture-"+label,commands)
+        _require_recovery_channels(logs,"verify-fixture-"+label)
+        if release._read(logs/("verify-fixture-"+label+".stderr"),65536):
+            raise release.ReleaseError("execution_failed", "Verification fixture recovery emitted stderr")
+        name="recovery-"+label+".jsonl"
+        _require_recovered_snapshot(original,release._read(directory/name,release.MAX_DOCUMENT_BYTES),release._read(directory/("recovery-"+label+".receipt.json"),4096),release._read(directory/"audit.jsonl",release.MAX_DOCUMENT_BYTES),raw,name)
+        return _verification_source_summary(original,0,"recovery_snapshot")
+    first=fixture_snapshot("verify-first")
+    _execute(binary,["--json","--config",str(config),"doctor"],project,env,logs,"verify-fixture-lifecycle",commands)
+    second=fixture_snapshot("verify-second")
+    if first["bytes"]==second["bytes"] or first["valid_records"]==second["valid_records"] or first["invalid_records"] or second["invalid_records"]:
+        raise release.ReleaseError("execution_failed", "Valid verification fixtures are not distinct schema-valid histories")
+    before, configuration = retained(), release._read(config,65536)
+    def execute(args, label, sources, status="verified", requested=None):
+        raw = _execute(binary,args,project,env,logs,label,commands,status == "verified")
+        _require_recovery_channels(logs,label)
+        if commands[-1]["exit_code"] != (0 if status == "verified" else 1) or release._read(logs/(label+".stderr"),65536):
+            raise release.ReleaseError("execution_failed", "Selected audit verification status/channels differ")
+        return _require_audit_verification(raw,sources,status,requested)
+    source = _verification_source_summary
+    active = source(release._read(directory/"audit.jsonl",release.MAX_DOCUMENT_BYTES),1,"active")
+    archive = source(release._read(directory/"recovery-native.jsonl",release.MAX_DOCUMENT_BYTES),2,"recovery_snapshot")
+    if active["invalid_records"] or archive["invalid_records"] != 1:
+        raise release.ReleaseError("execution_failed", "Independent selected-evidence fixture differs")
+    execute(prefix+["--active"],"audit-verify-active",[active])
+    execute(prefix+["--archive","verify-second","--archive","verify-first"],"audit-verify-valid-archives-order",[dict(second,ordinal=1),dict(first,ordinal=2)])
+    execute(prefix+["--active","--archive","verify-first","--archive","verify-second"],"audit-verify-valid-mixed-order",[active,dict(first,ordinal=2),dict(second,ordinal=3)])
+    with (directory/"audit.jsonl").open("r+b") as held:
+        if os.name=="nt":
+            import msvcrt
+            msvcrt.locking(held.fileno(),msvcrt.LK_NBLCK,1)
+        else:
+            import fcntl
+            fcntl.flock(held.fileno(),fcntl.LOCK_EX|fcntl.LOCK_NB)
+        started=time.monotonic()
+        try:
+            execute(prefix+["--active","--archive","verify-first"],"audit-verify-busy",[],"busy",2)
+        finally:
+            held.seek(0)
+            if os.name=="nt":msvcrt.locking(held.fileno(),msvcrt.LK_UNLCK,1)
+            else:fcntl.flock(held.fileno(),fcntl.LOCK_UN)
+        if time.monotonic()-started>5:
+            raise release.ReleaseError("execution_failed", "Verification lock refusal exceeded its native bound")
+    execute(prefix+["--active","--archive","native"],"audit-verify-preserved-corrupt",[active,archive],"invalid_records")
+    execute(prefix+["--archive","native"],"audit-verify-archive-only",[dict(archive,ordinal=1)],"invalid_records")
+    for args,label,count in [([],"empty",0),(["--archive","../NATIVE_RECOVERY_PRIVATE_CANARY"],"unsafe",1),(["--archive","same","--archive","same"],"duplicate",2),(["--active"]+sum((["--archive",f"s{i}"] for i in range(16)),[]),"count",17)]:
+        execute(prefix+args,"audit-verify-"+label,[],"invalid_request",count)
+    execute(prefix+["--active","--archive","absent"],"audit-verify-missing-snapshot",[],"missing",2)
+    receipt=directory/"recovery-native.receipt.json"
+    original_receipt=release._read(receipt,4096)
+    changed=_strict_recovery_json(original_receipt);changed["original_sha256"]="0"*64
+    receipt.write_text(json.dumps(changed),encoding="utf-8")
+    execute(prefix+["--active","--archive","native"],"audit-verify-changed-intent",[],"insecure_or_unavailable",2)
+    # Explicit synthetic fixture setup restores bytes; the command itself must not repair them.
+    if release._read(receipt,4096) != json.dumps(changed).encode():
+        raise release.ReleaseError("execution_failed", "Verification modified a changed intent")
+    receipt.write_bytes(original_receipt)
+    missing=project.parent/"audit-verification-missing";missing.mkdir()
+    missing_config=missing/"anvilyn.toml";missing_config.write_text("[permissions]\ngit_inspect=false\n",encoding="utf-8")
+    execute(["--json","--config",str(missing_config),"audit","verify","--active"],"audit-verify-missing-anchor",[],"missing",1)
+    missing_config.write_text("[permissions]\ncapabilities=[]\n",encoding="utf-8")
+    raw=_execute(binary,["--json","--config",str(missing_config),"audit","verify","--active"],project,env,logs,"audit-verify-grant-denied",commands,False)
+    _require_recovery_channels(logs,"audit-verify-grant-denied")
+    error=_strict_recovery_json(release._read(logs/"audit-verify-grant-denied.stderr",65536))
+    if commands[-1]["exit_code"]!=1 or raw or error!={"error":{"code":"permission_denied","message":"Operation denied by project policy"}} or os.path.lexists(missing/".anvilyn"):
+        raise release.ReleaseError("execution_failed", "Verification bypassed configured access or created missing storage")
+    if retained()!=before or release._read(config,65536)!=configuration:
+        raise release.ReleaseError("execution_failed", "Selected verification changed retained evidence/configuration")
+    session=Session(binary,project,config,env,logs,"post-verification-mcp")
+    try:
+        session.initialize()
+        tools=session.request("tools/list",{})["result"]["tools"]
+        if {tool["name"] for tool in tools}!=EXPECTED_TOOLS:
+            raise release.ReleaseError("execution_failed", "Selected verification changed MCP capability ceiling")
+        refusal = session.request("tools/call",{"name":"audit_verify","arguments":{}}).get("error",{})
+        if refusal.get("code") != -32601 or refusal.get("message") != "Unknown tool":
+            raise release.ReleaseError("execution_failed", "Owner verification did not receive the unknown-tool refusal")
+        session.close(True)
+    finally:
+        session.close()
+    _require_recovery_channels(logs,"post-verification-mcp")
+    return {"status":"passed","explicit_selection":True,"independent_safe_summaries":True,"active_and_archive":True,
+            "valid_snapshots_and_order":True,"actual_shared_lock_refusal":True,
+            "corrupt_preservation_not_schema_success":True,"integrity_and_grant_denials":True,"missing_no_creation":True,
+            "evidence_config_unchanged":True,"both_output_channels_checked":True,"owner_verification_not_exposed_to_mcp":True}
 
 
 def _audit_recovery_cases(binary, project, config, env, logs, commands):

@@ -1,0 +1,10 @@
+{
+  "baseline": "a80255f7ad0cfb82fca5b77f5d15a02cbfa1ea96",
+  "code_and_examples_sha256": "a8caf7f17eb9f184eb4d0ef76f049a07ca919ec0ca21ace91517cec2abf05d7b",
+  "host": "macOS-15.5-arm64-arm-64bit",
+  "architecture": "arm64",
+  "release_binary_sha256": "47fd3f2d6d26d3322d184b7da1f41de382d40ae75690d05a8d0b01de13db0832",
+  "cargo": "cargo 1.100.1 (3acc79c0c 2026-11-05)",
+  "msrv": "1.89.0",
+  "foreign_compilation_is_native_execution": false
+}

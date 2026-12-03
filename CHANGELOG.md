@@ -2,6 +2,12 @@
 
 ## 0.1.0 — unreleased
 
+### P1.9 private offline audit evidence verification
+
+- Add owner `audit verify` with explicit bounded active/recovery selections, real audit grant, existing private read-only handles and one shared lock; no discovery, runtime bootstrap or mutation.
+- Separate strict selected-record validity from local raw snapshot/intent integrity. Reports contain ordinal counts and fixed findings, without labels, paths, digests or record contents; unavailable evidence never yields partial success.
+- Add CLI/storage/schema/privacy/budget/ACL and native downloaded-binary independent verification, plus operating guidance and exact-source acceptance evidence. Native acceptance remains pending until recorded; human/client/release gates remain separate.
+
 ### P1.8 audit health and owner recovery
 
 - Add owner audit health with existing-only private read handles, full bounded metadata-schema validation, capacity/lock/security findings and no automatic mutation.

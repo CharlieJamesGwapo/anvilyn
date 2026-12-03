@@ -9,6 +9,15 @@ pub fn run(config: Option<&Path>, command: &AuditCommand) -> Result<(Value, bool
     let policy = Policy::new(&config)?;
     policy.authorize("audit_recent")?;
     match command {
+        AuditCommand::Verify { active, archive } => {
+            let report = anvilyn_audit::verify(policy.root(), *active, archive);
+            let ready = report.verified;
+            Ok((
+                serde_json::to_value(report)
+                    .map_err(|_| Error::Storage("cannot encode audit verification".into()))?,
+                ready,
+            ))
+        }
         AuditCommand::Health { archive } => {
             let report = anvilyn_audit::health(policy.root(), archive.as_deref());
             let ready = report.ready;

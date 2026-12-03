@@ -197,3 +197,15 @@ P1.7 accepted source `f87f2c457eb320ea2ed8e216c4a770e549a51ec2`: CI 47080133519 
 Guide: docs/CLI_REFERENCE.md P1.8; design/plan: docs/superpowers/{specs/2026-12-03-p1-8-audit-design.md,plans/2026-12-03-p1-8-audit.md}. Report: ANVILYN_P1_8_AUDIT_RESILIENCE_ACCEPTANCE_REPORT.md (native engineering PASS at 96a80bd; final main independently verified in outputs). No automatic cleanup/rollback/ACL repair; post-reset failures can leave active empty/partial with original snapshot retained. No universal power-loss/authenticity guarantee. Human/client/release gates remain pending; no publishing/signing/tags/deploy/settings changes.
 
 P1.8 accepted source `96a80bdb025617115678ed3f847f3d9432d6ca15`: CI 47091117980 success, Security 47091118112 success, Native downloaded-artifact verification 47091127138 success. Actual Linux directory-sync regression, Windows16helper/3storage ACL cases, private raw snapshot/intent hashes/permissions, no-create/denials, resumed MCP/audit and reserved owner non-exposure passed. Human/client/release decisions remain pending; no prohibited action.
+
+## P1.9 — offline selected audit evidence
+
+- [x] Inspect clean a80255f baseline and preserve existing implementation/history; write design/plan/workflow map.
+- [x] Implement explicit private existing-store selection (16 sources,16MiB/source,32MiB total) under one shared bounded lock; reuse existing platform security.
+- [x] Add owner audit verify with real config/grant, strict shared schema and separate snapshot integrity, privacy-bounded ordinal reports and no partial success/mutation.
+- [x] Add Rust/CLI/storage/native harness negative controls and actual Windows snapshot/intent ACL mutation tests.
+- [x] Complete full local205Rust/122tooling,205MSRV/security/lint/notices/extracted-binary validation and one fresh review/fixes (all five findings corrected).
+- [ ] Push accepted implementation, execute exact-source native Linux/Windows plus macOS CI, preserve/fix actual failures and record evidence.
+- [ ] Update accepted report/docs, push final main and independently verify it; export report/quickstart/evidence.
+
+Design/plan: docs/superpowers/specs/2026-12-03-p1-9-evidence-design.md and docs/superpowers/plans/2026-12-03-p1-9-evidence.md. Native engineering acceptance pending. Existing active anchor required even archive-only; copied-file import, authenticity/completeness/chronology/reset proof and release/client approval remain outside this feature. No publishing/signing/tags/deploy/settings changes.

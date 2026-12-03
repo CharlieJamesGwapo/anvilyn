@@ -80,6 +80,15 @@ enum Commands {
 }
 #[derive(Subcommand)]
 enum AuditCommand {
+    /// Verify explicitly selected private history offline without exposing record contents.
+    Verify {
+        /// Include active history; no source is selected by default.
+        #[arg(long)]
+        active: bool,
+        /// Include this recovery label; repeat for multiple snapshots (16 total sources).
+        #[arg(long, allow_hyphen_values = true)]
+        archive: Vec<String>,
+    },
     /// Inspect existing private audit bytes without creating storage or appending events.
     Health {
         #[arg(long, allow_hyphen_values = true)]

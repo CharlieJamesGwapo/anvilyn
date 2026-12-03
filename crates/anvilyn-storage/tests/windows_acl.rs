@@ -159,3 +159,41 @@ fn hardlink_introduced_after_open_blocks_reads_and_writes() {
     assert!(Store::open(root.path()).is_err());
     assert_eq!(std::fs::read(&audit).unwrap(), bytes);
 }
+
+#[test]
+fn selected_snapshot_and_intent_acl_changes_are_rejected_without_repair() {
+    use anvilyn_storage::OwnerStore;
+    for name in ["recovery-selected.jsonl", "recovery-selected.receipt.json"] {
+        let fixture = tempfile::tempdir().unwrap();
+        let root = fixture.path().canonicalize().unwrap();
+        Store::open(&root).unwrap();
+        let mut owner = OwnerStore::open(&root, true).unwrap();
+        let digest = owner.snapshot().unwrap().sha256;
+        owner.recover("selected", &digest, b"{}\n").unwrap();
+        let mut reader = OwnerStore::open(&root, false).unwrap();
+        assert!(reader.selected(false, &["selected".into()]).is_ok());
+        let target = root.join(".anvilyn").join(name);
+        let original = std::fs::read(&target).unwrap();
+        let script = r#"
+[Console]::OutputEncoding=[System.Text.UTF8Encoding]::new($false)
+$ErrorActionPreference='Stop'
+$a=Get-Acl -LiteralPath $env:ANVILYN_TEST_AUDIT
+$sid=[System.Security.Principal.SecurityIdentifier]::new('S-1-1-0')
+$r=[System.Security.AccessControl.FileSystemAccessRule]::new($sid,[System.Security.AccessControl.FileSystemRights]::ReadData,[System.Security.AccessControl.AccessControlType]::Allow)
+$a.AddAccessRule($r)
+Set-Acl -LiteralPath $env:ANVILYN_TEST_AUDIT -AclObject $a
+(Get-Acl -LiteralPath $env:ANVILYN_TEST_AUDIT).Sddl | ConvertTo-Json -Compress
+"#;
+        let changed = powershell(script, &target);
+        assert!(reader.selected(false, &["selected".into()]).is_err());
+        assert!(reader.selected(true, &["selected".into()]).is_err());
+        assert_eq!(std::fs::read(&target).unwrap(), original);
+        assert_eq!(
+            powershell(
+                "$ErrorActionPreference='Stop'; (Get-Acl -LiteralPath $env:ANVILYN_TEST_AUDIT).Sddl | ConvertTo-Json -Compress",
+                &target
+            ),
+            changed
+        );
+    }
+}

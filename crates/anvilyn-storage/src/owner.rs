@@ -9,6 +9,9 @@ use std::{
     path::Path,
 };
 
+pub const MAX_EVIDENCE_SOURCES: usize = 16;
+pub const MAX_EVIDENCE_BYTES: u64 = 32 * 1024 * 1024;
+
 pub struct Snapshot {
     pub bytes: Vec<u8>,
     pub sha256: String,
@@ -122,14 +125,56 @@ impl OwnerStore {
     }
     pub fn snapshot(&mut self) -> io::Result<Snapshot> {
         acquire_lock(&self.file, false)?;
+        let result = self.snapshot_locked();
+        finish(result, FileExt::unlock(&self.file))
+    }
+    fn snapshot_locked(&mut self) -> io::Result<Snapshot> {
+        self.private.verify_active(&self.file)?;
+        let bytes = read(&mut self.file, MAX_LOG_BYTES)?;
+        self.private.verify_active(&self.file)?;
+        Ok(Snapshot {
+            sha256: digest(&bytes),
+            bytes,
+        })
+    }
+    /// Pure selection validation; no discovery, file creation or writable access.
+    pub fn validate_selection(active: bool, labels: &[String]) -> io::Result<()> {
+        let count = labels
+            .len()
+            .checked_add(usize::from(active))
+            .ok_or_else(denied)?;
+        if !(1..=MAX_EVIDENCE_SOURCES).contains(&count) {
+            return Err(denied());
+        }
+        for (i, label) in labels.iter().enumerate() {
+            Self::validate_label(label)?;
+            if labels[..i].contains(label) {
+                return Err(denied());
+            }
+        }
+        Ok(())
+    }
+    /// All-or-error bounded set, active first, under one cooperative shared lock.
+    /// Existing active storage remains the lock/security anchor for archive-only reads.
+    pub fn selected(&mut self, active: bool, labels: &[String]) -> io::Result<Vec<Snapshot>> {
+        Self::validate_selection(active, labels)?;
+        acquire_lock(&self.file, false)?;
         let result = (|| {
             self.private.verify_active(&self.file)?;
-            let bytes = read(&mut self.file, MAX_LOG_BYTES)?;
+            let mut remaining = MAX_EVIDENCE_BYTES;
+            let mut selected = Vec::new();
+            if active {
+                let snapshot = self.snapshot_locked()?;
+                remaining -= snapshot.bytes.len() as u64;
+                selected.push(snapshot);
+            }
+            for label in labels {
+                let snapshot = self.archived_locked(label, remaining.min(MAX_LOG_BYTES))?;
+                remaining -= snapshot.bytes.len() as u64;
+                selected.push(snapshot);
+            }
             self.private.verify_active(&self.file)?;
-            Ok(Snapshot {
-                sha256: digest(&bytes),
-                bytes,
-            })
+            Ok(selected)
         })();
         finish(result, FileExt::unlock(&self.file))
     }
@@ -220,33 +265,33 @@ impl OwnerStore {
             return Err(denied());
         }
         acquire_lock(&self.file, false)?;
-        let result = (|| {
-            self.private.verify_active(&self.file)?;
-            let name = format!("recovery-{label}.jsonl");
-            let receipt_name = format!("recovery-{label}.receipt.json");
-            let mut file = self.private.existing(&name)?;
-            let mut intent = self.private.existing(&receipt_name)?;
-            let receipt: RecoveryReceipt =
-                serde_json::from_slice(&read(&mut intent, 4096)?).map_err(|_| denied())?;
-            let bytes = read(&mut file, MAX_LOG_BYTES)?;
-            let hash = digest(&bytes);
-            if receipt.schema_version != 1
-                || receipt.archive != name
-                || receipt.original_sha256 != hash
-                || receipt.original_bytes != bytes.len() as u64
-                || receipt.intent
-                    != "verified_snapshot_before_active_reset; completion_not_attested"
-            {
-                return Err(denied());
-            }
-            self.private.verify_named(&file, &name)?;
-            self.private.verify_named(&intent, &receipt_name)?;
-            Ok(Snapshot {
-                bytes,
-                sha256: hash,
-            })
-        })();
+        let result = self.archived_locked(label, MAX_LOG_BYTES);
         finish(result, FileExt::unlock(&self.file))
+    }
+    fn archived_locked(&mut self, label: &str, maximum: u64) -> io::Result<Snapshot> {
+        self.private.verify_active(&self.file)?;
+        let name = format!("recovery-{label}.jsonl");
+        let receipt_name = format!("recovery-{label}.receipt.json");
+        let mut file = self.private.existing(&name)?;
+        let mut intent = self.private.existing(&receipt_name)?;
+        let receipt: RecoveryReceipt =
+            serde_json::from_slice(&read(&mut intent, 4096)?).map_err(|_| denied())?;
+        let bytes = read(&mut file, maximum)?;
+        let hash = digest(&bytes);
+        if receipt.schema_version != 1
+            || receipt.archive != name
+            || receipt.original_sha256 != hash
+            || receipt.original_bytes != bytes.len() as u64
+            || receipt.intent != "verified_snapshot_before_active_reset; completion_not_attested"
+        {
+            return Err(denied());
+        }
+        self.private.verify_named(&file, &name)?;
+        self.private.verify_named(&intent, &receipt_name)?;
+        Ok(Snapshot {
+            bytes,
+            sha256: hash,
+        })
     }
 }
 fn finish<T>(result: io::Result<T>, unlock: io::Result<()>) -> io::Result<T> {

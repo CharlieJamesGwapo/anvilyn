@@ -5,7 +5,7 @@ use cap_fs_ext::{DirExt, FollowSymlinks, OpenOptionsFollowExt};
 #[cfg(not(windows))]
 use cap_std::fs::{Dir, DirBuilder, OpenOptions};
 use fs2::FileExt;
-pub use owner::{OwnerStore, RecoveryReceipt, Snapshot};
+pub use owner::{MAX_EVIDENCE_BYTES, MAX_EVIDENCE_SOURCES, OwnerStore, RecoveryReceipt, Snapshot};
 use serde_json::Value;
 use std::{
     fs::File,

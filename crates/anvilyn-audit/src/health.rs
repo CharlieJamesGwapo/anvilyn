@@ -89,16 +89,7 @@ pub fn health(root: &Path, archive: Option<&str>) -> HealthReport {
     report.bytes = Some(bytes.len() as u64);
     report.sha256 = Some(snapshot.sha256);
     report.remaining_bytes = Some(MAX_LOG_BYTES.saturating_sub(bytes.len() as u64));
-    for line in bytes.split_inclusive(|b| *b == b'\n') {
-        let valid = line.last() == Some(&b'\n')
-            && line.len() <= 4096
-            && serde_json::from_slice::<Record>(line).is_ok_and(|r| known(&r.operation));
-        if valid {
-            report.valid_records += 1
-        } else {
-            report.invalid_records += 1
-        }
-    }
+    (report.valid_records, report.invalid_records) = record_counts(bytes);
     if archive.is_some() {
         report.snapshot_integrity = Some(true);
         report.status = "preserved_snapshot";
@@ -157,4 +148,20 @@ pub fn recover(root: &Path, label: &str, expected: &str) -> Result<RecoveryRecei
         .map_err(|_| Error::Storage("recovery record serialization failed".into()))?;
     bytes.push(b'\n');
     OwnerStore::open(root,true).and_then(|mut s|s.recover(label,expected,&bytes)).map_err(|_|Error::Storage("owner recovery failed; retain all snapshot and intent evidence and reassess audit health".into()))
+}
+
+/// Shared strict full-history schema scan; no decoded fields escape this boundary.
+pub(crate) fn record_counts(bytes: &[u8]) -> (usize, usize) {
+    let (mut valid, mut invalid) = (0, 0);
+    for line in bytes.split_inclusive(|b| *b == b'\n') {
+        if line.last() == Some(&b'\n')
+            && line.len() <= 4096
+            && serde_json::from_slice::<Record>(line).is_ok_and(|r| known(&r.operation))
+        {
+            valid += 1;
+        } else {
+            invalid += 1;
+        }
+    }
+    (valid, invalid)
 }

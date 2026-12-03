@@ -40,3 +40,5 @@ Implemented CLI plan/verify selects bounded literal excerpts with line attributi
 ## Selected increment: P1.8 audit resilience
 
 Owner-only audit health and hash/consent-bound snapshot-before-reset recovery are implemented and under source-specific acceptance. History is preserved in private create-only evidence; no automatic deletion, retention purge, permission repair or generic write capability. Next proposed increment P1.9: an offline audit-evidence viewer/verification workflow across specifically selected snapshots and active history, preserving raw-data privacy and explicit authenticity limits. Human release/contact/client/license/publisher decisions remain separate.
+
+P1.9 adds privacy-preserving offline verification of explicitly selected active audit history and recovery snapshots (`audit verify --active --archive LABEL --json`). It reuses private store permissions and bounded locks, never repairs/deletes or grants access, and reports metadata validity separately from local raw preservation. See CLI reference P1.9 and the source-bound P1.9 acceptance report; no authenticity/completeness or public-release approval is implied.

@@ -15,6 +15,45 @@ import native_validation as native
 import release
 
 class NativeValidationTests(unittest.TestCase):
+    def test_verification_counter_matches_lf_utf8_framing_and_invalid_operation_types(self):
+        good=b'{"timestamp_ms":1,\r"operation":"runtime_stop","outcome":"success","duration_ms":0}\n'
+        value=native._verification_source_summary(good,1,"active")
+        self.assertEqual((value["valid_records"],value["invalid_records"]),(1,0))
+        object_operation=b'{"timestamp_ms":1,"operation":{},"outcome":"success","duration_ms":0}\n'
+        value=native._verification_source_summary(object_operation,1,"active")
+        self.assertEqual((value["valid_records"],value["invalid_records"]),(0,1))
+        utf16=good.decode().encode("utf-16")
+        value=native._verification_source_summary(utf16,1,"active")
+        self.assertEqual(value["valid_records"],0)
+        self.assertGreater(value["invalid_records"],0)
+        self.assertEqual(native._verification_source_summary(b"",1,"active")["invalid_records"],0)
+
+    def test_selected_verification_evidence_requires_exact_safe_summary(self):
+        import copy
+        source={"ordinal":1,"kind":"active","bytes":0,"valid_records":0,"invalid_records":0,"snapshot_integrity":None}
+        value={"schema_version":1,"scope":"owner_audit_verification","verified":True,"status":"verified","code":"audit_selected_evidence_verified",
+               "remediation":"Selected records match the metadata schema and selected snapshots match their local intents; authenticity, completeness, chronology and reset completion remain unassessed.",
+               "requested_sources":1,"sources":[source],"all_selected_schema_valid":True,"all_selected_snapshot_integrity_verified":None,
+               "maximum_sources":16,"maximum_source_bytes":16*1024*1024,"maximum_total_bytes":32*1024*1024,"mutation_performed":False,
+               "not_assessed":["record_authenticity","historical_completeness","cross_source_chronology","record_deduplication","reset_completion","unselected_evidence","future_write_success","power_loss_durability","client_connectivity"]}
+        native._require_audit_verification(json.dumps(value).encode(),[source])
+        for change in ["extra", "hash", "label", "boolean_count", "boolean_version", "mutation", "authenticity", "records", "schema", "remediation"]:
+            bad=copy.deepcopy(value)
+            if change=="extra":bad["private_path"]="PRIVATE_CANARY"
+            elif change=="hash":bad["sources"][0]["sha256"]="0"*64
+            elif change=="label":bad["sources"][0]["label"]="private-label"
+            elif change=="boolean_count":bad["sources"][0]["valid_records"]=False
+            elif change=="boolean_version":bad["schema_version"]=True
+            elif change=="mutation":bad["mutation_performed"]=True
+            elif change=="authenticity":bad["not_assessed"].remove("record_authenticity")
+            elif change=="records":bad["sources"][0]["valid_records"]=1
+            elif change=="schema":bad["all_selected_schema_valid"]=False
+            else:bad["remediation"]="PRIVATE_CANARY"
+            with self.subTest(change=change),self.assertRaises(release.ReleaseError):
+                native._require_audit_verification(json.dumps(bad).encode(),[source])
+        duplicate=json.dumps(value).replace('"schema_version": 1','"schema_version": 1, "schema_version": 1').encode()
+        with self.assertRaises(release.ReleaseError):native._require_audit_verification(duplicate,[source])
+
     def test_preview_mutations_are_rejected_without_discarding_evidence(self):
         with tempfile.TemporaryDirectory() as d:
             root = Path(d).resolve()
@@ -341,10 +380,13 @@ class NativeValidationTests(unittest.TestCase):
             value=json.loads(evidence.read_text());self.assertEqual(value["status"],"passed")
             self.assertEqual(value["checks"]["client_preview"]["native_toml_syntax"], "passed" if native.tomllib is not None else "unavailable")
             self.assertEqual(value["checks"]["guided_onboarding"]["actual_audit_records"], 2)
+            for control in ["valid_snapshots_and_order","actual_shared_lock_refusal"]:
+                with self.subTest(control=control):
+                    self.assertIs(value["checks"]["audit_verification"][control],True)
             self.assertEqual(value["execution_kind"],"local_calibration")
             self.assertFalse(value["native_github_execution"])
             self.assertEqual(value["checks"]["audit_permission_rejections"],{"status":"passed","case_count":2,"data_and_security_unchanged":True})
-            for name in ["cli_help","configuration_init","runtime_lifecycle","mcp_discovery","read_only_inspection","permission_denial","filesystem_confinement","portable_path_denials","audit","client_preview","guided_onboarding","task_context","audit_recovery"]:
+            for name in ["cli_help","configuration_init","runtime_lifecycle","mcp_discovery","read_only_inspection","permission_denial","filesystem_confinement","portable_path_denials","audit","client_preview","guided_onboarding","task_context","audit_recovery","audit_verification"]:
                 self.assertEqual(value["checks"][name]["status"],"passed",name)
 
 if __name__=="__main__":unittest.main()

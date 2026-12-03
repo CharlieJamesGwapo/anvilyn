@@ -1,10 +1,12 @@
 //! Metadata-only invocation audit. Arguments, content and environment are never accepted.
 mod health;
+mod verification;
 use anvilyn_core::{Error, Result};
 pub use health::{HealthReport, health, recover};
 use serde::{Deserialize, Serialize};
 use serde_json::Value;
 use std::path::Path;
+pub use verification::{SourceVerification, VerificationReport, verify};
 
 #[derive(Debug, Clone, Copy, Serialize, PartialEq)]
 #[serde(rename_all = "snake_case")]
