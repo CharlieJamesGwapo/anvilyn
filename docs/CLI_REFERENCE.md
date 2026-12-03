@@ -35,6 +35,6 @@ The local Doctor implementation adds schema_version1, findings, summary, selecte
 
 `anvilyn policy simulate workflow.json --json` evaluates a confined relative JSON capability-request file without runtime/audit/tool/MCP execution. `-` uses bounded stdin, including when file_read=false. A real valid --config or ./anvilyn.toml is required; no default grants are inferred. Exit0 means all simulated capability gates allowed; exit1 means denial or invalid config/input (report on stdout only for completed simulation); CLI usage errors remain2. Approval engine is not implemented, and approval-required count0 does not authorize unsupported operations. See [format, constraints and semantics](POLICY_SIMULATION.md) and the [tested example](../examples/policy-simulation/README.md).
 
-## P1.3 verification boundary
+## P1.3 native verification boundary
 
-Doctor and policy simulate retain their documented schemas/exits. This continuation changes validation documentation, not commands, grants or runtime behavior. Local Mac suites and optimized-binary contracts ran; current-source Linux/Windows execution is BLOCKED. CLI --json report parsing alone is never proof of successful exit, actual authorization, an approval or a connected client. Source hashes and PASS/FAIL/BLOCKED matrices: ../ANVILYN_P1_3_NATIVE_SECURITY_ACCEPTANCE_REPORT.md.
+Doctor and policy simulate retain their schemas/exits. Actual Linux/Windows/Mac suites and downloaded Linux/Windows binaries passed atc38cb76; no command/grant/runtime/workflow change was needed. A parsed report is still not a grant, approval, connected client or proof of real invocation success. Exact source-scoped evidence and limitations: ../ANVILYN_P1_3_NATIVE_SECURITY_ACCEPTANCE_REPORT.md.

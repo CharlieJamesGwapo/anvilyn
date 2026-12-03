@@ -86,6 +86,6 @@ After `anvilyn init`, run `anvilyn doctor --json`. Review each finding's status,
 
 After init → doctor → the read-only example → security inspection, use the [policy simulation example](../examples/policy-simulation/README.md) to check a bounded request list without execution or additional audit writes. It needs no provider or MCP client and never changes configuration. See [troubleshooting](TROUBLESHOOTING.md) for missing config, stdin, bounds and denial results.
 
-## P1.3 onboarding validation status
+## P1.3 native onboarding validation status
 
-The real Doctor and policy-simulation example files reran successfully on the local Mac. These are source-built/local-executable observations, not evidence of a newly downloaded Linux/Windows release. Current-source native acceptance and public release gates remain open. A source inventory or checksum identifies bytes; it does not establish publisher authenticity or signing. See ../ANVILYN_P1_3_NATIVE_SECURITY_ACCEPTANCE_REPORT.md before broadening platform claims.
+Real Doctor/simulation examples passed on native Linux/Windows/Mac atc38cb76. Hosted Linux/Windows additionally downloaded exact validation artifacts and verified extracted startup/config/MCP/privacy/denials/shutdown. These are CI candidate observations, not a public release or signing claim. Publisher authenticity and human release gates remain separate from source/hash integrity. See ../ANVILYN_P1_3_NATIVE_SECURITY_ACCEPTANCE_REPORT.md.

@@ -46,6 +46,6 @@ See the [tested walkthrough](../examples/doctor/README.md), [configuration guide
 
 The application performs no explicit network requests. Configuration/root/PATH checks are filesystem operations: owner-selected network shares or mounted filesystems can still cause OS network access. Use local roots and trusted local PATH entries when offline operation is required. GitHub governance/advisory validation performed by a maintainer is separate from Doctor and is not run by this command.
 
-## P1.3 acceptance scope
+## P1.3 native acceptance scope
 
-Fresh local validation includes actual optimized-binary PASS/WARN/FAIL reports, unique finding ids, status/severity/counter consistency, nonempty explanation/remediation, explicit not_assessed checks, redaction and unchanged configuration. Existing corruption/insecure-store/shutdown-capacity regressions also reran. Missing optional Git on Windows and the unsupported-backend branch have no new native execution evidence here; they are not reported as passed checks. The backend finding describes compiled selection, not platform certification. Current-source Linux/Windows acceptance remains BLOCKED; see ../ANVILYN_P1_3_NATIVE_SECURITY_ACCEPTANCE_REPORT.md.
+Atc38cb76, actual Linux/Windows workspace and extracted-binary checks passed. Native process/API cases cover structured codes/severity, safe failure/remediation, unchanged configuration, audit corruption/permission refusal and shutdown capacity. Windows missing optional Git WARN/exit0 was actually executed. Unsupported-backend execution remains unverified, and not_assessed integrations remain unclaimed. Normal lifecycle audit writes are intentional; no repairs/grants were added. Exact source/runner/counts: ../ANVILYN_P1_3_NATIVE_SECURITY_ACCEPTANCE_REPORT.md.

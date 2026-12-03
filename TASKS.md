@@ -184,14 +184,14 @@ Next recommended task: close human release gates, then structured doctor finding
 - [x] Observe four initial failing process tests, then implement structured safe findings with compatible success fields/errors.
 - [x] Cover configuration escalation/bounds, policy failure, no premature audit creation, corrupt/insecure history, shutdown capacity failure, no Git execution/secret echo and a runnable example.
 - [x] Complete local full/MSRV/target checks, audits, documentation and fresh read-only review; record exact evidence in ANVILYN_PLATFORM_ENGINEERING_REPORT.md.
-- [ ] Native current-source Linux/Windows execution: BLOCKED by unavailable local environments and explicit no-push/no-distribution restriction.
-- [ ] Future stages: policy simulation, permission graph, security diff, replay, gateway and execution/provider budgets remain deferred until their prerequisites exist.
+- [x] Native P1.1/P1.2 execution subsequently authorized and passed atc38cb76; exact evidence in the P1.3 report.
+- [ ] Future stages: permission graph, security diff, replay, gateway and execution/provider budgets remain deferred; bounded simulation was implemented in P1.2.
 
-Latest restrictions supersede earlier push authority. All current changes stay local/uncommitted; no remote settings or security controls are changed.
+At this historical local checkpoint, the restrictions superseded earlier push authority. Later explicit owner approval resumed source commits/pushes and native CI; no remote settings or security controls changed.
 
 Local macOS results:104 Rust tests, zero ignored;77 tooling tests, zero skipped; formatting, workspace/all-target checks, strict Clippy, optimized build and Rust1.89 checks/tests passed. Linux GNU and Windows GNU/MSVC checks are compile-only; Windows MSVC strict Clippy passed. Actionlint and strict cargo-audit0.23.0 passed with zero vulnerabilities/warnings/ignored advisories. Notice inventory covers158 registry packages but retains two winapi GNU text gaps; readiness exits1 for private reporting, branch controls and those gaps. Historical hosted runs at9450d4f do not validate this uncommitted Doctor implementation. Next: authorized native validation of this exact source, then bounded nonexecuting policy simulation design.
 
-## P1.2 — bounded simulation implemented; native acceptance BLOCKED
+## P1.2 — bounded simulation and later native acceptance complete
 
 - [x] Preserve exact starting dirty tree/HEAD/index, review Doctor/report/examples/workflows and rerun available Mac baseline before feature edits (104 Rust/77 tooling passed).
 - [x] Inspect legitimate native routes: no listed native/VM tool or matching installed application found; GitHub self-hosted runners0. Read-only historical base runs succeeded; source upload remains prohibited.
@@ -200,10 +200,10 @@ Local macOS results:104 Rust tests, zero ignored;77 tooling tests, zero skipped;
 - [x] Add API/process bounds, malformed/conflicting policy, unknown/unsupported approval, read-only/no-execution/no-network, actual example, redaction, exit/serialization, FIFO/link/confinement tests.
 - [x] Fresh review found positional arrays accepted by derived structs; independent root/step regression tests failed before object-only parsing fixed both. No duplicate-field or security restriction was weakened.
 - [x] Finish source-bound post-review validation/report:124 Rust/zero ignored,77 tooling/zero skipped, full checks/MSRV/release/target compilation/Actionlint/strict audit passed locally; native-only cases explicitly unverified.
-- [ ] Native Linux/Windows execution of current source: BLOCKED. No external source upload/CI dispatch is authorized, and no local route was identified.
+- [x] Native Linux/Windows execution of the preserved implementation passed atc38cb76 after explicit source-upload/native-CI authorization.
 - [ ] Public-release readiness remains blocked on actual reporting/branch/notice and human review decisions; no administrative change is authorized.
 
-## P1.3 — local checks complete; native security acceptance BLOCKED
+## P1.3 — engineering/native acceptance complete; human release gates open
 
 - [x] Inspect current main/HEAD/diff and preserve all33 starting modified/untracked paths; capture exact source inventory/modes/link identities and prior-report comparisons.
 - [x] Confirm all180 P1.2 inventory files still match; audit Doctor/simulation/shared policy, STDIO/error/audit/redaction behavior without rewriting components.
@@ -211,14 +211,18 @@ Local macOS results:104 Rust tests, zero ignored;77 tooling tests, zero skipped;
 - [x] Run fresh advisory database audit, metadata/notice inventory and read-only maintainer snapshot; report actual findings without waivers.
 - [x] Run additional optimized-binary finding/severity/remediation/unassessed-check and simulation JSON/exit/redaction/no-write contract cases, separate from Rust test counts.
 - [x] Correct stale authorization in workflow documentation and update policy/CLI/security/architecture/onboarding acceptance limits; preserve existing workflow implementations.
-- [ ] Native Linux execution of exact P1.1/P1.2 source: BLOCKED. No usable local route/self-hosted runner was found, and external source uploads are prohibited.
-- [ ] Native Windows Doctor/simulation/CLI/tooling/ACL/storage and downloaded-binary execution: BLOCKED for the same reason. Cross-compilation is not acceptance.
+- [x] Native Linux execution atc38cb76 passed:123 Rust/0 ignored,77 tooling/0 skipped and downloaded/extracted binary acceptance.
+- [x] Native Windows execution atc38cb76 passed:115 Rust/0 ignored,77 tooling run/5 POSIX skips, helper13/storage3, Doctor/simulation and downloaded binary checks.
 - [ ] Resolve existing reporting/branch/notice and human release gates under separate appropriate authorization; no settings or approval state changed.
 
 Local counts:124 Rust tests/zero ignored per toolchain,77 tooling tests/zero skipped, nine additional optimized-binary contract cases. Strict audit has zero advisories/warnings/ignores; readiness exits1 for unchanged reporting/branch/notice blockers. No product code or dependency changed.
 
-P1.3 is incomplete. Exact source hashes, real counts/commands/exits and PASS/FAIL/BLOCKED matrices are in ANVILYN_P1_3_NATIVE_SECURITY_ACCEPTANCE_REPORT.md. Recommended next work is authorized native acceptance of this frozen implementation before adding another feature; proposed P1.4 should close native and maintainer evidence gates, not imply P1.3 already passed.
+The earlier local checkpoint was incomplete. Following renewed authorization, P1.3 native engineering gates passed atc38cb76; exact source hashes/commands/counts and remaining human gates are in ANVILYN_P1_3_NATIVE_SECURITY_ACCEPTANCE_REPORT.md. P1.4 should close maintainer/legal/client acceptance gates before new execution features.
 
 ## P1.3 native execution authorization resumed
 
 The owner now authorizes source commits/pushes to main, native Linux/Windows CI and failure fixes. This supersedes earlier local-only restrictions. Existing source is preserved. Publication, signing, tags, deployment and security-setting changes remain prohibited. Native acceptance is pending actual exact-source CI/security/downloaded-binary results in ANVILYN_P1_3_NATIVE_SECURITY_ACCEPTANCE_REPORT.md. No earlier blocked status is silently presented as a pass.
+
+## P1.3 exact-source hosted acceptance
+
+Accepted implementation: c38cb76c4b63ac017c1bb345848b1b13fd337b35. CI47024987582, Security47024987438 and native47024990462 passed. Mac124/Linux123/Windows115 Rust tests, zero ignored; tooling77 run per platform, zero Unix/five explicit POSIX-only Windows skips. Native helper13/storage3 and strict current advisory audit passed. Both downloaded source-clean candidates passed integrity/startup/CLI/config/MCP/denial/confinement/symlink/audit/privacy/EOF checks. No implementation/workflow failure needed a fix; no gate waived. Public-release readiness still fails on reporting/branch/two notice gaps and human approvals. No publishing/signing/tag/deployment/settings change. The following evidence commit changes documentation only and is verified separately.

@@ -1,0 +1,1300 @@
+{
+  "schema_version": 1,
+  "base_commit": "c38cb76c4b63ac017c1bb345848b1b13fd337b35",
+  "branch": "main",
+  "git_status": "",
+  "index_empty": true,
+  "scope": "all tracked and nonignored untracked files; Git-style modes; symlinks hash link text without following; excludes ignored work/outputs",
+  "inventory_sha256": "0f4a6b8bcdf43e898ebf78b37218533b03ba22a440c6e5e68140a4e52cd677c1",
+  "code_and_examples_sha256": "bc9dca2ffb3c9b22ad4847be3778b4b1b9e3905a615892e2183d2ad184e5845c",
+  "files": [
+    {
+      "path": ".gitattributes",
+      "kind": "file",
+      "mode": "100644",
+      "bytes": 241,
+      "sha256": "d8a0a058cf61b79108d673e67e04b7c045428a0c8fdd3b0fd17542be96654156"
+    },
+    {
+      "path": ".github/FUNDING.yml",
+      "kind": "file",
+      "mode": "100644",
+      "bytes": 229,
+      "sha256": "ed9eb1750a2f599f5f566d4ff8f5310cae5c5b9190cc752c7da873ed9b237d01"
+    },
+    {
+      "path": ".github/ISSUE_TEMPLATE/bug_report.yml",
+      "kind": "file",
+      "mode": "100644",
+      "bytes": 1097,
+      "sha256": "645d8e0796eed6d83092ca65c30b02fba7c5aa6a65c9f140d2959a4dd4684805"
+    },
+    {
+      "path": ".github/ISSUE_TEMPLATE/config.yml",
+      "kind": "file",
+      "mode": "100644",
+      "bytes": 28,
+      "sha256": "1f103c6a9dd07cd13a9a6f17ace6b813f47747eb9cb7e00488cb2073caaf91bb"
+    },
+    {
+      "path": ".github/ISSUE_TEMPLATE/feature_request.yml",
+      "kind": "file",
+      "mode": "100644",
+      "bytes": 778,
+      "sha256": "52bc061147700f539e1402142e6612f77d71fea9bef10987d24ec293934516dc"
+    },
+    {
+      "path": ".github/PULL_REQUEST_TEMPLATE.md",
+      "kind": "file",
+      "mode": "100644",
+      "bytes": 708,
+      "sha256": "131f6f09846ae83900b80c7207a175c6f1ab9c1d4ca2a81a4183c874cd7c0b6b"
+    },
+    {
+      "path": ".github/workflows/ci.yml",
+      "kind": "file",
+      "mode": "100644",
+      "bytes": 2150,
+      "sha256": "adf414f805141d841f9c1d03828398f6aa085a34c1252d2eb435a2e099002164"
+    },
+    {
+      "path": ".github/workflows/native-platforms.yml",
+      "kind": "file",
+      "mode": "100644",
+      "bytes": 5021,
+      "sha256": "ba21ceaea987100d7a6f8476d58489572d5096f8df91b538e35974511c162a0c"
+    },
+    {
+      "path": ".github/workflows/release.yml",
+      "kind": "file",
+      "mode": "100644",
+      "bytes": 2412,
+      "sha256": "d1d9580e4bbf944139be572bfd0528b296e4e5906d44d5d2056926bfed235bf2"
+    },
+    {
+      "path": ".github/workflows/security.yml",
+      "kind": "file",
+      "mode": "100644",
+      "bytes": 3625,
+      "sha256": "522b0fcefa6e4115f8de7c6b784a65273b3a28037080b899baca61667b9bb4dd"
+    },
+    {
+      "path": ".gitignore",
+      "kind": "file",
+      "mode": "100644",
+      "bytes": 79,
+      "sha256": "9a089669d915f9d3ef0276d21bb3ae6a8c3802807bd96ae5f6c0112bc2c71795"
+    },
+    {
+      "path": "ANVILYN_MILESTONE_8C_VALIDATION_REPORT.md",
+      "kind": "file",
+      "mode": "100644",
+      "bytes": 14703,
+      "sha256": "0a52a055b7ace35f7c720ee5a5bc302c7df9fb84af1e2be1348231e5862de3ee"
+    },
+    {
+      "path": "ANVILYN_NATIVE_PLATFORM_VALIDATION_REPORT.md",
+      "kind": "file",
+      "mode": "100644",
+      "bytes": 16838,
+      "sha256": "b65663a483187d865e5a4adb0b94078c19f618efb84b8d51c1ac577d8d665a05"
+    },
+    {
+      "path": "ANVILYN_NEXT_GENERATION_RELEASE_PLAN.md",
+      "kind": "file",
+      "mode": "100644",
+      "bytes": 32012,
+      "sha256": "76e3b50aab33a2e64cf3abe4ff158f7cf6abc500aaee2d09930d206551bd6fdf"
+    },
+    {
+      "path": "ANVILYN_OPEN_SOURCE_EXCELLENCE_ROADMAP.md",
+      "kind": "file",
+      "mode": "100644",
+      "bytes": 58920,
+      "sha256": "6340f97dc3ff19dfba50509768e19d48cb7c4c2bd94cc83b10cc9dafbb480380"
+    },
+    {
+      "path": "ANVILYN_P1_2_NATIVE_VALIDATION_POLICY_SIMULATION_REPORT.md",
+      "kind": "file",
+      "mode": "100644",
+      "bytes": 22901,
+      "sha256": "0fb37782584b4fa8555aeed361488f54d8cf74f318efd62fdcf985405e08aaf6"
+    },
+    {
+      "path": "ANVILYN_P1_3_NATIVE_SECURITY_ACCEPTANCE_REPORT.md",
+      "kind": "file",
+      "mode": "100644",
+      "bytes": 1296,
+      "sha256": "a24711b8d6398a0fb8da9bdd2331bfefa97336f41ed05da44e6b771e82df1876"
+    },
+    {
+      "path": "ANVILYN_PLATFORM_ENGINEERING_REPORT.md",
+      "kind": "file",
+      "mode": "100644",
+      "bytes": 20954,
+      "sha256": "72514fbd09c6ad3775eb6a44678acf0487e4a46941c897ae60d5f1288ed2e1ab"
+    },
+    {
+      "path": "AUTHORS.md",
+      "kind": "file",
+      "mode": "100644",
+      "bytes": 773,
+      "sha256": "217bbbc79a547e5f333c29c40cc874cdc802c8e1ccceaa1cd240df80b77d6222"
+    },
+    {
+      "path": "CHANGELOG.md",
+      "kind": "file",
+      "mode": "100644",
+      "bytes": 9791,
+      "sha256": "51ef512cfcae5e858b49100113f807f3d6d8e0a0f31536a61d845cfa4c0bf9cf"
+    },
+    {
+      "path": "CODE_OF_CONDUCT.md",
+      "kind": "file",
+      "mode": "100644",
+      "bytes": 1336,
+      "sha256": "58057dd4f9fe5ab830928d2f0de15f1c425e649b99ce3c18e0d9ff71ff4448e1"
+    },
+    {
+      "path": "CONTRIBUTING.md",
+      "kind": "file",
+      "mode": "100644",
+      "bytes": 3425,
+      "sha256": "6c75f571762f2c38c533176d7b69b58530f471d0d86320012e58092cdb9b89f0"
+    },
+    {
+      "path": "Cargo.lock",
+      "kind": "file",
+      "mode": "100644",
+      "bytes": 39104,
+      "sha256": "3eaa2839a3c876854197ecb9eecba9862f17be96eab2b213dba1d9025efe7b1c"
+    },
+    {
+      "path": "Cargo.toml",
+      "kind": "file",
+      "mode": "100644",
+      "bytes": 1444,
+      "sha256": "77a98b31663ee39dd208fea70b7d5b36c8abd8df4962a6a16e50f1ea49b7de10"
+    },
+    {
+      "path": "GOVERNANCE.md",
+      "kind": "file",
+      "mode": "100644",
+      "bytes": 3336,
+      "sha256": "6342f90aabb2db1806f12a66ff292660e7ff27a8bb00d0a8a0238c0844165c1c"
+    },
+    {
+      "path": "IMPLEMENTATION_PLAN.md",
+      "kind": "file",
+      "mode": "100644",
+      "bytes": 16016,
+      "sha256": "77c30efcd09e9f4ec638b5108d6ba6bdb8ce03a12e312a29acafc0c955d4d861"
+    },
+    {
+      "path": "LICENSE",
+      "kind": "file",
+      "mode": "100644",
+      "bytes": 1077,
+      "sha256": "3f89607cec6415630d781a88b4f850d66771347c9d272163a5c29c97e19c0edb"
+    },
+    {
+      "path": "MAINTAINERS.md",
+      "kind": "file",
+      "mode": "100644",
+      "bytes": 2513,
+      "sha256": "83738493c739f5e8219a97a7be661dc9a60980082aebd88845d2dc2da137b621"
+    },
+    {
+      "path": "README.md",
+      "kind": "file",
+      "mode": "100644",
+      "bytes": 9410,
+      "sha256": "ee77fe4df5943d41eb072bfcd6cf56cd80f7c71741d9ecaa0749174ecd9e5280"
+    },
+    {
+      "path": "ROADMAP.md",
+      "kind": "file",
+      "mode": "100644",
+      "bytes": 1991,
+      "sha256": "1f27664f1923a19a1bbf7f2ba0dc37ed16e106f07c9ae19d972c192a2858cf83"
+    },
+    {
+      "path": "SECURITY.md",
+      "kind": "file",
+      "mode": "100644",
+      "bytes": 2947,
+      "sha256": "fef98c4f8db3732129b0b3be429c3a380d88527015f0d251dfd7fbe034714bb4"
+    },
+    {
+      "path": "TASKS.md",
+      "kind": "file",
+      "mode": "100644",
+      "bytes": 26945,
+      "sha256": "17a0293edb2f2f50c63d7dc9890e03ba7ac07de8ce68bca951cfc8d2e5863977"
+    },
+    {
+      "path": "THIRD_PARTY_LICENSES.md",
+      "kind": "file",
+      "mode": "100644",
+      "bytes": 1359,
+      "sha256": "075d4c0958c9c24a462d537c06a5d07203e5fe74ed8d226687cebad7fe9176df"
+    },
+    {
+      "path": "THIRD_PARTY_NOTICES.txt",
+      "kind": "file",
+      "mode": "100644",
+      "bytes": 298983,
+      "sha256": "295568fed178c20d5b8e17e152b6a1eba833cd019718987024cab68e01683ee0"
+    },
+    {
+      "path": "THREAT_MODEL.md",
+      "kind": "file",
+      "mode": "100644",
+      "bytes": 3378,
+      "sha256": "60f07539dc23ec44757784252f405cdd7457d52045a229df24471ee858958fb0"
+    },
+    {
+      "path": "crates/anvilyn-audit/Cargo.toml",
+      "kind": "file",
+      "mode": "100644",
+      "bytes": 410,
+      "sha256": "9161960c8e30687dd83e46a6806ca8af7752385066db8a07bed70e45051b8919"
+    },
+    {
+      "path": "crates/anvilyn-audit/src/lib.rs",
+      "kind": "file",
+      "mode": "100644",
+      "bytes": 4206,
+      "sha256": "e3ff66eb2312a38a756de7abb86ea501b16a297103e0578f8943bec5f1d16d15"
+    },
+    {
+      "path": "crates/anvilyn-cli/Cargo.toml",
+      "kind": "file",
+      "mode": "100644",
+      "bytes": 730,
+      "sha256": "4dffa6db612bdbf543a56c96a4c339459f0b88fec508efb253873ee89d7d14ef"
+    },
+    {
+      "path": "crates/anvilyn-cli/src/doctor.rs",
+      "kind": "file",
+      "mode": "100644",
+      "bytes": 13163,
+      "sha256": "6d70a385e9ffd49b4c4f9cab564b99d88ba1ed9edf6d1b3ea63a7542558e4f99"
+    },
+    {
+      "path": "crates/anvilyn-cli/src/main.rs",
+      "kind": "file",
+      "mode": "100644",
+      "bytes": 13897,
+      "sha256": "7b0de1833d0989e431581e7871c68ef1ed8ac9ba0139c876561d77f463842f1e"
+    },
+    {
+      "path": "crates/anvilyn-cli/src/simulation.rs",
+      "kind": "file",
+      "mode": "100644",
+      "bytes": 1317,
+      "sha256": "e0294bf09cf85a1847241d92299fea637db9bbd2d1b70564e21aa91f1d28f0a8"
+    },
+    {
+      "path": "crates/anvilyn-cli/tests/cli.rs",
+      "kind": "file",
+      "mode": "100644",
+      "bytes": 17874,
+      "sha256": "f280b1fc334e050bf4de6e377d8ce0fc9bf67819b8a6a0d3cf686a7316b7bdd6"
+    },
+    {
+      "path": "crates/anvilyn-cli/tests/doctor.rs",
+      "kind": "file",
+      "mode": "100644",
+      "bytes": 12840,
+      "sha256": "693b214d7410e64d59d646a2b2f1ca1ac9dd70bf418d01b376eb4afce8228062"
+    },
+    {
+      "path": "crates/anvilyn-cli/tests/simulation.rs",
+      "kind": "file",
+      "mode": "100644",
+      "bytes": 16962,
+      "sha256": "05a779a537cdef87701daa662451dd6b45d9c5cc140948d99a2ec3dd80099322"
+    },
+    {
+      "path": "crates/anvilyn-context/Cargo.toml",
+      "kind": "file",
+      "mode": "100644",
+      "bytes": 509,
+      "sha256": "414772d91991451e689d9e32e9b16097173e737ccaccaff91822ea6ebacffceb"
+    },
+    {
+      "path": "crates/anvilyn-context/src/git.rs",
+      "kind": "file",
+      "mode": "100644",
+      "bytes": 13342,
+      "sha256": "f378e000f5d8e59643e83f5ad9bd666b0890e47ad8eacb7cf2f107eb5f20a804"
+    },
+    {
+      "path": "crates/anvilyn-context/src/lib.rs",
+      "kind": "file",
+      "mode": "100644",
+      "bytes": 1076,
+      "sha256": "8ad948bd8f0f1b3286fefbad998364547d6af263fecf431b5d64ebdfa967e307"
+    },
+    {
+      "path": "crates/anvilyn-context/src/manifests.rs",
+      "kind": "file",
+      "mode": "100644",
+      "bytes": 3421,
+      "sha256": "8ef26ca2a5f3699e689396e8b0e8b14791b916d10d2e0d0b4970fc8e0e530f4c"
+    },
+    {
+      "path": "crates/anvilyn-context/src/traversal.rs",
+      "kind": "file",
+      "mode": "100644",
+      "bytes": 4814,
+      "sha256": "15428c62f784e8ea8e6b06b2dc2d3592745844b0f1e6cf38d70ff21e16d114fb"
+    },
+    {
+      "path": "crates/anvilyn-context/tests/context.rs",
+      "kind": "file",
+      "mode": "100644",
+      "bytes": 12444,
+      "sha256": "a5a85e2d620e636fe279cacf25af4b69815707ecb4f7d91eb5ff3e9cf9d453c2"
+    },
+    {
+      "path": "crates/anvilyn-core/Cargo.toml",
+      "kind": "file",
+      "mode": "100644",
+      "bytes": 420,
+      "sha256": "57d1079cc401794ffa6dfd436ecce5e5c52a1879fec93a96f08409072eebeb06"
+    },
+    {
+      "path": "crates/anvilyn-core/src/config.rs",
+      "kind": "file",
+      "mode": "100644",
+      "bytes": 9313,
+      "sha256": "5d13b3e25c599ff9e97902a2222d62e1c8e6a3bc430bbf73c96463d0a3f758d3"
+    },
+    {
+      "path": "crates/anvilyn-core/src/executables.rs",
+      "kind": "file",
+      "mode": "100644",
+      "bytes": 3905,
+      "sha256": "884ce0ad81d9f366317d2c3cbed9ff02d09a16748e2ee200b0dc3e0e9c9e698c"
+    },
+    {
+      "path": "crates/anvilyn-core/src/lib.rs",
+      "kind": "file",
+      "mode": "100644",
+      "bytes": 2100,
+      "sha256": "55341771ca8ab85da8c434a7866b4102f04b3a521ea03f1ea9ff6905ab60b5db"
+    },
+    {
+      "path": "crates/anvilyn-core/src/lifecycle.rs",
+      "kind": "file",
+      "mode": "100644",
+      "bytes": 1229,
+      "sha256": "3367966e9eb08842619abba0ea2a0df6b24d6f8097e96716c3c7c79323584bc3"
+    },
+    {
+      "path": "crates/anvilyn-core/tests/configuration.rs",
+      "kind": "file",
+      "mode": "100644",
+      "bytes": 3735,
+      "sha256": "a2040e93c3207651dbf2e70a836adf80d0cdf0f56ef883fbe8fe8b526a9523a2"
+    },
+    {
+      "path": "crates/anvilyn-mcp/Cargo.toml",
+      "kind": "file",
+      "mode": "100644",
+      "bytes": 599,
+      "sha256": "f9dcb1e06cf9672d99ba73ddf1c7cf0368d058cbb0c353e26646c5d4f6d4f5da"
+    },
+    {
+      "path": "crates/anvilyn-mcp/src/inputs.rs",
+      "kind": "file",
+      "mode": "100644",
+      "bytes": 1097,
+      "sha256": "64362547bde99b5b2a417cf4c840bef5aae2a4991c199ff980259dee3afbe573"
+    },
+    {
+      "path": "crates/anvilyn-mcp/src/lib.rs",
+      "kind": "file",
+      "mode": "100644",
+      "bytes": 203,
+      "sha256": "8b2f7769ed862d5f2f67b17bcf414baea44098c597d6a19afc0621290b22323d"
+    },
+    {
+      "path": "crates/anvilyn-mcp/src/runtime.rs",
+      "kind": "file",
+      "mode": "100644",
+      "bytes": 5366,
+      "sha256": "fb365a2078d5f232e44e7507110b61235fd05f233e80e88938fc7fd6c195d328"
+    },
+    {
+      "path": "crates/anvilyn-mcp/src/server.rs",
+      "kind": "file",
+      "mode": "100644",
+      "bytes": 8225,
+      "sha256": "45823aca054022aaccb2af017ebbc3ea46ec3cca7266c61fc1dd565f7052d813"
+    },
+    {
+      "path": "crates/anvilyn-mcp/tests/runtime.rs",
+      "kind": "file",
+      "mode": "100644",
+      "bytes": 3541,
+      "sha256": "58422613330bb868210e62e60dadf729d25fe01b89f6103965e527a48de331a1"
+    },
+    {
+      "path": "crates/anvilyn-policy/Cargo.toml",
+      "kind": "file",
+      "mode": "100644",
+      "bytes": 428,
+      "sha256": "b40a00b432e130598177f215eed72f73ee8caf7949edaeb7174199e7bd689594"
+    },
+    {
+      "path": "crates/anvilyn-policy/examples/explain.rs",
+      "kind": "file",
+      "mode": "100644",
+      "bytes": 475,
+      "sha256": "0688d98e15505ddae4061137350f196d313c6e12b4de09b17395dc2a44987caf"
+    },
+    {
+      "path": "crates/anvilyn-policy/src/lib.rs",
+      "kind": "file",
+      "mode": "100644",
+      "bytes": 12756,
+      "sha256": "5efda37561048e92859e3266da99e554acd995a65173eec4e0940d281b8a4206"
+    },
+    {
+      "path": "crates/anvilyn-policy/src/simulation.rs",
+      "kind": "file",
+      "mode": "100644",
+      "bytes": 8027,
+      "sha256": "dd202b60b2734233072367b8f075cf86e061c92e8689de416a20aba316e13e72"
+    },
+    {
+      "path": "crates/anvilyn-policy/tests/confinement.rs",
+      "kind": "file",
+      "mode": "100644",
+      "bytes": 6840,
+      "sha256": "36c015f2309934c94d84cfa1c98d081c2533871cde04269de6282cf998da4bd5"
+    },
+    {
+      "path": "crates/anvilyn-policy/tests/explanations.rs",
+      "kind": "file",
+      "mode": "100644",
+      "bytes": 1794,
+      "sha256": "0fd4e098ed5c1985cb28a9964cdab40ff7cb68da25e2d32947c201b616cbca02"
+    },
+    {
+      "path": "crates/anvilyn-policy/tests/simulation.rs",
+      "kind": "file",
+      "mode": "100644",
+      "bytes": 4730,
+      "sha256": "792eec1d6ea23868da924cd656a5bc9acb368958a8ef63aaef2684afaec9c8c2"
+    },
+    {
+      "path": "crates/anvilyn-skills/Cargo.toml",
+      "kind": "file",
+      "mode": "100644",
+      "bytes": 541,
+      "sha256": "58acda57c190f876b1d7c45b2d44641f4b102e8eb4133e3ac1e186279dcbb404"
+    },
+    {
+      "path": "crates/anvilyn-skills/src/discovery.rs",
+      "kind": "file",
+      "mode": "100644",
+      "bytes": 8601,
+      "sha256": "f975f46b5442708a5e95a44d2e91d86033c717460070704a0499a055cc0d1021"
+    },
+    {
+      "path": "crates/anvilyn-skills/src/git.rs",
+      "kind": "file",
+      "mode": "100644",
+      "bytes": 18898,
+      "sha256": "b9c0f2a2aba0f4e748262c2276b5b6da1dedd9cc5cbba0fcf26719b9b68324ad"
+    },
+    {
+      "path": "crates/anvilyn-skills/src/install.rs",
+      "kind": "file",
+      "mode": "100644",
+      "bytes": 17867,
+      "sha256": "2972fcefe1c081c964195f1af806e5a96b6e72df4900baa9f8ecb883d9956c28"
+    },
+    {
+      "path": "crates/anvilyn-skills/src/lib.rs",
+      "kind": "file",
+      "mode": "100644",
+      "bytes": 330,
+      "sha256": "2b7649264990ea88d9cf4a826f6e905e2114c2af1ad1aec41addf3bb01dc4c58"
+    },
+    {
+      "path": "crates/anvilyn-skills/tests/skills.rs",
+      "kind": "file",
+      "mode": "100644",
+      "bytes": 17030,
+      "sha256": "5c9e6e8c19ae71e3ed5de0302df44df927ba61f93cb7698524c7f522b061dd2a"
+    },
+    {
+      "path": "crates/anvilyn-storage/Cargo.toml",
+      "kind": "file",
+      "mode": "100644",
+      "bytes": 549,
+      "sha256": "aba056491a7a27fa41a3dec9eb7506f1111c52e7514a11920f539ac267a1a5c3"
+    },
+    {
+      "path": "crates/anvilyn-storage/src/lib.rs",
+      "kind": "file",
+      "mode": "100644",
+      "bytes": 12531,
+      "sha256": "0d1b9367c5e92761e50e5d496c6e6050e87a6240438f05e36ea70adb72d807f2"
+    },
+    {
+      "path": "crates/anvilyn-storage/tests/windows_acl.rs",
+      "kind": "file",
+      "mode": "100644",
+      "bytes": 6487,
+      "sha256": "4fe31e364bbeb3e10fbf003e36dc2f81c191b14005265ad1a7be5bb0bb2b1c4b"
+    },
+    {
+      "path": "crates/anvilyn-windows-security/Cargo.toml",
+      "kind": "file",
+      "mode": "100644",
+      "bytes": 872,
+      "sha256": "d6e10f83c5abafbcfd169603fadc83bf20190a81afc6681596b768f3a7577a06"
+    },
+    {
+      "path": "crates/anvilyn-windows-security/README.md",
+      "kind": "file",
+      "mode": "100644",
+      "bytes": 2553,
+      "sha256": "150d3bdd1727db14179569b68c09c3b0fd9fef7d10dc8be4be1ce5a63f08cd35"
+    },
+    {
+      "path": "crates/anvilyn-windows-security/src/ffi.rs",
+      "kind": "file",
+      "mode": "100644",
+      "bytes": 20804,
+      "sha256": "885c9ae78c3d4fac7f4c3499af7bf2d506e464375323a8995d3d4cd2d26a2125"
+    },
+    {
+      "path": "crates/anvilyn-windows-security/src/ffi/tests.rs",
+      "kind": "file",
+      "mode": "100644",
+      "bytes": 21467,
+      "sha256": "cd7410d8002f63c26ebb679aada827b49ddb9710395ae1432eb2231a01a36c7e"
+    },
+    {
+      "path": "crates/anvilyn-windows-security/src/lib.rs",
+      "kind": "file",
+      "mode": "100644",
+      "bytes": 1487,
+      "sha256": "7ba4489115859e047c5917127cbaa9105c7cf3737b4d6f87727ab3849986fb05"
+    },
+    {
+      "path": "docs/AGENT_INTEGRATION.md",
+      "kind": "file",
+      "mode": "100644",
+      "bytes": 5548,
+      "sha256": "8313c9e70495bebde306e9144e88018e3d00410ed8dab5a2b6fbf7a419a7c427"
+    },
+    {
+      "path": "docs/ARCHITECTURE.md",
+      "kind": "file",
+      "mode": "100644",
+      "bytes": 6437,
+      "sha256": "77b3dd9915ea256ad4452212852fb30a00bb573339cc4c8958b2268fdba12b82"
+    },
+    {
+      "path": "docs/CLIENT_VALIDATION.md",
+      "kind": "file",
+      "mode": "100644",
+      "bytes": 7250,
+      "sha256": "19aaecc1fc75c5dff82cf6138219d8adfa6b2e95e8d9ed526855b852d5453bcd"
+    },
+    {
+      "path": "docs/CLI_REFERENCE.md",
+      "kind": "file",
+      "mode": "100644",
+      "bytes": 5321,
+      "sha256": "1c7c22c8201661a61aebe72518d9d92678b08388e4851a6b2bda69c21e7a2c12"
+    },
+    {
+      "path": "docs/CONFIGURATION.md",
+      "kind": "file",
+      "mode": "100644",
+      "bytes": 6381,
+      "sha256": "1832352305b13b58dd8b97fb057432df3cef882e810db1a4fbd3308936750043"
+    },
+    {
+      "path": "docs/DEVELOPMENT_LOG.md",
+      "kind": "file",
+      "mode": "100644",
+      "bytes": 26966,
+      "sha256": "cf992c5c5bcafc2dbce636a712ae73663b17c5d41614c62bfb59922655127ea8"
+    },
+    {
+      "path": "docs/DOCTOR.md",
+      "kind": "file",
+      "mode": "100644",
+      "bytes": 6741,
+      "sha256": "bb0c7ff30308b4762ec75c65c4f28ede899f59ea2425e05fcfd055fa47fc745a"
+    },
+    {
+      "path": "docs/INSTALLATION.md",
+      "kind": "file",
+      "mode": "100644",
+      "bytes": 7793,
+      "sha256": "8d880c7a1be57cd292bf4b8d58fb58a02b71e68255a03ef6574250efbeef978a"
+    },
+    {
+      "path": "docs/LICENSE_REVIEW.md",
+      "kind": "file",
+      "mode": "100644",
+      "bytes": 10516,
+      "sha256": "9d5728bdb75a9add6ffa8ba2b6b402ad1bc22ba6b6e611d3c02a4255a5592108"
+    },
+    {
+      "path": "docs/MAINTAINER_READINESS.md",
+      "kind": "file",
+      "mode": "100644",
+      "bytes": 7608,
+      "sha256": "92a6d33f59f7fce77253e096a45edc05ec9996bec635ab9160064510eb00d25c"
+    },
+    {
+      "path": "docs/MAINTAINER_SETUP.md",
+      "kind": "file",
+      "mode": "100644",
+      "bytes": 7405,
+      "sha256": "0010e45f8a52664ae74f8784ca0ae7fc228564419f21fc3140365534d81244b1"
+    },
+    {
+      "path": "docs/MASTER_BUILD_INSTRUCTIONS.md",
+      "kind": "file",
+      "mode": "100644",
+      "bytes": 12926,
+      "sha256": "2adff307ab8e07ee21744644dcfd099c5ebaaa4389416f0e270a58f46e7783ca"
+    },
+    {
+      "path": "docs/MCP.md",
+      "kind": "file",
+      "mode": "100644",
+      "bytes": 6848,
+      "sha256": "7a01f590f35cac2b64f9ea93dbcbd8ecfce9ae46924aff95965cd0564ffb7f52"
+    },
+    {
+      "path": "docs/POLICY_SIMULATION.md",
+      "kind": "file",
+      "mode": "100644",
+      "bytes": 7455,
+      "sha256": "f05ec827f858b7d2dfe4da787cd0791411a8318686a75008ffa1040eda3ed6f1"
+    },
+    {
+      "path": "docs/RELEASE_CHECKLIST.md",
+      "kind": "file",
+      "mode": "100644",
+      "bytes": 7143,
+      "sha256": "bf588a8beefcdb8208baaec38087f35bb98f369b4f2ba1e859210d1efe98e00a"
+    },
+    {
+      "path": "docs/RELEASE_SIGNING.md",
+      "kind": "file",
+      "mode": "100644",
+      "bytes": 5605,
+      "sha256": "68778a3a02204574fa968aee1154d7aad9812b5cb689a6e76ba9df2980bf7b3b"
+    },
+    {
+      "path": "docs/RELEASE_VALIDATION.md",
+      "kind": "file",
+      "mode": "100644",
+      "bytes": 7534,
+      "sha256": "e3dc17672f71341cff9fd3a0de522a72ec097c573fd6c028e89ce4f40de09a03"
+    },
+    {
+      "path": "docs/SECURITY.md",
+      "kind": "file",
+      "mode": "100644",
+      "bytes": 11156,
+      "sha256": "b81a403f391334d96bb18435ad2535d8815568ff7d265b62926ccb06284df560"
+    },
+    {
+      "path": "docs/TROUBLESHOOTING.md",
+      "kind": "file",
+      "mode": "100644",
+      "bytes": 1814,
+      "sha256": "06e131a16f480728cf662de88f1dfe4a4076921144a7e5176c6c5b798cc21e1f"
+    },
+    {
+      "path": "docs/WINDOWS_AUDIT_SECURITY.md",
+      "kind": "file",
+      "mode": "100644",
+      "bytes": 7599,
+      "sha256": "d525db0b52a46c17ce6a4b81fb05aa7a796c73740fb4eeb5c5b8c82400a32268"
+    },
+    {
+      "path": "docs/WORKFLOW_STRUCTURE.md",
+      "kind": "file",
+      "mode": "100644",
+      "bytes": 16655,
+      "sha256": "fbd42f4eb0eb2fc9b9b3ea4ed64be918c00215a59df3e8d2192c4c6fa39e4db8"
+    },
+    {
+      "path": "docs/superpowers/plans/2026-12-03-milestone-8c.md",
+      "kind": "file",
+      "mode": "100644",
+      "bytes": 4684,
+      "sha256": "55c622ffb477d48f72414c1fa252fe9a067c73c9ea9512c2a78cd880485a2146"
+    },
+    {
+      "path": "docs/superpowers/plans/2026-12-03-nextgen-dx.md",
+      "kind": "file",
+      "mode": "100644",
+      "bytes": 2264,
+      "sha256": "6e03cec23cbc36234273d677ee2c057360a2badc78e2b685fec9416bc5ab5f22"
+    },
+    {
+      "path": "docs/superpowers/plans/2026-12-03-p1-2-simulation.ledger.md",
+      "kind": "file",
+      "mode": "100644",
+      "bytes": 3257,
+      "sha256": "372ef0eac62a39289b0837acf5bd23abbcb676c21b188742f0785cb7aaad6f92"
+    },
+    {
+      "path": "docs/superpowers/plans/2026-12-03-p1-2-simulation.md",
+      "kind": "file",
+      "mode": "100644",
+      "bytes": 7099,
+      "sha256": "109cf9e93124e3c62223cc413a64f6e50b8bd36d7232f2cdb8a5e139195a6828"
+    },
+    {
+      "path": "docs/superpowers/plans/2026-12-03-structured-doctor.ledger.md",
+      "kind": "file",
+      "mode": "100644",
+      "bytes": 2424,
+      "sha256": "816b76729f3b9b0361aa785ea724ea17561cc0e57a27257def36ee4012246226"
+    },
+    {
+      "path": "docs/superpowers/plans/2026-12-03-structured-doctor.md",
+      "kind": "file",
+      "mode": "100644",
+      "bytes": 5510,
+      "sha256": "b1af2aa39ecd64a0bea3fb7ec46024774d70a3d57271bf5d4919c16b37595029"
+    },
+    {
+      "path": "docs/validation/2026-12-03/dx-benchmark.json",
+      "kind": "file",
+      "mode": "100644",
+      "bytes": 3053,
+      "sha256": "6572b9e4036480c8047f1790c6a4ee1ddc9d4d5ff588dc04a4130d283c5795e8"
+    },
+    {
+      "path": "docs/validation/2026-12-03/dx-memory.json",
+      "kind": "file",
+      "mode": "100644",
+      "bytes": 1138,
+      "sha256": "5e97ea53eea982ce10405af535195306225db6e9ae51b96fae016315f0c763f7"
+    },
+    {
+      "path": "docs/validation/2026-12-03/gates.json",
+      "kind": "file",
+      "mode": "100644",
+      "bytes": 564,
+      "sha256": "67f29cc5dc3aa22f1e19a79536f1ac9acf2361ec94c09fa94ace2fe7bff24351"
+    },
+    {
+      "path": "docs/validation/2026-12-03/linux-build-info.json",
+      "kind": "file",
+      "mode": "100644",
+      "bytes": 3176,
+      "sha256": "5ce386eb267b09d3bcd3570d26d581b28476fa48a822b3556e7394372d0c8966"
+    },
+    {
+      "path": "docs/validation/2026-12-03/linux-checks.json",
+      "kind": "file",
+      "mode": "100644",
+      "bytes": 1406,
+      "sha256": "0d05aaaed3a7e89029f98a6a261d346718b7b3e142ccd531535bca461551641a"
+    },
+    {
+      "path": "docs/validation/2026-12-03/linux-execution.json",
+      "kind": "file",
+      "mode": "100644",
+      "bytes": 7594,
+      "sha256": "8c32325b88da4d4bd8e87ca748850d34d127e788f9f9e6314e8c7f58dfee6131"
+    },
+    {
+      "path": "docs/validation/2026-12-03/milestone-8c/47006819678-jobs.json",
+      "kind": "file",
+      "mode": "100644",
+      "bytes": 4472,
+      "sha256": "7836dff8f48ea19065e90c53a237551deafbacbe44de1a1aca9309cb977562fa"
+    },
+    {
+      "path": "docs/validation/2026-12-03/milestone-8c/47006819678.json",
+      "kind": "file",
+      "mode": "100644",
+      "bytes": 3144,
+      "sha256": "10df0223bc2abf920d88250b0b69a22807f0f7cd9bc20847bcc42465e414d28e"
+    },
+    {
+      "path": "docs/validation/2026-12-03/milestone-8c/47006819728-jobs.json",
+      "kind": "file",
+      "mode": "100644",
+      "bytes": 13912,
+      "sha256": "bbd40a0dffa7b8d21eec5cd7d74501d6ca6ac529980cab10e4b9581cdb8f4a92"
+    },
+    {
+      "path": "docs/validation/2026-12-03/milestone-8c/47006819728.json",
+      "kind": "file",
+      "mode": "100644",
+      "bytes": 10202,
+      "sha256": "092be925eb9fd0c40ab1db593b9f29fd838621f1f88758b4aff3a3cec256336c"
+    },
+    {
+      "path": "docs/validation/2026-12-03/milestone-8c/47006836058-jobs.json",
+      "kind": "file",
+      "mode": "100644",
+      "bytes": 9595,
+      "sha256": "fac3067deeda917fd1cf05b16f65fa42b5fe7989bd2e54b3d848981940c476ca"
+    },
+    {
+      "path": "docs/validation/2026-12-03/milestone-8c/47006836058.json",
+      "kind": "file",
+      "mode": "100644",
+      "bytes": 8130,
+      "sha256": "c1bd35dfaf49f89541ef14c7f534b8d80c450488c6ce37a94c38836b33f7f199"
+    },
+    {
+      "path": "docs/validation/2026-12-03/milestone-8c/exact-revision-gate.json",
+      "kind": "file",
+      "mode": "100644",
+      "bytes": 564,
+      "sha256": "dbf7abbeb9573debd7c06fa9ca99205fd56e92c56bda90ed1b13e762486558e7"
+    },
+    {
+      "path": "docs/validation/2026-12-03/milestone-8c/linux-artifact-download.json",
+      "kind": "file",
+      "mode": "100644",
+      "bytes": 232,
+      "sha256": "e7efd41a059ceb7eb5ef33a740965eab434a839d6e1139aae41047893c6341d9"
+    },
+    {
+      "path": "docs/validation/2026-12-03/milestone-8c/linux-checks.json",
+      "kind": "file",
+      "mode": "100644",
+      "bytes": 1650,
+      "sha256": "e3dafa8cde9e2c54199b8f230f309411c1a4e13a2a17979c141ae3e8edbcbea7"
+    },
+    {
+      "path": "docs/validation/2026-12-03/milestone-8c/linux-execution.json",
+      "kind": "file",
+      "mode": "100644",
+      "bytes": 9919,
+      "sha256": "92ec43d4458d99ac1d28189039ba00c8c0e75f69c40264b7aaff623ced59c421"
+    },
+    {
+      "path": "docs/validation/2026-12-03/milestone-8c/linux-package.json",
+      "kind": "file",
+      "mode": "100644",
+      "bytes": 359,
+      "sha256": "a42301fa034a62b5548a7fa91b6e15c46366a9f0e86f91dac455dbdc270008a2"
+    },
+    {
+      "path": "docs/validation/2026-12-03/milestone-8c/maintainer-readiness.json",
+      "kind": "file",
+      "mode": "100644",
+      "bytes": 4137,
+      "sha256": "fa48013d7d69d2fd9eb1075573ed26c2598174b33fe8bacd7cacbcbf475da5a0"
+    },
+    {
+      "path": "docs/validation/2026-12-03/milestone-8c/msrv-ubuntu-checks.json",
+      "kind": "file",
+      "mode": "100644",
+      "bytes": 695,
+      "sha256": "250d32ab6a1ef380f5c4a6be05e55eacf67b34f5eab3c5ca49cd22e6c8adf140"
+    },
+    {
+      "path": "docs/validation/2026-12-03/milestone-8c/msrv-windows-checks.json",
+      "kind": "file",
+      "mode": "100644",
+      "bytes": 748,
+      "sha256": "70740f628a6a82a8f1271d21139845bad8a9bc17094d71497cf6bf4fab17ca57"
+    },
+    {
+      "path": "docs/validation/2026-12-03/milestone-8c/security-audit-command.json",
+      "kind": "file",
+      "mode": "100644",
+      "bytes": 403,
+      "sha256": "7f5c5909e5f8134117199e0479c7db71f5c12e2f934a5b61554158d0f20a879f"
+    },
+    {
+      "path": "docs/validation/2026-12-03/milestone-8c/security-audit.json",
+      "kind": "file",
+      "mode": "100644",
+      "bytes": 314,
+      "sha256": "c3a657c5606890c63720ea3dcc4d1d8fef6152a1f5acf435103319809a88079a"
+    },
+    {
+      "path": "docs/validation/2026-12-03/milestone-8c/security-notice-inventory.json",
+      "kind": "file",
+      "mode": "100644",
+      "bytes": 174,
+      "sha256": "6e0f0ecfa38494bc406d4af09efe1153526758ea1850fe436602270285b4055d"
+    },
+    {
+      "path": "docs/validation/2026-12-03/milestone-8c/source-change-inventory.txt",
+      "kind": "file",
+      "mode": "100644",
+      "bytes": 1959,
+      "sha256": "55f59e27bac394684a1fc33f09fcc63c086cd0dee9eb755a28680a4128056267"
+    },
+    {
+      "path": "docs/validation/2026-12-03/milestone-8c/windows-acl-preflight.json",
+      "kind": "file",
+      "mode": "100644",
+      "bytes": 276,
+      "sha256": "346eed55e04d58ef66b2fe80aeb0314423398882553fada4e54b86f751f049b8"
+    },
+    {
+      "path": "docs/validation/2026-12-03/milestone-8c/windows-artifact-download.json",
+      "kind": "file",
+      "mode": "100644",
+      "bytes": 238,
+      "sha256": "51f8d645f154e6c7db5844a58510efcbc288e8061d765c0886aee216bff4911e"
+    },
+    {
+      "path": "docs/validation/2026-12-03/milestone-8c/windows-checks.json",
+      "kind": "file",
+      "mode": "100644",
+      "bytes": 1804,
+      "sha256": "b7e89920857794bccb68479051413202c0310ffa8926f4bd3c0705824c9c2598"
+    },
+    {
+      "path": "docs/validation/2026-12-03/milestone-8c/windows-execution.json",
+      "kind": "file",
+      "mode": "100644",
+      "bytes": 11215,
+      "sha256": "0b3dc85475f392c73c4183ffa86ff405098ecefe734f9d0d9e1f41afc385303a"
+    },
+    {
+      "path": "docs/validation/2026-12-03/milestone-8c/windows-package.json",
+      "kind": "file",
+      "mode": "100644",
+      "bytes": 348,
+      "sha256": "162bc7b0a0e9f22fb16c8beac001c64b078fb1f2a1556b57a3bafcac281d108f"
+    },
+    {
+      "path": "docs/validation/2026-12-03/p1-3/ANVILYN_P1_3_SOURCE_INVENTORY.json",
+      "kind": "file",
+      "mode": "100644",
+      "bytes": 40663,
+      "sha256": "985c2ea004173d174c42dfea20cbaa051733f2fc38bc6544f584bf9682771f38"
+    },
+    {
+      "path": "docs/validation/2026-12-03/p1-3/local-checkpoint-report.md",
+      "kind": "file",
+      "mode": "100644",
+      "bytes": 27433,
+      "sha256": "35e2a0cebd4a097776001ec5dc96974150f43a00c6ae4ac1c11fa51c9170622c"
+    },
+    {
+      "path": "docs/validation/2026-12-03/security-audit-command.json",
+      "kind": "file",
+      "mode": "100644",
+      "bytes": 403,
+      "sha256": "b1d229850d4efc4f8ab0d8f10d687660ab9097d4bdfb8b75440014e35916a5d2"
+    },
+    {
+      "path": "docs/validation/2026-12-03/security-audit.json",
+      "kind": "file",
+      "mode": "100644",
+      "bytes": 314,
+      "sha256": "9d9abb2128731da3cd64d629d62448d82ac0769c2a3f410223f4de19fb151f08"
+    },
+    {
+      "path": "docs/validation/2026-12-03/security-notice-inventory.json",
+      "kind": "file",
+      "mode": "100644",
+      "bytes": 207,
+      "sha256": "04033dc53593e4b78a39ed8b96d250a858730de3868b267f1dd446168dea99dc"
+    },
+    {
+      "path": "docs/validation/2026-12-03/windows-build-info.json",
+      "kind": "file",
+      "mode": "100644",
+      "bytes": 3182,
+      "sha256": "9430e9babc2fb705ea9bf6e7bc33cc975d61708084c3e78b8f58f36192b94d0a"
+    },
+    {
+      "path": "docs/validation/2026-12-03/windows-checks.json",
+      "kind": "file",
+      "mode": "100644",
+      "bytes": 1540,
+      "sha256": "6fda31a65cf81f8e2a990539f7afea498ed188e847c4daf2725ccaedef61e9f0"
+    },
+    {
+      "path": "docs/validation/2026-12-03/windows-execution.json",
+      "kind": "file",
+      "mode": "100644",
+      "bytes": 9080,
+      "sha256": "03767b26e9595452cff3070877098126d81114717fff46207d126b4ddfc220e5"
+    },
+    {
+      "path": "examples/anvilyn.toml",
+      "kind": "file",
+      "mode": "100644",
+      "bytes": 697,
+      "sha256": "7a5b332ce0d8644bf3442e691dfbffb9f1f69a8f38eda6a740e45aa01ed14815"
+    },
+    {
+      "path": "examples/basic-project/Cargo.toml",
+      "kind": "file",
+      "mode": "100644",
+      "bytes": 107,
+      "sha256": "08e23c0ff9e5e706f08f2bbbf3799a4d84bf61431509fb344a1f27c0dfea7f24"
+    },
+    {
+      "path": "examples/basic-project/README.md",
+      "kind": "file",
+      "mode": "100644",
+      "bytes": 521,
+      "sha256": "e92b01b10d60f65a967ecc2f2504915a0c6c59e6bf419246b777dc17d6bce8fe"
+    },
+    {
+      "path": "examples/basic-project/anvilyn.toml",
+      "kind": "file",
+      "mode": "100644",
+      "bytes": 99,
+      "sha256": "36b11ae04f8d0270dac6721b4bb6129022aca1a8d26c5c13d127750deb268d35"
+    },
+    {
+      "path": "examples/basic-project/src/main.rs",
+      "kind": "file",
+      "mode": "100644",
+      "bytes": 71,
+      "sha256": "31d515f06c6ffd2e57d30bbbd22e7dc1d50c05b671aaecbd2d07998f4ca63292"
+    },
+    {
+      "path": "examples/clients/claude-code.json",
+      "kind": "file",
+      "mode": "100644",
+      "bytes": 195,
+      "sha256": "052f2cc91ff9b111f03e5085d0f7990554b11b0f8ab9421bb13270b7b6d73363"
+    },
+    {
+      "path": "examples/clients/codex.toml",
+      "kind": "file",
+      "mode": "100644",
+      "bytes": 121,
+      "sha256": "be94dfb3c8a8ea1f62454f93e20d4d5bdb7f69616f02242a5bf2cd96c3bdc210"
+    },
+    {
+      "path": "examples/clients/cursor.json",
+      "kind": "file",
+      "mode": "100644",
+      "bytes": 195,
+      "sha256": "052f2cc91ff9b111f03e5085d0f7990554b11b0f8ab9421bb13270b7b6d73363"
+    },
+    {
+      "path": "examples/clients/gemini-cli.json",
+      "kind": "file",
+      "mode": "100644",
+      "bytes": 217,
+      "sha256": "4aba231abc984db11aa376c90d6eaf2a9deb4efef08eedaee54abcdc065e15a0"
+    },
+    {
+      "path": "examples/clients/opencode-v1.json",
+      "kind": "file",
+      "mode": "100644",
+      "bytes": 253,
+      "sha256": "e1693c412e48c6111dc967cba05712c9576c7154fc19cd44fa799a8d5e8dc288"
+    },
+    {
+      "path": "examples/clients/opencode-v2.json",
+      "kind": "file",
+      "mode": "100644",
+      "bytes": 294,
+      "sha256": "4a994fb7447ec614acde8e98e3530c8a731dbc3f1fe8bd975c779b33fe59f3b8"
+    },
+    {
+      "path": "examples/doctor/README.md",
+      "kind": "file",
+      "mode": "100644",
+      "bytes": 2258,
+      "sha256": "e3ec6c17b7057998d4c9e125de51a2622724c273d0ecb394e3c7ce8413cf1bb9"
+    },
+    {
+      "path": "examples/doctor/anvilyn.toml",
+      "kind": "file",
+      "mode": "100644",
+      "bytes": 115,
+      "sha256": "b4b2d2ffe33d3da49581591c13745e560f41140c60926b0a894f3ed9ea7ccf83"
+    },
+    {
+      "path": "examples/policy-simulation/README.md",
+      "kind": "file",
+      "mode": "100644",
+      "bytes": 1795,
+      "sha256": "7d86543ccfe94c21fe8429092836f91827da7c66cd4d935b19980baceb274038"
+    },
+    {
+      "path": "examples/policy-simulation/anvilyn.toml",
+      "kind": "file",
+      "mode": "100644",
+      "bytes": 132,
+      "sha256": "cb6d9355fc9f9c6598d317864075c74e3d0cd7c99d43c61875a8bca0f1cced33"
+    },
+    {
+      "path": "examples/policy-simulation/workflow.json",
+      "kind": "file",
+      "mode": "100644",
+      "bytes": 127,
+      "sha256": "f34139eb5f7d439ac29141ebf0cd206c6f7d5e9ea6995d23a250cd72b56278a4"
+    },
+    {
+      "path": "examples/security-inspector/README.md",
+      "kind": "file",
+      "mode": "100644",
+      "bytes": 2442,
+      "sha256": "e9d558639f01f57482dd7f10f54f420bf7f25e7a7e683e9a1b04dd719e784978"
+    },
+    {
+      "path": "examples/security-inspector/anvilyn.toml",
+      "kind": "file",
+      "mode": "100644",
+      "bytes": 172,
+      "sha256": "32abbaa2d7daef6fc92a896d449e3a9ede093f04977b16ff58cd05b75e92c0c3"
+    },
+    {
+      "path": "rust-toolchain.toml",
+      "kind": "file",
+      "mode": "100644",
+      "bytes": 87,
+      "sha256": "7b16a1848c7f6d33fa6f19eb638f590069b46300c8e247c59802b858b4c48cf9"
+    },
+    {
+      "path": "scripts/benchmark.py",
+      "kind": "file",
+      "mode": "100644",
+      "bytes": 3674,
+      "sha256": "fda6fee31f8f784545f2003e3a0dca06b53a8e42475763a23a7169cb75c80d49"
+    },
+    {
+      "path": "scripts/check_notices.py",
+      "kind": "file",
+      "mode": "100644",
+      "bytes": 1501,
+      "sha256": "04e06f7a4a7ccad706a9a483edb49453646fa016f0948ea7e58595d36cb97c10"
+    },
+    {
+      "path": "scripts/ci_checks.py",
+      "kind": "file",
+      "mode": "100644",
+      "bytes": 4033,
+      "sha256": "88bc78e5cbf953fda67f1004f42e822d7ef62fef3e490a759f6d1199a33c89c5"
+    },
+    {
+      "path": "scripts/download_artifact.py",
+      "kind": "file",
+      "mode": "100644",
+      "bytes": 6238,
+      "sha256": "f5c0dc68db14403d180e1cb46720c7e1d317ef88052077d09b8cb080931c9ca3"
+    },
+    {
+      "path": "scripts/maintainer_readiness.py",
+      "kind": "file",
+      "mode": "100644",
+      "bytes": 10576,
+      "sha256": "bdb0f7ab936cab01ea8e7029cc0f5cda5458fc7a6919789f1246afa577d65a09"
+    },
+    {
+      "path": "scripts/native_validation.py",
+      "kind": "file",
+      "mode": "100644",
+      "bytes": 24565,
+      "sha256": "5ebf59eaefffa987fbf616aeac3e4f46fc2fd7084e920a4c8fa025519f869ac1"
+    },
+    {
+      "path": "scripts/release.py",
+      "kind": "file",
+      "mode": "100644",
+      "bytes": 32190,
+      "sha256": "7bca3b1b0590794bcabfff998af3b022557ee04acc7ba6e9ab9112c86530f48f"
+    },
+    {
+      "path": "scripts/release_gate.py",
+      "kind": "file",
+      "mode": "100644",
+      "bytes": 1936,
+      "sha256": "347165a872e9e03310c690d4139a7853dc0d9917f01077c7c1ab29fb63be2b87"
+    },
+    {
+      "path": "scripts/tests/test_artifact_availability.py",
+      "kind": "file",
+      "mode": "100644",
+      "bytes": 3084,
+      "sha256": "f35537275764111a6b3ddd2aa048012396153b6640a7bef3f145ccc2cb369411"
+    },
+    {
+      "path": "scripts/tests/test_artifact_download.py",
+      "kind": "file",
+      "mode": "100644",
+      "bytes": 4774,
+      "sha256": "83bbf0254cd3546613eb1c47ffdcc307c1c7d177d312209e5457f00e4ff12dc0"
+    },
+    {
+      "path": "scripts/tests/test_benchmark.py",
+      "kind": "file",
+      "mode": "100644",
+      "bytes": 1955,
+      "sha256": "09a44b98f1f63946dba3dbd5c9dfd1d5ce37554c26ab8f527817d0c8f3c4b6bd"
+    },
+    {
+      "path": "scripts/tests/test_maintainer_readiness.py",
+      "kind": "file",
+      "mode": "100644",
+      "bytes": 10962,
+      "sha256": "961198d2048e9b6afd411f94a82d1293a7a7c4b70dd787428edf046b4e7194fb"
+    },
+    {
+      "path": "scripts/tests/test_native_validation.py",
+      "kind": "file",
+      "mode": "100644",
+      "bytes": 10323,
+      "sha256": "ee5ee2f9dbb776e3de438f970b5c9c8261086d912e85aea70980fc2c8d0f2b5c"
+    },
+    {
+      "path": "scripts/tests/test_notice_inventory.py",
+      "kind": "file",
+      "mode": "100644",
+      "bytes": 1150,
+      "sha256": "44d5adc5498e97f5605a7f8f46fa7e1ecce4b2661c94e48fd2cdad1fc8028305"
+    },
+    {
+      "path": "scripts/tests/test_release.py",
+      "kind": "file",
+      "mode": "100644",
+      "bytes": 19570,
+      "sha256": "2159b53f364c68de5d3e9c62802026eecdf2b6da16c518daa9e70301dc06f42d"
+    },
+    {
+      "path": "scripts/tests/test_workflow_checks.py",
+      "kind": "file",
+      "mode": "100644",
+      "bytes": 2921,
+      "sha256": "74f859db7e9e6365aa767ef8d19b2f6201afe67ff31610162c0bb0bf21a5b134"
+    },
+    {
+      "path": "scripts/wait_for_artifact.py",
+      "kind": "file",
+      "mode": "100644",
+      "bytes": 2943,
+      "sha256": "d17a8e8cc2fe1e288784e6c00fb8b4380bd8cc4ec9ae881d3c4c8dd31c283d07"
+    },
+    {
+      "path": "skills/example-skill/SKILL.md",
+      "kind": "file",
+      "mode": "100644",
+      "bytes": 909,
+      "sha256": "afe712f3dcf9871ece446ec1890d820b9f302dd91982154ca9f03300057b83dd"
+    }
+  ]
+}

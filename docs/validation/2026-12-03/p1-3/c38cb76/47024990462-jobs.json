@@ -1,0 +1,269 @@
+{
+  "total_count": 2,
+  "jobs": [
+    {
+      "id": 143975589743,
+      "run_id": 47024990462,
+      "workflow_name": "Native downloaded-artifact verification",
+      "head_branch": "main",
+      "run_url": "https://api.github.com/repos/CharlieJamesGwapo/anvilyn/actions/runs/47024990462",
+      "run_attempt": 1,
+      "node_id": "CR_kwDOWEo6SM8AAAAhhZ0nbw",
+      "head_sha": "c38cb76c4b63ac017c1bb345848b1b13fd337b35",
+      "url": "https://api.github.com/repos/CharlieJamesGwapo/anvilyn/actions/jobs/143975589743",
+      "html_url": "https://github.com/CharlieJamesGwapo/anvilyn/actions/runs/47024990462/job/143975589743",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-12-03T03:06:01Z",
+      "started_at": "2026-12-03T03:06:03Z",
+      "completed_at": "2026-12-03T03:19:57Z",
+      "name": "Native execution (windows-latest)",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-03T03:06:04Z",
+          "completed_at": "2026-12-03T03:06:05Z"
+        },
+        {
+          "name": "Check out the exact workflow source",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-12-03T03:06:05Z",
+          "completed_at": "2026-12-03T03:06:13Z"
+        },
+        {
+          "name": "Install the pinned Rust toolchain",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-12-03T03:06:13Z",
+          "completed_at": "2026-12-03T03:06:26Z"
+        },
+        {
+          "name": "Execute Windows security-helper preflight",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-12-03T03:06:26Z",
+          "completed_at": "2026-12-03T03:06:35Z"
+        },
+        {
+          "name": "Run native workspace checks including Windows protected-DACL tests",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-12-03T03:06:35Z",
+          "completed_at": "2026-12-03T03:16:54Z"
+        },
+        {
+          "name": "Package the native binary and capture its source-bound digest",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-12-03T03:16:54Z",
+          "completed_at": "2026-12-03T03:16:55Z"
+        },
+        {
+          "name": "Upload this job's immutable candidate pair",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7,
+          "started_at": "2026-12-03T03:16:55Z",
+          "completed_at": "2026-12-03T03:16:57Z"
+        },
+        {
+          "name": "Wait for that exact artifact ID to become available",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8,
+          "started_at": "2026-12-03T03:16:57Z",
+          "completed_at": "2026-12-03T03:16:58Z"
+        },
+        {
+          "name": "Download and verify that exact artifact with bounded 404-only retry",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 9,
+          "started_at": "2026-12-03T03:16:58Z",
+          "completed_at": "2026-12-03T03:17:04Z"
+        },
+        {
+          "name": "Verify the downloaded archive and execute only its extracted binary",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 10,
+          "started_at": "2026-12-03T03:17:04Z",
+          "completed_at": "2026-12-03T03:19:50Z"
+        },
+        {
+          "name": "Retain command logs, ACL test counts and actual runner observations",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 11,
+          "started_at": "2026-12-03T03:19:50Z",
+          "completed_at": "2026-12-03T03:19:53Z"
+        },
+        {
+          "name": "Post Check out the exact workflow source",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 22,
+          "started_at": "2026-12-03T03:19:53Z",
+          "completed_at": "2026-12-03T03:19:55Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 23,
+          "started_at": "2026-12-03T03:19:55Z",
+          "completed_at": "2026-12-03T03:19:55Z"
+        }
+      ],
+      "check_run_url": "https://api.github.com/repos/CharlieJamesGwapo/anvilyn/check-runs/143975589743",
+      "labels": [
+        "windows-latest"
+      ],
+      "runner_id": 1000004300,
+      "runner_name": "GitHub Actions 1000004300",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions"
+    },
+    {
+      "id": 143975590137,
+      "run_id": 47024990462,
+      "workflow_name": "Native downloaded-artifact verification",
+      "head_branch": "main",
+      "run_url": "https://api.github.com/repos/CharlieJamesGwapo/anvilyn/actions/runs/47024990462",
+      "run_attempt": 1,
+      "node_id": "CR_kwDOWEo6SM8AAAAhhZ0o-Q",
+      "head_sha": "c38cb76c4b63ac017c1bb345848b1b13fd337b35",
+      "url": "https://api.github.com/repos/CharlieJamesGwapo/anvilyn/actions/jobs/143975590137",
+      "html_url": "https://github.com/CharlieJamesGwapo/anvilyn/actions/runs/47024990462/job/143975590137",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-12-03T03:06:01Z",
+      "started_at": "2026-12-03T03:06:03Z",
+      "completed_at": "2026-12-03T03:08:16Z",
+      "name": "Native execution (ubuntu-latest)",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-03T03:06:03Z",
+          "completed_at": "2026-12-03T03:06:06Z"
+        },
+        {
+          "name": "Check out the exact workflow source",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-12-03T03:06:06Z",
+          "completed_at": "2026-12-03T03:06:10Z"
+        },
+        {
+          "name": "Install the pinned Rust toolchain",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-12-03T03:06:10Z",
+          "completed_at": "2026-12-03T03:06:19Z"
+        },
+        {
+          "name": "Execute Windows security-helper preflight",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 4,
+          "started_at": "2026-12-03T03:06:19Z",
+          "completed_at": "2026-12-03T03:06:19Z"
+        },
+        {
+          "name": "Run native workspace checks including Windows protected-DACL tests",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-12-03T03:06:19Z",
+          "completed_at": "2026-12-03T03:08:07Z"
+        },
+        {
+          "name": "Package the native binary and capture its source-bound digest",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-12-03T03:08:07Z",
+          "completed_at": "2026-12-03T03:08:09Z"
+        },
+        {
+          "name": "Upload this job's immutable candidate pair",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7,
+          "started_at": "2026-12-03T03:08:09Z",
+          "completed_at": "2026-12-03T03:08:10Z"
+        },
+        {
+          "name": "Wait for that exact artifact ID to become available",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8,
+          "started_at": "2026-12-03T03:08:10Z",
+          "completed_at": "2026-12-03T03:08:10Z"
+        },
+        {
+          "name": "Download and verify that exact artifact with bounded 404-only retry",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 9,
+          "started_at": "2026-12-03T03:08:10Z",
+          "completed_at": "2026-12-03T03:08:13Z"
+        },
+        {
+          "name": "Verify the downloaded archive and execute only its extracted binary",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 10,
+          "started_at": "2026-12-03T03:08:13Z",
+          "completed_at": "2026-12-03T03:08:14Z"
+        },
+        {
+          "name": "Retain command logs, ACL test counts and actual runner observations",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 11,
+          "started_at": "2026-12-03T03:08:14Z",
+          "completed_at": "2026-12-03T03:08:15Z"
+        },
+        {
+          "name": "Post Check out the exact workflow source",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 22,
+          "started_at": "2026-12-03T03:08:15Z",
+          "completed_at": "2026-12-03T03:08:15Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 23,
+          "started_at": "2026-12-03T03:08:15Z",
+          "completed_at": "2026-12-03T03:08:15Z"
+        }
+      ],
+      "check_run_url": "https://api.github.com/repos/CharlieJamesGwapo/anvilyn/check-runs/143975590137",
+      "labels": [
+        "ubuntu-latest"
+      ],
+      "runner_id": 1000004301,
+      "runner_name": "GitHub Actions 1000004301",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions"
+    }
+  ]
+}

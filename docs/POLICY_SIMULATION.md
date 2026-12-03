@@ -54,6 +54,6 @@ Rust API tests compare literal restrictions and actual authorize parity for ever
 
 See the [tested example](../examples/policy-simulation/README.md), [configuration](CONFIGURATION.md), [security](SECURITY.md) and [troubleshooting](TROUBLESHOOTING.md).
 
-## P1.3 security acceptance
+## P1.3 native security acceptance
 
-The existing implementation and tests are preserved. Fresh Mac execution covers actual allow/deny/unknown/bounds/object-only parsing, no-write/redaction/exits and the OS-denied network/write/other-execution harness. The optimized binary also passes repeated-JSON and invalid-input contracts. A genuine approval-required transition is unavailable because no approval engine exists; only refusal of unsupported/claimed-approval requests is tested. Current-source native Linux/Windows and Windows ACL acceptance remain BLOCKED, distinct from passed foreign compilation checks. Exact evidence: ../ANVILYN_P1_3_NATIVE_SECURITY_ACCEPTANCE_REPORT.md.
+Atc38cb76, actual Linux/Windows API/CLI suites passed for shared-evaluator allow/deny/unknown/restrictions, strict/bounded object-only JSON, stable exits/serialization, redaction and unchanged files/audit. The OS-denied network/write/other-exec harness additionally passed on hosted macOS; it is not a Linux/Windows or product sandbox guarantee. No genuine approval-required execution transition exists; only safe unsupported/claimed-approval refusal is tested. Native Windows ACL/storage and downloaded binaries also passed. Exact evidence: ../ANVILYN_P1_3_NATIVE_SECURITY_ACCEPTANCE_REPORT.md.

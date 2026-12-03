@@ -1,0 +1,11 @@
+{
+  "command": [
+    "python3",
+    "scripts/maintainer_readiness.py",
+    "--repository",
+    "CharlieJamesGwapo/anvilyn",
+    "--root",
+    "/Users/a1234/Documents/Codex/2026-12-03/first-execution-sequence-1-initialize-repository"
+  ],
+  "exit_code": 1
+}

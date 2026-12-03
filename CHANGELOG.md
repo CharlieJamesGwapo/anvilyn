@@ -2,6 +2,8 @@
 
 ## 0.1.0 — unreleased
 
+P1.3 hosted acceptance completed atc38cb76: Linux123/Windows115/Mac124 Rust tests, zero ignored;77 tooling run with five explicit POSIX-only skips on Windows. Native Windows helper13/storage3, downloaded Linux/Windows integrity/execution/MCP/audit enforcement and strict advisory checks passed. Versioned runner/source/command/artifact evidence and the acceptance report are included. Maintainer/legal/notice/client/signing gates remain open; no release or settings change.
+
 P1.3 local security validation (native acceptance BLOCKED):
 
 - Preserve P1.1/P1.2 implementation; capture reproducible source inventories and fresh required checks, diagnostic/simulation security matrices and original command evidence.

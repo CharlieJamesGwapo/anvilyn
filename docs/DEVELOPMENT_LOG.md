@@ -162,3 +162,7 @@ Fresh strict audit0.23.0/DB95ffa3a6 has zero advisories/warnings/ignores. Read-o
 ## P1.3 native execution authorization resumed
 
 The owner now authorizes source commits/pushes to main, native Linux/Windows CI and failure fixes. This supersedes earlier local-only restrictions. Existing source is preserved. Publication, signing, tags, deployment and security-setting changes remain prohibited. Native acceptance is pending actual exact-source CI/security/downloaded-binary results in ../ANVILYN_P1_3_NATIVE_SECURITY_ACCEPTANCE_REPORT.md. No earlier blocked status is silently presented as a pass.
+
+## P1.3 exact-source native acceptance
+
+After explicit commit/push/native-CI approval, c38cb76c4b63ac017c1bb345848b1b13fd337b35 passed all three workflows: CI47024987582, Security47024987438, native47024990462. Actual counts123 Linux/115 Windows/124 Mac Rust, zero ignored;77 tooling run, five POSIX-only Windows skips. Native Windows helper13/storage3 and actual protected DACL/unchanged insecure stores passed. Downloaded clean-source Linux/Windows candidates passed integrity/CLI/MCP/confinement/audit/privacy/symlink/EOF. No implementation/workflow fix needed. Fresh advisory audit clean; readiness still fails for existing reporting/branch/two notice/human gates. No publication/signing/tag/deployment/settings changes. Evidence report: ../ANVILYN_P1_3_NATIVE_SECURITY_ACCEPTANCE_REPORT.md.

@@ -1,0 +1,1266 @@
+{
+  "source_sha": "c38cb76c4b63ac017c1bb345848b1b13fd337b35",
+  "git_tree": "e7f894754ba2509e74611a676f9fc53aab165124",
+  "source_inventory_sha256": "0f4a6b8bcdf43e898ebf78b37218533b03ba22a440c6e5e68140a4e52cd677c1",
+  "code_examples_sha256": "bc9dca2ffb3c9b22ad4847be3778b4b1b9e3905a615892e2183d2ad184e5845c",
+  "runs": [
+    {
+      "conclusion": "success",
+      "databaseId": 47024987582,
+      "event": "push",
+      "headSha": "c38cb76c4b63ac017c1bb345848b1b13fd337b35",
+      "status": "completed",
+      "url": "https://github.com/CharlieJamesGwapo/anvilyn/actions/runs/47024987582",
+      "workflowName": "CI"
+    },
+    {
+      "conclusion": "success",
+      "databaseId": 47024987438,
+      "event": "push",
+      "headSha": "c38cb76c4b63ac017c1bb345848b1b13fd337b35",
+      "status": "completed",
+      "url": "https://github.com/CharlieJamesGwapo/anvilyn/actions/runs/47024987438",
+      "workflowName": "Security"
+    },
+    {
+      "conclusion": "success",
+      "databaseId": 47024990462,
+      "event": "workflow_dispatch",
+      "headSha": "c38cb76c4b63ac017c1bb345848b1b13fd337b35",
+      "status": "completed",
+      "url": "https://github.com/CharlieJamesGwapo/anvilyn/actions/runs/47024990462",
+      "workflowName": "Native downloaded-artifact verification"
+    }
+  ],
+  "native": {
+    "linux": {
+      "execution": {
+        "actual_os": "linux",
+        "archive": "anvilyn-0.1.0-linux-x86_64.tar.gz",
+        "archive_sha256": "da8f10f90181b84f607b5d1d53b3d2da45a05cb123740ad16e02de3bf805c8bf",
+        "artifact_id": "15681230981",
+        "checks": {
+          "archive_integrity": {
+            "builder_hash_and_sidecar": true,
+            "payload_inventory": true,
+            "status": "passed"
+          },
+          "audit": {
+            "metadata_only": true,
+            "status": "passed",
+            "success_and_denial_records": true
+          },
+          "audit_permission_rejections": {
+            "case_count": 2,
+            "data_and_security_unchanged": true,
+            "status": "passed"
+          },
+          "cli_help": {
+            "status": "passed"
+          },
+          "configuration_init": {
+            "no_overwrite": true,
+            "status": "passed"
+          },
+          "configuration_path_handling": {
+            "absolute_native_config_path": true,
+            "spaces_and_unicode": true,
+            "status": "passed"
+          },
+          "extraction_and_startup": {
+            "doctor_ready": true,
+            "status": "passed",
+            "version": "anvilyn 0.1.0"
+          },
+          "filesystem_confinement": {
+            "existing_outside_directory_denied": true,
+            "status": "passed"
+          },
+          "filesystem_permissions": {
+            "status": "passed",
+            "unix_modes": {
+              "directory": "0700",
+              "file": "0600"
+            }
+          },
+          "mcp_discovery": {
+            "count": 10,
+            "status": "passed",
+            "tools": [
+              "audit_recent",
+              "capabilities_inspect",
+              "capabilities_list",
+              "git_inspect",
+              "project_context",
+              "project_inspect",
+              "project_search",
+              "project_tree",
+              "skills_list",
+              "skills_validate"
+            ]
+          },
+          "permission_denial": {
+            "read_disabled_hidden_and_denied": true,
+            "status": "passed"
+          },
+          "portable_path_denials": {
+            "case_count": 11,
+            "includes_windows_drive_unc_device_ads_trailing_names": true,
+            "status": "passed"
+          },
+          "read_only_inspection": {
+            "status": "passed"
+          },
+          "runtime_lifecycle": {
+            "eof_shutdown": true,
+            "health_commands": true,
+            "status": "passed"
+          },
+          "symlink": {
+            "external_directory_denied": true,
+            "status": "passed"
+          }
+        },
+        "commands": [
+          {
+            "arguments": [
+              "--help"
+            ],
+            "case": "help",
+            "exit_code": 0,
+            "stderr_log": "/home/runner/work/anvilyn/anvilyn/work/native-validation/retained/anvilyn-verify-1wuzk2lz/native-logs/help.stderr",
+            "stdout_log": "/home/runner/work/anvilyn/anvilyn/work/native-validation/retained/anvilyn-verify-1wuzk2lz/native-logs/help.stdout"
+          },
+          {
+            "arguments": [
+              "--json",
+              "init"
+            ],
+            "case": "init",
+            "exit_code": 0,
+            "stderr_log": "/home/runner/work/anvilyn/anvilyn/work/native-validation/retained/anvilyn-verify-1wuzk2lz/native-logs/init.stderr",
+            "stdout_log": "/home/runner/work/anvilyn/anvilyn/work/native-validation/retained/anvilyn-verify-1wuzk2lz/native-logs/init.stdout"
+          },
+          {
+            "arguments": [
+              "--json",
+              "init"
+            ],
+            "case": "init-no-overwrite",
+            "exit_code": 1,
+            "stderr_log": "/home/runner/work/anvilyn/anvilyn/work/native-validation/retained/anvilyn-verify-1wuzk2lz/native-logs/init-no-overwrite.stderr",
+            "stdout_log": "/home/runner/work/anvilyn/anvilyn/work/native-validation/retained/anvilyn-verify-1wuzk2lz/native-logs/init-no-overwrite.stdout"
+          },
+          {
+            "arguments": [
+              "--json",
+              "--config",
+              "/home/runner/work/anvilyn/anvilyn/work/native-validation/retained/anvilyn-verify-1wuzk2lz/project with spaces \u03a9/anvilyn.toml",
+              "config",
+              "show"
+            ],
+            "case": "config-show",
+            "exit_code": 0,
+            "stderr_log": "/home/runner/work/anvilyn/anvilyn/work/native-validation/retained/anvilyn-verify-1wuzk2lz/native-logs/config-show.stderr",
+            "stdout_log": "/home/runner/work/anvilyn/anvilyn/work/native-validation/retained/anvilyn-verify-1wuzk2lz/native-logs/config-show.stdout"
+          },
+          {
+            "arguments": [
+              "--json",
+              "--config",
+              "/home/runner/work/anvilyn/anvilyn/work/native-validation/retained/anvilyn-verify-1wuzk2lz/project with spaces \u03a9/anvilyn.toml",
+              "doctor"
+            ],
+            "case": "doctor",
+            "exit_code": 0,
+            "stderr_log": "/home/runner/work/anvilyn/anvilyn/work/native-validation/retained/anvilyn-verify-1wuzk2lz/native-logs/doctor.stderr",
+            "stdout_log": "/home/runner/work/anvilyn/anvilyn/work/native-validation/retained/anvilyn-verify-1wuzk2lz/native-logs/doctor.stdout"
+          },
+          {
+            "arguments": [
+              "--json",
+              "--config",
+              "/home/runner/work/anvilyn/anvilyn/work/native-validation/retained/anvilyn-verify-1wuzk2lz/project with spaces \u03a9/anvilyn.toml",
+              "status"
+            ],
+            "case": "status",
+            "exit_code": 0,
+            "stderr_log": "/home/runner/work/anvilyn/anvilyn/work/native-validation/retained/anvilyn-verify-1wuzk2lz/native-logs/status.stderr",
+            "stdout_log": "/home/runner/work/anvilyn/anvilyn/work/native-validation/retained/anvilyn-verify-1wuzk2lz/native-logs/status.stdout"
+          },
+          {
+            "arguments": [
+              "--json",
+              "--config",
+              "/home/runner/work/anvilyn/anvilyn/work/native-validation/retained/anvilyn-verify-1wuzk2lz/project with spaces \u03a9/anvilyn.toml",
+              "inspect"
+            ],
+            "case": "inspect",
+            "exit_code": 0,
+            "stderr_log": "/home/runner/work/anvilyn/anvilyn/work/native-validation/retained/anvilyn-verify-1wuzk2lz/native-logs/inspect.stderr",
+            "stdout_log": "/home/runner/work/anvilyn/anvilyn/work/native-validation/retained/anvilyn-verify-1wuzk2lz/native-logs/inspect.stdout"
+          },
+          {
+            "arguments": [
+              "--json",
+              "--config",
+              "/home/runner/work/anvilyn/anvilyn/work/native-validation/retained/anvilyn-verify-1wuzk2lz/project with spaces \u03a9/anvilyn.toml",
+              "context"
+            ],
+            "case": "context",
+            "exit_code": 0,
+            "stderr_log": "/home/runner/work/anvilyn/anvilyn/work/native-validation/retained/anvilyn-verify-1wuzk2lz/native-logs/context.stderr",
+            "stdout_log": "/home/runner/work/anvilyn/anvilyn/work/native-validation/retained/anvilyn-verify-1wuzk2lz/native-logs/context.stdout"
+          },
+          {
+            "arguments": [
+              "--json",
+              "--config",
+              "/home/runner/work/anvilyn/anvilyn/work/native-validation/retained/anvilyn-verify-1wuzk2lz/project with spaces \u03a9/anvilyn.toml",
+              "audit",
+              "--limit",
+              "100"
+            ],
+            "case": "audit",
+            "exit_code": 0,
+            "stderr_log": "/home/runner/work/anvilyn/anvilyn/work/native-validation/retained/anvilyn-verify-1wuzk2lz/native-logs/audit.stderr",
+            "stdout_log": "/home/runner/work/anvilyn/anvilyn/work/native-validation/retained/anvilyn-verify-1wuzk2lz/native-logs/audit.stdout"
+          },
+          {
+            "arguments": [
+              "--json",
+              "init"
+            ],
+            "case": "acl-directory-init",
+            "exit_code": 0,
+            "stderr_log": "/home/runner/work/anvilyn/anvilyn/work/native-validation/retained/anvilyn-verify-1wuzk2lz/native-logs/acl-directory-init.stderr",
+            "stdout_log": "/home/runner/work/anvilyn/anvilyn/work/native-validation/retained/anvilyn-verify-1wuzk2lz/native-logs/acl-directory-init.stdout"
+          },
+          {
+            "arguments": [
+              "--json",
+              "doctor"
+            ],
+            "case": "acl-directory-rejected",
+            "exit_code": 1,
+            "stderr_log": "/home/runner/work/anvilyn/anvilyn/work/native-validation/retained/anvilyn-verify-1wuzk2lz/native-logs/acl-directory-rejected.stderr",
+            "stdout_log": "/home/runner/work/anvilyn/anvilyn/work/native-validation/retained/anvilyn-verify-1wuzk2lz/native-logs/acl-directory-rejected.stdout"
+          },
+          {
+            "arguments": [
+              "--json",
+              "init"
+            ],
+            "case": "acl-file-init",
+            "exit_code": 0,
+            "stderr_log": "/home/runner/work/anvilyn/anvilyn/work/native-validation/retained/anvilyn-verify-1wuzk2lz/native-logs/acl-file-init.stderr",
+            "stdout_log": "/home/runner/work/anvilyn/anvilyn/work/native-validation/retained/anvilyn-verify-1wuzk2lz/native-logs/acl-file-init.stdout"
+          },
+          {
+            "arguments": [
+              "--json",
+              "doctor"
+            ],
+            "case": "acl-file-create-private",
+            "exit_code": 0,
+            "stderr_log": "/home/runner/work/anvilyn/anvilyn/work/native-validation/retained/anvilyn-verify-1wuzk2lz/native-logs/acl-file-create-private.stderr",
+            "stdout_log": "/home/runner/work/anvilyn/anvilyn/work/native-validation/retained/anvilyn-verify-1wuzk2lz/native-logs/acl-file-create-private.stdout"
+          },
+          {
+            "arguments": [
+              "--json",
+              "doctor"
+            ],
+            "case": "acl-file-rejected",
+            "exit_code": 1,
+            "stderr_log": "/home/runner/work/anvilyn/anvilyn/work/native-validation/retained/anvilyn-verify-1wuzk2lz/native-logs/acl-file-rejected.stderr",
+            "stdout_log": "/home/runner/work/anvilyn/anvilyn/work/native-validation/retained/anvilyn-verify-1wuzk2lz/native-logs/acl-file-rejected.stdout"
+          }
+        ],
+        "execution_kind": "github_hosted",
+        "github_hosted_context": true,
+        "image_os": "ubuntu26",
+        "image_version": "20261129.15.1",
+        "job": "native",
+        "limitations": [],
+        "machine": "x86_64",
+        "native_github_execution": true,
+        "platform_version": "7.0.0-1018-aws",
+        "python": "3.14.4",
+        "repository": "CharlieJamesGwapo/anvilyn",
+        "requested_os": "linux",
+        "retained_fixture": "/home/runner/work/anvilyn/anvilyn/work/native-validation/retained/anvilyn-verify-1wuzk2lz",
+        "run_attempt": "1",
+        "run_id": "47024990462",
+        "run_url": "https://github.com/CharlieJamesGwapo/anvilyn/actions/runs/47024990462",
+        "runner_arch": "X64",
+        "runner_name": "GitHub Actions 1000004301",
+        "runner_os": "Linux",
+        "schema_version": 1,
+        "source_dirty": false,
+        "source_revision": "c38cb76c4b63ac017c1bb345848b1b13fd337b35",
+        "source_sha": "c38cb76c4b63ac017c1bb345848b1b13fd337b35",
+        "status": "passed"
+      },
+      "checks": [
+        {
+          "check": "format",
+          "command": [
+            "/home/runner/.cargo/bin/cargo",
+            "fmt",
+            "--all",
+            "--",
+            "--check"
+          ],
+          "exit_code": 0,
+          "seconds": 0.11
+        },
+        {
+          "check": "check",
+          "command": [
+            "/home/runner/.cargo/bin/cargo",
+            "check",
+            "--workspace",
+            "--locked"
+          ],
+          "exit_code": 0,
+          "seconds": 17.85
+        },
+        {
+          "check": "all-target-check",
+          "command": [
+            "/home/runner/.cargo/bin/cargo",
+            "check",
+            "--workspace",
+            "--all-targets",
+            "--all-features",
+            "--locked"
+          ],
+          "exit_code": 0,
+          "seconds": 0.57
+        },
+        {
+          "check": "clippy",
+          "command": [
+            "/home/runner/.cargo/bin/cargo",
+            "clippy",
+            "--workspace",
+            "--all-targets",
+            "--all-features",
+            "--locked",
+            "--",
+            "-D",
+            "warnings"
+          ],
+          "exit_code": 0,
+          "seconds": 0.97
+        },
+        {
+          "check": "rust-tests",
+          "command": [
+            "/home/runner/.cargo/bin/cargo",
+            "test",
+            "--workspace",
+            "--locked"
+          ],
+          "exit_code": 0,
+          "seconds": 25.18,
+          "passed": 123,
+          "ignored": 0,
+          "doctests_included": true
+        },
+        {
+          "check": "release-build",
+          "command": [
+            "/home/runner/.cargo/bin/cargo",
+            "build",
+            "--release",
+            "--locked",
+            "-p",
+            "anvilyn-cli"
+          ],
+          "exit_code": 0,
+          "seconds": 55.57
+        },
+        {
+          "check": "release-tests",
+          "command": [
+            "/usr/bin/python",
+            "-m",
+            "unittest",
+            "discover",
+            "-s",
+            "scripts/tests",
+            "-v"
+          ],
+          "exit_code": 0,
+          "seconds": 8.18,
+          "tests_run": 77,
+          "skipped": 0
+        }
+      ],
+      "binary_sha256": "ccaf3d225d8ffb9212ec376d0b26c59306fa11472ab6f9f0a974e2acc11a55d7",
+      "rustc": "1.100.1 (20ddd0171 2026-11-25)",
+      "cargo": "cargo 1.100.1 (3acc79c0c 2026-11-05)",
+      "tooling_skips": [],
+      "compiler_evidence": "rustup installation version and active toolchain in native job log"
+    },
+    "windows": {
+      "execution": {
+        "actual_os": "windows",
+        "archive": "anvilyn-0.1.0-windows-x86_64.zip",
+        "archive_sha256": "d902f4eedeb10a3d570c914608310baadb15c4fa5812d29b5186cdb0600b295c",
+        "artifact_id": "15680354245",
+        "checks": {
+          "archive_integrity": {
+            "builder_hash_and_sidecar": true,
+            "payload_inventory": true,
+            "status": "passed"
+          },
+          "audit": {
+            "metadata_only": true,
+            "status": "passed",
+            "success_and_denial_records": true
+          },
+          "audit_permission_rejections": {
+            "case_count": 2,
+            "data_and_security_unchanged": true,
+            "status": "passed"
+          },
+          "cli_help": {
+            "status": "passed"
+          },
+          "configuration_init": {
+            "no_overwrite": true,
+            "status": "passed"
+          },
+          "configuration_path_handling": {
+            "absolute_native_config_path": true,
+            "spaces_and_unicode": true,
+            "status": "passed"
+          },
+          "extraction_and_startup": {
+            "doctor_ready": true,
+            "status": "passed",
+            "version": "anvilyn 0.1.0"
+          },
+          "filesystem_confinement": {
+            "existing_outside_directory_denied": true,
+            "status": "passed"
+          },
+          "filesystem_permissions": {
+            "limitation": "Does not isolate administrators, SYSTEM or malicious processes with the same SID; existing insecure stores are rejected, not repaired",
+            "policy": "protected-current-user-only",
+            "private_acl_enforced": true,
+            "status": "passed",
+            "windows_acls": {
+              "directory": {
+                "current_user_sid": "S-1-5-21-2315611937-1800655502-2561009274-500",
+                "owner": "runnervmop6rv\\runneradmin",
+                "owner_sid": "S-1-5-21-2315611937-1800655502-2561009274-500",
+                "protected": true,
+                "rules": [
+                  {
+                    "inheritance": 0,
+                    "inherited": false,
+                    "mask": 2032127,
+                    "propagation": 0,
+                    "sid": "S-1-5-21-2315611937-1800655502-2561009274-500",
+                    "type": "Allow"
+                  }
+                ]
+              },
+              "file": {
+                "current_user_sid": "S-1-5-21-2315611937-1800655502-2561009274-500",
+                "owner": "runnervmop6rv\\runneradmin",
+                "owner_sid": "S-1-5-21-2315611937-1800655502-2561009274-500",
+                "protected": true,
+                "rules": [
+                  {
+                    "inheritance": 0,
+                    "inherited": false,
+                    "mask": 2032127,
+                    "propagation": 0,
+                    "sid": "S-1-5-21-2315611937-1800655502-2561009274-500",
+                    "type": "Allow"
+                  }
+                ]
+              }
+            }
+          },
+          "mcp_discovery": {
+            "count": 10,
+            "status": "passed",
+            "tools": [
+              "audit_recent",
+              "capabilities_inspect",
+              "capabilities_list",
+              "git_inspect",
+              "project_context",
+              "project_inspect",
+              "project_search",
+              "project_tree",
+              "skills_list",
+              "skills_validate"
+            ]
+          },
+          "permission_denial": {
+            "read_disabled_hidden_and_denied": true,
+            "status": "passed"
+          },
+          "portable_path_denials": {
+            "case_count": 11,
+            "includes_windows_drive_unc_device_ads_trailing_names": true,
+            "status": "passed"
+          },
+          "read_only_inspection": {
+            "status": "passed"
+          },
+          "runtime_lifecycle": {
+            "eof_shutdown": true,
+            "health_commands": true,
+            "status": "passed"
+          },
+          "symlink": {
+            "external_directory_denied": true,
+            "status": "passed"
+          }
+        },
+        "commands": [
+          {
+            "arguments": [
+              "--help"
+            ],
+            "case": "help",
+            "exit_code": 0,
+            "stderr_log": "D:\\a\\anvilyn\\anvilyn\\work\\native-validation\\retained\\anvilyn-verify-wtgw6193\\native-logs\\help.stderr",
+            "stdout_log": "D:\\a\\anvilyn\\anvilyn\\work\\native-validation\\retained\\anvilyn-verify-wtgw6193\\native-logs\\help.stdout"
+          },
+          {
+            "arguments": [
+              "--json",
+              "init"
+            ],
+            "case": "init",
+            "exit_code": 0,
+            "stderr_log": "D:\\a\\anvilyn\\anvilyn\\work\\native-validation\\retained\\anvilyn-verify-wtgw6193\\native-logs\\init.stderr",
+            "stdout_log": "D:\\a\\anvilyn\\anvilyn\\work\\native-validation\\retained\\anvilyn-verify-wtgw6193\\native-logs\\init.stdout"
+          },
+          {
+            "arguments": [
+              "--json",
+              "init"
+            ],
+            "case": "init-no-overwrite",
+            "exit_code": 1,
+            "stderr_log": "D:\\a\\anvilyn\\anvilyn\\work\\native-validation\\retained\\anvilyn-verify-wtgw6193\\native-logs\\init-no-overwrite.stderr",
+            "stdout_log": "D:\\a\\anvilyn\\anvilyn\\work\\native-validation\\retained\\anvilyn-verify-wtgw6193\\native-logs\\init-no-overwrite.stdout"
+          },
+          {
+            "arguments": [
+              "--json",
+              "--config",
+              "D:\\a\\anvilyn\\anvilyn\\work\\native-validation\\retained\\anvilyn-verify-wtgw6193\\project with spaces \u03a9\\anvilyn.toml",
+              "config",
+              "show"
+            ],
+            "case": "config-show",
+            "exit_code": 0,
+            "stderr_log": "D:\\a\\anvilyn\\anvilyn\\work\\native-validation\\retained\\anvilyn-verify-wtgw6193\\native-logs\\config-show.stderr",
+            "stdout_log": "D:\\a\\anvilyn\\anvilyn\\work\\native-validation\\retained\\anvilyn-verify-wtgw6193\\native-logs\\config-show.stdout"
+          },
+          {
+            "arguments": [
+              "--json",
+              "--config",
+              "D:\\a\\anvilyn\\anvilyn\\work\\native-validation\\retained\\anvilyn-verify-wtgw6193\\project with spaces \u03a9\\anvilyn.toml",
+              "doctor"
+            ],
+            "case": "doctor",
+            "exit_code": 0,
+            "stderr_log": "D:\\a\\anvilyn\\anvilyn\\work\\native-validation\\retained\\anvilyn-verify-wtgw6193\\native-logs\\doctor.stderr",
+            "stdout_log": "D:\\a\\anvilyn\\anvilyn\\work\\native-validation\\retained\\anvilyn-verify-wtgw6193\\native-logs\\doctor.stdout"
+          },
+          {
+            "arguments": [
+              "--json",
+              "--config",
+              "D:\\a\\anvilyn\\anvilyn\\work\\native-validation\\retained\\anvilyn-verify-wtgw6193\\project with spaces \u03a9\\anvilyn.toml",
+              "status"
+            ],
+            "case": "status",
+            "exit_code": 0,
+            "stderr_log": "D:\\a\\anvilyn\\anvilyn\\work\\native-validation\\retained\\anvilyn-verify-wtgw6193\\native-logs\\status.stderr",
+            "stdout_log": "D:\\a\\anvilyn\\anvilyn\\work\\native-validation\\retained\\anvilyn-verify-wtgw6193\\native-logs\\status.stdout"
+          },
+          {
+            "arguments": [
+              "--json",
+              "--config",
+              "D:\\a\\anvilyn\\anvilyn\\work\\native-validation\\retained\\anvilyn-verify-wtgw6193\\project with spaces \u03a9\\anvilyn.toml",
+              "inspect"
+            ],
+            "case": "inspect",
+            "exit_code": 0,
+            "stderr_log": "D:\\a\\anvilyn\\anvilyn\\work\\native-validation\\retained\\anvilyn-verify-wtgw6193\\native-logs\\inspect.stderr",
+            "stdout_log": "D:\\a\\anvilyn\\anvilyn\\work\\native-validation\\retained\\anvilyn-verify-wtgw6193\\native-logs\\inspect.stdout"
+          },
+          {
+            "arguments": [
+              "--json",
+              "--config",
+              "D:\\a\\anvilyn\\anvilyn\\work\\native-validation\\retained\\anvilyn-verify-wtgw6193\\project with spaces \u03a9\\anvilyn.toml",
+              "context"
+            ],
+            "case": "context",
+            "exit_code": 0,
+            "stderr_log": "D:\\a\\anvilyn\\anvilyn\\work\\native-validation\\retained\\anvilyn-verify-wtgw6193\\native-logs\\context.stderr",
+            "stdout_log": "D:\\a\\anvilyn\\anvilyn\\work\\native-validation\\retained\\anvilyn-verify-wtgw6193\\native-logs\\context.stdout"
+          },
+          {
+            "arguments": [
+              "--json",
+              "--config",
+              "D:\\a\\anvilyn\\anvilyn\\work\\native-validation\\retained\\anvilyn-verify-wtgw6193\\project with spaces \u03a9\\anvilyn.toml",
+              "audit",
+              "--limit",
+              "100"
+            ],
+            "case": "audit",
+            "exit_code": 0,
+            "stderr_log": "D:\\a\\anvilyn\\anvilyn\\work\\native-validation\\retained\\anvilyn-verify-wtgw6193\\native-logs\\audit.stderr",
+            "stdout_log": "D:\\a\\anvilyn\\anvilyn\\work\\native-validation\\retained\\anvilyn-verify-wtgw6193\\native-logs\\audit.stdout"
+          },
+          {
+            "arguments": [
+              "--json",
+              "init"
+            ],
+            "case": "acl-directory-init",
+            "exit_code": 0,
+            "stderr_log": "D:\\a\\anvilyn\\anvilyn\\work\\native-validation\\retained\\anvilyn-verify-wtgw6193\\native-logs\\acl-directory-init.stderr",
+            "stdout_log": "D:\\a\\anvilyn\\anvilyn\\work\\native-validation\\retained\\anvilyn-verify-wtgw6193\\native-logs\\acl-directory-init.stdout"
+          },
+          {
+            "arguments": [
+              "--json",
+              "doctor"
+            ],
+            "case": "acl-directory-rejected",
+            "exit_code": 1,
+            "stderr_log": "D:\\a\\anvilyn\\anvilyn\\work\\native-validation\\retained\\anvilyn-verify-wtgw6193\\native-logs\\acl-directory-rejected.stderr",
+            "stdout_log": "D:\\a\\anvilyn\\anvilyn\\work\\native-validation\\retained\\anvilyn-verify-wtgw6193\\native-logs\\acl-directory-rejected.stdout"
+          },
+          {
+            "arguments": [
+              "--json",
+              "init"
+            ],
+            "case": "acl-file-init",
+            "exit_code": 0,
+            "stderr_log": "D:\\a\\anvilyn\\anvilyn\\work\\native-validation\\retained\\anvilyn-verify-wtgw6193\\native-logs\\acl-file-init.stderr",
+            "stdout_log": "D:\\a\\anvilyn\\anvilyn\\work\\native-validation\\retained\\anvilyn-verify-wtgw6193\\native-logs\\acl-file-init.stdout"
+          },
+          {
+            "arguments": [
+              "--json",
+              "doctor"
+            ],
+            "case": "acl-file-create-private",
+            "exit_code": 0,
+            "stderr_log": "D:\\a\\anvilyn\\anvilyn\\work\\native-validation\\retained\\anvilyn-verify-wtgw6193\\native-logs\\acl-file-create-private.stderr",
+            "stdout_log": "D:\\a\\anvilyn\\anvilyn\\work\\native-validation\\retained\\anvilyn-verify-wtgw6193\\native-logs\\acl-file-create-private.stdout"
+          },
+          {
+            "arguments": [
+              "--json",
+              "doctor"
+            ],
+            "case": "acl-file-rejected",
+            "exit_code": 1,
+            "stderr_log": "D:\\a\\anvilyn\\anvilyn\\work\\native-validation\\retained\\anvilyn-verify-wtgw6193\\native-logs\\acl-file-rejected.stderr",
+            "stdout_log": "D:\\a\\anvilyn\\anvilyn\\work\\native-validation\\retained\\anvilyn-verify-wtgw6193\\native-logs\\acl-file-rejected.stdout"
+          }
+        ],
+        "execution_kind": "github_hosted",
+        "github_hosted_context": true,
+        "image_os": "win25-vs2026",
+        "image_version": "20261123.321.1",
+        "job": "native",
+        "limitations": [
+          "Does not isolate administrators, SYSTEM or malicious processes with the same SID; existing insecure stores are rejected, not repaired"
+        ],
+        "machine": "AMD64",
+        "native_github_execution": true,
+        "platform_version": "2025Server",
+        "python": "3.12.10",
+        "repository": "CharlieJamesGwapo/anvilyn",
+        "requested_os": "windows",
+        "retained_fixture": "D:\\a\\anvilyn\\anvilyn\\work\\native-validation\\retained\\anvilyn-verify-wtgw6193",
+        "run_attempt": "1",
+        "run_id": "47024990462",
+        "run_url": "https://github.com/CharlieJamesGwapo/anvilyn/actions/runs/47024990462",
+        "runner_arch": "X64",
+        "runner_name": "GitHub Actions 1000004300",
+        "runner_os": "Windows",
+        "schema_version": 1,
+        "source_dirty": false,
+        "source_revision": "c38cb76c4b63ac017c1bb345848b1b13fd337b35",
+        "source_sha": "c38cb76c4b63ac017c1bb345848b1b13fd337b35",
+        "status": "passed"
+      },
+      "checks": [
+        {
+          "check": "format",
+          "command": [
+            "C:\\Users\\runneradmin\\.cargo\\bin\\cargo.exe",
+            "fmt",
+            "--all",
+            "--",
+            "--check"
+          ],
+          "exit_code": 0,
+          "seconds": 0.86
+        },
+        {
+          "check": "check",
+          "command": [
+            "C:\\Users\\runneradmin\\.cargo\\bin\\cargo.exe",
+            "check",
+            "--workspace",
+            "--locked"
+          ],
+          "exit_code": 0,
+          "seconds": 52.31
+        },
+        {
+          "check": "all-target-check",
+          "command": [
+            "C:\\Users\\runneradmin\\.cargo\\bin\\cargo.exe",
+            "check",
+            "--workspace",
+            "--all-targets",
+            "--all-features",
+            "--locked"
+          ],
+          "exit_code": 0,
+          "seconds": 15.97
+        },
+        {
+          "check": "clippy",
+          "command": [
+            "C:\\Users\\runneradmin\\.cargo\\bin\\cargo.exe",
+            "clippy",
+            "--workspace",
+            "--all-targets",
+            "--all-features",
+            "--locked",
+            "--",
+            "-D",
+            "warnings"
+          ],
+          "exit_code": 0,
+          "seconds": 3.25
+        },
+        {
+          "check": "rust-tests",
+          "command": [
+            "C:\\Users\\runneradmin\\.cargo\\bin\\cargo.exe",
+            "test",
+            "--workspace",
+            "--locked"
+          ],
+          "exit_code": 0,
+          "seconds": 216.97,
+          "passed": 115,
+          "ignored": 0,
+          "doctests_included": true
+        },
+        {
+          "check": "release-build",
+          "command": [
+            "C:\\Users\\runneradmin\\.cargo\\bin\\cargo.exe",
+            "build",
+            "--release",
+            "--locked",
+            "-p",
+            "anvilyn-cli"
+          ],
+          "exit_code": 0,
+          "seconds": 134.05
+        },
+        {
+          "check": "release-tests",
+          "command": [
+            "C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\python.exe",
+            "-m",
+            "unittest",
+            "discover",
+            "-s",
+            "scripts/tests",
+            "-v"
+          ],
+          "exit_code": 0,
+          "seconds": 194.61,
+          "tests_run": 77,
+          "skipped": 5
+        }
+      ],
+      "binary_sha256": "46d26fc247ec5b5a2b2ff4f25a8695b288e627d97250c19fe557f8d15aa01653",
+      "rustc": "1.100.1 (20ddd0171 2026-11-25)",
+      "cargo": "cargo 1.100.1 (3acc79c0c 2026-11-05)",
+      "tooling_skips": [
+        "test_default_cargo_never_executes_a_project_local_candidate (test_release.MetadataTests.test_default_cargo_never_executes_a_project_local_candidate) ... skipped 'POSIX executable fixture'",
+        "test_default_command_proxy_inside_project_is_not_selected (test_release.MetadataTests.test_default_command_proxy_inside_project_is_not_selected) ... skipped 'POSIX symlink fixture'",
+        "test_executable_mode_only_change_is_dirty (test_release.MetadataTests.test_executable_mode_only_change_is_dirty) ... skipped 'POSIX executable modes'",
+        "test_external_command_proxy_keeps_its_invocation_name (test_release.MetadataTests.test_external_command_proxy_keeps_its_invocation_name) ... skipped 'POSIX command proxy fixture'",
+        "test_git_metadata_cannot_lazy_fetch_or_execute_transport_helpers (test_release.MetadataTests.test_git_metadata_cannot_lazy_fetch_or_execute_transport_helpers) ... skipped 'POSIX lazy-fetch helper fixture'"
+      ],
+      "acl_preflight": [
+        {
+          "check": "rust-tests",
+          "command": [
+            "cargo",
+            "test",
+            "--locked",
+            "-p",
+            "anvilyn-windows-security",
+            "--lib"
+          ],
+          "exit_code": 0,
+          "seconds": 7.38,
+          "passed": 13,
+          "ignored": 0,
+          "doctests_included": true
+        }
+      ],
+      "compiler_evidence": "rustup installation version and active toolchain in native job log"
+    }
+  },
+  "ci": {
+    "Rust 1.89 minimum (ubuntu-latest)": [
+      {
+        "check": "check",
+        "command": [
+          "/home/runner/.cargo/bin/cargo",
+          "check",
+          "--workspace",
+          "--locked"
+        ],
+        "exit_code": 0,
+        "seconds": 23.75
+      },
+      {
+        "check": "all-target-check",
+        "command": [
+          "/home/runner/.cargo/bin/cargo",
+          "check",
+          "--workspace",
+          "--all-targets",
+          "--all-features",
+          "--locked"
+        ],
+        "exit_code": 0,
+        "seconds": 0.77
+      },
+      {
+        "check": "rust-tests",
+        "command": [
+          "/home/runner/.cargo/bin/cargo",
+          "test",
+          "--workspace",
+          "--locked"
+        ],
+        "exit_code": 0,
+        "seconds": 41.23,
+        "passed": 123,
+        "ignored": 0,
+        "doctests_included": true
+      }
+    ],
+    "Native checks (macos-latest)": [
+      {
+        "check": "format",
+        "command": [
+          "/opt/homebrew/opt/rustup/bin/cargo",
+          "fmt",
+          "--all",
+          "--",
+          "--check"
+        ],
+        "exit_code": 0,
+        "seconds": 0.45
+      },
+      {
+        "check": "check",
+        "command": [
+          "/opt/homebrew/opt/rustup/bin/cargo",
+          "check",
+          "--workspace",
+          "--locked"
+        ],
+        "exit_code": 0,
+        "seconds": 36.38
+      },
+      {
+        "check": "all-target-check",
+        "command": [
+          "/opt/homebrew/opt/rustup/bin/cargo",
+          "check",
+          "--workspace",
+          "--all-targets",
+          "--all-features",
+          "--locked"
+        ],
+        "exit_code": 0,
+        "seconds": 1.43
+      },
+      {
+        "check": "clippy",
+        "command": [
+          "/opt/homebrew/opt/rustup/bin/cargo",
+          "clippy",
+          "--workspace",
+          "--all-targets",
+          "--all-features",
+          "--locked",
+          "--",
+          "-D",
+          "warnings"
+        ],
+        "exit_code": 0,
+        "seconds": 1.59
+      },
+      {
+        "check": "rust-tests",
+        "command": [
+          "/opt/homebrew/opt/rustup/bin/cargo",
+          "test",
+          "--workspace",
+          "--locked"
+        ],
+        "exit_code": 0,
+        "seconds": 39.12,
+        "passed": 124,
+        "ignored": 0,
+        "doctests_included": true
+      },
+      {
+        "check": "debug-build",
+        "command": [
+          "/opt/homebrew/opt/rustup/bin/cargo",
+          "build",
+          "--locked",
+          "-p",
+          "anvilyn-cli"
+        ],
+        "exit_code": 0,
+        "seconds": 0.45
+      },
+      {
+        "check": "release-tests",
+        "command": [
+          "/Library/Frameworks/Python.framework/Versions/3.15/bin/python",
+          "-m",
+          "unittest",
+          "discover",
+          "-s",
+          "scripts/tests",
+          "-v"
+        ],
+        "exit_code": 0,
+        "seconds": 12.04,
+        "tests_run": 77,
+        "skipped": 0
+      }
+    ],
+    "Rust 1.89 minimum (windows-latest)": [
+      {
+        "check": "check",
+        "command": [
+          "C:\\Users\\runneradmin\\.cargo\\bin\\cargo.exe",
+          "check",
+          "--workspace",
+          "--locked"
+        ],
+        "exit_code": 0,
+        "seconds": 50.03
+      },
+      {
+        "check": "all-target-check",
+        "command": [
+          "C:\\Users\\runneradmin\\.cargo\\bin\\cargo.exe",
+          "check",
+          "--workspace",
+          "--all-targets",
+          "--all-features",
+          "--locked"
+        ],
+        "exit_code": 0,
+        "seconds": 15.97
+      },
+      {
+        "check": "rust-tests",
+        "command": [
+          "C:\\Users\\runneradmin\\.cargo\\bin\\cargo.exe",
+          "test",
+          "--workspace",
+          "--locked"
+        ],
+        "exit_code": 0,
+        "seconds": 198.89,
+        "passed": 115,
+        "ignored": 0,
+        "doctests_included": true
+      }
+    ],
+    "Native checks (windows-latest)": [
+      {
+        "check": "format",
+        "command": [
+          "C:\\Users\\runneradmin\\.cargo\\bin\\cargo.exe",
+          "fmt",
+          "--all",
+          "--",
+          "--check"
+        ],
+        "exit_code": 0,
+        "seconds": 1.75
+      },
+      {
+        "check": "check",
+        "command": [
+          "C:\\Users\\runneradmin\\.cargo\\bin\\cargo.exe",
+          "check",
+          "--workspace",
+          "--locked"
+        ],
+        "exit_code": 0,
+        "seconds": 58.86
+      },
+      {
+        "check": "all-target-check",
+        "command": [
+          "C:\\Users\\runneradmin\\.cargo\\bin\\cargo.exe",
+          "check",
+          "--workspace",
+          "--all-targets",
+          "--all-features",
+          "--locked"
+        ],
+        "exit_code": 0,
+        "seconds": 15.09
+      },
+      {
+        "check": "clippy",
+        "command": [
+          "C:\\Users\\runneradmin\\.cargo\\bin\\cargo.exe",
+          "clippy",
+          "--workspace",
+          "--all-targets",
+          "--all-features",
+          "--locked",
+          "--",
+          "-D",
+          "warnings"
+        ],
+        "exit_code": 0,
+        "seconds": 3.3
+      },
+      {
+        "check": "rust-tests",
+        "command": [
+          "C:\\Users\\runneradmin\\.cargo\\bin\\cargo.exe",
+          "test",
+          "--workspace",
+          "--locked"
+        ],
+        "exit_code": 0,
+        "seconds": 220.95,
+        "passed": 115,
+        "ignored": 0,
+        "doctests_included": true
+      },
+      {
+        "check": "debug-build",
+        "command": [
+          "C:\\Users\\runneradmin\\.cargo\\bin\\cargo.exe",
+          "build",
+          "--locked",
+          "-p",
+          "anvilyn-cli"
+        ],
+        "exit_code": 0,
+        "seconds": 26.95
+      },
+      {
+        "check": "release-tests",
+        "command": [
+          "C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\python.exe",
+          "-m",
+          "unittest",
+          "discover",
+          "-s",
+          "scripts/tests",
+          "-v"
+        ],
+        "exit_code": 0,
+        "seconds": 204.41,
+        "tests_run": 77,
+        "skipped": 5
+      }
+    ],
+    "Native checks (ubuntu-latest)": [
+      {
+        "check": "format",
+        "command": [
+          "/home/runner/.cargo/bin/cargo",
+          "fmt",
+          "--all",
+          "--",
+          "--check"
+        ],
+        "exit_code": 0,
+        "seconds": 0.16
+      },
+      {
+        "check": "check",
+        "command": [
+          "/home/runner/.cargo/bin/cargo",
+          "check",
+          "--workspace",
+          "--locked"
+        ],
+        "exit_code": 0,
+        "seconds": 26.8
+      },
+      {
+        "check": "all-target-check",
+        "command": [
+          "/home/runner/.cargo/bin/cargo",
+          "check",
+          "--workspace",
+          "--all-targets",
+          "--all-features",
+          "--locked"
+        ],
+        "exit_code": 0,
+        "seconds": 0.87
+      },
+      {
+        "check": "clippy",
+        "command": [
+          "/home/runner/.cargo/bin/cargo",
+          "clippy",
+          "--workspace",
+          "--all-targets",
+          "--all-features",
+          "--locked",
+          "--",
+          "-D",
+          "warnings"
+        ],
+        "exit_code": 0,
+        "seconds": 1.47
+      },
+      {
+        "check": "rust-tests",
+        "command": [
+          "/home/runner/.cargo/bin/cargo",
+          "test",
+          "--workspace",
+          "--locked"
+        ],
+        "exit_code": 0,
+        "seconds": 35.72,
+        "passed": 123,
+        "ignored": 0,
+        "doctests_included": true
+      },
+      {
+        "check": "debug-build",
+        "command": [
+          "/home/runner/.cargo/bin/cargo",
+          "build",
+          "--locked",
+          "-p",
+          "anvilyn-cli"
+        ],
+        "exit_code": 0,
+        "seconds": 0.16
+      },
+      {
+        "check": "release-tests",
+        "command": [
+          "/usr/bin/python",
+          "-m",
+          "unittest",
+          "discover",
+          "-s",
+          "scripts/tests",
+          "-v"
+        ],
+        "exit_code": 0,
+        "seconds": 34.83,
+        "tests_run": 77,
+        "skipped": 0
+      }
+    ]
+  },
+  "security": {
+    "audit.json": {
+      "database": {
+        "advisory-count": 1596,
+        "last-commit": null,
+        "last-updated": null
+      },
+      "lockfile": {
+        "dependency-count": 167
+      },
+      "settings": {
+        "target_arch": [],
+        "target_os": [],
+        "severity": null,
+        "ignore": [],
+        "informational_warnings": [
+          "unmaintained",
+          "unsound",
+          "notice"
+        ]
+      },
+      "vulnerabilities": {
+        "found": false,
+        "count": 0,
+        "list": []
+      },
+      "warnings": {}
+    },
+    "audit-command.json": {
+      "tool": "cargo-audit 0.23.0",
+      "database_revision": "95ffa3a6ea9f8b8b614bc6c85eff2937f9cc758b",
+      "exit_code": 0,
+      "ignored_advisories": [],
+      "command": [
+        "/home/runner/work/_temp/anvilyn-audit-tools/bin/cargo-audit",
+        "audit",
+        "--db",
+        "/home/runner/work/_temp/anvilyn-rustsec-db",
+        "--file",
+        "Cargo.lock",
+        "--no-fetch",
+        "--json",
+        "--deny",
+        "warnings"
+      ]
+    },
+    "notice-inventory.json": {
+      "coverage_matches": true,
+      "legal_approval": false,
+      "notice_text_gaps": [
+        "winapi-i686-pc-windows-gnu 0.4.0",
+        "winapi-x86_64-pc-windows-gnu 0.4.0"
+      ],
+      "registry_packages": 158
+    }
+  }
+}

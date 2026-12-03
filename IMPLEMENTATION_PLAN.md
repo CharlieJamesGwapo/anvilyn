@@ -108,3 +108,7 @@ Current-source Linux/Windows execution is BLOCKED: no authorized route was ident
 ## P1.3 native execution authorization resumed
 
 The owner now authorizes source commits/pushes to main, native Linux/Windows CI and failure fixes. This supersedes earlier local-only restrictions. Existing source is preserved. Publication, signing, tags, deployment and security-setting changes remain prohibited. Native acceptance is pending actual exact-source CI/security/downloaded-binary results in ANVILYN_P1_3_NATIVE_SECURITY_ACCEPTANCE_REPORT.md. No earlier blocked status is silently presented as a pass.
+
+## P1.3 accepted implementation and P1.4 recommendation
+
+Implementation c38cb76c4b63ac017c1bb345848b1b13fd337b35 passed exact-revision CI47024987582, Security47024987438 and native47024990462. All original functionality remains intact; no CI code/workflow fix was needed. The report/evidence follow-up changes documentation only; final-main validation is recorded independently. P1.4: human maintainer/reporting/review-policy/license decisions and fresh intended-client acceptance; no stronger execution/approval engine or publication is implied. See ANVILYN_P1_3_NATIVE_SECURITY_ACCEPTANCE_REPORT.md.
